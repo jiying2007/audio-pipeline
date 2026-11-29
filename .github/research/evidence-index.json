@@ -294,6 +294,40 @@
       ],
       "gc_eligible": false,
       "auto_gc": false
+    },
+    {
+      "branch": "research/fe03-source-recovery-frozen-20261129",
+      "head_sha": "9b5031b5ef2ccd2ea85f1a6ea782236e52e32de9",
+      "status": "ACCEPTED",
+      "evidence": [
+        "issue:982",
+        "pr:983:merged",
+        "parent-issue:657:active",
+        "source-control-ancestor:8f5dd6b625905fb5e066df66ca4b2b915d0a1ed5",
+        "publication-verify:46164401805",
+        "main:478fc34d1ef86099d4c9a9303d7dea0dbf678690",
+        "main-recovery-artifact:15287875134",
+        "main-recovery-readback-sha256:11a2e87da62da2f510ec73bc3128300e8ba20920680685c7f37aa0d42d6d4e32",
+        "decision:retain-exact-historical-source-and-transport-fixture-ancestors;source-only-custody;no-gc-or-promotion"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
+    },
+    {
+      "branch": "research/f07-lt3-frozen-replay-20261129",
+      "head_sha": "24ef2aebe47fbffb42b98681ac047bd988d22801",
+      "status": "ACCEPTED",
+      "evidence": [
+        "issue:984",
+        "parent-issue:657:active",
+        "method-freeze:5805ae6c249413b489da0345dcbb12afae437622",
+        "result:docs/research/frontend-evolution-v1/AEC3_DOMINANT_NEAREND_REPLAY_20261129/result.json",
+        "result-sha256:f253c132bdfca0421de77c910a2b76158180bc04ff3b6371f4edbf83bfdd851d",
+        "independent-readback-sha256:ce082243bd4ff482ec200b2bc846ab2ee524ae88853f6775234a85a6e309db2a",
+        "decision:retain-frozen-passive-replay-and-no-exposure-result;no-new-dsp;no-promotion-or-gc"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
     }
   ]
 }

@@ -11,6 +11,7 @@ import os
 import subprocess
 
 import webrtc_aec3_ci as previous
+import webrtc_aec3_lt3_delivery as lt3_delivery
 from contracts import ROOT, hex_digest, require, sha256
 
 BASE = "9d2cfef495ac8e34d03a55538777c16010ac3b14"
@@ -255,6 +256,7 @@ def expected_registry() -> bytes:
 
 
 def strip_registry(data: bytes) -> bytes:
+    data = lt3_delivery.historical_registry_view(data, git_bytes)
     if RETAINED_SOURCE["branch"].encode() not in data and RETAINED_GAIN_SOURCE["branch"].encode() not in data:
         return data
     require(data in (expected_selection_registry(), expected_registry()),
@@ -286,6 +288,8 @@ def predecessor_test_view(path: str, data: bytes) -> bytes:
     if path == REGISTRY:
         return strip_registry(data)
     if path in (F07_MODULE, F07_TEST):
+        if path == F07_TEST:
+            data = lt3_delivery.historical_f07_test_view(data, git_bytes)
         frozen = git_bytes(BASE, path)
         require(data in (frozen, expected_predecessor_adapter(path)),
                 "SELECTION unregistered change to historical CI consumer")
@@ -317,6 +321,9 @@ def select(event: str, selected: str, changes: dict, current: str):
     if event == "workflow_dispatch":
         return dict(false, f07_selection="true") if selected == EXPERIMENT else None
     require(event in ("pull_request", "push"), "SELECTION unsupported event")
+    if lt3_delivery.claims(changes):
+        lt3_delivery.validate_transition(changes, git_bytes, ROOT)
+        return false
     known = set(CORE_PATHS) | {DOCUMENT, NAVIGATION, REGISTRY, F07_MODULE, F07_TEST, WORKFLOW} | set(RESULT_PATHS)
     relevant = set(CORE_PATHS) | {DOCUMENT, NAVIGATION, REGISTRY} | set(RESULT_PATHS)
     wanted = any(path in relevant or path.startswith((RESULT_DIRECTORY + "/", LT2_RESULT_DIRECTORY + "/")) for path in changes)
@@ -383,6 +390,8 @@ def select_workflow() -> bool:
             changes[path] = tuple(values)
     result = select(event, os.environ.get("SELECTED_EXPERIMENT", ""), changes,
                     (ROOT / WORKFLOW).read_text())
+    if event != "workflow_dispatch" and lt3_delivery.claims(changes):
+        lt3_delivery.qualify(changes, git_bytes, ROOT)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         for name, value in (result or {"f07_selection": "false"}).items():
             output.write(name + "=" + value + "\n")

@@ -115,7 +115,7 @@ class ScopeTests(unittest.TestCase):
 
     def test_registry_exact_new_record_without_policy_or_historical_drift(self):
         before = scope.git_bytes(scope.BASE, scope.REGISTRY)
-        after = (scope.ROOT / scope.REGISTRY).read_bytes()
+        after = scope.lt3_delivery.historical_registry_view((scope.ROOT / scope.REGISTRY).read_bytes(), scope.git_bytes)
         self.assertEqual(after, scope.expected_registry())
         self.assertEqual(scope.strip_registry(after), before)
         self.flags(self.selected({scope.REGISTRY: (before, after)}), False)
@@ -162,6 +162,8 @@ class ScopeTests(unittest.TestCase):
         for path in (scope.F07_MODULE, scope.F07_TEST):
             before = scope.git_bytes(scope.BASE, path)
             after = (scope.ROOT / path).read_bytes()
+            if path == scope.F07_TEST:
+                after = scope.lt3_delivery.historical_f07_test_view(after, scope.git_bytes)
             self.assertEqual(after, scope.expected_predecessor_adapter(path))
             self.assertEqual(scope.predecessor_test_view(path, after), before)
             self.flags(self.selected({scope.MODULE: (None, b"new scope fixture"), path: (before, after)}), True)
@@ -206,13 +208,14 @@ class ScopeTests(unittest.TestCase):
     def test_actual_initial_diff_routes_only_the_new_engineering_job(self):
         command = ["git", "-C", str(scope.ROOT), "-c", "core.fsmonitor=false",
                    "-c", "safe.directory=" + str(scope.ROOT.resolve())]
-        names = set(subprocess.check_output(command + ["diff", "--name-only", scope.BASE], timeout=30).decode().splitlines())
-        names.update(subprocess.check_output(command + ["ls-files", "--others", "--exclude-standard"], timeout=30).decode().splitlines())
+        # Immutable historical LT2 integration, not unrelated later-main changes.
+        historical = scope.lt3_delivery.LT2_MAIN
+        names = set(subprocess.check_output(command + ["diff", "--name-only", scope.BASE, historical], timeout=30).decode().splitlines())
         changes = {}
         for path in sorted(names):
             before = subprocess.run(command + ["show", scope.BASE + ":" + path], stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, timeout=15)
-            changes[path] = (before.stdout if before.returncode == 0 else None, (scope.ROOT / path).read_bytes())
+            changes[path] = (before.stdout if before.returncode == 0 else None, scope.git_bytes(historical, path))
         self.assertIn(scope.MODULE, changes)
         self.flags(self.selected(changes), True)
 

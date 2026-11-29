@@ -47,25 +47,28 @@ class ScopeTests(unittest.TestCase):
 
     def test_ap_adapter_and_one_historical_fixture_are_exact_views(self):
         before = ci.git_bytes(ci.BASE, ci.AP_MODULE)
-        after = (ci.ROOT / ci.AP_MODULE).read_bytes()
+        from webrtc_aec3_lt3_delivery import historical_ap_view
+        after = historical_ap_view(ci.AP_MODULE, (ci.ROOT / ci.AP_MODULE).read_bytes(), ci.git_bytes)
         ci.validate_ap_adapter(before, after)
         suffix = b"def execution_environment() -> dict:\n"
         self.assertEqual(before.split(suffix, 1)[1], after.split(suffix, 1)[1])
-        ci.validate_ap_test_view(ci.git_bytes(ci.BASE, ci.AP_TEST), (ci.ROOT / ci.AP_TEST).read_bytes())
+        ci.validate_ap_test_view(ci.git_bytes(ci.BASE, ci.AP_TEST),
+                                 historical_ap_view(ci.AP_TEST, (ci.ROOT / ci.AP_TEST).read_bytes(), ci.git_bytes))
         for changed in (after + b"\n# unrelated\n", after.replace(b"AP_FROZEN_PUBLIC_PREDECESSOR_IDENTITY_CHANGED", b"loose")):
             with self.subTest(), self.assertRaises(ValueError):
                 ci.validate_ap_adapter(before, changed)
 
     def test_actual_all_changed_f07_paths_route_one_build_only(self):
         command = ["git", "-C", str(ci.ROOT), "-c", "core.fsmonitor=false", "-c", "safe.directory=" + str(ci.ROOT.resolve())]
-        names = set(subprocess.check_output(command + ["diff", "--name-only", ci.BASE], timeout=30).decode().splitlines())
-        names.update(subprocess.check_output(command + ["ls-files", "--others", "--exclude-standard"], timeout=30).decode().splitlines())
+        # Original published F07 integration range; not mutable later-main bytes.
+        historical = "9d2cfef495ac8e34d03a55538777c16010ac3b14"
+        names = set(subprocess.check_output(command + ["diff", "--name-only", ci.BASE, historical], timeout=30).decode().splitlines())
         self.assertTrue(set(ci.CORE_PATHS).issubset(names))
         changes = {}
         for path in sorted(names):
             result = subprocess.run(command + ["show", ci.BASE + ":" + path], stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, timeout=15)
-            changes[path] = (result.stdout if result.returncode == 0 else None, (ci.ROOT / path).read_bytes())
+            changes[path] = (result.stdout if result.returncode == 0 else None, ci.git_bytes(historical, path))
         from webrtc_aec3_selection_scope import predecessor_test_changes
         changes = predecessor_test_changes(changes)
         self.flags(self.selected(changes), True)

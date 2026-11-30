@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LT4-CAUSAL-DENSE-RENDER-NLMS-POSTFILTER-V2",
+  "issue": 989,
+  "parent": 657,
+  "source_issue": 986,
+  "prior_candidate_issue": 987,
+  "source_commit": "3c173ae1e39df26c46650312d0964db9544d2769",
+  "source_archive_sha256": "2cb08ccd9a3144b268e3a0bf301e5890143b070074420bbd254ba10b5e0428ea",
+  "source_role": "same four LT4 development speakers already exposed in V1; sequential development only, not blind or independent",
+  "prior_candidate": {
+    "method_commit": "1ad5f1956cc62d4735581ff47b401c086320a09f",
+    "result_commit": "889e7ab8835cd6cb88df982aea847a8f6698e86d",
+    "decision": "CANDIDATE_REJECTED_BY_FIXED_GUARDS_NO_PROMOTION",
+    "far_attenuation_delta_db_range": [
+      -4.254922884145174,
+      -0.11452696589446276
+    ]
+  },
+  "only_structural_change": {
+    "previous_render_taps": 32,
+    "previous_render_stride_samples": 16,
+    "new_render_taps": 128,
+    "new_render_stride_samples": 4,
+    "render_history_horizon_samples": 512,
+    "differential_mic_taps": 16,
+    "other_parameters_unchanged": true
+  },
+  "candidate": {
+    "kind": "causal dual-reference NLMS postfilter",
+    "render_taps": 128,
+    "render_stride_samples": 4,
+    "differential_mic_taps": 16,
+    "reference_delay_samples": 128,
+    "mu": 0.25,
+    "epsilon": 0.000001,
+    "power_smoothing": 0.99,
+    "max_restore_fraction": 0.5,
+    "causal": true,
+    "lookahead_samples": 0,
+    "upstream_aec3_feedback_changed": false,
+    "state_bytes": 12904,
+    "approx_mac_per_second": 2304000
+  },
+  "metrics": {
+    "alignment_samples": 128,
+    "edge_exclusion_samples": 1600,
+    "far_spans_seconds": [
+      [
+        1,
+        4
+      ],
+      [
+        13,
+        15
+      ]
+    ],
+    "near_spans_seconds": [
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        12
+      ]
+    ],
+    "required_per_case": {
+      "changed_samples_min": 1,
+      "double_si_sdr_delta_db_min": 0.5,
+      "double_nmse_delta_max": 0,
+      "near_si_sdr_delta_db_min": -0.1,
+      "far_attenuation_delta_db_min": -0.5,
+      "endpoint_delta_max": 0,
+      "candidate_clips_max": 0
+    }
+  },
+  "budget": {
+    "aec3_speech_calls": 4,
+    "postfilter_streams": 4,
+    "capture_seconds": 64,
+    "wall_seconds": 120,
+    "retries": 0,
+    "parameter_searches": 0
+  },
+  "decisions": [
+    "DEVELOPMENT_DIRECTION_ONLY_NO_PROMOTION",
+    "CANDIDATE_REJECTED_BY_FIXED_GUARDS_NO_PROMOTION",
+    "FAILED_CLOSED"
+  ],
+  "authority": {
+    "confirmation_audio_allowed": false,
+    "F05_allowed": false,
+    "blind_or_independent": false,
+    "promotion_allowed": false,
+    "production_default_change": false,
+    "physical_target_measurement": false
+  },
+  "sha256": {
+    "c": "79444a97a09fe922aff25e2bb0d7b18803de3d8ea2264e81f88fe7d5984f7607",
+    "harness": "70e013753e4a192df03e9d3c29465389eb951f935d47e44de990c2328bc04420",
+    "protector_binary": "b4d09d661f5b1060fcbf778525ebec092750d3f52efd2880b96c71e96c2dfecc",
+    "aec3_runner": "da0b8d18cbb52fe569e077b2c096918fd10c68a2d67d71e626309ccf0ea7b8b2",
+    "aec3_library": "34ec6f84a33e7e6f315a262246c11163dd659946868a14428f9440d14b3d040f",
+    "compiler": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+  },
+  "compiler_flags": [
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared"
+  ],
+  "engineering_preflight": {
+    "status": "PASS_SYNTHETIC_ONLY",
+    "tests": 5,
+    "state_bytes": 12904,
+    "chunk_exact": true,
+    "future_prefix_exact": true,
+    "zero_render_exact": true,
+    "nonfinite_rejected": true,
+    "new_speech_calls": 0
+  },
+  "execute_only_after": "#988 protected merge and fresh-main qualification"
+}

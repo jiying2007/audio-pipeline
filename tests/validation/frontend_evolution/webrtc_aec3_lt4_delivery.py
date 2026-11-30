@@ -62,7 +62,6 @@ RECORDS = [
       "issue:987",
       "parent-issue:657:active",
       "source-issue:986",
-      "source-commit:3c173ae1e39df26c46650312d0964db9544d2769",
       "method-freeze:1ad5f1956cc62d4735581ff47b401c086320a09f",
       "result-publication:889e7ab8835cd6cb88df982aea847a8f6698e86d",
       "candidate-c-sha256:d021e08bc990e2b9d1d956bbb0689567b55ed89b75b75792e26d4ab6e7952467",

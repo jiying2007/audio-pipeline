@@ -328,6 +328,62 @@
       ],
       "gc_eligible": false,
       "auto_gc": false
+    },
+    {
+      "branch": "research/lt4-development-source-20261129",
+      "head_sha": "3c173ae1e39df26c46650312d0964db9544d2769",
+      "status": "ACCEPTED",
+      "evidence": [
+        "issue:986",
+        "parent-issue:657:active",
+        "source-main:478fc34d1ef86099d4c9a9303d7dea0dbf678690",
+        "source-verify:46204485236",
+        "source-artifact:15286864493",
+        "source-archive-sha256:2cb08ccd9a3144b268e3a0bf301e5890143b070074420bbd254ba10b5e0428ea",
+        "source-admission-digest:f77a897bf9681af2c09f57515b99fb2d7ca072dc93371d438e872579e39f801e",
+        "source-method-sha256:fb1aad005292b5aac162be98a067a4e7898b6389fb0048b6db7c8d69514f7a1f",
+        "source-result:docs/research/frontend-evolution-v1/LT4_DEVELOPMENT_SOURCE_20261129/result.json",
+        "source-result-git-blob:d9950a6d9cc1b95a9e91462b6233aeb2965b6796",
+        "source-independent-readback-git-blob:1b0459283ad66f1cd292f670555cefb27b981834",
+        "decision:retain-development-only-source-and-rights-notices;no-confirmation-or-F05;no-GC-or-promotion"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
+    },
+    {
+      "branch": "research/lt4-adaptive-nearend-protection-20261129",
+      "head_sha": "889e7ab8835cd6cb88df982aea847a8f6698e86d",
+      "status": "REJECTED",
+      "evidence": [
+        "issue:987",
+        "parent-issue:657:active",
+        "source-issue:986",
+        "method-freeze:1ad5f1956cc62d4735581ff47b401c086320a09f",
+        "result-publication:889e7ab8835cd6cb88df982aea847a8f6698e86d",
+        "candidate-c-sha256:d021e08bc990e2b9d1d956bbb0689567b55ed89b75b75792e26d4ab6e7952467",
+        "result-sha256:a1ca5157549a2656ea26d8d1ec3c2dcdf87234e2945b66f55a01ac3868f22d7c",
+        "decision:CANDIDATE_REJECTED_BY_FIXED_GUARDS_NO_PROMOTION;no-GC"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
+    },
+    {
+      "branch": "research/lt4-nearend-rejected-frozen-20261129",
+      "head_sha": "889e7ab8835cd6cb88df982aea847a8f6698e86d",
+      "status": "REJECTED",
+      "evidence": [
+        "issue:987",
+        "parent-issue:657:active",
+        "alias-of:research/lt4-adaptive-nearend-protection-20261129",
+        "result-publication:889e7ab8835cd6cb88df982aea847a8f6698e86d",
+        "result:docs/research/frontend-evolution-v1/LT4_NEAREND_PROTECTION_20261129/result.json",
+        "result-sha256:a1ca5157549a2656ea26d8d1ec3c2dcdf87234e2945b66f55a01ac3868f22d7c",
+        "independent-readback-sha256:af0efa227f0f592325cb697180fd99c13b5f3974defa86b93908cf0df0bc0f20",
+        "archive-sha256:ab40876c9d5777734cbe53ac9928ba9e83d2e472a75dee0204d6d30879041f13",
+        "decision:retain-rejected-result-and-ancestors;no-GC-or-promotion"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
     }
   ]
 }

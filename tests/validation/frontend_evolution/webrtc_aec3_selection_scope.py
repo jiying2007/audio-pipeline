@@ -12,6 +12,7 @@ import subprocess
 
 import webrtc_aec3_ci as previous
 import webrtc_aec3_lt3_delivery as lt3_delivery
+import webrtc_aec3_lt4_delivery as lt4_delivery
 from contracts import ROOT, hex_digest, require, sha256
 
 BASE = "9d2cfef495ac8e34d03a55538777c16010ac3b14"
@@ -256,6 +257,7 @@ def expected_registry() -> bytes:
 
 
 def strip_registry(data: bytes) -> bytes:
+    data = lt4_delivery.historical_registry_view(data, git_bytes)
     data = lt3_delivery.historical_registry_view(data, git_bytes)
     if RETAINED_SOURCE["branch"].encode() not in data and RETAINED_GAIN_SOURCE["branch"].encode() not in data:
         return data
@@ -299,14 +301,16 @@ def predecessor_test_view(path: str, data: bytes) -> bytes:
 
 def predecessor_test_changes(changes: dict) -> dict:
     """Restore the cumulative F07 fixture only after exact new-layer admission."""
-    new_paths = set(CORE_PATHS) | {DOCUMENT} | set(RESULT_PATHS)
+    new_paths = set(CORE_PATHS) | {DOCUMENT} | set(RESULT_PATHS) | set(lt4_delivery.NEW_PATHS)
     result = {}
     for path, (before, after) in changes.items():
         if path in new_paths:
             require(before is None and after is not None,
                     "SELECTION historical fixture cannot hide rewrites or deletes")
             continue
-        require(not path.startswith((RESULT_DIRECTORY + "/", LT2_RESULT_DIRECTORY + "/")),
+        require(not path.startswith((RESULT_DIRECTORY + "/", LT2_RESULT_DIRECTORY + "/",
+                                     lt4_delivery.SOURCE_DIRECTORY + "/",
+                                     lt4_delivery.RESULT_DIRECTORY + "/")),
                 "SELECTION unknown result in historical fixture")
         if after is not None:
             after = predecessor_test_view(path, after)
@@ -321,6 +325,9 @@ def select(event: str, selected: str, changes: dict, current: str):
     if event == "workflow_dispatch":
         return dict(false, f07_selection="true") if selected == EXPERIMENT else None
     require(event in ("pull_request", "push"), "SELECTION unsupported event")
+    if lt4_delivery.claims(changes):
+        lt4_delivery.validate_transition(changes, git_bytes, ROOT)
+        return false
     if lt3_delivery.claims(changes):
         lt3_delivery.validate_transition(changes, git_bytes, ROOT)
         return false
@@ -390,8 +397,11 @@ def select_workflow() -> bool:
             changes[path] = tuple(values)
     result = select(event, os.environ.get("SELECTED_EXPERIMENT", ""), changes,
                     (ROOT / WORKFLOW).read_text())
-    if event != "workflow_dispatch" and lt3_delivery.claims(changes):
-        lt3_delivery.qualify(changes, git_bytes, ROOT)
+    if event != "workflow_dispatch":
+        if lt4_delivery.claims(changes):
+            lt4_delivery.qualify(changes, git_bytes, ROOT)
+        elif lt3_delivery.claims(changes):
+            lt3_delivery.qualify(changes, git_bytes, ROOT)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         for name, value in (result or {"f07_selection": "false"}).items():
             output.write(name + "=" + value + "\n")

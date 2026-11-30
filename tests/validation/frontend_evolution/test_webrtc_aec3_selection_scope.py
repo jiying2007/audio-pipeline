@@ -115,7 +115,8 @@ class ScopeTests(unittest.TestCase):
 
     def test_registry_exact_new_record_without_policy_or_historical_drift(self):
         before = scope.git_bytes(scope.BASE, scope.REGISTRY)
-        after = scope.lt3_delivery.historical_registry_view((scope.ROOT / scope.REGISTRY).read_bytes(), scope.git_bytes)
+        after = scope.lt4_delivery.historical_registry_view((scope.ROOT / scope.REGISTRY).read_bytes(), scope.git_bytes)
+        after = scope.lt3_delivery.historical_registry_view(after, scope.git_bytes)
         self.assertEqual(after, scope.expected_registry())
         self.assertEqual(scope.strip_registry(after), before)
         self.flags(self.selected({scope.REGISTRY: (before, after)}), False)
@@ -260,6 +261,63 @@ class ScopeTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GIT_TEST_ASSUME_DIFFERENT_OWNER": "1"}):
             self.assertEqual(scope.git_bytes(scope.BASE, scope.WORKFLOW), self.frozen)
 
+
+
+class LT4DeliveryTests(unittest.TestCase):
+    def test_exact_three_source_records_append_without_history_or_gc_changes(self):
+        helper = scope.lt4_delivery
+        current = (scope.ROOT / helper.REGISTRY).read_bytes()
+        view = helper.historical_registry_view(current, scope.git_bytes)
+        self.assertEqual(view, scope.git_bytes(helper.BASE, helper.REGISTRY))
+        self.assertEqual(len(json.loads(view)["records"]), 91)
+        old_view = scope.lt3_delivery.historical_registry_view(view, scope.git_bytes)
+        self.assertEqual(old_view, scope.expected_registry())
+        records = json.loads(current)["records"]
+        self.assertEqual(records[-3:], helper.RECORDS)
+        self.assertEqual(len(records), 94)
+        for row in records[-3:]:
+            self.assertFalse(row["gc_eligible"])
+            self.assertFalse(row["auto_gc"])
+        mutated = json.loads(current)
+        mutated["records"][-1]["auto_gc"] = True
+        with self.assertRaises(ValueError):
+            helper.historical_registry_view(json.dumps(mutated).encode(), scope.git_bytes)
+        mutated = json.loads(current)
+        mutated["records"][0]["status"] = "MUTATED"
+        with self.assertRaises(ValueError):
+            helper.historical_registry_view(json.dumps(mutated).encode(), scope.git_bytes)
+
+    def test_result_and_custody_contract_is_rejected_not_promoted(self):
+        helper = scope.lt4_delivery
+        helper.validate_results(scope.ROOT)
+        result = json.loads((scope.ROOT / helper.RESULT_DIRECTORY / "result.json").read_text())
+        self.assertEqual(result["decision"], "CANDIDATE_REJECTED_BY_FIXED_GUARDS_NO_PROMOTION")
+        self.assertEqual(len(result["rows"]), 4)
+        self.assertTrue(all(not row["guards_pass"] for row in result["rows"]))
+        self.assertTrue(all(min(row["delta"]["far_attenuation_db"]) < -0.5 for row in result["rows"]))
+        self.assertFalse(result["promotion_allowed"])
+
+    def test_exact_delivery_transition_and_mutations_fail_closed(self):
+        helper = scope.lt4_delivery
+        changes = {}
+        for path in helper.PATHS:
+            before = None if path in helper.NEW_PATHS else scope.git_bytes(helper.BASE, path)
+            changes[path] = (before, (scope.ROOT / path).read_bytes())
+        helper.validate_transition(changes, scope.git_bytes, scope.ROOT)
+        for path in sorted(helper.PATHS):
+            before, after = changes[path]
+            mutations = (
+                dict(changes, **{path: (before, after + b"\nmutated\n")}),
+                dict(changes, **{path: (before, None)}),
+                dict(changes, **{path: (after, before)}),
+                {key: value for key, value in changes.items() if key != path},
+            )
+            for mutation in mutations:
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    helper.validate_transition(mutation, scope.git_bytes, scope.ROOT)
+        with self.assertRaises(ValueError):
+            helper.validate_transition(dict(changes, **{"src/ap_pipeline.c": (b"old", b"new")}),
+                                       scope.git_bytes, scope.ROOT)
 
 if __name__ == "__main__":
     unittest.main()

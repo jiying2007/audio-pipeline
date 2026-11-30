@@ -51,8 +51,8 @@ RECORDS = [
       "source-independent-readback-git-blob:1b0459283ad66f1cd292f670555cefb27b981834",
       "decision:retain-development-only-source-and-rights-notices;no-confirmation-or-F05;no-GC-or-promotion"
     ],
-    "gc_eligible": false,
-    "auto_gc": false
+    "gc_eligible": False,
+    "auto_gc": False
   },
   {
     "branch": "research/lt4-adaptive-nearend-protection-20261129",
@@ -69,8 +69,8 @@ RECORDS = [
       "result-sha256:a1ca5157549a2656ea26d8d1ec3c2dcdf87234e2945b66f55a01ac3868f22d7c",
       "decision:CANDIDATE_REJECTED_BY_FIXED_GUARDS_NO_PROMOTION;no-GC"
     ],
-    "gc_eligible": false,
-    "auto_gc": false
+    "gc_eligible": False,
+    "auto_gc": False
   },
   {
     "branch": "research/lt4-nearend-rejected-frozen-20261129",
@@ -87,8 +87,8 @@ RECORDS = [
       "archive-sha256:ab40876c9d5777734cbe53ac9928ba9e83d2e472a75dee0204d6d30879041f13",
       "decision:retain-rejected-result-and-ancestors;no-GC-or-promotion"
     ],
-    "gc_eligible": false,
-    "auto_gc": false
+    "gc_eligible": False,
+    "auto_gc": False
   }
 ]
 AFTER_BLOBS = {

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "issue": 996,
+  "parent": 657,
+  "predecessor": 995,
+  "experiment_id": "LT9-SCOPE-SEPARATED-DEVELOPMENT-SOURCE-V1",
+  "base_main": "eb0a81d8a1cdba69d8724f9fb022926f1e4a6104",
+  "source": {
+    "original_url": "https://www.openslr.org/resources/12/dev-clean.tar.gz",
+    "outer_custody_sha256": "268df36ff7335d87eb9472531245b15f7f751835d70a635c8fa25ac5e8560bdc",
+    "outer_custody_bytes": 352999000,
+    "original_archive_sha256": "76f87d090650617fca0cac8f88b9416e0ebf80350acb97b343a85fa903728ab3",
+    "original_archive_md5": "42e2234ba48799c1f50f24a7926300a1",
+    "original_archive_bytes": 337926286,
+    "role": "DEVELOPMENT_ONLY_SCOPE_SEPARATED_NOT_BLIND",
+    "global_unseen_or_blind": false,
+    "known_excluded_speakers": [
+      84,
+      174,
+      251,
+      422,
+      652,
+      777,
+      1272,
+      1462,
+      1673,
+      1919,
+      1988,
+      1993,
+      2035,
+      2078,
+      2086,
+      2277,
+      2412,
+      2428,
+      2803,
+      2902,
+      3000,
+      3081,
+      3170,
+      3536
+    ],
+    "selected_speaker_chapter_groups": [
+      [
+        3576,
+        138058
+      ],
+      [
+        3752,
+        4943
+      ],
+      [
+        3853,
+        163249
+      ],
+      [
+        5338,
+        24615
+      ]
+    ],
+    "selected_members": [
+      "LibriSpeech/dev-clean/3576/138058/3576-138058-0000.flac",
+      "LibriSpeech/dev-clean/3576/138058/3576-138058-0001.flac",
+      "LibriSpeech/dev-clean/3576/138058/3576-138058-0002.flac",
+      "LibriSpeech/dev-clean/3576/138058/3576-138058-0003.flac",
+      "LibriSpeech/dev-clean/3752/4943/3752-4943-0000.flac",
+      "LibriSpeech/dev-clean/3752/4943/3752-4943-0001.flac",
+      "LibriSpeech/dev-clean/3752/4943/3752-4943-0002.flac",
+      "LibriSpeech/dev-clean/3752/4943/3752-4943-0003.flac",
+      "LibriSpeech/dev-clean/3853/163249/3853-163249-0000.flac",
+      "LibriSpeech/dev-clean/3853/163249/3853-163249-0001.flac",
+      "LibriSpeech/dev-clean/3853/163249/3853-163249-0002.flac",
+      "LibriSpeech/dev-clean/3853/163249/3853-163249-0003.flac",
+      "LibriSpeech/dev-clean/5338/24615/5338-24615-0000.flac",
+      "LibriSpeech/dev-clean/5338/24615/5338-24615-0001.flac",
+      "LibriSpeech/dev-clean/5338/24615/5338-24615-0002.flac",
+      "LibriSpeech/dev-clean/5338/24615/5338-24615-0003.flac"
+    ],
+    "notice_paths": [
+      "LibriSpeech/LICENSE.TXT",
+      "LibriSpeech/README.TXT",
+      "LibriSpeech/SPEAKERS.TXT"
+    ],
+    "rights": "Original CC BY 4.0 data, original notices retained, native PCM derived and fixed prefix windows; no automatic redistribution."
+  },
+  "exposure_audit": {
+    "scope": "Prior F05 visible historical scan and explicit LT4–LT8 documented source role exclusions, plus current indexed default-branch/issue queries for selected speaker names/chapter prefixes",
+    "no_hits_for_selected_in_current_queries": true,
+    "exhaustive_global_history": false,
+    "not_independent_acoustic_validation": true
+  },
+  "selection": {
+    "archive_speakers": 40,
+    "flac_members": 2703,
+    "numerical_first_four_remaining": true,
+    "first_four_utterances_per_speaker": true,
+    "window_frames_each": 64000,
+    "native_rate": 16000,
+    "native_channels": 1,
+    "native_bits": 16,
+    "normalization": false,
+    "resampling": false
+  },
+  "budget": {
+    "primary_runs": 1,
+    "independent_readbacks": 1,
+    "original_flac_decodes": 16,
+    "explicit_payload_reads_per_reader": 19,
+    "decoder_calls_in_readback": 0,
+    "confirmation_audio_reads": 0,
+    "f05_audio_reads": 0,
+    "old_score_reads": 0,
+    "new_native_dsp_calls": 0,
+    "speech_inference_calls": 0,
+    "parameter_searches": 0,
+    "retries": 0,
+    "primary_wall_seconds": 300,
+    "decode_wall_seconds": 180
+  },
+  "sources": [
+    {
+      "path": "tests/validation/frontend_evolution/lt9_prepare_source.py",
+      "git_blob": "0cc8f5f40f298492dce6769027a7958fda6f461e",
+      "sha256": "87c58ef01db56629d02f2a390f812d5957844741cf2b378d8dfde66917416d0b"
+    },
+    {
+      "path": "tests/validation/frontend_evolution/lt9_source_readback.py",
+      "git_blob": "a033346d0b31627e31ebd2a5b45cef878d9de910",
+      "sha256": "39a9835e66cf47cfdcbe190a1927546236130654aeb763ccb61ddb2bc0a6474d"
+    }
+  ],
+  "decision": "PASS_SCOPE_SEPARATED_DEVELOPMENT_SOURCE_ONLY",
+  "acoustic_execution_allowed": false,
+  "promotion_allowed": false
+}

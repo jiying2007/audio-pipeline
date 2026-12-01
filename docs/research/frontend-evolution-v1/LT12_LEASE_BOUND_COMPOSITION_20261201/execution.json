@@ -1,0 +1,93 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "/mnt/data/lt12_method_20261201/lt12_lease_bound.c",
+        "-o",
+        "/mnt/data/lt12_execution_20261201/liblt12.so"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "compile",
+      "returncode": 0,
+      "start_utc": "2026-12-01T14:59:49.471725+00:00",
+      "wall_seconds": 0.1650289789999988
+    },
+    {
+      "argv": [
+        "/opt/pyvenv/bin/python",
+        "-B",
+        "/mnt/data/lt12_method_20261201/lt12_composition_test.py",
+        "--root",
+        "/mnt/data/lt12_method_20261201",
+        "--plan",
+        "/mnt/data/lt12_method_20261201/plan.json",
+        "--plan-sha256",
+        "fda323199da4a6cb014bda743ecee94a97a8eb507f22672b906f823ee6b40bec",
+        "--method",
+        "8baf857568d7215137923f054070d677bc3d87af",
+        "--library",
+        "/mnt/data/lt12_execution_20261201/liblt12.so",
+        "--output",
+        "/mnt/data/lt12_execution_20261201/result"
+      ],
+      "log_sha256": "8a1ccd3d3fd9762b2e4e8676a92ed7dc71723c82fdc0655f59c8596cd87cb2b8",
+      "name": "harness",
+      "returncode": 0,
+      "start_utc": "2026-12-01T14:59:49.636943+00:00",
+      "wall_seconds": 2.1233561710000117
+    },
+    {
+      "argv": [
+        "/opt/pyvenv/bin/python",
+        "-B",
+        "/mnt/data/lt12_method_20261201/lt12_composition_readback.py",
+        "--root",
+        "/mnt/data/lt12_method_20261201",
+        "--plan",
+        "/mnt/data/lt12_method_20261201/plan.json",
+        "--plan-sha256",
+        "fda323199da4a6cb014bda743ecee94a97a8eb507f22672b906f823ee6b40bec",
+        "--result",
+        "/mnt/data/lt12_execution_20261201/result",
+        "--output",
+        "/mnt/data/lt12_execution_20261201/independent-readback.json"
+      ],
+      "log_sha256": "4ee4b28a9599f35f8fab18beb14f9d921e3b91f1dbc6ca9486ea9735f3e85101",
+      "name": "independent",
+      "returncode": 0,
+      "start_utc": "2026-12-01T14:59:51.760471+00:00",
+      "wall_seconds": 0.9693890270000338
+    }
+  ],
+  "compile_calls": 1,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "finished_utc": "2026-12-01T14:59:52.730238+00:00",
+  "harness_calls": 1,
+  "independent_readback_sha256": "a597f2541516759e1408c5f739c379b8effedd46d602a49d0c7eaeefcf99d17c",
+  "independent_readbacks": 1,
+  "library_sha256": "b70cb008d14da8af924b4e0eb70ac9c78d5f93975a08117f32528df70721a333",
+  "machine": "x86_64",
+  "method_commit": "8baf857568d7215137923f054070d677bc3d87af",
+  "new_aec3_calls": 0,
+  "new_native_dsp_calls": 0,
+  "parameter_searches": 0,
+  "physical_authority": false,
+  "physical_certificate": false,
+  "plan_sha256": "fda323199da4a6cb014bda743ecee94a97a8eb507f22672b906f823ee6b40bec",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "promotion_allowed": false,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "real_audio_reads": 0,
+  "result_sha256": "0f9797ee6d0ad24bd23f346f7438cc80bd1ea9f90a732327746d64d1c0d4bc38",
+  "retries": 0,
+  "started_utc": "2026-12-01T14:59:49.465276+00:00",
+  "status": "PASS"
+}

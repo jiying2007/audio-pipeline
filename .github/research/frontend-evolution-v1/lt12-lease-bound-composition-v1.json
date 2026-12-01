@@ -1,0 +1,130 @@
+{
+  "authority": "SYNTHETIC_ONLY_NOT_PHYSICAL_ATTESTATION",
+  "base_delivery": "17d6709595e0d9987881be8d5e208d248606ff6b",
+  "budget": {
+    "boundary_cases": 43,
+    "boundary_steps": 120,
+    "compile_calls": 1,
+    "composition_cases": 11,
+    "composition_steps": 46,
+    "exhaustive_cases": 6561,
+    "exhaustive_steps": 32805,
+    "harness_calls": 1,
+    "independent_readbacks": 1,
+    "new_aec3_calls": 0,
+    "new_native_dsp_calls": 0,
+    "parameter_searches": 0,
+    "real_audio_reads": 0,
+    "retries": 0
+  },
+  "compiler_flags": [
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared"
+  ],
+  "decision": "SYNTHETIC_COMPOSITION_CONTRACT_ONLY_NO_PHYSICAL_AUTHORITY_NO_RESTORATION_NO_PROMOTION",
+  "experiment_id": "LT12-SYNTHETIC-LEASE-BOUND-COMPOSITION-V1",
+  "frame_samples": 160,
+  "issue": 1001,
+  "new_paths": [
+    "lt12_lease_bound.c",
+    "lt12_composition_fixture.py",
+    "lt12_composition_test.py",
+    "lt12_composition_readback.py"
+  ],
+  "original_dependencies": {
+    "lt11_archive_sha256": "8a7864e9190a322af8490dafccce16f5031e3cac0708aa3d15aa8ab8280b1091",
+    "lt11_method": "d5a7e40d3084c267c7b033edd2d74f3c75c51cec",
+    "lt7_archive_sha256": "5bae8c9b0f375b405ec142643b351f971a1ea1a916751f0e2630d3eae0249d2e",
+    "lt7_method": "65c382ee3f046112bdc8eda72a2ff22344b89b96"
+  },
+  "parent": 657,
+  "pattern_rule": "single sample then zeros for patterns 0-4; all 160 samples for S16 extrema; rotate ordinal+step modulo 6 unless fixed composition override",
+  "physical_authority": false,
+  "physical_certificate": false,
+  "predecessors": [
+    994,
+    999
+  ],
+  "promotion_allowed": false,
+  "residual_patterns": [
+    [
+      0,
+      0
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      -32768,
+      32767
+    ]
+  ],
+  "restoration_implemented": false,
+  "schema_version": 1,
+  "sources": [
+    {
+      "git_blob": "294aa93f7fbee790ed5a31f3c97ef17b0cb4da37",
+      "path": "tests/validation/frontend_evolution/lt11_fixture.py",
+      "sha256": "372c4706043b26eac3aa98f35c601580f0e91cfe544c8dba73eea6e6ef481300"
+    },
+    {
+      "git_blob": "30a5f2ecf080d5bee5ed7425747eb05d3bd0e8c5",
+      "path": "tests/validation/frontend_evolution/lt11_lease.c",
+      "sha256": "b3dbd6457e715303afdf85f4bc362d8b1f169aa1775b9899c85e9f6f8e854bf4"
+    },
+    {
+      "git_blob": "15c2dbcb3f495a8d4c6b98fa209887c128d5bab4",
+      "path": "tests/validation/frontend_evolution/lt11_lease_readback.py",
+      "sha256": "317ecc4c72ca2ac0572ddb1fd851d4fba71e6649daca01b9128121c6ddad968e"
+    },
+    {
+      "git_blob": "2de4ba7a1a8825c6fe303619a602c68414e945e8",
+      "path": "tests/validation/frontend_evolution/lt11_lease_test.py",
+      "sha256": "e4f9fa1335bd477dc54a02d59c045802112de4b7759f933ba0ee811799c6143a"
+    },
+    {
+      "git_blob": "41f2b6e968480299f7a1d16279d6c671b06f56bf",
+      "path": "tests/validation/frontend_evolution/lt12_composition_fixture.py",
+      "sha256": "dea5a07b3335a3f2616cd8e2dec64b9705d269c3d8c4a8cbfdc2f42fea6a150e"
+    },
+    {
+      "git_blob": "dec426247e490ec5f374b3b447a73928c830696a",
+      "path": "tests/validation/frontend_evolution/lt12_composition_readback.py",
+      "sha256": "39e8fea9443aa926401cf7659e42bae4d98ecfbf3d5c4132094804a12fa319f3"
+    },
+    {
+      "git_blob": "0a72a0ee76415993ac5efd8db51f7bbc601d60fa",
+      "path": "tests/validation/frontend_evolution/lt12_composition_test.py",
+      "sha256": "bcbd8a3ff53bbc08fbc5bc991b70fbc6c6e3cf3614502e230cec85b1f361e51f"
+    },
+    {
+      "git_blob": "0015c14476e0777c6a956cd7fd35db78cd774e47",
+      "path": "tests/validation/frontend_evolution/lt12_lease_bound.c",
+      "sha256": "f6e65f11c92d90dd43d45b4b388b5649ccf7b94b6240788472c2856b554ff0b8"
+    },
+    {
+      "git_blob": "4eb9642b2b720588585e0afb74c6f814ce1b8be8",
+      "path": "tests/validation/frontend_evolution/lt7_conditional_bound.c",
+      "sha256": "b1a8385d10be71b5a81c72ce8e09006a963c2d50fa722ae0f7cba6d77a531735"
+    }
+  ],
+  "synthetic_source_id": 73
+}

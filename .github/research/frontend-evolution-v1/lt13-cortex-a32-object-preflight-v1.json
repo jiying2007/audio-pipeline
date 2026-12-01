@@ -1,0 +1,61 @@
+{
+  "archive": {
+    "bytes": 124837,
+    "sha256": "01557a55d82440bd470d95999fdec1e455dd55ebac082db79bc6d1d079fcaec2"
+  },
+  "budget": {
+    "compile_calls": 1,
+    "independent_readbacks": 1,
+    "native_dsp_calls": 0,
+    "parameter_searches": 0,
+    "real_audio_reads": 0,
+    "retries": 0,
+    "target_execution_calls": 0,
+    "target_link_calls": 0
+  },
+  "compiler_flags": [
+    "--target=armv8a-none-eabihf",
+    "-mcpu=cortex-a32",
+    "-marm",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O2",
+    "-g",
+    "-ffreestanding",
+    "-fno-stack-protector",
+    "-fstack-usage",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "decision": "OBJECT_RESOURCE_PREFLIGHT_ONLY_NO_TARGET_EXECUTION_NO_PROMOTION",
+  "experiment_id": "LT13-CORTEX-A32-OBJECT-RESOURCE-PREFLIGHT-V1",
+  "issue": 1002,
+  "lt12_method": "8baf857568d7215137923f054070d677bc3d87af",
+  "lt12_publication": "105e80192cb350b3cae07ed698a33e89db0f6549",
+  "parent": 657,
+  "physical_target_measurement": false,
+  "promotion_allowed": false,
+  "reader_sha256": "cb5c11297f50846b0506577b9aaea78e0eea1aacf33e448f99113a8889a0e78c",
+  "schema_version": 1,
+  "source_hashes": {
+    "lt11_lease.c": "b3dbd6457e715303afdf85f4bc362d8b1f169aa1775b9899c85e9f6f8e854bf4",
+    "lt12_lease_bound.c": "f6e65f11c92d90dd43d45b4b388b5649ccf7b94b6240788472c2856b554ff0b8",
+    "lt7_conditional_bound.c": "b1a8385d10be71b5a81c72ce8e09006a963c2d50fa722ae0f7cba6d77a531735"
+  },
+  "study_sha256": "ca7b3bdf5d1667f64e431aa053c12e2c97dbfb72614980d017bef4297c58a9b3",
+  "tools": {
+    "clang": {
+      "path": "/usr/local/swift/usr/bin/clang-17",
+      "sha256": "aa7389d9766be7e61df76cf094ac4f1861fd067e12908d1e9fd5cd7eb2a078f4"
+    },
+    "objdump": {
+      "path": "/usr/local/swift/usr/bin/llvm-objdump",
+      "sha256": "051f72208a293fbb4325fd74d1ef6e36870ba75b56b0dec2da3399b389fbd4c9"
+    },
+    "readelf": {
+      "path": "/usr/bin/x86_64-linux-gnu-readelf",
+      "sha256": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+    }
+  }
+}

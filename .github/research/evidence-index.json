@@ -467,6 +467,38 @@
       ],
       "gc_eligible": false,
       "auto_gc": false
+    },
+    {
+      "branch": "research/lt7-conditional-bound-frozen-20261201",
+      "head_sha": "65c382ee3f046112bdc8eda72a2ff22344b89b96",
+      "status": "ACCEPTED",
+      "evidence": [
+        "issue:994",
+        "parent-issue:657:active",
+        "method-freeze:65c382ee3f046112bdc8eda72a2ff22344b89b96",
+        "source-sha256:b1a8385d10be71b5a81c72ce8e09006a963c2d50fa722ae0f7cba6d77a531735",
+        "harness-sha256:46a4392b2fef53375b37a4492b557c5b98885429433a44c69c2db0bb1ed19d14",
+        "decision:retain-synthetic-assumption-contract;no-GC-or-promotion"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
+    },
+    {
+      "branch": "research/lt7-conditional-bound-result-20261201",
+      "head_sha": "1773822ab40916170ff57436d36f38054c89be1d",
+      "status": "ACCEPTED",
+      "evidence": [
+        "issue:994",
+        "parent-issue:657:active",
+        "method-freeze:65c382ee3f046112bdc8eda72a2ff22344b89b96",
+        "result-publication:1773822ab40916170ff57436d36f38054c89be1d",
+        "result-sha256:23182a39b951e627500d3e3fa86b6dfa307db63acc36345de77f8ce3ff2cda51",
+        "independent-readback-sha256:665a77fda3f536f66948f90e45327d0dded1f614384eb828ed365ad3e3c7d486",
+        "archive-sha256:5bae8c9b0f375b405ec142643b351f971a1ea1a916751f0e2630d3eae0249d2e",
+        "decision:CONDITIONAL_BOUND_CONTRACT_ONLY_NO_RESTORATION_NO_PROMOTION;retain-outside-assumption-counterexample;no-GC"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
     }
   ]
 }

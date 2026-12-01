@@ -1,0 +1,66 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "/mnt/data/lt7_bound_source_20261201/lt7_conditional_bound.c",
+        "-o",
+        "/mnt/data/lt7_bound_execution_20261201/liblt7.so"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "started_utc": "2026-12-01T09:10:17.904539+00:00",
+      "wall_seconds": 0.16449950499998067
+    },
+    {
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-B",
+        "/mnt/data/lt7_bound_source_20261201/lt7_conditional_bound_test.py",
+        "--library",
+        "/mnt/data/lt7_bound_execution_20261201/liblt7.so",
+        "--source",
+        "/mnt/data/lt7_bound_source_20261201/lt7_conditional_bound.c",
+        "--method",
+        "65c382ee3f046112bdc8eda72a2ff22344b89b96",
+        "--expected-source-sha256",
+        "b1a8385d10be71b5a81c72ce8e09006a963c2d50fa722ae0f7cba6d77a531735",
+        "--expected-test-sha256",
+        "46a4392b2fef53375b37a4492b557c5b98885429433a44c69c2db0bb1ed19d14",
+        "--output",
+        "/mnt/data/lt7_bound_execution_20261201/result"
+      ],
+      "log_sha256": "a9b34c424ffe93601daba830e39595dc8e048a6af6c5cca94ceb308fb2265dd4",
+      "returncode": 0,
+      "started_utc": "2026-12-01T09:10:18.069129+00:00",
+      "wall_seconds": 0.7698964390000356
+    }
+  ],
+  "compile_calls": 1,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "finished_utc": "2026-12-01T09:10:18.839115+00:00",
+  "harness_calls": 1,
+  "harness_sha256": "46a4392b2fef53375b37a4492b557c5b98885429433a44c69c2db0bb1ed19d14",
+  "library_sha256": "a8db10330e217558d1520ca0355188a3475dcd481f2fe922b2e67de4321a50ce",
+  "machine": "x86_64",
+  "method_commit": "65c382ee3f046112bdc8eda72a2ff22344b89b96",
+  "new_aec3_calls": 0,
+  "new_speech_calls": 0,
+  "parameter_searches": 0,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "promotion_allowed": false,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "real_audio_reads": 0,
+  "result_sha256": "23182a39b951e627500d3e3fa86b6dfa307db63acc36345de77f8ce3ff2cda51",
+  "retries": 0,
+  "source_sha256": "b1a8385d10be71b5a81c72ce8e09006a963c2d50fa722ae0f7cba6d77a531735",
+  "started_utc": "2026-12-01T09:10:17.897182+00:00",
+  "status": "PASS"
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "issue": 994,
+  "parent": 657,
+  "predecessor": 992,
+  "predecessor_delivery": 993,
+  "experiment_id": "LT7-CONDITIONAL-NEAR-LOWER-BOUND-V1",
+  "base_main": "516391e255f18ffd4700c05d610ef2d6059cec57",
+  "authority": "SYNTHETIC_ASSUMPTION_NOT_PHYSICAL_ATTESTATION",
+  "model": "For each component r=n+e and declared ||e||_2<=U, floor integer sqrt(||r||_2^2) minus U, clipped at zero and squared, is conservative lower near energy; not universal identification.",
+  "frame_samples": 160,
+  "sample_type": "S16",
+  "components": [
+    "common",
+    "differential"
+  ],
+  "kernel": {
+    "energy": "uint64 exact",
+    "isqrt": "32 bounded shift/subtract iterations",
+    "heap": false,
+    "output_audio": false
+  },
+  "certificate": {
+    "authority": 1,
+    "source_id": 73,
+    "epoch": 7,
+    "issued_frame": 9,
+    "valid_from": 10,
+    "valid_through": 12,
+    "frame": 10,
+    "common_norm_upper": 3,
+    "differential_norm_upper": 3,
+    "external_attestation_required_for_real_usage": true
+  },
+  "fixture": {
+    "near_coordinates": [
+      -3,
+      3
+    ],
+    "nuisance_coordinates": [
+      -2,
+      2
+    ],
+    "nonzero_coordinate_slots": 2,
+    "case_count": 1225,
+    "differential_permutation": "(37*i+17)%1225",
+    "nuisance_bound_norm": 3,
+    "boundary_cases": 26,
+    "outside_assumption_witness": {
+      "actual_near_energy": 0,
+      "actual_nuisance_energy": 16,
+      "declared_nuisance_norm_upper": 3,
+      "expected_conditional_lower_energy": 1,
+      "interpretation": "INVALID_ASSUMPTION_CAN_FALSE_POSITIVE"
+    }
+  },
+  "sources": [
+    {
+      "path": "tests/validation/frontend_evolution/lt7_conditional_bound.c",
+      "git_blob": "4eb9642b2b720588585e0afb74c6f814ce1b8be8",
+      "sha256": "b1a8385d10be71b5a81c72ce8e09006a963c2d50fa722ae0f7cba6d77a531735"
+    },
+    {
+      "path": "tests/validation/frontend_evolution/lt7_conditional_bound_test.py",
+      "git_blob": "8f8d41b0d6222cdfa392e340859c5e82bd47c403",
+      "sha256": "46a4392b2fef53375b37a4492b557c5b98885429433a44c69c2db0bb1ed19d14"
+    }
+  ],
+  "compiler_flags": [
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-fPIC",
+    "-shared"
+  ],
+  "budget": {
+    "compile_calls": 1,
+    "synthetic_harness_calls": 1,
+    "parameter_searches": 0,
+    "retries": 0,
+    "new_aec3_calls": 0,
+    "new_speech_calls": 0,
+    "real_audio_reads": 0
+  },
+  "qualification": [
+    "all 1225 exact C/Python reference matches",
+    "2450 component conditional soundness assertions",
+    "zero false positives in valid bounded zero-near fixtures",
+    "26 fixed boundary cases including missing/untrusted/expired/wrong epoch, prior-only and invalid arguments",
+    "retain indistinguishable aliases and explicit outside-assumption counterexample"
+  ],
+  "decision": "CONDITIONAL_BOUND_CONTRACT_ONLY_NO_RESTORATION_NO_PROMOTION",
+  "restoration_implemented": false,
+  "physical_target_measurement": false,
+  "promotion_allowed": false
+}

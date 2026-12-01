@@ -1,0 +1,70 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-B",
+        "/mnt/data/lt6_recovery_sources/lt6-render-subspace-observer-20261130.py",
+        "--method",
+        "9eb3b67ddbb1fe1ce61e8b41d00ae796f4d8da4f",
+        "--expected-source-sha256",
+        "20b193c9e345b6d3f36350c3b2de481f5620c1f85d2690ec90293602cecf8534",
+        "--output",
+        "/mnt/data/lt6_reproduction_20261201/observer"
+      ],
+      "log": "observer.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "start_utc": "2026-12-01T07:52:27.765959+00:00",
+      "wall_seconds": 0.8666959449999752
+    },
+    {
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-B",
+        "/mnt/data/lt6_recovery_sources/lt6-independent-readback-20261130.py",
+        "--result",
+        "/mnt/data/lt6_reproduction_20261201/observer/result.json",
+        "--expected-result-sha256",
+        "9250659f0cf695cf73251c63937840628c15563f5a6fa05bc983b13746d36a1c",
+        "--output",
+        "/mnt/data/lt6_reproduction_20261201/independent-readback.json"
+      ],
+      "log": "independent.log",
+      "log_sha256": "94806576785d85d091dd998c4383f83f63d5edc5997354c7699ecc77146245e5",
+      "returncode": 0,
+      "start_utc": "2026-12-01T07:52:28.634015+00:00",
+      "wall_seconds": 0.7687883060000047
+    }
+  ],
+  "custody": "NEW_REPRODUCTION_NOT_ORIGINAL",
+  "execution_kind": "SYNTHETIC_ENGINEERING_RECOVERY_REPRODUCTION",
+  "finished_utc": "2026-12-01T07:52:29.404252+00:00",
+  "independent_readback_sha256": "9ec47781380c45bf6e74cd26a6b917c167d6609e8c492e7604e2597f7789f907",
+  "machine": "x86_64",
+  "method_commit": "9eb3b67ddbb1fe1ce61e8b41d00ae796f4d8da4f",
+  "new_native_dsp_calls": 0,
+  "new_speech_calls": 0,
+  "numpy": "2.3.5",
+  "original_custody_gap": "Prior interrupted chat reported pass; no original execution result/log found in Library or current workspace.",
+  "original_execution_archive_recovered": false,
+  "parameter_searches": 0,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "preregistered_comment": "https://github.com/jiying2007/audio-pipeline/issues/992#issuecomment-7304582324",
+  "promotion_allowed": false,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "real_audio_reads": 0,
+  "recovery_retries": 0,
+  "result_sha256": "9250659f0cf695cf73251c63937840628c15563f5a6fa05bc983b13746d36a1c",
+  "schema_version": 1,
+  "sources": {
+    "independent_reader_sha256": "428e0523697d42bce2ebda971c59e4bd5b13259e4a62abd366a7c0365fe5a47a",
+    "observer_sha256": "20b193c9e345b6d3f36350c3b2de481f5620c1f85d2690ec90293602cecf8534"
+  },
+  "started_utc": "2026-12-01T07:52:27.765896+00:00",
+  "status": "PASS_RECOVERY_REPRODUCTION_NOT_ORIGINAL",
+  "thread_limits": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

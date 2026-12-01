@@ -1,0 +1,80 @@
+{
+  "allocated_section_bytes": {
+    ".ARM.exidx": 24,
+    ".text": 2720
+  },
+  "caller_state_request_output_two_residual_frames_bytes": 944,
+  "decision": "OBJECT_RESOURCE_PREFLIGHT_ONLY_NO_TARGET_EXECUTION_NO_PROMOTION",
+  "failed_method": "e850fbb029bbe5438b2ca13b84d1e0c1a501dd7d",
+  "functions": {
+    "lt11_step": {
+      "bytes": 1136,
+      "offset": 0,
+      "section": ".text"
+    },
+    "lt12_step": {
+      "bytes": 864,
+      "offset": 1856,
+      "section": ".text"
+    },
+    "lt7_synthetic_bound": {
+      "bytes": 708,
+      "offset": 1136,
+      "section": ".text"
+    }
+  },
+  "known_direct_call_chain_stack_sum_bytes": 272,
+  "limitation": "Original compiler and object analysis succeeded; original report FAILED_CLOSED. This new reader compares ELF raw tables and original report, does not independently decode DWARF, does not link or run. Known call-chain sum excludes caller, interrupt, linker/ABI/runtime/system effects; sizes are for this specific Clang object, not final SSC305 RAM or latency.",
+  "method_commit": "235999d7b5aa8ac3ca14e579684df0365415d377",
+  "non_null_section_rows_checked": 25,
+  "object_bytes": 13736,
+  "object_sha256": "771678ef4075cbd5f11c029b77b1da40d2c003cc7270854ade881341a9780567",
+  "original_compile_calls": 1,
+  "original_failure_sha256": "6fcd35c9c8d9e5408260d19338a163fc88676ebba7cdbae0b5a6e1031f2310bb",
+  "original_status": "FAILED_CLOSED",
+  "physical_target_measurement": false,
+  "promotion_allowed": false,
+  "recovery_compile_calls": 0,
+  "section_count": 26,
+  "stack_usage": {
+    "lt11_step": {
+      "bytes": 56,
+      "kind": "static"
+    },
+    "lt12_step": {
+      "bytes": 216,
+      "kind": "static"
+    },
+    "lt7_synthetic_bound": {
+      "bytes": 56,
+      "kind": "static"
+    }
+  },
+  "status": "PASS_READ_ONLY_ORIGINAL_ARM_OBJECT_REPORT_RECOVERY",
+  "struct_sizes_from_original_dwarf_report": {
+    "lt11_grant": 80,
+    "lt11_output": 24,
+    "lt11_request": 136,
+    "lt11_state": 88,
+    "lt12_output": 64,
+    "lt12_state": 104,
+    "lt7_certificate": 48,
+    "lt7_result": 40
+  },
+  "target_execution_calls": 0,
+  "target_link_calls": 0,
+  "text_bytes": 2720,
+  "text_calls": [
+    {
+      "destination": "lt11_step",
+      "offset": 2148,
+      "source": "lt12_step"
+    },
+    {
+      "destination": "lt7_synthetic_bound",
+      "offset": 2592,
+      "source": "lt12_step"
+    }
+  ],
+  "undefined_named_symbols": []
+}

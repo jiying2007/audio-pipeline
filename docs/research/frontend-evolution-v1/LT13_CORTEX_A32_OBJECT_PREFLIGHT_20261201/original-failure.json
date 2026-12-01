@@ -1,0 +1,62 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/swift/usr/bin/clang-17",
+        "--target=armv8a-none-eabihf",
+        "-mcpu=cortex-a32",
+        "-marm",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O2",
+        "-g",
+        "-ffreestanding",
+        "-fno-stack-protector",
+        "-fstack-usage",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c",
+        "lt12_lease_bound.c",
+        "-o",
+        "lt12.o"
+      ],
+      "log": "compile.log",
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.138539556000012
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-h",
+        "-A",
+        "-SW",
+        "-sW",
+        "-rW",
+        "--debug-dump=info",
+        "lt12.o"
+      ],
+      "log": "readelf.log",
+      "returncode": 0,
+      "sha256": "acf11b10147ad0a04585a275ed1452e55a5937919987464044f7fb9e36e8740c",
+      "wall_seconds": 0.002773222999991276
+    },
+    {
+      "argv": [
+        "/usr/local/swift/usr/bin/llvm-objdump",
+        "-d",
+        "--no-show-raw-insn",
+        "lt12.o"
+      ],
+      "log": "disassembly.log",
+      "returncode": 0,
+      "sha256": "09b6b6e731e43c9e996face6885aa49ab23f75b9d27dd7aeedc6dc2719040ee0",
+      "wall_seconds": 0.006298477999990837
+    }
+  ],
+  "error": "ValueError(\"invalid literal for int() with base 0: '(data1) 88'\")",
+  "method_commit": "e850fbb029bbe5438b2ca13b84d1e0c1a501dd7d",
+  "promotion_allowed": false,
+  "status": "FAILED_CLOSED"
+}

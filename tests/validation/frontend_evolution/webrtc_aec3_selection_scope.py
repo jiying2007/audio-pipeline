@@ -16,6 +16,7 @@ import webrtc_aec3_lt4_delivery as lt4_delivery
 import webrtc_aec3_lt5_delivery as lt5_delivery
 import webrtc_aec3_lt6_delivery as lt6_delivery
 import webrtc_aec3_lt7_delivery as lt7_delivery
+import webrtc_aec3_lt8_lt11_delivery as lt_batch
 from contracts import ROOT, hex_digest, require, sha256
 
 BASE = "9d2cfef495ac8e34d03a55538777c16010ac3b14"
@@ -260,6 +261,7 @@ def expected_registry() -> bytes:
 
 
 def strip_registry(data: bytes) -> bytes:
+    data = lt_batch.historical_registry_view(data, git_bytes)
     data = lt7_delivery.historical_registry_view(data, git_bytes)
     data = lt6_delivery.historical_registry_view(data, git_bytes)
     data = lt5_delivery.historical_registry_view(data, git_bytes)
@@ -310,6 +312,10 @@ def predecessor_test_changes(changes: dict) -> dict:
     new_paths = set(CORE_PATHS) | {DOCUMENT} | set(RESULT_PATHS) | set(lt4_delivery.NEW_PATHS)
     result = {}
     for path, (before, after) in changes.items():
+        if path in lt_batch.NEW_PATHS:
+            lt_batch.validate_new_addition(path, before, after, ROOT)
+            continue
+        require(not lt_batch.result_path(path), "LT8-LT11 unknown result in historical fixture")
         if path in lt7_delivery.NEW_PATHS:
             lt7_delivery.validate_new_addition(path, before, after, ROOT)
             continue
@@ -343,6 +349,9 @@ def select(event: str, selected: str, changes: dict, current: str):
     if event == "workflow_dispatch":
         return dict(false, f07_selection="true") if selected == EXPERIMENT else None
     require(event in ("pull_request", "push"), "SELECTION unsupported event")
+    if lt_batch.claims(changes):
+        lt_batch.validate_transition(changes, git_bytes, ROOT)
+        return false
     if lt7_delivery.claims(changes):
         lt7_delivery.validate_transition(changes, git_bytes, ROOT)
         return false
@@ -425,7 +434,9 @@ def select_workflow() -> bool:
     result = select(event, os.environ.get("SELECTED_EXPERIMENT", ""), changes,
                     (ROOT / WORKFLOW).read_text())
     if event != "workflow_dispatch":
-        if lt7_delivery.claims(changes):
+        if lt_batch.claims(changes):
+            lt_batch.qualify(changes, git_bytes, ROOT)
+        elif lt7_delivery.claims(changes):
             lt7_delivery.qualify(changes, git_bytes, ROOT)
         elif lt6_delivery.claims(changes):
             lt6_delivery.qualify(changes, git_bytes, ROOT)

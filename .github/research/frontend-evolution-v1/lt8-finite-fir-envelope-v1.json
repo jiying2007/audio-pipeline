@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "issue": 995,
+  "parent": 657,
+  "predecessor": 994,
+  "experiment_id": "LT8-FINITE-FIR-BOX-ENVELOPE-V1",
+  "base_main": "eb0a81d8a1cdba69d8724f9fb022926f1e4a6104",
+  "source": {
+    "archive_sha256": "2cb08ccd9a3144b268e3a0bf301e5890143b070074420bbd254ba10b5e0428ea",
+    "archive_bytes": 6178772,
+    "admission_digest": "f77a897bf9681af2c09f57515b99fb2d7ca072dc93371d438e872579e39f801e",
+    "role": "PREVIOUSLY_DISCLOSED_DEVELOPMENT_RENDER_ONLY",
+    "windows": {
+      "1673": "0a31d8351163780c076cf008900cb752d61e1331b495cd7c334aa5b2893ba6c3",
+      "1919": "6b17455c1f95a98c4a3a2e8367dd83ad86cbebb075d3e2860903dc7f34b00877",
+      "1988": "4474af34396e386218daca165f4a04ce08dc07b8c104647e70135dbde0084d0e",
+      "1993": "7f4427fa0934e6eb7fbaac81b8331c742762d7b6ad85e23771bc75dc3f038fa7"
+    },
+    "window_samples": 64000,
+    "allowed_payloads": [
+      "manifest.json",
+      "development/receipt.json",
+      "development/speaker-1673.s16",
+      "development/speaker-1919.s16",
+      "development/speaker-1988.s16",
+      "development/speaker-1993.s16"
+    ],
+    "independent_blind": false
+  },
+  "model": {
+    "rate_hz": 16000,
+    "frame_samples": 160,
+    "lags": [
+      0,
+      32,
+      47,
+      128
+    ],
+    "q": 256,
+    "startup": "zero-padded lag history; history continuous within each source window",
+    "common_box": [
+      8,
+      4,
+      2,
+      2
+    ],
+    "differential_box": [
+      3,
+      2,
+      2,
+      1
+    ],
+    "quantization": "truncate numerator toward zero",
+    "fixed_upper": "ceil(ceil_sqrt(max over 16 signed vertex a^T X^T X a))/256)",
+    "varying_upper": "ceil(ceil_sqrt(sum_t(sum_k B_k abs(X_tk))^2))/256)",
+    "coefficient_authority": "DECLARED_FINITE_MODEL_ONLY_NOT_PHYSICAL_CALIBRATION",
+    "fixed_interior_vectors": [
+      "zero",
+      "floor(B/2)",
+      "floor(B/2) with alternating signs"
+    ]
+  },
+  "budget": {
+    "primary_runs": 1,
+    "independent_readbacks": 1,
+    "component_frames": 3200,
+    "constant_evaluations": 60800,
+    "varying_witnesses": 3200,
+    "parameter_searches": 0,
+    "retries": 0,
+    "confirmation_audio_reads": 0,
+    "f05_audio_reads": 0,
+    "real_microphone_reads": 0,
+    "new_aec3_calls": 0,
+    "new_native_dsp_calls": 0
+  },
+  "fixed_witness": {
+    "design_rows": [
+      [
+        1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "remaining_design_rows_zero": 158,
+    "scope": "algebraic design-matrix padding, not full render waveform continuation",
+    "q": 1,
+    "box": [
+      1,
+      1
+    ],
+    "max_constant_numerator_energy": 4,
+    "max_varying_numerator_energy": 8
+  },
+  "sources": [
+    {
+      "path": "tests/validation/frontend_evolution/lt8_fir_envelope_study.py",
+      "git_blob": "8d5ff583dc32a7aa2493d8a9abd52ba77a6bfe5a",
+      "sha256": "808631b3798fdbc7aaa418782352196ef100504540bcf3b1fd2e2aca596b7df0"
+    },
+    {
+      "path": "tests/validation/frontend_evolution/lt8_fir_envelope_readback.py",
+      "git_blob": "75a2660c3f34696d6c8255534b25f1b43c0b36f9",
+      "sha256": "1407847f3acec96d2b5dfcf2e391e67997595a8aa977ea8e8b4b59de19299e17"
+    }
+  ],
+  "acceptance": [
+    "U_fixed<=U_vary; no modeled bound violations",
+    "all 3200 frame rows independently reconstructed exactly using direct vertex enumeration, not Gram",
+    "retain all varying witnesses that exceed fixed bound; no required crossing count",
+    "preserve explicit counterexample and source-role limits"
+  ],
+  "decision": "FINITE_MODEL_ENVELOPE_ONLY_NO_PHYSICAL_CERTIFICATE_NO_RESTORATION_NO_PROMOTION",
+  "physical_certificate": false,
+  "physical_target_measurement": false,
+  "restoration_implemented": false,
+  "promotion_allowed": false
+}

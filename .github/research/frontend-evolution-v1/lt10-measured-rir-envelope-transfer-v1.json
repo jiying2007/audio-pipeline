@@ -1,0 +1,199 @@
+{
+  "base_main": "eb0a81d8a1cdba69d8724f9fb022926f1e4a6104",
+  "budget": {
+    "asr_calls": 0,
+    "calibration_frames": 6400,
+    "coefficient_rows": 20,
+    "frame_rows": 32000,
+    "independent_readbacks": 1,
+    "new_aec3_calls": 0,
+    "parameter_searches": 0,
+    "primary_runs": 1,
+    "product_dsp_calls": 0,
+    "retries": 0,
+    "transfer_frames": 25600
+  },
+  "calibration_states": [
+    "000001",
+    "000010"
+  ],
+  "decision": "DESCRIPTIVE_MEASURED_RIR_ENVELOPE_TRANSFER_ONLY_NO_PHYSICAL_CERTIFICATE_NO_PROMOTION",
+  "experiment_id": "LT10-MEASURED-RIR-ENVELOPE-TRANSFER-V1",
+  "frame_samples": 480,
+  "frames_per_window": 400,
+  "issue": 998,
+  "model": "component-then-reference-difference; full finite RIRs; maximum absolute calibration delta per tap; absolute Render convolution envelope",
+  "native_rate": 48000,
+  "parent": 657,
+  "physical_certificate": false,
+  "promotion_allowed": false,
+  "readback": {
+    "absolute_tolerance": 1e-11,
+    "algorithm": "mic difference then overlap-add convolution; independent common/differential combination, direct fsum; strict coefficient count in declared arithmetic order",
+    "ratio_compare": "both upper energies > 1e-11; preserve original ratios and check energy/violation for all rows",
+    "relative_tolerance": 1e-08
+  },
+  "receiver_positions": [
+    [
+      0.80316092,
+      3.83141445,
+      1.04391528
+    ],
+    [
+      0.8406819,
+      3.84527719,
+      1.04391528
+    ],
+    [
+      0.88758314,
+      3.86260561,
+      1.04391528
+    ],
+    [
+      0.94855474,
+      3.88513257,
+      1.04391528
+    ],
+    [
+      1.0423572,
+      3.91978942,
+      1.04391528
+    ]
+  ],
+  "reference_state": "000000",
+  "render_lift": "S16/32768; repeat each sample three times, not physical resampling",
+  "restoration_implemented": false,
+  "rir_archive": {
+    "bytes": 18833929,
+    "sha256": "00572fed7173170c118ef723c7e1839015c6e6452961a9491a0287b5ab65b20d"
+  },
+  "rir_objects": [
+    {
+      "bytes": 1758263,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room000000_src1_arr1_mics1-5.sofa",
+      "sha256": "26a76bbafb80af0dc29a6838ae9d8fdc4846249c8a4e60a2ef87d13b87496b07",
+      "state": "000000"
+    },
+    {
+      "bytes": 1761123,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room000001_src1_arr1_mics1-5.sofa",
+      "sha256": "53b0807a35cce74ea589e4dd1fe55310c9b13ecd9317ecc78d176119385a3c0d",
+      "state": "000001"
+    },
+    {
+      "bytes": 1761078,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room000010_src1_arr1_mics1-5.sofa",
+      "sha256": "3c0448601991aaf05888523edb999c6660636d3fb50c2fb9d9b489c0339575d5",
+      "state": "000010"
+    },
+    {
+      "bytes": 1764370,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room000100_src1_arr1_mics1-5.sofa",
+      "sha256": "e2d4caa57f9bd2e371e813bac88b63eac2728d9877a327e6ad405669558f1512",
+      "state": "000100"
+    },
+    {
+      "bytes": 1760643,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room001000_src1_arr1_mics1-5.sofa",
+      "sha256": "2d91d0ffb510b74721f08daa935df820806bc4663e8b64e50a97c081403235a3",
+      "state": "001000"
+    },
+    {
+      "bytes": 1756243,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room010000_src1_arr1_mics1-5.sofa",
+      "sha256": "98556f7e9bf4184e2f53876b09298624f31633d9001c6ed5b938c0b4bc28aa07",
+      "state": "010000"
+    },
+    {
+      "bytes": 1756148,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room011000_src1_arr1_mics1-5.sofa",
+      "sha256": "950d3f138c6392100990097dcd8d02011ca7538a3262dfe4e59968fc35b1dd7f",
+      "state": "011000"
+    },
+    {
+      "bytes": 1760499,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room011100_src1_arr1_mics1-5.sofa",
+      "sha256": "aa7673fd2ced185966737f62955aa7cd455ae0822f4ec5f9aa694dedd653bdb7",
+      "state": "011100"
+    },
+    {
+      "bytes": 1767855,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room011110_src1_arr1_mics1-5.sofa",
+      "sha256": "5cde719736359768465df5eb9ee82c38b2ced02cf095ea5d71c0987ed72ce07d",
+      "state": "011110"
+    },
+    {
+      "bytes": 1767577,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room011111_src1_arr1_mics1-5.sofa",
+      "sha256": "ec8a4f2305b4b170e7ec9b5dab4f51695d861b462125e3119e2a33fd20813fa1",
+      "state": "011111"
+    },
+    {
+      "bytes": 1759041,
+      "member": "audio-pipeline-dechorate-rir-evidence-20261128/sealed/source/dEchorate_room020002_src1_arr1_mics1-5.sofa",
+      "sha256": "f3c6da17961e00bcc5b448ddccce3cfb3966c72b51d7894a84a7804941068726",
+      "state": "020002"
+    }
+  ],
+  "schema_version": 1,
+  "source_position": [
+    1.89407487,
+    4.52190448,
+    1.4481839
+  ],
+  "source_roles": {
+    "absolute_t0": "UNKNOWN",
+    "independent_room": false,
+    "physical_certificate": false,
+    "rir": "PREVIOUSLY_DISCLOSED_ONE_ROOM_CORRELATED_STATES",
+    "speech": "DEVELOPMENT_ONLY_SCOPE_SEPARATED_NOT_BLIND"
+  },
+  "sources": {
+    "producer": {
+      "path": "lt10_rir_envelope.py",
+      "sha256": "ade189cb408b46e67618d2be7d63e23083673564af57b456f8213924db6917bb"
+    },
+    "reader": {
+      "path": "lt10_rir_envelope_readback.py",
+      "sha256": "a9a472177255b310f4a710d6fb687a68851b51677a72aaa9be000649714ec3af"
+    }
+  },
+  "speech_archive": {
+    "bytes": 8778254,
+    "sha256": "9be49fc9812c8146a2e7ccc3a33b7985d0c2e6166cbad216112c8cf39f8b9980"
+  },
+  "speech_receipt_sha256": "809cf0a80244ecf318b14fad40a798aae3191c342e742e4d2e1d31f28d494c26",
+  "speech_windows": [
+    {
+      "member": "prepared/windows/speaker-3576.s16",
+      "sha256": "3e2580ec0db1c148cf2873cb3bb0f6a558bcadca314c8fec0b928b71b463d74f",
+      "speaker": 3576
+    },
+    {
+      "member": "prepared/windows/speaker-3752.s16",
+      "sha256": "58de3cb9831fe2b045786085a4686b1c6a8b5156e844f898d7894fc4ffe2f0fa",
+      "speaker": 3752
+    },
+    {
+      "member": "prepared/windows/speaker-3853.s16",
+      "sha256": "484225d6910deb359134f64dc881f51286adebf8ab2c2c668ecb6fdf31a3e692",
+      "speaker": 3853
+    },
+    {
+      "member": "prepared/windows/speaker-5338.s16",
+      "sha256": "1aa98315bf1938401d2ccd0a3b586b30f6144bc2dce67e132b0e7ce743c57556",
+      "speaker": 5338
+    }
+  ],
+  "transfer_states": [
+    "000100",
+    "001000",
+    "010000",
+    "011000",
+    "011100",
+    "011110",
+    "011111",
+    "020002"
+  ],
+  "violation_rule": "actual_energy > upper_energy + 1e-12 + 1e-9*upper_energy"
+}

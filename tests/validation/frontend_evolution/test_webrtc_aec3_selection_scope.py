@@ -115,7 +115,8 @@ class ScopeTests(unittest.TestCase):
 
     def test_registry_exact_new_record_without_policy_or_historical_drift(self):
         before = scope.git_bytes(scope.BASE, scope.REGISTRY)
-        after = scope.lt7_delivery.historical_registry_view((scope.ROOT / scope.REGISTRY).read_bytes(), scope.git_bytes)
+        after = scope.lt_batch.historical_registry_view((scope.ROOT / scope.REGISTRY).read_bytes(), scope.git_bytes)
+        after = scope.lt7_delivery.historical_registry_view(after, scope.git_bytes)
         after = scope.lt6_delivery.historical_registry_view(after, scope.git_bytes)
         after = scope.lt5_delivery.historical_registry_view(after, scope.git_bytes)
         after = scope.lt4_delivery.historical_registry_view(after, scope.git_bytes)
@@ -269,7 +270,8 @@ class ScopeTests(unittest.TestCase):
 class LT4DeliveryTests(unittest.TestCase):
     def test_exact_three_source_records_append_without_history_or_gc_changes(self):
         helper = scope.lt4_delivery
-        current = scope.lt7_delivery.historical_registry_view((scope.ROOT / helper.REGISTRY).read_bytes(), scope.git_bytes)
+        current = scope.lt_batch.historical_registry_view((scope.ROOT / helper.REGISTRY).read_bytes(), scope.git_bytes)
+        current = scope.lt7_delivery.historical_registry_view(current, scope.git_bytes)
         current = scope.lt6_delivery.historical_registry_view(current, scope.git_bytes)
         current = scope.lt5_delivery.historical_registry_view(current, scope.git_bytes)
         view = helper.historical_registry_view(current, scope.git_bytes)
@@ -309,7 +311,8 @@ class LT4DeliveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for path in helper.PATHS:
-                frozen = scope.lt7_delivery.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                frozen = scope.lt_batch.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                frozen = scope.lt7_delivery.historical_view(path, frozen, scope.git_bytes)
                 frozen = scope.lt6_delivery.historical_view(path, frozen, scope.git_bytes)
                 frozen = scope.lt5_delivery.historical_view(path, frozen, scope.git_bytes)
                 out = root / path
@@ -345,7 +348,8 @@ class LT6DeliveryTests(unittest.TestCase):
             root = Path(directory)
             changes = {}
             for path in predecessor.PATHS:
-                after = scope.lt7_delivery.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                after = scope.lt_batch.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                after = scope.lt7_delivery.historical_view(path, after, scope.git_bytes)
                 after = helper.historical_view(path, after, scope.git_bytes)
                 out = root / path
                 out.parent.mkdir(parents=True, exist_ok=True)
@@ -363,7 +367,8 @@ class LT6DeliveryTests(unittest.TestCase):
             root = Path(directory)
             changes = {}
             for path in helper.PATHS:
-                after = latest.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                after = scope.lt_batch.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                after = latest.historical_view(path, after, scope.git_bytes)
                 out = root / path
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_bytes(after)
@@ -399,7 +404,8 @@ class LT7DeliveryTests(unittest.TestCase):
             root = Path(directory)
             changes = {}
             for path in prior.PATHS:
-                after = helper.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                after = scope.lt_batch.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                after = helper.historical_view(path, after, scope.git_bytes)
                 dest = root / path
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(after)
@@ -408,20 +414,65 @@ class LT7DeliveryTests(unittest.TestCase):
 
     def test_lt7_contract_and_outside_assumption_are_not_promotion(self):
         helper = scope.lt7_delivery
+        latest = scope.lt_batch
         helper.validate_results(scope.ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            changes = {}
+            for path in helper.PATHS:
+                after = latest.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                out = root / path
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(after)
+                changes[path] = (None if path in helper.NEW_PATHS else scope.git_bytes(helper.BASE, path), after)
+            helper.validate_transition(changes, scope.git_bytes, root)
+            original_validate = helper.validate_transition
+            with mock.patch.object(helper, "validate_transition",
+                                   side_effect=lambda selected, read_git, unused_root: original_validate(selected, read_git, root)):
+                flags = scope.select("pull_request", "", changes, (scope.ROOT / scope.WORKFLOW).read_text())
+            self.assertTrue(flags)
+            self.assertTrue(all(value == "false" for value in flags.values()))
+            self.assertEqual(len(json.loads((root / helper.REGISTRY).read_bytes())["records"]), 101)
+            self.assertEqual(helper.historical_registry_view((root / helper.REGISTRY).read_bytes(),
+                                                              scope.git_bytes),
+                             scope.git_bytes(helper.BASE, helper.REGISTRY))
+            with self.assertRaises(ValueError):
+                helper.validate_transition(dict(changes, **{"src/ap_pipeline.c": (b"old", b"new")}),
+                                           scope.git_bytes, root)
+
+
+class LTBatchDeliveryTests(unittest.TestCase):
+    def test_batch_exact_four_stages_and_historical_custody(self):
+        helper = scope.lt_batch
+        helper.validate_results(scope.ROOT)
+        current = (scope.ROOT / helper.REGISTRY).read_bytes()
+        frozen = helper.historical_registry_view(current, scope.git_bytes)
+        self.assertEqual(frozen, scope.git_bytes(helper.BASE, helper.REGISTRY))
+        self.assertEqual(len(json.loads(frozen)["records"]), 101)
+        self.assertEqual(len(json.loads(current)["records"]), 109)
+        self.assertEqual(json.loads(current)["records"][-8:], helper.RECORDS)
+        for record in helper.RECORDS:
+            self.assertFalse(record["auto_gc"])
+            self.assertFalse(record["gc_eligible"])
+        changed = json.loads(current)
+        changed["records"][0]["status"] = "MUTATED"
+        with self.assertRaises(ValueError):
+            helper.historical_registry_view(json.dumps(changed).encode(), scope.git_bytes)
+
+    def test_batch_exact_scope_both_events_no_acoustic_reexecution(self):
+        helper = scope.lt_batch
         changes = {path: (None if path in helper.NEW_PATHS else scope.git_bytes(helper.BASE, path),
                           (scope.ROOT / path).read_bytes()) for path in helper.PATHS}
+        self.assertEqual(len(changes), 40)
         helper.validate_transition(changes, scope.git_bytes, scope.ROOT)
-        flags = scope.select("pull_request", "", changes, (scope.ROOT / scope.WORKFLOW).read_text())
-        self.assertTrue(flags)
-        self.assertTrue(all(value == "false" for value in flags.values()))
-        self.assertEqual(len(json.loads((scope.ROOT / helper.REGISTRY).read_bytes())["records"]), 101)
-        self.assertEqual(helper.historical_registry_view((scope.ROOT / helper.REGISTRY).read_bytes(),
-                                                          scope.git_bytes),
-                         scope.git_bytes(helper.BASE, helper.REGISTRY))
-        with self.assertRaises(ValueError):
-            helper.validate_transition(dict(changes, **{"src/ap_pipeline.c": (b"old", b"new")}),
-                                       scope.git_bytes, scope.ROOT)
+        for event in ("pull_request", "push"):
+            flags = scope.select(event, "", changes, (scope.ROOT / scope.WORKFLOW).read_text())
+            self.assertTrue(flags)
+            self.assertTrue(all(value == "false" for value in flags.values()))
+        for path in ("src/ap_pipeline.c", helper.STAGES[0]["directory"] + "unknown.json"):
+            with self.assertRaises(ValueError):
+                helper.validate_transition(dict(changes, **{path: (None, b"extra")}),
+                                           scope.git_bytes, scope.ROOT)
 
 
 if __name__ == "__main__":

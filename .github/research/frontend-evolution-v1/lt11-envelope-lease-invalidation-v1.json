@@ -1,0 +1,132 @@
+{
+  "alphabet": [
+    "TICK",
+    "GRANT",
+    "BAD_SCOPE_GRANT",
+    "STALE_REPLAY",
+    "GAP",
+    "PATH_CHANGE",
+    "CONTEXT_LOST",
+    "RESET",
+    "REVOKE"
+  ],
+  "authority": "SYNTHETIC_EXTERNAL_CONTEXT_ONLY_NOT_PHYSICAL_ATTESTATION",
+  "base_main": "eb0a81d8a1cdba69d8724f9fb022926f1e4a6104",
+  "boundary_names": [
+    "before_start",
+    "initial_and_inclusive_expiry",
+    "renewal_prior_to_expiry",
+    "lease_length_8",
+    "lease_length_9",
+    "single_frame_lease",
+    "issued_current",
+    "issued_equals_first",
+    "future_interval",
+    "reversed_interval",
+    "stale_interval",
+    "serial_rollback",
+    "zero_serial",
+    "wrong_grant_epoch",
+    "wrong_grant_path",
+    "wrong_grant_scope",
+    "unadmitted_authority",
+    "zero_grant_scope",
+    "max_uint32_bounds",
+    "bound_overflow",
+    "zero_bounds_valid",
+    "render_loss_then_fresh_grant_rejected",
+    "explicit_revoke_and_new_epoch",
+    "start_rollback_preserves_lock",
+    "epoch_max_wrap",
+    "frame_gap",
+    "frame_duplicate",
+    "frame_max_gap",
+    "epoch_mismatch",
+    "path_change",
+    "lt10_challenge_scope_event",
+    "invalid_start_grant",
+    "invalid_start_scope",
+    "invalid_start_path",
+    "invalid_start_health",
+    "malformed_grant_presence",
+    "unknown_event",
+    "null_request",
+    "null_output",
+    "null_state",
+    "global_serial_after_reset",
+    "new_epoch_new_serial",
+    "healthy_but_no_grant"
+  ],
+  "budget": {
+    "boundary_cases": 43,
+    "boundary_steps": 120,
+    "compile_calls": 1,
+    "exhaustive_cases": 6561,
+    "exhaustive_steps": 32805,
+    "harness_calls": 1,
+    "independent_readbacks": 1,
+    "new_aec3_calls": 0,
+    "new_native_dsp_calls": 0,
+    "parameter_searches": 0,
+    "real_audio_reads": 0,
+    "retries": 0
+  },
+  "compiler_flags": [
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared"
+  ],
+  "decision": "SYNTHETIC_LEASE_INVALIDATION_CONTRACT_ONLY_NO_RESTORATION_NO_PROMOTION",
+  "experiment_id": "LT11-SYNTHETIC-ENVELOPE-LEASE-INVALIDATION-V1",
+  "issue": 999,
+  "max_lease_frames": 8,
+  "notes": [
+    "Synthetic externally attested path/scope/continuity only; no actual detector or physical source.",
+    "Epoch lock may be cleared only by strictly higher valid START; serial persists across epochs.",
+    "All non-valid status returns zero bounds, no audio output."
+  ],
+  "parent": 657,
+  "physical_certificate": false,
+  "predecessors": [
+    994,
+    995,
+    998
+  ],
+  "promotion_allowed": false,
+  "restoration_implemented": false,
+  "schema_version": 1,
+  "sequence_length": 4,
+  "sources": [
+    {
+      "git_blob": "294aa93f7fbee790ed5a31f3c97ef17b0cb4da37",
+      "path": "tests/validation/frontend_evolution/lt11_fixture.py",
+      "sha256": "372c4706043b26eac3aa98f35c601580f0e91cfe544c8dba73eea6e6ef481300"
+    },
+    {
+      "git_blob": "30a5f2ecf080d5bee5ed7425747eb05d3bd0e8c5",
+      "path": "tests/validation/frontend_evolution/lt11_lease.c",
+      "sha256": "b3dbd6457e715303afdf85f4bc362d8b1f169aa1775b9899c85e9f6f8e854bf4"
+    },
+    {
+      "git_blob": "15c2dbcb3f495a8d4c6b98fa209887c128d5bab4",
+      "path": "tests/validation/frontend_evolution/lt11_lease_readback.py",
+      "sha256": "317ecc4c72ca2ac0572ddb1fd851d4fba71e6649daca01b9128121c6ddad968e"
+    },
+    {
+      "git_blob": "2de4ba7a1a8825c6fe303619a602c68414e945e8",
+      "path": "tests/validation/frontend_evolution/lt11_lease_test.py",
+      "sha256": "e4f9fa1335bd477dc54a02d59c045802112de4b7759f933ba0ee811799c6143a"
+    }
+  ],
+  "status_names": [
+    "INVALID",
+    "LOCKED",
+    "NEEDS_LEASE",
+    "SYNTHETIC_LEASE_VALID",
+    "EXPIRED"
+  ]
+}

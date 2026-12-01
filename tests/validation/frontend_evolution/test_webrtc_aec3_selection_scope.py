@@ -115,7 +115,8 @@ class ScopeTests(unittest.TestCase):
 
     def test_registry_exact_new_record_without_policy_or_historical_drift(self):
         before = scope.git_bytes(scope.BASE, scope.REGISTRY)
-        after = scope.lt4_delivery.historical_registry_view((scope.ROOT / scope.REGISTRY).read_bytes(), scope.git_bytes)
+        after = scope.lt5_delivery.historical_registry_view((scope.ROOT / scope.REGISTRY).read_bytes(), scope.git_bytes)
+        after = scope.lt4_delivery.historical_registry_view(after, scope.git_bytes)
         after = scope.lt3_delivery.historical_registry_view(after, scope.git_bytes)
         self.assertEqual(after, scope.expected_registry())
         self.assertEqual(scope.strip_registry(after), before)
@@ -266,7 +267,7 @@ class ScopeTests(unittest.TestCase):
 class LT4DeliveryTests(unittest.TestCase):
     def test_exact_three_source_records_append_without_history_or_gc_changes(self):
         helper = scope.lt4_delivery
-        current = (scope.ROOT / helper.REGISTRY).read_bytes()
+        current = scope.lt5_delivery.historical_registry_view((scope.ROOT / helper.REGISTRY).read_bytes(), scope.git_bytes)
         view = helper.historical_registry_view(current, scope.git_bytes)
         self.assertEqual(view, scope.git_bytes(helper.BASE, helper.REGISTRY))
         self.assertEqual(len(json.loads(view)["records"]), 91)
@@ -300,10 +301,21 @@ class LT4DeliveryTests(unittest.TestCase):
     def test_exact_delivery_transition_and_mutations_fail_closed(self):
         helper = scope.lt4_delivery
         changes = {}
+        # Restore only byte-qualified LT5 historical views in a temporary fixture.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path in helper.PATHS:
+                frozen = scope.lt5_delivery.historical_view(path, (scope.ROOT / path).read_bytes(), scope.git_bytes)
+                out = root / path
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(frozen)
+            self._check_lt4_transition(helper, root, changes)
+
+    def _check_lt4_transition(self, helper, root, changes):
         for path in helper.PATHS:
             before = None if path in helper.NEW_PATHS else scope.git_bytes(helper.BASE, path)
-            changes[path] = (before, (scope.ROOT / path).read_bytes())
-        helper.validate_transition(changes, scope.git_bytes, scope.ROOT)
+            changes[path] = (before, (root / path).read_bytes())
+        helper.validate_transition(changes, scope.git_bytes, root)
         for path in sorted(helper.PATHS):
             before, after = changes[path]
             mutations = (
@@ -314,10 +326,10 @@ class LT4DeliveryTests(unittest.TestCase):
             )
             for mutation in mutations:
                 with self.subTest(path=path), self.assertRaises(ValueError):
-                    helper.validate_transition(mutation, scope.git_bytes, scope.ROOT)
+                    helper.validate_transition(mutation, scope.git_bytes, root)
         with self.assertRaises(ValueError):
             helper.validate_transition(dict(changes, **{"src/ap_pipeline.c": (b"old", b"new")}),
-                                       scope.git_bytes, scope.ROOT)
+                                       scope.git_bytes, root)
 
 if __name__ == "__main__":
     unittest.main()

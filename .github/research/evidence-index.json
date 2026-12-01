@@ -384,6 +384,56 @@
       ],
       "gc_eligible": false,
       "auto_gc": false
+    },
+    {
+      "branch": "research/lt5-leakage-energy-audit-20261130",
+      "head_sha": "2d0c2a73d8bccb7e50b6b823a5c22f3ef7ebb7d2",
+      "status": "ACCEPTED",
+      "evidence": [
+        "issue:990",
+        "parent-issue:657:active",
+        "method-freeze:37ecf6e50991529c4028c14faa2031648e9f6416",
+        "result-publication:2d0c2a73d8bccb7e50b6b823a5c22f3ef7ebb7d2",
+        "result-sha256:9804c872def6c53513593ed66bcf59282e7a8a540aa73a6769790c0d3ceaa347",
+        "independent-readback-sha256:e82881669ded4e87a7ec62d0eca217fb64213e15c15ec19c5be3c8812ec2ba38",
+        "decision:DESCRIPTIVE_ERROR_ENERGY_ACCOUNTING_NO_NEW_CANDIDATE_NO_PROMOTION;no-GC"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
+    },
+    {
+      "branch": "research/lt4-dense-render-v2-frozen-20261130",
+      "head_sha": "6cb41ca6b9514156887ea7923ea952a91e07738d",
+      "status": "REJECTED",
+      "evidence": [
+        "issue:989",
+        "parent-issue:657:active",
+        "source-issue:986",
+        "method-freeze:6cb41ca6b9514156887ea7923ea952a91e07738d",
+        "result-publication:a708be3c6a34f22ab3c6f03077b817805490dbb5",
+        "candidate-c-sha256:79444a97a09fe922aff25e2bb0d7b18803de3d8ea2264e81f88fe7d5984f7607",
+        "decision:retain-frozen-rejected-method;no-GC-or-promotion"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
+    },
+    {
+      "branch": "research/lt4-dense-render-v2-result-20261130",
+      "head_sha": "a708be3c6a34f22ab3c6f03077b817805490dbb5",
+      "status": "REJECTED",
+      "evidence": [
+        "issue:989",
+        "parent-issue:657:active",
+        "method-freeze:6cb41ca6b9514156887ea7923ea952a91e07738d",
+        "result-publication:a708be3c6a34f22ab3c6f03077b817805490dbb5",
+        "raw-result-sha256:57f7e166c3ee4031bfcfe3c03787dda55d8e2dd5cd48710e89bf3d1447aadbea",
+        "public-summary-sha256:afff653206f2e686aadbd0c501797b20b845dad88bb853f8715bcad8621645f6",
+        "independent-readback-sha256:f6a948b27e66de10aaae43bba6af343e989de5bec4526cedf8eb077c9e5e0bc0",
+        "archive-sha256:88ab83d3a29246c95aa78fd502f59c1aed5f2fd9f275898e97f61e6af2037d93",
+        "decision:CANDIDATE_REJECTED_BY_FIXED_GUARDS_NO_PROMOTION;no-GC"
+      ],
+      "gc_eligible": false,
+      "auto_gc": false
     }
   ]
 }

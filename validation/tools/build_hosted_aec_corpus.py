@@ -17,9 +17,21 @@ SOURCE_REPOSITORY = "microsoft/AEC-Challenge"
 SOURCE_REVISION = "6c633d0a9d2a143a0e364899b91b06f127315b18"
 USAGE_CLASS = "validation-only-composite-upstream-terms"
 SUPPORTED_RATES = {8000, 16000, 24000, 32000, 48000}
-ALLOWED_PREFIX = "datasets/test_set_icassp2022/farend-singletalk/"
-REQUIRED_SCENARIOS = {"aec-farend-singletalk", "aec-farend-singletalk-movement"}
-REQUIRED_CASES_PER_SCENARIO = 2
+SCENARIO_PREFIXES = {
+    "aec-farend-singletalk": "datasets/test_set_icassp2022/farend-singletalk/",
+    "aec-farend-singletalk-movement": "datasets/test_set_icassp2022/farend-singletalk/",
+    "aec-nearend-singletalk": "datasets/test_set_icassp2022/nearend-singletalk/",
+    "aec-doubletalk": "datasets/test_set_icassp2022/doubletalk/",
+    "aec-doubletalk-movement": "datasets/test_set_icassp2022/doubletalk/",
+}
+REQUIRED_CASES_BY_SCENARIO = {
+    "aec-farend-singletalk": 2,
+    "aec-farend-singletalk-movement": 2,
+    "aec-nearend-singletalk": 1,
+    "aec-doubletalk": 1,
+    "aec-doubletalk-movement": 1,
+}
+MOVING_SCENARIOS = {"aec-farend-singletalk-movement", "aec-doubletalk-movement"}
 
 
 def sha256_file(path: Path) -> str:
@@ -45,9 +57,9 @@ def validate_lock(lock: dict) -> None:
     if lock.get("usage_class") != USAGE_CLASS:
         raise ValueError("hosted AEC usage class drifted")
     cases = lock.get("cases")
-    required_total = len(REQUIRED_SCENARIOS) * REQUIRED_CASES_PER_SCENARIO
+    required_total = sum(REQUIRED_CASES_BY_SCENARIO.values())
     if not isinstance(cases, list) or len(cases) < required_total:
-        raise ValueError(f"hosted AEC lock requires at least {required_total} balanced cases")
+        raise ValueError(f"hosted AEC lock requires at least {required_total} scenario-balanced cases")
     ids: set[str] = set()
     scenarios: set[str] = set()
     movement_values: set[bool] = set()
@@ -56,16 +68,20 @@ def validate_lock(lock: dict) -> None:
         case_id = str(case.get("id", ""))
         scenario = str(case.get("scenario", ""))
         movement = case.get("movement")
+        clean_reference = case.get("nearend_clean_reference", False)
         if not case_id or case_id in ids:
             raise ValueError(f"invalid or duplicate hosted AEC case id: {case_id!r}")
-        if scenario not in REQUIRED_SCENARIOS or not isinstance(movement, bool):
+        if scenario not in REQUIRED_CASES_BY_SCENARIO or not isinstance(movement, bool):
             raise ValueError(f"invalid hosted AEC dimensions: {case_id}")
-        if movement != (scenario == "aec-farend-singletalk-movement"):
+        if movement != (scenario in MOVING_SCENARIOS):
             raise ValueError(f"hosted AEC scenario/movement mismatch: {case_id}")
+        if not isinstance(clean_reference, bool) or clean_reference != (scenario == "aec-nearend-singletalk"):
+            raise ValueError(f"near-end reference authority mismatch: {case_id}")
         ids.add(case_id)
         scenarios.add(scenario)
         movement_values.add(movement)
         scenario_counts[scenario] += 1
+        allowed_prefix = SCENARIO_PREFIXES[scenario]
         for role in ("mic", "render"):
             item = case.get(role)
             if not isinstance(item, dict):
@@ -73,16 +89,16 @@ def validate_lock(lock: dict) -> None:
             path = str(item.get("path", ""))
             digest = str(item.get("sha256", ""))
             size = int(item.get("size", 0))
-            if not safe_rel(path) or not path.startswith(ALLOWED_PREFIX):
-                raise ValueError(f"unsupported hosted AEC path: {path}")
+            if not safe_rel(path) or not path.startswith(allowed_prefix):
+                raise ValueError(f"unsupported hosted AEC path for {scenario}: {path}")
             if re.fullmatch(r"[0-9a-f]{64}", digest) is None or size < 1024:
                 raise ValueError(f"invalid hosted AEC integrity record: {case_id}/{role}")
-    if scenarios != REQUIRED_SCENARIOS or movement_values != {False, True}:
-        raise ValueError("hosted AEC static/movement coverage drifted")
+    if scenarios != set(REQUIRED_CASES_BY_SCENARIO) or movement_values != {False, True}:
+        raise ValueError("hosted AEC scenario/movement coverage drifted")
     underfilled = {
         scenario: scenario_counts[scenario]
-        for scenario in sorted(REQUIRED_SCENARIOS)
-        if scenario_counts[scenario] < REQUIRED_CASES_PER_SCENARIO
+        for scenario, minimum in sorted(REQUIRED_CASES_BY_SCENARIO.items())
+        if scenario_counts[scenario] < minimum
     }
     if underfilled:
         raise ValueError(f"hosted AEC scenario coverage is underfilled: {underfilled}")
@@ -142,7 +158,12 @@ def build(lock_path: Path, source_root: Path, output: Path) -> dict:
             "mic_channels": 1,
             "mic_audio": str(mic_dst.relative_to(output)),
             "render_audio": str(render_dst.relative_to(output)),
-            "clean_near_audio": None,
+            # The near-end-only microphone recording is its own verified clean
+            # reference. This is a preservation measurement, not an SI-SDR
+            # improvement claim because the input is identical to the reference.
+            "clean_near_audio": str(mic_dst.relative_to(output)) if item.get("nearend_clean_reference") else None,
+            # ICASSP 2022 double-talk files do not provide a separate clean
+            # near-end waveform; never synthesize or infer one from a matching ID.
             "echo_audio": None,
             "vad_labels": None,
             "processor_profile": "default",
@@ -210,12 +231,14 @@ def build(lock_path: Path, source_root: Path, output: Path) -> dict:
 
 def self_test() -> None:
     def fixture(case_id: str, scenario: str, movement: bool, digit: str) -> dict:
+        prefix = SCENARIO_PREFIXES[scenario]
         return {
             "id": case_id,
             "scenario": scenario,
             "movement": movement,
-            "mic": {"path": ALLOWED_PREFIX + f"{case_id}_mic.wav", "sha256": digit * 64, "size": 2048},
-            "render": {"path": ALLOWED_PREFIX + f"{case_id}_lpb.wav", "sha256": digit * 64, "size": 2048},
+            "nearend_clean_reference": scenario == "aec-nearend-singletalk",
+            "mic": {"path": prefix + f"{case_id}_mic.wav", "sha256": digit * 64, "size": 2048},
+            "render": {"path": prefix + f"{case_id}_lpb.wav", "sha256": digit * 64, "size": 2048},
         }
 
     good = {
@@ -231,6 +254,9 @@ def self_test() -> None:
             fixture("static-b", "aec-farend-singletalk", False, "1"),
             fixture("moving-a", "aec-farend-singletalk-movement", True, "2"),
             fixture("moving-b", "aec-farend-singletalk-movement", True, "3"),
+            fixture("near-a", "aec-nearend-singletalk", False, "4"),
+            fixture("double-a", "aec-doubletalk", False, "5"),
+            fixture("double-moving-a", "aec-doubletalk-movement", True, "6"),
         ],
     }
     validate_lock(good)

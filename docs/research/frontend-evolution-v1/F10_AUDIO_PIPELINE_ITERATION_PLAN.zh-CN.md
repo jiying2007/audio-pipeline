@@ -1,5 +1,7 @@
 # F10 audio-pipeline 全链路迭代方案
 
+[跨环境交接、逐例证据和原始录音核验](../../../validation/research/evidence/f10-handoff/README.zh-CN.md)
+
 日期 2026-12-03。技术研究与 F10 集成准备。源码基线为 audio-pipeline `7992af30c8da8d1b2fe5a908d2c71b57daea9b6b`，对应 Verify 运行 46645169187。目标是在 F10 的 SSC305 资源约束内分别验证 CALL 和 VOICE 可替换 AISpeech 语音处理，继续使用 QIVW。方案用于研发与实测，研究归档候选与软件/设备验收分别判定。
 
 ## 基线与决策

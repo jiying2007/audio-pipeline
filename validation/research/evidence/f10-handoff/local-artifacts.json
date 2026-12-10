@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "source_baseline": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "availability": "verified-in-original-workspace",
+  "distribution": "authorized-internal-transfer-only",
+  "artifacts": [
+    {
+      "path": "build/f10-audio-test/F10-recording-verification-WAV.tar.gz",
+      "sha256": "3c916cbfcc290ac1ee6599d79013123a64155e11b0c45dddf95614c230880bf0",
+      "purpose": "16-case listening comparison outputs"
+    },
+    {
+      "path": "build/f10-audio-test/F10-audio-pipeline-2.3.66-E-NLMS48-LowBand.tar.gz",
+      "sha256": "9ad87ad360ab70d09728b8fcdf4e53fcea9c175b9f7cf0e107ea74db7ecd2ca4",
+      "purpose": "historical E application package"
+    },
+    {
+      "path": "build/f10-audio-test/f10-aispeech-absorb/aec-diagnostic-application-01/prog_pcr02",
+      "sha256": "5dcfb7fb6f509e7fd6f835fc6c962472e1aa2f1e38bc9d7638a48d0e03b86ee5",
+      "build_id": "932f8b619b1c8f66ee5c526fe67bc93cee338358",
+      "purpose": "historical E diagnostic application with aggregate AEC counters"
+    },
+    {
+      "path": "build/f10-audio-test/f10-full-chain/F10-ARM-AEC-REFERENCE-METADATA-v1.tar.gz",
+      "sha256": "ed2356f86bbfe26dda1d74eeb754529f8aabbe292d7e058d34f8f0289e42712b",
+      "purpose": "ARM reference-gap replay with explicit injected metadata sidecar",
+      "runner": "run-arm-gap.sh"
+    },
+    {
+      "path": "build/f10-audio-test/f10-aispeech-absorb/F10-AEC-DTD-ARM-REPLAY.tar.gz",
+      "sha256": "1ff7263fa6e36ce93f1c59884972492d300059f1dcb535e0ea24d93aa3cad926",
+      "purpose": "ARM development replay for calibrated double-talk energy under attenuated references",
+      "runner": "run-aec-dtd-arm.sh"
+    },
+    {
+      "path": "build/f10-audio-test/f10-aispeech-absorb/F10-AEC-REFERENCE-MATCH-ARM.tar.gz",
+      "sha256": "077acd596ffc4a2abee133669eb16df58813b82993f6a023cf4027560907fbe8",
+      "purpose": "ARM playback of same-source digital reference matching and known gain correction",
+      "runner": "run-aec-ref-match-arm.sh"
+    }
+  ]
+}

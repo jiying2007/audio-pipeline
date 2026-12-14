@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+set(dest "${OUT}")
+if(EXISTS "${dest}")
+    message(FATAL_ERROR "Expected fresh output")
+endif()
+set(OUT "${dest}.291")
+include("${CMAKE_CURRENT_LIST_DIR}/snapshot_interval.cmake")
+file(SHA256 "${OUT}" digest)
+if(NOT digest STREQUAL "9f0b4d632339f17512e63f6435eed80c6e150f47d1062ab57b720b1f660ebdb1")
+    message(FATAL_ERROR "Unexpected snapshot source")
+endif()
+file(READ "${OUT}" source)
+string(REPLACE "            advance_correction(&correction);" [=[            if ((arm == 2 && f == 200+n) || (arm == 4 && f == 199)) {
+                if (fwrite(&correction.confidence, sizeof(float), 1, stderr) != 1) return 5;
+            }
+            advance_correction(&correction);]=] unit "${source}")
+if(unit STREQUAL source)
+    message(FATAL_ERROR "Trace site missing")
+endif()
+file(WRITE "${dest}" "${unit}")

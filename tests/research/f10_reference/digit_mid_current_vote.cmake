@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+include("${CMAKE_CURRENT_LIST_DIR}/digit_mid_low_vote.cmake")
+file(READ "${OUT}/spatial.c" src)
+string(REPLACE "low_support = count >= 3" "low_support = valid && count >= 3" src "${src}")
+if(NOT src MATCHES "valid && count >= 3")
+    message(FATAL_ERROR "Missing current-frame veto")
+endif()
+file(WRITE "${OUT}/spatial.c" "${src}")

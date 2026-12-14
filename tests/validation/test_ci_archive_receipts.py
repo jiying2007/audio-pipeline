@@ -48,9 +48,19 @@ def put(path, data):
 
 
 def commit(message):
+    # Older Git spawns gc --auto even with gc.auto=0. Build the same real
+    # history in the disposable repository without invoking porcelain hooks.
     git('add', '-A')
-    git('commit', '-qm', message, '--allow-empty')
-    return git('rev-parse', 'HEAD')
+    tree = git('write-tree')
+    parent = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', 'HEAD'],
+                            stdout=subprocess.PIPE, text=True)
+    if parent.returncode not in (0, 1):
+        parent.check_returncode()
+    previous = parent.stdout.strip()
+    parents = ['-p', previous] if previous else []
+    oid = git('commit-tree', tree, *parents, '-m', message)
+    git('update-ref', 'HEAD', oid, previous)
+    return oid
 
 
 class ReceiptVersionTests(unittest.TestCase):
@@ -90,7 +100,10 @@ class ReceiptVersionTests(unittest.TestCase):
         trace = Path('.git/fixture-trace.json').resolve()
         with patch.dict(os.environ, {'GIT_CONFIG_GLOBAL': str(inherited),
                                      'GIT_TRACE2_EVENT': str(trace)}):
-            git('commit', '-qm', 'trace fixture lifetime', '--allow-empty')
+            head = commit('trace fixture lifetime')
+        self.assertEqual(git('rev-parse', 'HEAD'), head)
+        self.assertEqual(git('rev-parse', 'HEAD^'), self.head)
+        self.assertEqual(git('rev-parse', 'HEAD^{tree}'), git('rev-parse', 'HEAD^^{tree}'))
         events = [json.loads(line) for line in trace.read_text().splitlines()]
         self.assertTrue(any(row.get('event') == 'exit' and row.get('code') == 0
                             for row in events), 'Git trace did not record a successful command')

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(audio_pipeline VERSION 2.3.66 LANGUAGES C)
+project(audio_pipeline VERSION 2.3.67 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -14,9 +14,15 @@ option(AP_ENABLE_FAST_MATH "Enable explicitly accepted fast-math DSP policy" OFF
 option(AP_ENABLE_BF_DIRECTION_TRACKING "Enable adaptive two-mic direction tracking" ON)
 option(AP_STRICT_WARNINGS "Treat warnings as errors" OFF)
 
-set(AP_MODULES "RESAMPLER,HPF,BF,SYNC,ACTIVITY,AEC,RES,NS,AGC,VAD" CACHE STRING
-    "Compile-time module set")
+set(AP_BUILD_MAX_MIC_CHANNELS 2 CACHE STRING "Maximum microphone channels compiled into this SKU")
 set(_AP_VALID_MODULES RESAMPLER HPF BF SYNC ACTIVITY AEC RES NS AGC VAD)
+set(_ap_defaults ${_AP_VALID_MODULES})
+if(AP_BUILD_MAX_MIC_CHANNELS EQUAL 1)
+    list(REMOVE_ITEM _ap_defaults BF)
+endif()
+list(JOIN _ap_defaults "," _ap_default_modules)
+set(AP_MODULES "${_ap_default_modules}" CACHE STRING
+    "Compile-time module set")
 foreach(_m IN LISTS _AP_VALID_MODULES)
     set(AP_HAVE_${_m} 0)
 endforeach()
@@ -35,7 +41,6 @@ endforeach()
 
 set(AP_BUILD_MAX_IO_RATE_HZ 48000 CACHE STRING "Maximum device I/O rate compiled into this SKU")
 set(AP_BUILD_MAX_INTERNAL_RATE_HZ 16000 CACHE STRING "Maximum internal DSP rate compiled into this SKU")
-set(AP_BUILD_MAX_MIC_CHANNELS 2 CACHE STRING "Maximum microphone channels compiled into this SKU")
 set(AP_BUILD_MAX_DELAY_MS 300 CACHE STRING "Maximum render-reference delay compiled into this SKU")
 set(AP_BUILD_MAX_AEC_TAIL_MS 120 CACHE STRING "Maximum AEC tail compiled into this SKU")
 set(AP_RUNTIME_QUEUE_DEPTH 8 CACHE STRING "Linux runtime SPSC queue depth; power of two")
@@ -48,6 +53,9 @@ if(NOT AP_BUILD_MAX_INTERNAL_RATE_HZ MATCHES "^(8000|16000)$")
 endif()
 if(AP_BUILD_MAX_MIC_CHANNELS LESS 1 OR AP_BUILD_MAX_MIC_CHANNELS GREATER 2)
     message(FATAL_ERROR "AP_BUILD_MAX_MIC_CHANNELS must be 1 or 2")
+endif()
+if(AP_HAVE_BF AND AP_BUILD_MAX_MIC_CHANNELS EQUAL 1)
+    message(FATAL_ERROR "BF requires AP_BUILD_MAX_MIC_CHANNELS=2. Remove BF from AP_MODULES or clear its cached value with -UAP_MODULES.")
 endif()
 if(AP_BUILD_MAX_DELAY_MS LESS 20 OR AP_BUILD_MAX_DELAY_MS GREATER 300)
     message(FATAL_ERROR "AP_BUILD_MAX_DELAY_MS must be 20..300")
@@ -526,6 +534,16 @@ if(AP_BUILD_TESTS)
         add_test(NAME ap_runtime_interleaving_tests COMMAND ap_runtime_interleaving_tests)
         # Exercise the real example without requiring a host ALSA device or
         # treating a scripted unit transport as HIL evidence.
+        if(AP_BUILD_MAX_MIC_CHANNELS GREATER_EQUAL 2 AND
+           AP_BUILD_MAX_IO_RATE_HZ GREATER_EQUAL 16000 AND
+           AP_BUILD_MAX_INTERNAL_RATE_HZ GREATER_EQUAL 16000)
+            add_executable(ap_alsa_duplex_tests tests/test_alsa_duplex.c)
+            target_include_directories(ap_alsa_duplex_tests PRIVATE
+                                       ${CMAKE_CURRENT_SOURCE_DIR}/tests/alsa_stub)
+            target_link_libraries(ap_alsa_duplex_tests PRIVATE audio_pipeline)
+            add_test(NAME ap_alsa_duplex_tests COMMAND ap_alsa_duplex_tests)
+            set_tests_properties(ap_alsa_duplex_tests PROPERTIES TIMEOUT 10)
+        endif()
         add_executable(ap_alsa_runtime_example_tests tests/test_alsa_runtime_example.c)
         target_include_directories(ap_alsa_runtime_example_tests PRIVATE
                                    ${CMAKE_CURRENT_SOURCE_DIR}/tests/alsa_stub)

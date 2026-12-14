@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.16)
+project(f10_fraction_guard C)
+add_subdirectory(../quantum_guard parent EXCLUDE_FROM_ALL)
+set(base "${CMAKE_CURRENT_BINARY_DIR}/parent/direction.c")
+file(SHA256 "${base}" digest)
+if(NOT digest STREQUAL "e5c7d38af1bebfa2a11bd4460315d502449b143684649393ce6e47172128d810")
+    message(FATAL_ERROR "Expected FE-F10-197 driver")
+endif()
+file(READ "${base}" code)
+set(old "for (unsigned i = 0; i < FRAME; ++i) out[i] = (float)(s->pending[i]*gain);")
+set(mix [=[const int extra = 2*c*c < a*b;
+            for (unsigned i = 0; i < FRAME; ++i) {
+                const float candidate = (float)(s->pending[i]*gain);
+                out[i] = extra ? (float)((29.0*y[i] + 3.0*candidate)/32.0) : candidate;
+            }]=])
+string(REPLACE "${old}" "${mix}" revised "${code}")
+if(revised STREQUAL code)
+    message(FATAL_ERROR "Missing direction gate")
+endif()
+set(driver "${CMAKE_CURRENT_BINARY_DIR}/direction.c")
+file(WRITE "${driver}" "${revised}")
+get_target_property(sources f10_stream SOURCES)
+list(REMOVE_ITEM sources "${base}")
+set_property(TARGET f10_stream PROPERTY SOURCES "${driver};${sources}")
+set_property(TARGET f10_stream PROPERTY RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")

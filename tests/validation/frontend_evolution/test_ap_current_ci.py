@@ -17,6 +17,7 @@ import unittest
 from unittest import mock
 
 import ap_current_ci as ap
+from f10_quality_view import prior_quality
 
 
 class SelectorTests(unittest.TestCase):
@@ -112,6 +113,15 @@ class SelectorTests(unittest.TestCase):
         # Keep the old transition's exact payload; only project the two known
         # successor paths after validating actual current bytes and old parent.
         actual = (ap.ROOT / path).read_bytes()
+        if path == "tests/validation/frontend_evolution/test_fe09_same_run_artifact_download.py":
+            self.assertEqual(ap.sha256(actual), "a3d2ce0b1d45fef1a7179cd673747fc1de082149ca6c3831b98bd55c93f96a7d")
+            prior = actual.replace(
+                b"    from f10_quality_view import prior_quality\n", b"", 1
+            ).replace(b"jobs(prior_quality(actual.encode()).decode())", b"jobs(actual)", 1)
+            self.assertEqual(ap.sha256(prior), row["sha256"])
+            return prior
+        if path == ".github/workflows/quality.yml":
+            actual = prior_quality(actual)
         successor = self.config["workflow"]["reviewed_fe03_source_recovery"]
         registered = successor["files"].get(path)
         if registered is None:
@@ -133,6 +143,8 @@ class SelectorTests(unittest.TestCase):
         for path, row in registry["files"].items():
             before = ap.git_bytes(registry["public_parent"], path)
             after = (ap.ROOT / path).read_bytes()
+            if path == ".github/workflows/quality.yml":
+                after = prior_quality(after)
             self.assertEqual(ap.digest_or_none(before), row["base_sha256"], path)
             self.assertEqual(ap.sha256(after), row["sha256"], path)
             self.assertEqual(len(after), row["size_bytes"], path)
@@ -560,9 +572,22 @@ class EngineeringDataTests(unittest.TestCase):
     def test_main_dsp_and_observer_pins_are_actual_git_bytes(self):
         pins = ap.plan()["source"]["main_reference_files_sha256"]
         self.assertEqual(len(pins), 59)
+        # AP still refers to its original engineering source. Validate the
+        # two F10 changes separately against the reviewed R12 proposal.
+        forward = {
+            "CMakeLists.txt": "1126c8b845e1258aa344f922333e996cdb52732fcd5721a1d4c17750242b99e7",
+            "src/core/ap_pipeline.c": "b77a5330823c7f46f5ef4169d54ad8571a8cd5d753038992fef82dbbf52b7881",
+        }
+        self.assertTrue(forward.keys() <= pins.keys())
         for name, digest in pins.items():
-            self.assertEqual(ap.sha256((ap.ROOT / name).read_bytes()), digest)
-            self.assertEqual((ap.ROOT / name).read_bytes(), ap.git_bytes(ap.MAIN_REFERENCE, name))
+            original = ap.git_bytes(ap.MAIN_REFERENCE, name)
+            self.assertEqual(ap.sha256(original), digest)
+            actual = (ap.ROOT / name).read_bytes()
+            self.assertEqual(ap.sha256(actual), forward.get(name, digest))
+            if name in forward:
+                self.assertNotEqual(actual, original)
+            else:
+                self.assertEqual(actual, original)
 
     def test_configuration_has_no_revision_or_dsp_override(self):
         tools = {name: {"path": "/usr/bin/" + name} for name in ("gcc", "cmake", "make")}

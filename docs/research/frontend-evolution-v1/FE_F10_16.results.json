@@ -1,0 +1,4651 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "src/core/ap_pipeline.c": "b77a5330823c7f46f5ef4169d54ad8571a8cd5d753038992fef82dbbf52b7881",
+    "src/enhance/ap_vad.c": "a96423638e286c2c0705d8aea7a114eb8fafd3c96c75322c62fa0b0d14791f73",
+    "src/enhance/ap_ns.c": "92e35db7f13269d52ae9b01b5b5b830813940e1397b40ca6fdf659fa9dc78e3b",
+    "validation/hosted_aec.datasets.lock.json": "5e8727eb88fffa4a1dc774cb64fb070fc09a8249c8382a5fe4f30cb04e6aeffc",
+    "tests/research/f10_reference/pre_gain.cmake": "3936d34cdc24b96751f579caca6d61e20a6cc9b3c3fbec805aa1bcb5f33d96bb",
+    "tests/research/f10_reference/pre_gain.py": "9b7f3371d7739387be4aee61db0b91024538335ff46a6e34651d9d1d85a02891",
+    "tests/research/f10_reference/gap_external.py": "4bc6492027724bbb68eb873fe81f1d3120f0594dd23ba260e5f5682ec560e0c7",
+    "tests/research/f10_reference/active_gap.py": "b7ea3bba17c67723f179876223e8f6e806d35887c56dda6df8f4eeaf03428534",
+    "tests/research/f10_reference/online.py": "3aefb9ec97bad695c854b5f83b0107b174166aef139642d07f8aefb9fd9b7bae",
+    "tests/research/f10_reference/vad_trace.c": "486142394ae34d068fed5a8bff5386f2f973c557a2400685d12036c57e6ee554",
+    "tests/research/f10_reference/vad_trace.py": "f2f54bb6e4fbdb080b6358963c948a3e674a79dcb638c73d26a963181811f00b",
+    "tests/research/f10_reference/test_diagnostics16.py": "b6ce31b35c54215b1dd223f4c25be9f813afab755683eb5d6731082128124b1e",
+    "tests/research/f10_reference/level.c": "2f3421255849e1eaefefe36150a8d05f57c3baa62204973ea35d68d2db60e03c",
+    "tests/research/f10_reference/CMakeLists.txt": "52c1adf49c6d25466e26366515ec69289a99cf2464c583ef6ace11414cabc5f7"
+  },
+  "ev3": {
+    "windows": {
+      "aec-doubletalk-static-00113069": {
+        "start_frame": 0,
+        "qualified": true,
+        "raw": [
+          0.008512312386621488,
+          0.004937377901903043,
+          0.005033137638383778,
+          0.004970034322953628,
+          0.003675622566661332,
+          0.0030868698133611665
+        ],
+        "converted": [
+          0.008507811230840162,
+          0.004946260858559981,
+          0.005035700838197954,
+          0.00497276089930286,
+          0.0036746321542887018,
+          0.0030849831787054427
+        ]
+      },
+      "aec-doubletalk-moving-00dppl": {
+        "start_frame": 2,
+        "qualified": false,
+        "raw": [
+          0.0002968585470031636,
+          0.000010324519826099276,
+          0.000022410982637666166,
+          0.00007298040679112697,
+          0.00017756702664579885,
+          0.00022633125688298605
+        ],
+        "converted": [
+          0.00027637920796405526,
+          0.0000030822004191577436,
+          0.000003964779898524284,
+          0.000008450638658056657,
+          0.00013108499348163605,
+          0.00022064951522042975
+        ]
+      }
+    },
+    "rows": [
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 1,
+        "sha256": "86cde6379b0a296379b8ff3fdad81e2e6d5835a89044f661324474cf48ec51b5",
+        "early": {
+          "candidate": {
+            "zero": 0.02278523580562351,
+            "pause": 0.02290128845138697,
+            "delta_db": 0.02206389428440224
+          },
+          "pause": {
+            "zero": 0.02278523580562351,
+            "pause": 0.02437784774034992,
+            "delta_db": 0.2934183271480895
+          }
+        },
+        "late": {
+          "candidate": {
+            "zero": 0.0001277918251533226,
+            "pause": 0.00012522917876577538,
+            "delta_db": -0.08797540327917416
+          },
+          "pause": {
+            "zero": 0.0001277918251533226,
+            "pause": 0.00013836006040387369,
+            "delta_db": 0.34507670061748624
+          }
+        },
+        "total": {
+          "candidate": {
+            "zero": 0.002393536223200341,
+            "pause": 0.0024028351060278947,
+            "delta_db": 0.01683964098038782
+          },
+          "pause": {
+            "zero": 0.002393536223200341,
+            "pause": 0.0025623088283984784,
+            "delta_db": 0.29591468568571466
+          }
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 2,
+        "sha256": "86cde6379b0a296379b8ff3fdad81e2e6d5835a89044f661324474cf48ec51b5",
+        "early": {
+          "candidate": {
+            "zero": 0.028328939785312698,
+            "pause": 0.029070321615390513,
+            "delta_db": 0.11219515262073426
+          },
+          "pause": {
+            "zero": 0.028328939785312698,
+            "pause": 0.03043731223444371,
+            "delta_db": 0.31175978145539224
+          }
+        },
+        "late": {
+          "candidate": {
+            "zero": 0.0003120727074826264,
+            "pause": 0.00031991417764091904,
+            "delta_db": 0.1077769831940715
+          },
+          "pause": {
+            "zero": 0.0003120727074826264,
+            "pause": 0.00038340449084183734,
+            "delta_db": 0.8940140666586884
+          }
+        },
+        "total": {
+          "candidate": {
+            "zero": 0.0031137594152656337,
+            "pause": 0.0031949549214158783,
+            "delta_db": 0.11179681196155702
+          },
+          "pause": {
+            "zero": 0.0031137594152656337,
+            "pause": 0.0033887952652020244,
+            "delta_db": 0.36760277885541753
+          }
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 3,
+        "sha256": "86cde6379b0a296379b8ff3fdad81e2e6d5835a89044f661324474cf48ec51b5",
+        "early": {
+          "candidate": {
+            "zero": 0.038934281670481526,
+            "pause": 0.041342237188119316,
+            "delta_db": 0.2606180781695641
+          },
+          "pause": {
+            "zero": 0.038934281670481526,
+            "pause": 0.04413068023650637,
+            "delta_db": 0.5440845531307144
+          }
+        },
+        "late": {
+          "candidate": {
+            "zero": 0.00042663014015910616,
+            "pause": 0.000526466315846643,
+            "delta_db": 0.9131905573831243
+          },
+          "pause": {
+            "zero": 0.00042663014015910616,
+            "pause": 0.0006978757790117182,
+            "delta_db": 2.1372659182542226
+          }
+        },
+        "total": {
+          "candidate": {
+            "zero": 0.004277395293191349,
+            "pause": 0.00460804340307391,
+            "delta_db": 0.32337173842936856
+          },
+          "pause": {
+            "zero": 0.004277395293191349,
+            "pause": 0.005041156224761184,
+            "delta_db": 0.7135076917193353
+          }
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 10,
+        "sha256": "86cde6379b0a296379b8ff3fdad81e2e6d5835a89044f661324474cf48ec51b5",
+        "early": {
+          "candidate": {
+            "zero": 0.026440173150761238,
+            "pause": 0.027486254692515553,
+            "delta_db": 0.16851271508111737
+          },
+          "pause": {
+            "zero": 0.026440173150761238,
+            "pause": 0.028515623258715646,
+            "delta_db": 0.3281857336872339
+          }
+        },
+        "late": {
+          "candidate": {
+            "zero": 0.001308219479036476,
+            "pause": 0.001317440794277439,
+            "delta_db": 0.03050495778889411
+          },
+          "pause": {
+            "zero": 0.001308219479036476,
+            "pause": 0.0016739503430945129,
+            "delta_db": 1.070619593460149
+          }
+        },
+        "total": {
+          "candidate": {
+            "zero": 0.003821414846208952,
+            "pause": 0.00393432218410125,
+            "delta_db": 0.1264573517797085
+          },
+          "pause": {
+            "zero": 0.003821414846208952,
+            "pause": 0.004358117634656626,
+            "delta_db": 0.5707476207148601
+          }
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 100,
+        "sha256": "86cde6379b0a296379b8ff3fdad81e2e6d5835a89044f661324474cf48ec51b5",
+        "early": {
+          "candidate": {
+            "zero": 0.003957281318908607,
+            "pause": 0.003957079651188546,
+            "delta_db": -0.00022132722616599186
+          },
+          "pause": {
+            "zero": 0.003957281318908607,
+            "pause": 0.003955038698833343,
+            "delta_db": -0.0024618760302659937
+          }
+        },
+        "late": {
+          "candidate": {
+            "zero": 0.01646181708369998,
+            "pause": 0.016337851608703075,
+            "delta_db": -0.03282824505983327
+          },
+          "pause": {
+            "zero": 0.01646181708369998,
+            "pause": 0.01630748256463135,
+            "delta_db": -0.04090848831643104
+          }
+        },
+        "total": {
+          "candidate": {
+            "zero": 0.015211363507220847,
+            "pause": 0.01509977441295162,
+            "delta_db": -0.03197685745119405
+          },
+          "pause": {
+            "zero": 0.015211363507220847,
+            "pause": 0.015072238178051551,
+            "delta_db": -0.03990396417213542
+          }
+        }
+      }
+    ],
+    "groups": [
+      {
+        "frames": 1,
+        "met": false
+      },
+      {
+        "frames": 2,
+        "met": false
+      },
+      {
+        "frames": 3,
+        "met": false
+      },
+      {
+        "frames": 10,
+        "met": false
+      },
+      {
+        "frames": 100,
+        "met": false
+      }
+    ],
+    "met": false,
+    "executable_sha256": "e80694f3cfb66bb61af440f9fa6bfcd7d001e04a14bba329db39ba384fcb5cae"
+  },
+  "vad": {
+    "results": [
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 22,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.977886977886978,
+          "precision": 0.961352657004831,
+          "recall": 0.995,
+          "false_positive_rate": 0.04,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.011276765260845423,
+            "pre_rms": 0.01616758294403553,
+            "post_noise": 0.0017986201564781368,
+            "pre_noise": 0.0024530031951144338,
+            "upstream": 0.517950713634491
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018039639107882977,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.001798511075321585,
+            "pre_noise": 0.0024543795734643936,
+            "upstream": 0.5102067142724991
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 16,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.0017172286752611399,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001047461642883718,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5533254742622375
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 22,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.977886977886978,
+          "precision": 0.961352657004831,
+          "recall": 0.995,
+          "false_positive_rate": 0.04,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.011413909029215574,
+            "pre_rms": 0.01616758294403553,
+            "post_noise": 0.0018079312867484987,
+            "pre_noise": 0.0024530031951144338,
+            "upstream": 0.517950713634491
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018121788743883371,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.0018078445573337376,
+            "pre_noise": 0.0024543795734643936,
+            "upstream": 0.5102067142724991
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 16,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.0017315809382125735,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001086413743905723,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5533254742622375
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 52,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.2139917695473251,
+          "precision": 0.6046511627906976,
+          "recall": 0.13,
+          "false_positive_rate": 0.085,
+          "false_negative_rate": 0.87
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 52,
+            "local_low": 9,
+            "upstream_high": 9,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01788226794451475,
+            "pre_rms": 0.02026726957410574,
+            "post_noise": 0.009728264063596725,
+            "pre_noise": 0.014127437956631184,
+            "upstream": 0.5163568556308746
+          },
+          "miss": {
+            "frames": 348,
+            "local_low": 345,
+            "upstream_high": 48,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.013421585317701101,
+            "pre_rms": 0.020137425512075424,
+            "post_noise": 0.01370243588462472,
+            "pre_noise": 0.019302080385386944,
+            "upstream": 0.5169401168823242
+          },
+          "fp": {
+            "frames": 34,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.008585204370319843,
+            "pre_rms": 0.012306291610002518,
+            "post_noise": 0.003251972491852939,
+            "pre_noise": 0.008809621445834637,
+            "upstream": 0.5492674708366394
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 52,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.21052631578947367,
+          "precision": 0.5531914893617021,
+          "recall": 0.13,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.87
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 52,
+            "local_low": 9,
+            "upstream_high": 9,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01790088228881359,
+            "pre_rms": 0.02026726957410574,
+            "post_noise": 0.009765863418579102,
+            "pre_noise": 0.014127437956631184,
+            "upstream": 0.5163568556308746
+          },
+          "miss": {
+            "frames": 348,
+            "local_low": 345,
+            "upstream_high": 48,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.013623034115880728,
+            "pre_rms": 0.020137425512075424,
+            "post_noise": 0.013840421102941036,
+            "pre_noise": 0.019302080385386944,
+            "upstream": 0.5169401168823242
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 13,
+            "post_rms": 0.008534538093954325,
+            "pre_rms": 0.012328046839684248,
+            "post_noise": 0.0032522925175726414,
+            "pre_noise": 0.008605357259511948,
+            "upstream": 0.5434668362140656
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 8,
+        "lost_tp": 33,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.5331010452961673,
+          "precision": 0.8793103448275862,
+          "recall": 0.3825,
+          "false_positive_rate": 0.0525,
+          "false_negative_rate": 0.6175
+        },
+        "shadow": {
+          "f1": 0.4776119402985075,
+          "precision": 0.9411764705882353,
+          "recall": 0.32,
+          "false_positive_rate": 0.02,
+          "false_negative_rate": 0.68
+        },
+        "groups": {
+          "hit": {
+            "frames": 153,
+            "local_low": 7,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 120,
+            "post_rms": 0.014835167676210403,
+            "pre_rms": 0.01621708646416664,
+            "post_noise": 0.0018101787427440286,
+            "pre_noise": 0.0024556696880608797,
+            "upstream": 0.5109531879425049
+          },
+          "miss": {
+            "frames": 247,
+            "local_low": 247,
+            "upstream_high": 27,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.013390288688242435,
+            "pre_rms": 0.020175965502858162,
+            "post_noise": 0.013149396516382694,
+            "pre_noise": 0.018532514572143555,
+            "upstream": 0.49853602051734924
+          },
+          "fp": {
+            "frames": 21,
+            "local_low": 3,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0016991713782772422,
+            "pre_rms": 0.002451477572321892,
+            "post_noise": 0.0009397738031111658,
+            "pre_noise": 0.0017918264493346214,
+            "upstream": 0.5593596696853638
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 8,
+        "lost_tp": 33,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.5331010452961673,
+          "precision": 0.8793103448275862,
+          "recall": 0.3825,
+          "false_positive_rate": 0.0525,
+          "false_negative_rate": 0.6175
+        },
+        "shadow": {
+          "f1": 0.4776119402985075,
+          "precision": 0.9411764705882353,
+          "recall": 0.32,
+          "false_positive_rate": 0.02,
+          "false_negative_rate": 0.68
+        },
+        "groups": {
+          "hit": {
+            "frames": 153,
+            "local_low": 7,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 120,
+            "post_rms": 0.01483487244695425,
+            "pre_rms": 0.01621708646416664,
+            "post_noise": 0.0018184330547228456,
+            "pre_noise": 0.0024556696880608797,
+            "upstream": 0.5109531879425049
+          },
+          "miss": {
+            "frames": 247,
+            "local_low": 247,
+            "upstream_high": 27,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.013579986989498138,
+            "pre_rms": 0.020175965502858162,
+            "post_noise": 0.013260428793728352,
+            "pre_noise": 0.018532514572143555,
+            "upstream": 0.49853602051734924
+          },
+          "fp": {
+            "frames": 21,
+            "local_low": 3,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0017174896784126759,
+            "pre_rms": 0.002451477572321892,
+            "post_noise": 0.000982087105512619,
+            "pre_noise": 0.0017918264493346214,
+            "upstream": 0.5593596696853638
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 34,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.2605210420841684,
+          "precision": 0.6565656565656566,
+          "recall": 0.1625,
+          "false_positive_rate": 0.085,
+          "false_negative_rate": 0.8375
+        },
+        "shadow": {
+          "f1": 0.13686534216335539,
+          "precision": 0.5849056603773585,
+          "recall": 0.0775,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 0.9225
+        },
+        "groups": {
+          "hit": {
+            "frames": 65,
+            "local_low": 9,
+            "upstream_high": 44,
+            "upstream_alone": 22,
+            "shadow_active": 31,
+            "post_rms": 0.015445995144546032,
+            "pre_rms": 0.0164644755423069,
+            "post_noise": 0.008984250947833061,
+            "pre_noise": 0.012676811777055264,
+            "upstream": 0.6797908544540405
+          },
+          "miss": {
+            "frames": 335,
+            "local_low": 332,
+            "upstream_high": 65,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01217092014849186,
+            "pre_rms": 0.018836600705981255,
+            "post_noise": 0.012363429181277752,
+            "pre_noise": 0.016216671094298363,
+            "upstream": 0.5230291485786438
+          },
+          "fp": {
+            "frames": 34,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.008585204370319843,
+            "pre_rms": 0.012306291610002518,
+            "post_noise": 0.003251972491852939,
+            "pre_noise": 0.008809621445834637,
+            "upstream": 0.5492674708366394
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 34,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.2564102564102564,
+          "precision": 0.6074766355140186,
+          "recall": 0.1625,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.8375
+        },
+        "shadow": {
+          "f1": 0.13686534216335539,
+          "precision": 0.5849056603773585,
+          "recall": 0.0775,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 0.9225
+        },
+        "groups": {
+          "hit": {
+            "frames": 65,
+            "local_low": 10,
+            "upstream_high": 44,
+            "upstream_alone": 22,
+            "shadow_active": 31,
+            "post_rms": 0.015447229146957397,
+            "pre_rms": 0.0164644755423069,
+            "post_noise": 0.009039283730089664,
+            "pre_noise": 0.012676811777055264,
+            "upstream": 0.6797908544540405
+          },
+          "miss": {
+            "frames": 335,
+            "local_low": 332,
+            "upstream_high": 65,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01235138438642025,
+            "pre_rms": 0.018836600705981255,
+            "post_noise": 0.012541091069579124,
+            "pre_noise": 0.016216671094298363,
+            "upstream": 0.5230291485786438
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 13,
+            "post_rms": 0.008534538093954325,
+            "pre_rms": 0.012328046839684248,
+            "post_noise": 0.0032522925175726414,
+            "pre_noise": 0.008605357259511948,
+            "upstream": 0.5434668362140656
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04486200027167797,
+            "pre_rms": 0.06401211768388748,
+            "post_noise": 0.0017974181682802737,
+            "pre_noise": 0.0024528817739337683,
+            "upstream": 0.5181722640991211
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018422894645482302,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.001796502387151122,
+            "pre_noise": 0.0024542557075619698,
+            "upstream": 0.45578306913375854
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017172286752611399,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001047461642883718,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5546500384807587
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04545513726770878,
+            "pre_rms": 0.06401211768388748,
+            "post_noise": 0.0018067647470161319,
+            "pre_noise": 0.0024528817739337683,
+            "upstream": 0.5181722640991211
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018490941729396582,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.0018059008289128542,
+            "pre_noise": 0.0024542557075619698,
+            "upstream": 0.45578306913375854
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017315809382125735,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001086413743905723,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5546500384807587
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.9476190476190477,
+          "precision": 0.9045454545454545,
+          "recall": 0.995,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 53,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.045286502689123154,
+            "pre_rms": 0.06508922949433327,
+            "post_noise": 0.00898553291335702,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5170563161373138
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.009011307265609503,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.008985007181763649,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5168537795543671
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00868386309593916,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.00437567476183176,
+            "pre_noise": 0.009099602699279785,
+            "upstream": 0.546516478061676
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9386792452830188,
+          "precision": 0.8883928571428571,
+          "recall": 0.995,
+          "false_positive_rate": 0.125,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 53,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.045789800584316254,
+            "pre_rms": 0.06508922949433327,
+            "post_noise": 0.009030243381857872,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5170563161373138
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.009051297325640917,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.0090298131108284,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5168537795543671
+          },
+          "fp": {
+            "frames": 50,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 21,
+            "post_rms": 0.008581520523875952,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.003465601010248065,
+            "pre_noise": 0.008886019699275494,
+            "upstream": 0.5423413217067719
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 11,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9521531100478469,
+          "precision": 0.9128440366972477,
+          "recall": 0.995,
+          "false_positive_rate": 0.095,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.963680387409201,
+          "precision": 0.9342723004694836,
+          "recall": 0.995,
+          "false_positive_rate": 0.07,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 44,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04499676637351513,
+            "pre_rms": 0.06489137560129166,
+            "post_noise": 0.005355852248612791,
+            "pre_noise": 0.0072955150390043855,
+            "upstream": 0.5063183903694153
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005497926671523601,
+            "pre_rms": 0.0073077959241345525,
+            "post_noise": 0.005352952459361404,
+            "pre_noise": 0.007295264513231814,
+            "upstream": 0.4892602562904358
+          },
+          "fp": {
+            "frames": 38,
+            "local_low": 7,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 17,
+            "post_rms": 0.001940350979566574,
+            "pre_rms": 0.0026788158575072885,
+            "post_noise": 0.0011622855090536177,
+            "pre_noise": 0.0019011319964192808,
+            "upstream": 0.5405281782150269
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 11,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9521531100478469,
+          "precision": 0.9128440366972477,
+          "recall": 0.995,
+          "false_positive_rate": 0.095,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.963680387409201,
+          "precision": 0.9342723004694836,
+          "recall": 0.995,
+          "false_positive_rate": 0.07,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 44,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.045645955950021744,
+            "pre_rms": 0.06489137560129166,
+            "post_noise": 0.005384972493629903,
+            "pre_noise": 0.0072955150390043855,
+            "upstream": 0.5063183903694153
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005522776220459491,
+            "pre_rms": 0.0073077959241345525,
+            "post_noise": 0.005382160074077547,
+            "pre_noise": 0.007295264513231814,
+            "upstream": 0.4892602562904358
+          },
+          "fp": {
+            "frames": 38,
+            "local_low": 7,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 17,
+            "post_rms": 0.0019559942884370685,
+            "pre_rms": 0.0026788158575072885,
+            "post_noise": 0.0011287984088994563,
+            "pre_noise": 0.0019011319964192808,
+            "upstream": 0.5405281782150269
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.9476190476190477,
+          "precision": 0.9045454545454545,
+          "recall": 0.995,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 113,
+            "upstream_alone": 24,
+            "shadow_active": 398,
+            "post_rms": 0.04519715532660484,
+            "pre_rms": 0.0645143911242485,
+            "post_noise": 0.008976803626865149,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5256488025188446
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.008574831765145063,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.008985007181763649,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5445702970027924
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00868386309593916,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.00437567476183176,
+            "pre_noise": 0.009099602699279785,
+            "upstream": 0.546516478061676
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9386792452830188,
+          "precision": 0.8883928571428571,
+          "recall": 0.995,
+          "false_positive_rate": 0.125,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 113,
+            "upstream_alone": 24,
+            "shadow_active": 398,
+            "post_rms": 0.0457343440502882,
+            "pre_rms": 0.0645143911242485,
+            "post_noise": 0.009021945763379335,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5256488025188446
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.00863643642514944,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.0090298131108284,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5445702970027924
+          },
+          "fp": {
+            "frames": 50,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 21,
+            "post_rms": 0.008581520523875952,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.003465601010248065,
+            "pre_noise": 0.008886019699275494,
+            "upstream": 0.5423413217067719
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 31,
+        "baseline": {
+          "f1": 0.9510155316606929,
+          "precision": 0.9107551487414187,
+          "recall": 0.995,
+          "false_positive_rate": 0.0975,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.01134277880191803,
+            "pre_rms": 0.016156524419784546,
+            "post_noise": 0.001774915144778788,
+            "pre_noise": 0.0024365197168663144,
+            "upstream": 0.5194688439369202
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.001807219989132136,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017742558266036212,
+            "pre_noise": 0.0024363892152905464,
+            "upstream": 0.49635760486125946
+          },
+          "fp": {
+            "frames": 39,
+            "local_low": 12,
+            "upstream_high": 20,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.0017961078556254506,
+            "pre_rms": 0.002523029688745737,
+            "post_noise": 0.0010711411014199257,
+            "pre_noise": 0.0019047362729907036,
+            "upstream": 0.5501245260238647
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.9498806682577566,
+          "precision": 0.908675799086758,
+          "recall": 0.995,
+          "false_positive_rate": 0.1,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.011496220715343952,
+            "pre_rms": 0.016156524419784546,
+            "post_noise": 0.001783949846867472,
+            "pre_noise": 0.0024365197168663144,
+            "upstream": 0.5194688439369202
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018167732050642371,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017832799931056798,
+            "pre_noise": 0.0024363892152905464,
+            "upstream": 0.49635760486125946
+          },
+          "fp": {
+            "frames": 40,
+            "local_low": 13,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.001809602661523968,
+            "pre_rms": 0.002522248774766922,
+            "post_noise": 0.0011169370263814926,
+            "pre_noise": 0.001910919207148254,
+            "upstream": 0.5519107282161713
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 37,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.15481171548117154,
+          "precision": 0.47435897435897434,
+          "recall": 0.0925,
+          "false_positive_rate": 0.1025,
+          "false_negative_rate": 0.9075
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 37,
+            "local_low": 2,
+            "upstream_high": 6,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.017847532406449318,
+            "pre_rms": 0.019908279180526733,
+            "post_noise": 0.009770425036549568,
+            "pre_noise": 0.013581422157585621,
+            "upstream": 0.5328312516212463
+          },
+          "miss": {
+            "frames": 363,
+            "local_low": 361,
+            "upstream_high": 46,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.013569078408181667,
+            "pre_rms": 0.020086318254470825,
+            "post_noise": 0.013767307624220848,
+            "pre_noise": 0.01918899081647396,
+            "upstream": 0.5175455808639526
+          },
+          "fp": {
+            "frames": 41,
+            "local_low": 10,
+            "upstream_high": 22,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.00886922050267458,
+            "pre_rms": 0.012536297552287579,
+            "post_noise": 0.0034238810185343027,
+            "pre_noise": 0.009511053562164307,
+            "upstream": 0.5544840097427368
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 38,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.15767634854771784,
+          "precision": 0.4634146341463415,
+          "recall": 0.095,
+          "false_positive_rate": 0.11,
+          "false_negative_rate": 0.905
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 38,
+            "local_low": 1,
+            "upstream_high": 6,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01787369977682829,
+            "pre_rms": 0.01997126266360283,
+            "post_noise": 0.009821967221796513,
+            "pre_noise": 0.013594064861536026,
+            "upstream": 0.5316396951675415
+          },
+          "miss": {
+            "frames": 362,
+            "local_low": 357,
+            "upstream_high": 46,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0137121700681746,
+            "pre_rms": 0.020085337571799755,
+            "post_noise": 0.013807977084070444,
+            "pre_noise": 0.019189419224858284,
+            "upstream": 0.5175528526306152
+          },
+          "fp": {
+            "frames": 44,
+            "local_low": 5,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 15,
+            "post_rms": 0.008749923203140497,
+            "pre_rms": 0.012471478898078203,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009007538203150034,
+            "upstream": 0.542926549911499
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 3,
+        "lost_tp": 20,
+        "added_fp": 9,
+        "lost_fp": 30,
+        "baseline": {
+          "f1": 0.49912739965095987,
+          "precision": 0.8265895953757225,
+          "recall": 0.3575,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.6425
+        },
+        "shadow": {
+          "f1": 0.47102803738317756,
+          "precision": 0.9333333333333333,
+          "recall": 0.315,
+          "false_positive_rate": 0.0225,
+          "false_negative_rate": 0.685
+        },
+        "groups": {
+          "hit": {
+            "frames": 143,
+            "local_low": 3,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 123,
+            "post_rms": 0.014724397100508213,
+            "pre_rms": 0.01622794382274151,
+            "post_noise": 0.0017601957079023123,
+            "pre_noise": 0.0024220370687544346,
+            "upstream": 0.5197571516036987
+          },
+          "miss": {
+            "frames": 257,
+            "local_low": 253,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 3,
+            "post_rms": 0.01346347201615572,
+            "pre_rms": 0.020149987190961838,
+            "post_noise": 0.012998431921005249,
+            "pre_noise": 0.018229402601718903,
+            "upstream": 0.5011066198348999
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 5,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018019038834609091,
+            "pre_rms": 0.002522248774766922,
+            "post_noise": 0.0008641275344416499,
+            "pre_noise": 0.0018446622416377068,
+            "upstream": 0.5575010478496552
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 3,
+        "lost_tp": 20,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.4973913043478261,
+          "precision": 0.8171428571428572,
+          "recall": 0.3575,
+          "false_positive_rate": 0.08,
+          "false_negative_rate": 0.6425
+        },
+        "shadow": {
+          "f1": 0.47102803738317756,
+          "precision": 0.9333333333333333,
+          "recall": 0.315,
+          "false_positive_rate": 0.0225,
+          "false_negative_rate": 0.685
+        },
+        "groups": {
+          "hit": {
+            "frames": 143,
+            "local_low": 2,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 123,
+            "post_rms": 0.014724308624863625,
+            "pre_rms": 0.01622794382274151,
+            "post_noise": 0.0017692339606583118,
+            "pre_noise": 0.0024220370687544346,
+            "upstream": 0.5197571516036987
+          },
+          "miss": {
+            "frames": 257,
+            "local_low": 249,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 3,
+            "post_rms": 0.01363223884254694,
+            "pre_rms": 0.020149987190961838,
+            "post_noise": 0.012940002605319023,
+            "pre_noise": 0.018229402601718903,
+            "upstream": 0.5011066198348999
+          },
+          "fp": {
+            "frames": 32,
+            "local_low": 7,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0017992835491895676,
+            "pre_rms": 0.0025179911172017455,
+            "post_noise": 0.0009093174594454467,
+            "pre_noise": 0.0018568281666375697,
+            "upstream": 0.5566953718662262
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 31,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.236,
+          "precision": 0.59,
+          "recall": 0.1475,
+          "false_positive_rate": 0.1025,
+          "false_negative_rate": 0.8525
+        },
+        "shadow": {
+          "f1": 0.12416851441241684,
+          "precision": 0.5490196078431373,
+          "recall": 0.07,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 0.93
+        },
+        "groups": {
+          "hit": {
+            "frames": 59,
+            "local_low": 6,
+            "upstream_high": 43,
+            "upstream_alone": 20,
+            "shadow_active": 28,
+            "post_rms": 0.015444367192685604,
+            "pre_rms": 0.016444647684693336,
+            "post_noise": 0.00899479165673256,
+            "pre_noise": 0.012612100690603256,
+            "upstream": 0.6797054409980774
+          },
+          "miss": {
+            "frames": 341,
+            "local_low": 340,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.012304550036787987,
+            "pre_rms": 0.018686512485146523,
+            "post_noise": 0.012402555905282497,
+            "pre_noise": 0.016171732917428017,
+            "upstream": 0.5217291116714478
+          },
+          "fp": {
+            "frames": 41,
+            "local_low": 10,
+            "upstream_high": 22,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.00886922050267458,
+            "pre_rms": 0.012536297552287579,
+            "post_noise": 0.0034238810185343027,
+            "pre_noise": 0.009511053562164307,
+            "upstream": 0.5544840097427368
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 31,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.23459244532803183,
+          "precision": 0.5728155339805825,
+          "recall": 0.1475,
+          "false_positive_rate": 0.11,
+          "false_negative_rate": 0.8525
+        },
+        "shadow": {
+          "f1": 0.12416851441241684,
+          "precision": 0.5490196078431373,
+          "recall": 0.07,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 0.93
+        },
+        "groups": {
+          "hit": {
+            "frames": 59,
+            "local_low": 6,
+            "upstream_high": 43,
+            "upstream_alone": 20,
+            "shadow_active": 28,
+            "post_rms": 0.015445202589035034,
+            "pre_rms": 0.016444647684693336,
+            "post_noise": 0.009050519205629826,
+            "pre_noise": 0.012612100690603256,
+            "upstream": 0.6797054409980774
+          },
+          "miss": {
+            "frames": 341,
+            "local_low": 340,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.012472046539187431,
+            "pre_rms": 0.018686512485146523,
+            "post_noise": 0.012577032670378685,
+            "pre_noise": 0.016171732917428017,
+            "upstream": 0.5217291116714478
+          },
+          "fp": {
+            "frames": 44,
+            "local_low": 5,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 15,
+            "post_rms": 0.008749923203140497,
+            "pre_rms": 0.012471478898078203,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009007538203150034,
+            "upstream": 0.542926549911499
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 30,
+        "baseline": {
+          "f1": 0.9510155316606929,
+          "precision": 0.9107551487414187,
+          "recall": 0.995,
+          "false_positive_rate": 0.0975,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9754901960784313,
+          "precision": 0.9567307692307693,
+          "recall": 0.995,
+          "false_positive_rate": 0.045,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 52,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04501541517674923,
+            "pre_rms": 0.06402503326535225,
+            "post_noise": 0.0017786347889341414,
+            "pre_noise": 0.002440087962895632,
+            "upstream": 0.5174369513988495
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018615384469740093,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017769428668543696,
+            "pre_noise": 0.0024400302208960056,
+            "upstream": 0.46626611053943634
+          },
+          "fp": {
+            "frames": 39,
+            "local_low": 12,
+            "upstream_high": 20,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017961078556254506,
+            "pre_rms": 0.002523029688745737,
+            "post_noise": 0.0010711411014199257,
+            "pre_noise": 0.0019047362729907036,
+            "upstream": 0.5501245260238647
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.9487485101311085,
+          "precision": 0.9066059225512528,
+          "recall": 0.995,
+          "false_positive_rate": 0.1025,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9754901960784313,
+          "precision": 0.9567307692307693,
+          "recall": 0.995,
+          "false_positive_rate": 0.045,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 52,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04549990966916084,
+            "pre_rms": 0.06402503326535225,
+            "post_noise": 0.0017880292725749314,
+            "pre_noise": 0.002440087962895632,
+            "upstream": 0.5174369513988495
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018704392714425921,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017863474204204977,
+            "pre_noise": 0.0024400302208960056,
+            "upstream": 0.46626611053943634
+          },
+          "fp": {
+            "frames": 41,
+            "local_low": 14,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017859815852716565,
+            "pre_rms": 0.002521467860788107,
+            "post_noise": 0.0011243625776842237,
+            "pre_noise": 0.0019171021413058043,
+            "upstream": 0.5501245260238647
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.9397874852420307,
+          "precision": 0.8903803131991052,
+          "recall": 0.995,
+          "false_positive_rate": 0.1225,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04543052054941654,
+            "pre_rms": 0.0650033988058567,
+            "post_noise": 0.008863233029842377,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5181559920310974
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.009001352358609438,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008860413916409016,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.5050148963928223
+          },
+          "fp": {
+            "frames": 49,
+            "local_low": 17,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00887671485543251,
+            "pre_rms": 0.012575988657772541,
+            "post_noise": 0.004776664078235626,
+            "pre_noise": 0.00976987648755312,
+            "upstream": 0.5446277260780334
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9364705882352942,
+          "precision": 0.8844444444444445,
+          "recall": 0.995,
+          "false_positive_rate": 0.13,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04597142152488232,
+            "pre_rms": 0.0650033988058567,
+            "post_noise": 0.008910654578357935,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5181559920310974
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.00904995109885931,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008907811250537634,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.5050148963928223
+          },
+          "fp": {
+            "frames": 52,
+            "local_low": 12,
+            "upstream_high": 23,
+            "upstream_alone": 0,
+            "shadow_active": 23,
+            "post_rms": 0.00884659681469202,
+            "pre_rms": 0.012534381356090307,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009270599111914635,
+            "upstream": 0.5414133071899414
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 30,
+        "baseline": {
+          "f1": 0.9431279620853079,
+          "precision": 0.8963963963963963,
+          "recall": 0.995,
+          "false_positive_rate": 0.115,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9671931956257594,
+          "precision": 0.9408983451536643,
+          "recall": 0.995,
+          "false_positive_rate": 0.0625,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 41,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04498189873993397,
+            "pre_rms": 0.06474730744957924,
+            "post_noise": 0.005333363078534603,
+            "pre_noise": 0.007288419408723712,
+            "upstream": 0.5070382058620453
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005461480119265616,
+            "pre_rms": 0.0073339290684089065,
+            "post_noise": 0.005330747982952744,
+            "pre_noise": 0.00728749088011682,
+            "upstream": 0.475972980260849
+          },
+          "fp": {
+            "frames": 46,
+            "local_low": 8,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 16,
+            "post_rms": 0.0018885665340349078,
+            "pre_rms": 0.0026239549042657018,
+            "post_noise": 0.0012201578938402236,
+            "pre_noise": 0.0019507104880176485,
+            "upstream": 0.5333888232707977
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.9408983451536643,
+          "precision": 0.8923766816143498,
+          "recall": 0.995,
+          "false_positive_rate": 0.12,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9671931956257594,
+          "precision": 0.9408983451536643,
+          "recall": 0.995,
+          "false_positive_rate": 0.0625,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 41,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04545094817876816,
+            "pre_rms": 0.06474730744957924,
+            "post_noise": 0.005363288277294487,
+            "pre_noise": 0.007288419408723712,
+            "upstream": 0.5070382058620453
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005487273971084505,
+            "pre_rms": 0.0073339290684089065,
+            "post_noise": 0.005360757932066917,
+            "pre_noise": 0.00728749088011682,
+            "upstream": 0.475972980260849
+          },
+          "fp": {
+            "frames": 48,
+            "local_low": 10,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 16,
+            "post_rms": 0.0018797845114022493,
+            "pre_rms": 0.0025997820775955915,
+            "post_noise": 0.0012270158040337265,
+            "pre_noise": 0.001961981994099915,
+            "upstream": 0.5351964235305786
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.9397874852420307,
+          "precision": 0.8903803131991052,
+          "recall": 0.995,
+          "false_positive_rate": 0.1225,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 106,
+            "upstream_alone": 25,
+            "shadow_active": 398,
+            "post_rms": 0.045556360855698586,
+            "pre_rms": 0.06451643630862236,
+            "post_noise": 0.008853815961629152,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5293098092079163
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.008530509658157825,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008860413916409016,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.554360568523407
+          },
+          "fp": {
+            "frames": 49,
+            "local_low": 17,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00887671485543251,
+            "pre_rms": 0.012575988657772541,
+            "post_noise": 0.004776664078235626,
+            "pre_noise": 0.00976987648755312,
+            "upstream": 0.5446277260780334
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9364705882352942,
+          "precision": 0.8844444444444445,
+          "recall": 0.995,
+          "false_positive_rate": 0.13,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 106,
+            "upstream_alone": 25,
+            "shadow_active": 398,
+            "post_rms": 0.04612353816628456,
+            "pre_rms": 0.06451643630862236,
+            "post_noise": 0.008901589550077915,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5293098092079163
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.008596701081842184,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008907811250537634,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.554360568523407
+          },
+          "fp": {
+            "frames": 52,
+            "local_low": 12,
+            "upstream_high": 23,
+            "upstream_alone": 0,
+            "shadow_active": 23,
+            "post_rms": 0.00884659681469202,
+            "pre_rms": 0.012534381356090307,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009270599111914635,
+            "upstream": 0.5414133071899414
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 22,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.977886977886978,
+          "precision": 0.961352657004831,
+          "recall": 0.995,
+          "false_positive_rate": 0.04,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.011276765260845423,
+            "pre_rms": 0.01616758294403553,
+            "post_noise": 0.0017986201564781368,
+            "pre_noise": 0.0024530031951144338,
+            "upstream": 0.517950713634491
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018039639107882977,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.001798511075321585,
+            "pre_noise": 0.0024543795734643936,
+            "upstream": 0.5102067142724991
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 16,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.0017172286752611399,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001047461642883718,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5533254742622375
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 22,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.977886977886978,
+          "precision": 0.961352657004831,
+          "recall": 0.995,
+          "false_positive_rate": 0.04,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.011413909029215574,
+            "pre_rms": 0.01616758294403553,
+            "post_noise": 0.0018079312867484987,
+            "pre_noise": 0.0024530031951144338,
+            "upstream": 0.517950713634491
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018121788743883371,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.0018078445573337376,
+            "pre_noise": 0.0024543795734643936,
+            "upstream": 0.5102067142724991
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 16,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.0017315809382125735,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001086413743905723,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5533254742622375
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 52,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.2139917695473251,
+          "precision": 0.6046511627906976,
+          "recall": 0.13,
+          "false_positive_rate": 0.085,
+          "false_negative_rate": 0.87
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 52,
+            "local_low": 9,
+            "upstream_high": 9,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01788226794451475,
+            "pre_rms": 0.02026726957410574,
+            "post_noise": 0.009728264063596725,
+            "pre_noise": 0.014127437956631184,
+            "upstream": 0.5163568556308746
+          },
+          "miss": {
+            "frames": 348,
+            "local_low": 345,
+            "upstream_high": 48,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.013421585317701101,
+            "pre_rms": 0.020137425512075424,
+            "post_noise": 0.01370243588462472,
+            "pre_noise": 0.019302080385386944,
+            "upstream": 0.5169401168823242
+          },
+          "fp": {
+            "frames": 34,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.008585204370319843,
+            "pre_rms": 0.012306291610002518,
+            "post_noise": 0.003251972491852939,
+            "pre_noise": 0.008809621445834637,
+            "upstream": 0.5492674708366394
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 52,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.21052631578947367,
+          "precision": 0.5531914893617021,
+          "recall": 0.13,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.87
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 52,
+            "local_low": 9,
+            "upstream_high": 9,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01790088228881359,
+            "pre_rms": 0.02026726957410574,
+            "post_noise": 0.009765863418579102,
+            "pre_noise": 0.014127437956631184,
+            "upstream": 0.5163568556308746
+          },
+          "miss": {
+            "frames": 348,
+            "local_low": 345,
+            "upstream_high": 48,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.013623034115880728,
+            "pre_rms": 0.020137425512075424,
+            "post_noise": 0.013840421102941036,
+            "pre_noise": 0.019302080385386944,
+            "upstream": 0.5169401168823242
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 13,
+            "post_rms": 0.008534538093954325,
+            "pre_rms": 0.012328046839684248,
+            "post_noise": 0.0032522925175726414,
+            "pre_noise": 0.008605357259511948,
+            "upstream": 0.5434668362140656
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 8,
+        "lost_tp": 33,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.5331010452961673,
+          "precision": 0.8793103448275862,
+          "recall": 0.3825,
+          "false_positive_rate": 0.0525,
+          "false_negative_rate": 0.6175
+        },
+        "shadow": {
+          "f1": 0.4776119402985075,
+          "precision": 0.9411764705882353,
+          "recall": 0.32,
+          "false_positive_rate": 0.02,
+          "false_negative_rate": 0.68
+        },
+        "groups": {
+          "hit": {
+            "frames": 153,
+            "local_low": 7,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 120,
+            "post_rms": 0.014835167676210403,
+            "pre_rms": 0.01621708646416664,
+            "post_noise": 0.0018101787427440286,
+            "pre_noise": 0.0024556696880608797,
+            "upstream": 0.5109531879425049
+          },
+          "miss": {
+            "frames": 247,
+            "local_low": 247,
+            "upstream_high": 27,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.013390288688242435,
+            "pre_rms": 0.020175965502858162,
+            "post_noise": 0.013149396516382694,
+            "pre_noise": 0.018532514572143555,
+            "upstream": 0.49853602051734924
+          },
+          "fp": {
+            "frames": 21,
+            "local_low": 3,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0016991713782772422,
+            "pre_rms": 0.002451477572321892,
+            "post_noise": 0.0009397738031111658,
+            "pre_noise": 0.0017918264493346214,
+            "upstream": 0.5593596696853638
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 8,
+        "lost_tp": 33,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.5331010452961673,
+          "precision": 0.8793103448275862,
+          "recall": 0.3825,
+          "false_positive_rate": 0.0525,
+          "false_negative_rate": 0.6175
+        },
+        "shadow": {
+          "f1": 0.4776119402985075,
+          "precision": 0.9411764705882353,
+          "recall": 0.32,
+          "false_positive_rate": 0.02,
+          "false_negative_rate": 0.68
+        },
+        "groups": {
+          "hit": {
+            "frames": 153,
+            "local_low": 7,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 120,
+            "post_rms": 0.01483487244695425,
+            "pre_rms": 0.01621708646416664,
+            "post_noise": 0.0018184330547228456,
+            "pre_noise": 0.0024556696880608797,
+            "upstream": 0.5109531879425049
+          },
+          "miss": {
+            "frames": 247,
+            "local_low": 247,
+            "upstream_high": 27,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.013579986989498138,
+            "pre_rms": 0.020175965502858162,
+            "post_noise": 0.013260428793728352,
+            "pre_noise": 0.018532514572143555,
+            "upstream": 0.49853602051734924
+          },
+          "fp": {
+            "frames": 21,
+            "local_low": 3,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0017174896784126759,
+            "pre_rms": 0.002451477572321892,
+            "post_noise": 0.000982087105512619,
+            "pre_noise": 0.0017918264493346214,
+            "upstream": 0.5593596696853638
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 34,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.2605210420841684,
+          "precision": 0.6565656565656566,
+          "recall": 0.1625,
+          "false_positive_rate": 0.085,
+          "false_negative_rate": 0.8375
+        },
+        "shadow": {
+          "f1": 0.13686534216335539,
+          "precision": 0.5849056603773585,
+          "recall": 0.0775,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 0.9225
+        },
+        "groups": {
+          "hit": {
+            "frames": 65,
+            "local_low": 9,
+            "upstream_high": 44,
+            "upstream_alone": 22,
+            "shadow_active": 31,
+            "post_rms": 0.015445995144546032,
+            "pre_rms": 0.0164644755423069,
+            "post_noise": 0.008984250947833061,
+            "pre_noise": 0.012676811777055264,
+            "upstream": 0.6797908544540405
+          },
+          "miss": {
+            "frames": 335,
+            "local_low": 332,
+            "upstream_high": 65,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01217092014849186,
+            "pre_rms": 0.018836600705981255,
+            "post_noise": 0.012363429181277752,
+            "pre_noise": 0.016216671094298363,
+            "upstream": 0.5230291485786438
+          },
+          "fp": {
+            "frames": 34,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.008585204370319843,
+            "pre_rms": 0.012306291610002518,
+            "post_noise": 0.003251972491852939,
+            "pre_noise": 0.008809621445834637,
+            "upstream": 0.5492674708366394
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 34,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.2564102564102564,
+          "precision": 0.6074766355140186,
+          "recall": 0.1625,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.8375
+        },
+        "shadow": {
+          "f1": 0.13686534216335539,
+          "precision": 0.5849056603773585,
+          "recall": 0.0775,
+          "false_positive_rate": 0.055,
+          "false_negative_rate": 0.9225
+        },
+        "groups": {
+          "hit": {
+            "frames": 65,
+            "local_low": 10,
+            "upstream_high": 44,
+            "upstream_alone": 22,
+            "shadow_active": 31,
+            "post_rms": 0.015447229146957397,
+            "pre_rms": 0.0164644755423069,
+            "post_noise": 0.009039283730089664,
+            "pre_noise": 0.012676811777055264,
+            "upstream": 0.6797908544540405
+          },
+          "miss": {
+            "frames": 335,
+            "local_low": 332,
+            "upstream_high": 65,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01235138438642025,
+            "pre_rms": 0.018836600705981255,
+            "post_noise": 0.012541091069579124,
+            "pre_noise": 0.016216671094298363,
+            "upstream": 0.5230291485786438
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 5,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 13,
+            "post_rms": 0.008534538093954325,
+            "pre_rms": 0.012328046839684248,
+            "post_noise": 0.0032522925175726414,
+            "pre_noise": 0.008605357259511948,
+            "upstream": 0.5434668362140656
+          }
+        },
+        "passed": false,
+        "seed": 151,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04486200027167797,
+            "pre_rms": 0.06401211768388748,
+            "post_noise": 0.0017974181682802737,
+            "pre_noise": 0.0024528817739337683,
+            "upstream": 0.5181722640991211
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018422894645482302,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.001796502387151122,
+            "pre_noise": 0.0024542557075619698,
+            "upstream": 0.45578306913375854
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017172286752611399,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001047461642883718,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5546500384807587
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04545513726770878,
+            "pre_rms": 0.06401211768388748,
+            "post_noise": 0.0018067647470161319,
+            "pre_noise": 0.0024528817739337683,
+            "upstream": 0.5181722640991211
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018490941729396582,
+            "pre_rms": 0.002385554602369666,
+            "post_noise": 0.0018059008289128542,
+            "pre_noise": 0.0024542557075619698,
+            "upstream": 0.45578306913375854
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 10,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017315809382125735,
+            "pre_rms": 0.0024819807149469852,
+            "post_noise": 0.001086413743905723,
+            "pre_noise": 0.0018488735076971352,
+            "upstream": 0.5546500384807587
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.9476190476190477,
+          "precision": 0.9045454545454545,
+          "recall": 0.995,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 53,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.045286502689123154,
+            "pre_rms": 0.06508922949433327,
+            "post_noise": 0.00898553291335702,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5170563161373138
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.009011307265609503,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.008985007181763649,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5168537795543671
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00868386309593916,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.00437567476183176,
+            "pre_noise": 0.009099602699279785,
+            "upstream": 0.546516478061676
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9386792452830188,
+          "precision": 0.8883928571428571,
+          "recall": 0.995,
+          "false_positive_rate": 0.125,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 53,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.045789800584316254,
+            "pre_rms": 0.06508922949433327,
+            "post_noise": 0.009030243381857872,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5170563161373138
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.009051297325640917,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.0090298131108284,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5168537795543671
+          },
+          "fp": {
+            "frames": 50,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 21,
+            "post_rms": 0.008581520523875952,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.003465601010248065,
+            "pre_noise": 0.008886019699275494,
+            "upstream": 0.5423413217067719
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 11,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9521531100478469,
+          "precision": 0.9128440366972477,
+          "recall": 0.995,
+          "false_positive_rate": 0.095,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.963680387409201,
+          "precision": 0.9342723004694836,
+          "recall": 0.995,
+          "false_positive_rate": 0.07,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 44,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04499676637351513,
+            "pre_rms": 0.06489137560129166,
+            "post_noise": 0.005355852248612791,
+            "pre_noise": 0.0072955150390043855,
+            "upstream": 0.5063183903694153
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005497926671523601,
+            "pre_rms": 0.0073077959241345525,
+            "post_noise": 0.005352952459361404,
+            "pre_noise": 0.007295264513231814,
+            "upstream": 0.4892602562904358
+          },
+          "fp": {
+            "frames": 38,
+            "local_low": 7,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 17,
+            "post_rms": 0.001940350979566574,
+            "pre_rms": 0.0026788158575072885,
+            "post_noise": 0.0011622855090536177,
+            "pre_noise": 0.0019011319964192808,
+            "upstream": 0.5405281782150269
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 11,
+        "lost_fp": 21,
+        "baseline": {
+          "f1": 0.9521531100478469,
+          "precision": 0.9128440366972477,
+          "recall": 0.995,
+          "false_positive_rate": 0.095,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.963680387409201,
+          "precision": 0.9342723004694836,
+          "recall": 0.995,
+          "false_positive_rate": 0.07,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 44,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.045645955950021744,
+            "pre_rms": 0.06489137560129166,
+            "post_noise": 0.005384972493629903,
+            "pre_noise": 0.0072955150390043855,
+            "upstream": 0.5063183903694153
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005522776220459491,
+            "pre_rms": 0.0073077959241345525,
+            "post_noise": 0.005382160074077547,
+            "pre_noise": 0.007295264513231814,
+            "upstream": 0.4892602562904358
+          },
+          "fp": {
+            "frames": 38,
+            "local_low": 7,
+            "upstream_high": 17,
+            "upstream_alone": 0,
+            "shadow_active": 17,
+            "post_rms": 0.0019559942884370685,
+            "pre_rms": 0.0026788158575072885,
+            "post_noise": 0.0011287984088994563,
+            "pre_noise": 0.0019011319964192808,
+            "upstream": 0.5405281782150269
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 16,
+        "lost_fp": 28,
+        "baseline": {
+          "f1": 0.9476190476190477,
+          "precision": 0.9045454545454545,
+          "recall": 0.995,
+          "false_positive_rate": 0.105,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 113,
+            "upstream_alone": 24,
+            "shadow_active": 398,
+            "post_rms": 0.04519715532660484,
+            "pre_rms": 0.0645143911242485,
+            "post_noise": 0.008976803626865149,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5256488025188446
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.008574831765145063,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.008985007181763649,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5445702970027924
+          },
+          "fp": {
+            "frames": 42,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00868386309593916,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.00437567476183176,
+            "pre_noise": 0.009099602699279785,
+            "upstream": 0.546516478061676
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9386792452830188,
+          "precision": 0.8883928571428571,
+          "recall": 0.995,
+          "false_positive_rate": 0.125,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9613526570048311,
+          "precision": 0.9299065420560748,
+          "recall": 0.995,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 113,
+            "upstream_alone": 24,
+            "shadow_active": 398,
+            "post_rms": 0.0457343440502882,
+            "pre_rms": 0.0645143911242485,
+            "post_noise": 0.009021945763379335,
+            "pre_noise": 0.012255406007170677,
+            "upstream": 0.5256488025188446
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.00863643642514944,
+            "pre_rms": 0.011927835643291473,
+            "post_noise": 0.0090298131108284,
+            "pre_noise": 0.012262091040611267,
+            "upstream": 0.5445702970027924
+          },
+          "fp": {
+            "frames": 50,
+            "local_low": 12,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 21,
+            "post_rms": 0.008581520523875952,
+            "pre_rms": 0.012358126696199179,
+            "post_noise": 0.003465601010248065,
+            "pre_noise": 0.008886019699275494,
+            "upstream": 0.5423413217067719
+          }
+        },
+        "passed": true,
+        "seed": 151,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 31,
+        "baseline": {
+          "f1": 0.9510155316606929,
+          "precision": 0.9107551487414187,
+          "recall": 0.995,
+          "false_positive_rate": 0.0975,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.01134277880191803,
+            "pre_rms": 0.016156524419784546,
+            "post_noise": 0.001774915144778788,
+            "pre_noise": 0.0024365197168663144,
+            "upstream": 0.5194688439369202
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.001807219989132136,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017742558266036212,
+            "pre_noise": 0.0024363892152905464,
+            "upstream": 0.49635760486125946
+          },
+          "fp": {
+            "frames": 39,
+            "local_low": 12,
+            "upstream_high": 20,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.0017961078556254506,
+            "pre_rms": 0.002523029688745737,
+            "post_noise": 0.0010711411014199257,
+            "pre_noise": 0.0019047362729907036,
+            "upstream": 0.5501245260238647
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.9498806682577566,
+          "precision": 0.908675799086758,
+          "recall": 0.995,
+          "false_positive_rate": 0.1,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9766871165644172,
+          "precision": 0.9590361445783132,
+          "recall": 0.995,
+          "false_positive_rate": 0.0425,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.011496220715343952,
+            "pre_rms": 0.016156524419784546,
+            "post_noise": 0.001783949846867472,
+            "pre_noise": 0.0024365197168663144,
+            "upstream": 0.5194688439369202
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018167732050642371,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017832799931056798,
+            "pre_noise": 0.0024363892152905464,
+            "upstream": 0.49635760486125946
+          },
+          "fp": {
+            "frames": 40,
+            "local_low": 13,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 8,
+            "post_rms": 0.001809602661523968,
+            "pre_rms": 0.002522248774766922,
+            "post_noise": 0.0011169370263814926,
+            "pre_noise": 0.001910919207148254,
+            "upstream": 0.5519107282161713
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 37,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.15481171548117154,
+          "precision": 0.47435897435897434,
+          "recall": 0.0925,
+          "false_positive_rate": 0.1025,
+          "false_negative_rate": 0.9075
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 37,
+            "local_low": 2,
+            "upstream_high": 6,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.017847532406449318,
+            "pre_rms": 0.019908279180526733,
+            "post_noise": 0.009770425036549568,
+            "pre_noise": 0.013581422157585621,
+            "upstream": 0.5328312516212463
+          },
+          "miss": {
+            "frames": 363,
+            "local_low": 361,
+            "upstream_high": 46,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.013569078408181667,
+            "pre_rms": 0.020086318254470825,
+            "post_noise": 0.013767307624220848,
+            "pre_noise": 0.01918899081647396,
+            "upstream": 0.5175455808639526
+          },
+          "fp": {
+            "frames": 41,
+            "local_low": 10,
+            "upstream_high": 22,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.00886922050267458,
+            "pre_rms": 0.012536297552287579,
+            "post_noise": 0.0034238810185343027,
+            "pre_noise": 0.009511053562164307,
+            "upstream": 0.5544840097427368
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 38,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.15767634854771784,
+          "precision": 0.4634146341463415,
+          "recall": 0.095,
+          "false_positive_rate": 0.11,
+          "false_negative_rate": 0.905
+        },
+        "shadow": {
+          "f1": 0,
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 1
+        },
+        "groups": {
+          "hit": {
+            "frames": 38,
+            "local_low": 1,
+            "upstream_high": 6,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.01787369977682829,
+            "pre_rms": 0.01997126266360283,
+            "post_noise": 0.009821967221796513,
+            "pre_noise": 0.013594064861536026,
+            "upstream": 0.5316396951675415
+          },
+          "miss": {
+            "frames": 362,
+            "local_low": 357,
+            "upstream_high": 46,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0137121700681746,
+            "pre_rms": 0.020085337571799755,
+            "post_noise": 0.013807977084070444,
+            "pre_noise": 0.019189419224858284,
+            "upstream": 0.5175528526306152
+          },
+          "fp": {
+            "frames": 44,
+            "local_low": 5,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 15,
+            "post_rms": 0.008749923203140497,
+            "pre_rms": 0.012471478898078203,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009007538203150034,
+            "upstream": 0.542926549911499
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 3,
+        "lost_tp": 20,
+        "added_fp": 9,
+        "lost_fp": 30,
+        "baseline": {
+          "f1": 0.49912739965095987,
+          "precision": 0.8265895953757225,
+          "recall": 0.3575,
+          "false_positive_rate": 0.075,
+          "false_negative_rate": 0.6425
+        },
+        "shadow": {
+          "f1": 0.47102803738317756,
+          "precision": 0.9333333333333333,
+          "recall": 0.315,
+          "false_positive_rate": 0.0225,
+          "false_negative_rate": 0.685
+        },
+        "groups": {
+          "hit": {
+            "frames": 143,
+            "local_low": 3,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 123,
+            "post_rms": 0.014724397100508213,
+            "pre_rms": 0.01622794382274151,
+            "post_noise": 0.0017601957079023123,
+            "pre_noise": 0.0024220370687544346,
+            "upstream": 0.5197571516036987
+          },
+          "miss": {
+            "frames": 257,
+            "local_low": 253,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 3,
+            "post_rms": 0.01346347201615572,
+            "pre_rms": 0.020149987190961838,
+            "post_noise": 0.012998431921005249,
+            "pre_noise": 0.018229402601718903,
+            "upstream": 0.5011066198348999
+          },
+          "fp": {
+            "frames": 30,
+            "local_low": 5,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018019038834609091,
+            "pre_rms": 0.002522248774766922,
+            "post_noise": 0.0008641275344416499,
+            "pre_noise": 0.0018446622416377068,
+            "upstream": 0.5575010478496552
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 3,
+        "lost_tp": 20,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.4973913043478261,
+          "precision": 0.8171428571428572,
+          "recall": 0.3575,
+          "false_positive_rate": 0.08,
+          "false_negative_rate": 0.6425
+        },
+        "shadow": {
+          "f1": 0.47102803738317756,
+          "precision": 0.9333333333333333,
+          "recall": 0.315,
+          "false_positive_rate": 0.0225,
+          "false_negative_rate": 0.685
+        },
+        "groups": {
+          "hit": {
+            "frames": 143,
+            "local_low": 2,
+            "upstream_high": 14,
+            "upstream_alone": 0,
+            "shadow_active": 123,
+            "post_rms": 0.014724308624863625,
+            "pre_rms": 0.01622794382274151,
+            "post_noise": 0.0017692339606583118,
+            "pre_noise": 0.0024220370687544346,
+            "upstream": 0.5197571516036987
+          },
+          "miss": {
+            "frames": 257,
+            "local_low": 249,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 3,
+            "post_rms": 0.01363223884254694,
+            "pre_rms": 0.020149987190961838,
+            "post_noise": 0.012940002605319023,
+            "pre_noise": 0.018229402601718903,
+            "upstream": 0.5011066198348999
+          },
+          "fp": {
+            "frames": 32,
+            "local_low": 7,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0017992835491895676,
+            "pre_rms": 0.0025179911172017455,
+            "post_noise": 0.0009093174594454467,
+            "pre_noise": 0.0018568281666375697,
+            "upstream": 0.5566953718662262
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 31,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.236,
+          "precision": 0.59,
+          "recall": 0.1475,
+          "false_positive_rate": 0.1025,
+          "false_negative_rate": 0.8525
+        },
+        "shadow": {
+          "f1": 0.12416851441241684,
+          "precision": 0.5490196078431373,
+          "recall": 0.07,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 0.93
+        },
+        "groups": {
+          "hit": {
+            "frames": 59,
+            "local_low": 6,
+            "upstream_high": 43,
+            "upstream_alone": 20,
+            "shadow_active": 28,
+            "post_rms": 0.015444367192685604,
+            "pre_rms": 0.016444647684693336,
+            "post_noise": 0.00899479165673256,
+            "pre_noise": 0.012612100690603256,
+            "upstream": 0.6797054409980774
+          },
+          "miss": {
+            "frames": 341,
+            "local_low": 340,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.012304550036787987,
+            "pre_rms": 0.018686512485146523,
+            "post_noise": 0.012402555905282497,
+            "pre_noise": 0.016171732917428017,
+            "upstream": 0.5217291116714478
+          },
+          "fp": {
+            "frames": 41,
+            "local_low": 10,
+            "upstream_high": 22,
+            "upstream_alone": 0,
+            "shadow_active": 6,
+            "post_rms": 0.00886922050267458,
+            "pre_rms": 0.012536297552287579,
+            "post_noise": 0.0034238810185343027,
+            "pre_noise": 0.009511053562164307,
+            "upstream": 0.5544840097427368
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 31,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.23459244532803183,
+          "precision": 0.5728155339805825,
+          "recall": 0.1475,
+          "false_positive_rate": 0.11,
+          "false_negative_rate": 0.8525
+        },
+        "shadow": {
+          "f1": 0.12416851441241684,
+          "precision": 0.5490196078431373,
+          "recall": 0.07,
+          "false_positive_rate": 0.0575,
+          "false_negative_rate": 0.93
+        },
+        "groups": {
+          "hit": {
+            "frames": 59,
+            "local_low": 6,
+            "upstream_high": 43,
+            "upstream_alone": 20,
+            "shadow_active": 28,
+            "post_rms": 0.015445202589035034,
+            "pre_rms": 0.016444647684693336,
+            "post_noise": 0.009050519205629826,
+            "pre_noise": 0.012612100690603256,
+            "upstream": 0.6797054409980774
+          },
+          "miss": {
+            "frames": 341,
+            "local_low": 340,
+            "upstream_high": 59,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.012472046539187431,
+            "pre_rms": 0.018686512485146523,
+            "post_noise": 0.012577032670378685,
+            "pre_noise": 0.016171732917428017,
+            "upstream": 0.5217291116714478
+          },
+          "fp": {
+            "frames": 44,
+            "local_low": 5,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 15,
+            "post_rms": 0.008749923203140497,
+            "pre_rms": 0.012471478898078203,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009007538203150034,
+            "upstream": 0.542926549911499
+          }
+        },
+        "passed": false,
+        "seed": 152,
+        "amplitude": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 30,
+        "baseline": {
+          "f1": 0.9510155316606929,
+          "precision": 0.9107551487414187,
+          "recall": 0.995,
+          "false_positive_rate": 0.0975,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9754901960784313,
+          "precision": 0.9567307692307693,
+          "recall": 0.995,
+          "false_positive_rate": 0.045,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 52,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04501541517674923,
+            "pre_rms": 0.06402503326535225,
+            "post_noise": 0.0017786347889341414,
+            "pre_noise": 0.002440087962895632,
+            "upstream": 0.5174369513988495
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018615384469740093,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017769428668543696,
+            "pre_noise": 0.0024400302208960056,
+            "upstream": 0.46626611053943634
+          },
+          "fp": {
+            "frames": 39,
+            "local_low": 12,
+            "upstream_high": 20,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017961078556254506,
+            "pre_rms": 0.002523029688745737,
+            "post_noise": 0.0010711411014199257,
+            "pre_noise": 0.0019047362729907036,
+            "upstream": 0.5501245260238647
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.9487485101311085,
+          "precision": 0.9066059225512528,
+          "recall": 0.995,
+          "false_positive_rate": 0.1025,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9754901960784313,
+          "precision": 0.9567307692307693,
+          "recall": 0.995,
+          "false_positive_rate": 0.045,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 52,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04549990966916084,
+            "pre_rms": 0.06402503326535225,
+            "post_noise": 0.0017880292725749314,
+            "pre_noise": 0.002440087962895632,
+            "upstream": 0.5174369513988495
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.0018704392714425921,
+            "pre_rms": 0.0024429145269095898,
+            "post_noise": 0.0017863474204204977,
+            "pre_noise": 0.0024400302208960056,
+            "upstream": 0.46626611053943634
+          },
+          "fp": {
+            "frames": 41,
+            "local_low": 14,
+            "upstream_high": 21,
+            "upstream_alone": 0,
+            "shadow_active": 9,
+            "post_rms": 0.0017859815852716565,
+            "pre_rms": 0.002521467860788107,
+            "post_noise": 0.0011243625776842237,
+            "pre_noise": 0.0019171021413058043,
+            "upstream": 0.5501245260238647
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "low"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.9397874852420307,
+          "precision": 0.8903803131991052,
+          "recall": 0.995,
+          "false_positive_rate": 0.1225,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04543052054941654,
+            "pre_rms": 0.0650033988058567,
+            "post_noise": 0.008863233029842377,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5181559920310974
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.009001352358609438,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008860413916409016,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.5050148963928223
+          },
+          "fp": {
+            "frames": 49,
+            "local_low": 17,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00887671485543251,
+            "pre_rms": 0.012575988657772541,
+            "post_noise": 0.004776664078235626,
+            "pre_noise": 0.00976987648755312,
+            "upstream": 0.5446277260780334
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9364705882352942,
+          "precision": 0.8844444444444445,
+          "recall": 0.995,
+          "false_positive_rate": 0.13,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 55,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04597142152488232,
+            "pre_rms": 0.0650033988058567,
+            "post_noise": 0.008910654578357935,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5181559920310974
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.00904995109885931,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008907811250537634,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.5050148963928223
+          },
+          "fp": {
+            "frames": 52,
+            "local_low": 12,
+            "upstream_high": 23,
+            "upstream_alone": 0,
+            "shadow_active": 23,
+            "post_rms": 0.00884659681469202,
+            "pre_rms": 0.012534381356090307,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009270599111914635,
+            "upstream": 0.5414133071899414
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "high"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 30,
+        "baseline": {
+          "f1": 0.9431279620853079,
+          "precision": 0.8963963963963963,
+          "recall": 0.995,
+          "false_positive_rate": 0.115,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9671931956257594,
+          "precision": 0.9408983451536643,
+          "recall": 0.995,
+          "false_positive_rate": 0.0625,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 41,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04498189873993397,
+            "pre_rms": 0.06474730744957924,
+            "post_noise": 0.005333363078534603,
+            "pre_noise": 0.007288419408723712,
+            "upstream": 0.5070382058620453
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005461480119265616,
+            "pre_rms": 0.0073339290684089065,
+            "post_noise": 0.005330747982952744,
+            "pre_noise": 0.00728749088011682,
+            "upstream": 0.475972980260849
+          },
+          "fp": {
+            "frames": 46,
+            "local_low": 8,
+            "upstream_high": 18,
+            "upstream_alone": 0,
+            "shadow_active": 16,
+            "post_rms": 0.0018885665340349078,
+            "pre_rms": 0.0026239549042657018,
+            "post_noise": 0.0012201578938402236,
+            "pre_noise": 0.0019507104880176485,
+            "upstream": 0.5333888232707977
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 9,
+        "lost_fp": 32,
+        "baseline": {
+          "f1": 0.9408983451536643,
+          "precision": 0.8923766816143498,
+          "recall": 0.995,
+          "false_positive_rate": 0.12,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9671931956257594,
+          "precision": 0.9408983451536643,
+          "recall": 0.995,
+          "false_positive_rate": 0.0625,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 41,
+            "upstream_alone": 0,
+            "shadow_active": 398,
+            "post_rms": 0.04545094817876816,
+            "pre_rms": 0.06474730744957924,
+            "post_noise": 0.005363288277294487,
+            "pre_noise": 0.007288419408723712,
+            "upstream": 0.5070382058620453
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 0,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.005487273971084505,
+            "pre_rms": 0.0073339290684089065,
+            "post_noise": 0.005360757932066917,
+            "pre_noise": 0.00728749088011682,
+            "upstream": 0.475972980260849
+          },
+          "fp": {
+            "frames": 48,
+            "local_low": 10,
+            "upstream_high": 19,
+            "upstream_alone": 0,
+            "shadow_active": 16,
+            "post_rms": 0.0018797845114022493,
+            "pre_rms": 0.0025997820775955915,
+            "post_noise": 0.0012270158040337265,
+            "pre_noise": 0.001961981994099915,
+            "upstream": 0.5351964235305786
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "up"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 17,
+        "lost_fp": 35,
+        "baseline": {
+          "f1": 0.9397874852420307,
+          "precision": 0.8903803131991052,
+          "recall": 0.995,
+          "false_positive_rate": 0.1225,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 106,
+            "upstream_alone": 25,
+            "shadow_active": 398,
+            "post_rms": 0.045556360855698586,
+            "pre_rms": 0.06451643630862236,
+            "post_noise": 0.008853815961629152,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5293098092079163
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.008530509658157825,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008860413916409016,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.554360568523407
+          },
+          "fp": {
+            "frames": 49,
+            "local_low": 17,
+            "upstream_high": 24,
+            "upstream_alone": 0,
+            "shadow_active": 14,
+            "post_rms": 0.00887671485543251,
+            "pre_rms": 0.012575988657772541,
+            "post_noise": 0.004776664078235626,
+            "pre_noise": 0.00976987648755312,
+            "upstream": 0.5446277260780334
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "noise": "down"
+      },
+      {
+        "positive": 400,
+        "frames": 800,
+        "added_tp": 0,
+        "lost_tp": 0,
+        "added_fp": 8,
+        "lost_fp": 29,
+        "baseline": {
+          "f1": 0.9364705882352942,
+          "precision": 0.8844444444444445,
+          "recall": 0.995,
+          "false_positive_rate": 0.13,
+          "false_negative_rate": 0.005
+        },
+        "shadow": {
+          "f1": 0.9601930036188179,
+          "precision": 0.9277389277389277,
+          "recall": 0.995,
+          "false_positive_rate": 0.0775,
+          "false_negative_rate": 0.005
+        },
+        "groups": {
+          "hit": {
+            "frames": 398,
+            "local_low": 0,
+            "upstream_high": 106,
+            "upstream_alone": 25,
+            "shadow_active": 398,
+            "post_rms": 0.04612353816628456,
+            "pre_rms": 0.06451643630862236,
+            "post_noise": 0.008901589550077915,
+            "pre_noise": 0.012182170990854502,
+            "upstream": 0.5293098092079163
+          },
+          "miss": {
+            "frames": 2,
+            "local_low": 2,
+            "upstream_high": 1,
+            "upstream_alone": 0,
+            "shadow_active": 0,
+            "post_rms": 0.008596701081842184,
+            "pre_rms": 0.012212649919092655,
+            "post_noise": 0.008907811250537634,
+            "pre_noise": 0.012181548867374659,
+            "upstream": 0.554360568523407
+          },
+          "fp": {
+            "frames": 52,
+            "local_low": 12,
+            "upstream_high": 23,
+            "upstream_alone": 0,
+            "shadow_active": 23,
+            "post_rms": 0.00884659681469202,
+            "pre_rms": 0.012534381356090307,
+            "post_noise": 0.0021385273430496454,
+            "pre_noise": 0.009270599111914635,
+            "upstream": 0.5414133071899414
+          }
+        },
+        "passed": true,
+        "seed": 152,
+        "amplitude": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "noise": "down"
+      }
+    ],
+    "met": false
+  },
+  "average": [
+    {
+      "case": 5,
+      "active": 101,
+      "attenuation_db": [
+        1.012175655691053,
+        3.6473338650102387
+      ],
+      "delta_si_sdr_db": [
+        0.007639226155671169,
+        0.008132846030275864
+      ],
+      "met": false
+    },
+    {
+      "case": 13,
+      "active": 101,
+      "attenuation_db": [
+        2.526348078074893,
+        3.505755487641719
+      ],
+      "delta_si_sdr_db": [
+        0.01820644387343684,
+        0.019962009559973737
+      ],
+      "met": false
+    }
+  ],
+  "band": [
+    {
+      "case": 5,
+      "active": 101,
+      "attenuation_db": [
+        1.5738813842122248,
+        3.646868652990585
+      ],
+      "delta_si_sdr_db": [
+        0.008645910947752508,
+        0.009521092716862967
+      ],
+      "met": false
+    },
+    {
+      "case": 13,
+      "active": 101,
+      "attenuation_db": [
+        3.3868949221613622,
+        3.5059222066874103
+      ],
+      "delta_si_sdr_db": [
+        0.022898126214500714,
+        0.024972696657794557
+      ],
+      "met": true
+    }
+  ],
+  "subtract": [
+    {
+      "case": 5,
+      "active": 101,
+      "attenuation_db": [
+        2.0576624949208213,
+        3.6475737212571073
+      ],
+      "delta_si_sdr_db": [
+        0.009163916656881169,
+        0.010501102628158065
+      ],
+      "met": false,
+      "sensitivity": [
+        {
+          "lag": 1,
+          "scale": 1,
+          "delta_si_sdr_db": 0.009057648149803615
+        },
+        {
+          "lag": 1,
+          "scale": 0.5,
+          "delta_si_sdr_db": 0.01055206188314095
+        },
+        {
+          "lag": 2,
+          "scale": 1,
+          "delta_si_sdr_db": 0.009234620776849833
+        },
+        {
+          "lag": 2,
+          "scale": 0.5,
+          "delta_si_sdr_db": 0.010552768516565614
+        }
+      ]
+    },
+    {
+      "case": 13,
+      "active": 101,
+      "attenuation_db": [
+        4.095547754354635,
+        3.506016863895507
+      ],
+      "delta_si_sdr_db": [
+        0.02624240322604443,
+        0.028452286917984182
+      ],
+      "met": true,
+      "sensitivity": [
+        {
+          "lag": 1,
+          "scale": 1,
+          "delta_si_sdr_db": 0.026173298171385362
+        },
+        {
+          "lag": 1,
+          "scale": 0.5,
+          "delta_si_sdr_db": 0.02841478006608078
+        },
+        {
+          "lag": 2,
+          "scale": 1,
+          "delta_si_sdr_db": 0.026213085712504025
+        },
+        {
+          "lag": 2,
+          "scale": 0.5,
+          "delta_si_sdr_db": 0.028420512343094728
+        }
+      ]
+    }
+  ]
+}

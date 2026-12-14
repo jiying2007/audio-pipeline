@@ -1,0 +1,10 @@
+# FE-F10-173. Apply the historical cap only to concentrated spectra.
+include("${CMAKE_CURRENT_LIST_DIR}/history_ceiling.cmake")
+file(READ "${OUT}/spatial.c" body)
+string(REPLACE "noise = 0, history = 0;" "noise = 0, history = 0, squares = 0;" body "${body}")
+string(REPLACE "total += p;" "total += p;\n            squares += (double)p*p;" body "${body}")
+string(REPLACE "total = fmin(total, history);" "if (total > 0 && total*total <= 12*squares) total = fmin(total, history);" body "${body}")
+if(NOT body MATCHES "12[*]squares" OR NOT body MATCHES "squares [+]=")
+    message(FATAL_ERROR "Missing concentration gate")
+endif()
+file(WRITE "${OUT}/spatial.c" "${body}")

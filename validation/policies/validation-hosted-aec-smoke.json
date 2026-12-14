@@ -1,28 +1,44 @@
 {
   "schema_version": 1,
-  "policy_id": "validation-hosted-aec-smoke-v1",
-  "allowed_tiers": ["validation-grade"],
-  "minimum_cases": 4,
-  "required_public_sources": ["microsoft-aec-challenge-hosted-real"],
+  "policy_id": "validation-hosted-aec-extended-smoke-v2",
+  "allowed_tiers": [
+    "validation-grade"
+  ],
+  "minimum_cases": 7,
+  "required_public_sources": [
+    "microsoft-aec-challenge-hosted-real"
+  ],
   "required_scenarios": [
     "aec-farend-singletalk",
-    "aec-farend-singletalk-movement"
+    "aec-farend-singletalk-movement",
+    "aec-nearend-singletalk",
+    "aec-doubletalk",
+    "aec-doubletalk-movement"
   ],
   "minimum_cases_by_scenario": {
     "aec-farend-singletalk": 2,
-    "aec-farend-singletalk-movement": 2
+    "aec-farend-singletalk-movement": 2,
+    "aec-nearend-singletalk": 1,
+    "aec-doubletalk": 1,
+    "aec-doubletalk-movement": 1
   },
   "minimum_pass_rate_by_scenario": {
-    "aec-farend-singletalk": 1.0,
-    "aec-farend-singletalk-movement": 1.0
+    "aec-farend-singletalk": 1,
+    "aec-farend-singletalk-movement": 1,
+    "aec-nearend-singletalk": 1,
+    "aec-doubletalk": 1,
+    "aec-doubletalk-movement": 1
   },
   "required_dimension_values": {
-    "movement": [false, true]
+    "movement": [
+      false,
+      true
+    ]
   },
   "aggregate": {
-    "min_pass_rate": 1.0,
-    "min_median_output_render_corr_reduction": 0.0,
+    "min_pass_rate": 1,
+    "min_median_output_render_corr_reduction": 0,
     "max_output_clip_fraction": 0.02,
-    "max_output_dc_offset_dbfs": -20.0
+    "max_output_dc_offset_dbfs": -20
   }
 }

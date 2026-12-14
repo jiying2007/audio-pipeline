@@ -1,0 +1,1968 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_103_PLAN.zh-CN.md": "3f60708a3ffe51531568efd070e6d165e41f4d628a311a85c6a47c298d949f57",
+    "docs/research/frontend-evolution-v1/FE_F10_101.results.json": "24f8eb3af98e15844c1d068fd61073f8fea824ac025c37e14afdf8df9611c7ee",
+    "tests/research/f10_reference/interleave.c": "058c62d22255c4eef51c6e62b8d204b7eecaac33f754866fd5a356a8f914b357",
+    "tests/research/f10_reference/interleave.py": "9e248a6df45f733fca52a467b5ffc6ab4b47d2aad524a548f67b1007d6a45a4c",
+    "tests/research/f10_reference/history.py": "271888041d59724d983b365c297f937b79aee30a5321eef9ce2bf35997e9732d",
+    "src/aec/ap_aec.h": "407dfaa993f9644d6b38eaf99556413acd394097deec33bc3a4d9fae28dec555",
+    "src/arch/scalar/ap_kernels_scalar.c": "94ee574c5343d42591e71a56b568cfc860517497734046a94770ed87a40b3a72",
+    "docs/research/frontend-evolution-v1/FE_F10_103.results.json": "4c7bf1637da6d5b50134364a56d19947060d1bc885fe1c8d6ce50b4346ae18da",
+    "docs/research/frontend-evolution-v1/FE_F10_104_PLAN.zh-CN.md": "d34681c7727d2f68c4d9c39b71ecf2762072c4a86f57ca778af85ea7265ffa6c",
+    "tests/research/f10_reference/instance.cmake": "03640a2731dab0de5d14755ae54913f275b353fc59ac7ab3a2bd0745350e4658",
+    "tests/research/f10_reference/instance_reset.c": "81129d877b68262e82d760d8479fc51fc057429162787558c1fc40bedb8c147d"
+  },
+  "builds": [
+    "cmake -DENERGY=/tmp/ap101.8xubX2VR/ap6-nlms15e/f10_energy.c -DOUT=/tmp/f104.ZfcoI3NC/instance -P tests/research/f10_reference/instance.cmake",
+    "cc -O3 -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/f104.ZfcoI3NC/instance -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc tests/research/f10_reference/interleave.c /tmp/f104.ZfcoI3NC/instance/instance.c src/arch/scalar/ap_kernels_scalar.c -lm -o /tmp/f104.ZfcoI3NC/pair"
+  ],
+  "command": "python3 tests/research/f10_reference/interleave.py /tmp/ap101.8xubX2VR/ap6-nlms15e /tmp/f104.ZfcoI3NC/pair",
+  "checks": [
+    "cc -O1 -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/f104.ZfcoI3NC/instance -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc tests/research/f10_reference/instance_reset.c /tmp/f104.ZfcoI3NC/instance/instance.c src/arch/scalar/ap_kernels_scalar.c -lm -o /tmp/f104.ZfcoI3NC/reset",
+    "/tmp/f104.ZfcoI3NC/reset",
+    "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc -O3 -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/f104.ZfcoI3NC/instance -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc  -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -fstack-usage -c /tmp/f104.ZfcoI3NC/instance/instance.c -o /tmp/f104.ZfcoI3NC/energy.o",
+    "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc -O3 -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc  -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -fstack-usage -c -DF10_SIZE tests/research/f10_reference/instance_reset.c -o /tmp/f104.ZfcoI3NC/base.o",
+    "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc -O3 -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/f104.ZfcoI3NC/instance -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc  -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -fstack-usage -c -DF10_SIZE tests/research/f10_reference/instance_reset.c -o /tmp/f104.ZfcoI3NC/new.o",
+    "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-nm -S /tmp/f104.ZfcoI3NC/base.o /tmp/f104.ZfcoI3NC/new.o /tmp/f104.ZfcoI3NC/energy.o",
+    "head /tmp/f104.ZfcoI3NC/energy.su"
+  ],
+  "generated_sha256": "c97665a1a587d48903c8731520b448147d2e9484843a31138ec1c060de5f4898  /tmp/f104.ZfcoI3NC/instance/instance.c\n3120c6f8bc77cdc3ed7127814151021bb153c7768a70f7aa85298f52964cf60f  /tmp/f104.ZfcoI3NC/instance/aec/ap_aec.h\nba813e6c7a91ae9b545fa457ee7e658493a6f5be35d26eee394c50d035303cdc  /tmp/f104.ZfcoI3NC/energy.o\n6ebc5e4c64a655b9b3cfff57819f403b82efff7e70a53ba3be252232ccbe4e5b  /tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated/audio_pipeline/audio_pipeline_build.h\n",
+  "arm": {
+    "symbols": "\n/tmp/f104.ZfcoI3NC/base.o:\n00005a1c 00005a1c C instance_size\n\n/tmp/f104.ZfcoI3NC/new.o:\n00005a24 00005a24 C instance_size\n\n/tmp/f104.ZfcoI3NC/energy.o:\n000002bc 0000001a T ap_aec_backend_get_status\n00000000 00000028 T ap_aec_backend_init\n00000090 0000022c T ap_aec_backend_process\n00000028 00000044 T ap_aec_backend_reset\n0000006c 00000024 T ap_aec_backend_set_active\n         U ap_kernel_dot_f32\n         U ap_kernel_nlms_update\n         U memcpy\n         U memset\n",
+    "stack": "instance.c:26:6:ap_aec_backend_init\t32\tstatic\ninstance.c:38:6:ap_aec_backend_reset\t24\tstatic\ninstance.c:49:6:ap_aec_backend_set_active\t12\tstatic\ninstance.c:60:6:ap_aec_backend_process\t104\tstatic\ninstance.c:116:6:ap_aec_backend_get_status\t4\tstatic\n"
+  },
+  "development": {
+    "met": true,
+    "rows": [
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 1,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 1,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 2,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 2,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 3,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 3,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 10,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 10,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 100,
+        "order": "AB",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 100,
+        "order": "BA",
+        "changed": [
+          0,
+          0
+        ],
+        "first": null,
+        "peak": 0
+      }
+    ]
+  },
+  "repeat_equal": true,
+  "reset_sanitized": true,
+  "host_tests": [
+    66,
+    66,
+    61,
+    61
+  ]
+}

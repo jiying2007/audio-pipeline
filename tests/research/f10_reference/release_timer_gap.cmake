@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+file(SHA256 "${BASE}" sha)
+if(NOT sha STREQUAL "46d27bd7b1eed4d32d9eae0445c8a601990bbbda7bc94b3022597f03859184ac" OR EXISTS "${OUT}")
+    message(FATAL_ERROR "Expected 363 and fresh destination")
+endif()
+file(READ "${BASE}" code)
+string(REPLACE "FE-F10-363." "FE-F10-364. Count through gaps." code "${code}")
+string(REPLACE [=[        if not active:
+            remaining = 0
+        elif pulse[j]:]=] "        if active and pulse[j]:" code "${code}")
+string(REPLACE "output[j] = True" "output[j] = bool(active)" code "${code}")
+string(REPLACE "list(range(30))+[35, 36, 37]" "list(range(30))+[35, 36, 37]+list(range(39, 55))" code "${code}")
+string(REPLACE "        if (np.any(baseline" [=[        direct = np.lib.stride_tricks.sliding_window_view(np.pad(pulse, (19, 0)), 20).any(axis=1)
+        if not np.array_equal(active, old | (direct & (mask != 0))):
+            raise ValueError("window")
+        if (np.any(baseline]=] code "${code}")
+if(code MATCHES "elif pulse" OR NOT code MATCHES "direct =")
+    message(FATAL_ERROR "Substitution failed")
+endif()
+file(WRITE "${OUT}" "${code}")

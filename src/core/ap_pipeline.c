@@ -471,6 +471,9 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
     float residual_energy = 1.0e-12f;
     int far_end_active = 0;
     int double_talk_active = 0;
+#if AP_BUILD_STAGE_SYNC
+    int render_stale = 0;
+#endif
 #if AP_BUILD_STAGE_RES
     float echo_energy = 0.0f;
 #endif
@@ -686,8 +689,15 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
     pipeline->metrics.output_rms_dbfs =
         ap_pipeline_rms_dbfs(pipeline->processed, pipeline->internal_frame);
     pipeline->metrics.erle_valid = 0u;
+#if AP_BUILD_STAGE_SYNC
+    render_stale = AP_HAS_STAGE(pipeline, AP_STAGE_SYNC) &&
+        ap_sync_note_capture(&pipeline->sync, pipeline->metrics.processed_frames + 1u);
+#endif
 #if AP_BUILD_STAGE_AEC
     if (AP_HAS_STAGE(pipeline, AP_STAGE_AEC) && far_end_active &&
+#if AP_BUILD_STAGE_SYNC
+        !render_stale &&
+#endif
         !double_talk_active && ref_energy > 1.0e-7f && residual_energy > 1.0e-12f) {
         const float erle = 10.0f * log10f(
             (mic_energy + 1.0e-12f) / (residual_energy + 1.0e-12f));
@@ -704,9 +714,7 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
 
     pipeline->metrics.processed_frames++;
 #if AP_BUILD_STAGE_SYNC
-    if (AP_HAS_STAGE(pipeline, AP_STAGE_SYNC) &&
-        ap_sync_note_capture(&pipeline->sync, pipeline->metrics.processed_frames))
-        pipeline->metrics.render_underruns++;
+    if (render_stale) pipeline->metrics.render_underruns++;
 #endif
     ap_resample_output(&pipeline->resampler,
                        pipeline->processed,

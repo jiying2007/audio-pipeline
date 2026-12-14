@@ -217,7 +217,7 @@ The example also treats uplink write or final buffered-close failure as a nonzer
 
 ## Telemetry semantics
 
-`ap_metrics_t.erle_valid` is true only for valid AEC far-end-only, non-double-talk observations. `aec_convergence_frames` and `aec_converged` describe the current convergence epoch. Route/path/discontinuity reset begins a new epoch.
+`ap_metrics_t.erle_valid` is true only for valid AEC far-end-only, non-double-talk observations. When SYNC reports a stale render stream, that capture does not advance `aec_convergence_frames` or update ERLE. This metric guard does not replace explicit gap notification. `aec_convergence_frames` and `aec_converged` describe the current convergence epoch. Route/path/discontinuity reset begins a new epoch.
 
 AEC status exposes the active runtime adaptation stride. Stable far-end-only operation may increase stride; double talk/reference loss restores the configured fast cadence.
 

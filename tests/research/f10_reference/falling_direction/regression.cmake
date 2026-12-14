@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+set(src "${CMAKE_CURRENT_LIST_DIR}/../../../../tools/codex_assets/f10_adjacent_regression.py")
+file(SHA256 "${src}" digest)
+if(EXISTS "${OUT}" OR NOT digest STREQUAL "0922bd5a2740ad764fe9c8519c54fddc25af0a8bc20fe744cef099b809ca57ef")
+    message(FATAL_ERROR "Expected frozen 210 evaluator and unused output")
+endif()
+file(READ "${src}" code)
+string(REPLACE "FE-F10-210" "FE-F10-286" code "${code}")
+string(REPLACE "import argparse" "import argparse\nfrom f10_falling_trace import check_bounds, reconstruct" code "${code}")
+string(REPLACE "    check()" "    check()\n    check_bounds()" code "${code}")
+string(REPLACE [=[evidence("208.results", "25f315ff95a0e0009eed7b7f165a078670960ab67cc986d2e33b8b03152ad15e")]=] [=[{"driver_hashes": "1bb1163f6735e7dd86c7b3ecf6710b6cd1235363f062894e5e3cc6a8e054f948  mdf/f10_stream\ne510542921f6523757ddd0a0f734885cb3b191f631ce4f5d801cb03c6de1bbd7  mdfsan/f10_stream\n028c80c243186e25b9857f5706c89b756ee9de026e3612e77429a9c9ce758178  nlms/f10_stream\n1b9e018cc7d0913af4d175c58b9c276322a4f742ea5cee4286978008c8b15920  nlmssan/f10_stream"}]=] revised "${code}")
+string(REPLACE [=[    keep = np.r_[False, eligible(a["shadow"][:-1])]
+    added = (bits == 8) & keep & np.r_[False, keep[:-1]]
+    expected[~added] = a["audio"][~added, 3]
+    original = a["audio"][added, 3].astype(float)
+    expected[added] = original+(expected[added].astype(float)-original)*(3/32)]=] [=[    added, expected = reconstruct(a, mic, ref, bits, expected)]=] result "${revised}")
+if(revised STREQUAL code OR result STREQUAL revised)
+    message(FATAL_ERROR "Missing expected evaluator anchors")
+endif()
+file(WRITE "${OUT}" "${result}")

@@ -1,0 +1,6549 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_61_PLAN.zh-CN.md": "87634839d48d05ba79d1feb30e79e60ea26e82c50e2f261d0c52a1de402106b2",
+    "docs/research/frontend-evolution-v1/FE_F10_52_REPLAN.zh-CN.md": "b77745346b55a8c4802e26a218b9eac6f468b488572a05a716ab117f851cce0e",
+    "tests/research/f10_reference/wide_path.py": "90d42c3eb4ed2b9418ab64de41c3a5e813795fb89d5ee3af009989cf8c326597",
+    "tests/research/f10_reference/ring/CMakeLists.txt": "79c841fe9a21952d4f0e484ad99cff5634d7f5b6bf25ed6e7134e4ece43ae1f9",
+    "tests/research/f10_reference/ring/check.py": "fcffef4bce2df28dc7216b81ac6b55b3f8a6572e5648a1a0106872e4001eba31",
+    "tests/research/f10_reference/ring/compare.c": "b96ce972c4ee78785a2cc867a41f30664c44e8d2940950abd4a01c9bf4f110bf",
+    "tests/research/f10_reference/stream/CMakeLists.txt": "8fb3b616a71857177c58e4a0297b83c67aae3def99a88f280c63060dd58a1c7a",
+    "tests/research/f10_reference/stream/stream.c": "880b45b388e15efc3784ce6f6dc5c5191f29e6cb62287051ea3e9359a6d1bb00",
+    "tests/research/f10_reference/stream_check.py": "3538a93cfe41f80f60c72b95ac0199834176bdb536ccefa262923a672bc212af",
+    "tests/research/f10_reference/peak/CMakeLists.txt": "c58520d487d5f444e24f21022bce7a950462efcbda50afb53b864918e459ef07",
+    "tests/research/f10_reference/peak/peak.inc": "2d4f02bda9aff273dfcd239321a32872ef98de7c6c16630e783e5281e63a4335",
+    "tests/research/f10_reference/sparse_path.py": "edc86d14a53578f66644470c80217dcfbe84c76ccfbb5de66f44c5f5f723edd4",
+    "tests/research/f10_reference/rolling_path.c": "bc15b7e266ec72506009bfd38e3e2854ddec506b3638d174be9dcca1d600bf3a",
+    "tests/research/f10_reference/rolling_path.py": "235702865d0598edd59a30d2fa1d9be933f80e26499655423ba6a4b0ec77afe1",
+    "src/sync/ap_sync.c": "6580e9c482d01020f82acfb83dce37eeb7254cd25936a6a72d1da9a8739de6c1",
+    "src/sync/ap_sync.h": "e855c8a517d7030be90ca4190cad75e84f8764fc35cebef9032cc001b7b47630",
+    "src/core/ap_pipeline_internal.h": "c540f5db1619757452ad482f91f2eacd65662c91a1ed85bd7053815d0bcf8b3c",
+    "src/platform/linux/ap_runtime.c": "d6fe4ce3170c6968f8521235d65778a5105240d7ce2834ff5ec2f995027414fb",
+    "src/core/ap_pipeline.c": "b77a5330823c7f46f5ef4169d54ad8571a8cd5d753038992fef82dbbf52b7881",
+    "src/core/ap_pipeline_query.c": "6b7f8746213aa57a242ab74b8cb37b552c34f844ff16baf8100329bb37017387",
+    "src/enhance/ap_ns.c": "92e35db7f13269d52ae9b01b5b5b830813940e1397b40ca6fdf659fa9dc78e3b",
+    "docs/research/frontend-evolution-v1/FE_F10_53.results.json": "8688c5b69714d82035ac6119cb9f2e8a41ca6db206990b01b649de47af1215c5",
+    "src/enhance/ap_enhance.h": "22e3760204b05c04fbbda3f4fa1df79ccd127dad276c4b10ba3e9ebe1ee55cdf",
+    "tests/research/f10_reference/shared/CMakeLists.txt": "95fe8485e9afff7b54435981331cc224cdefc626c192f7bc568eaf497c333341",
+    "tests/research/f10_reference/scalar_power/CMakeLists.txt": "3d23ad393eb2f25210de8913ba12638d75ecd3394ff2d90db97e6149aeab43d1",
+    "tests/research/f10_reference/scalar_power/check.py": "b9571d62e011a0b60b6a15cf0f17d314e0e6bf9618ee2e6024ce4e168820783a",
+    "docs/research/frontend-evolution-v1/FE_F10_60_REPLAN.zh-CN.md": "8f781a34c632386d057a0764ca85f6c6dbe55e5a1bc6f2e278d5f0c7ef18975e",
+    "tests/research/f10_reference/borrow/CMakeLists.txt": "2f276a1bf48c4734ed09d8d617e4a9d5e53d1d7ede40555bc8c377bf2de6f968",
+    "tests/research/f10_reference/borrow/history.h": "e4fe1c591be98f7d0c47a8b52e0f49f268e03e14e787e59fa96579b4a8f5614c",
+    "tests/research/f10_reference/borrow/compare.py": "4d9c41f027f63b14a1030115d74184e3adf3a3cf6009e2ea03e666395d27ebf8",
+    "tests/research/f10_reference/borrow/verify.inc": "dbcd8cbd8fb6ea950260e3797e72024b97cdf55ff7e6f727f374f81ed4fc7e4b",
+    "src/frontend/ap_resampler.c": "5bf5e725dfdc516d82dce145b93ef881b1348bae17d2bd04130e7feb15834aff",
+    "tests/research/f10_reference/short_path.py": "87b028be058b35c069108c4f76e7580b43f1c192f62f248a5e885f8eedd7504c",
+    "tests/research/f10_reference/phase_smooth.py": "8c371264522303a2948a4744fda1d267c7e662ef1bfecfae7b1cff47698f2b62",
+    "tests/research/f10_reference/freeze.py": "60e65e7bd110befe2044f0fa782d7e96b3d3e4e5a6c069198b10da3904e455fd",
+    "tests/research/f10_reference/isolate.py": "bb0d5dd56d962c113b6e557ac31f4651e5e1979227e8b783f63436a186ca4911",
+    "tests/research/f10_reference/power_analysis.py": "293202872bd6530fafdbe20f90db668337b50e27bba76e2089c003f9a25a3342",
+    "tests/research/f10_reference/power_delay.c": "36273afc2c1b9cf0c723297514b913538edd6e76fbe59a54a1720091c6d1bc86",
+    "tests/research/f10_reference/peak_analysis.py": "bd609c7af05b0ebf0d59d4d8542b19717722ef794ea808f6081067b586ab3bf7",
+    "tests/research/f10_reference/adapt_hold.py": "3e1296cedcc433434ca9f03b3fabb1435c7f859cea41193e698c1e91079d6fec",
+    "tests/research/f10_reference/array_transfer.py": "e57a52f902f72f80f5434ca497222e2788670775df65ee1397c65a958306bd16",
+    "tests/research/f10_reference/array_motion.py": "be47050a5187a1624a21ae52bdece88cc8c71fcd208edef4ca6618e5cdd95acf",
+    "tests/research/f10_reference/injection.py": "4804438c0f536f5eba03d9dac6dd14fc7c13c33d1c2a7ce30cf320b24a54ba99",
+    "tests/research/f10_reference/phase_transfer.py": "aace5d2b77430e57bc5d4803f1e58573d2d1786ef38abc17c753de301494c9cf",
+    "tests/research/f10_reference/meeting_transfer.py": "18acb19c45d51b7e1365b39bd4b360eb3cd7dec219ec1c2252edac674562935d",
+    "docs/research/frontend-evolution-v1/FE_F10_61.results.json": "4441fbf7470aae6d471601afcab354cd7cee62b58bfad1c5b4d0a0d11b4a5b40",
+    "docs/research/frontend-evolution-v1/FE_F10_112_PLAN.zh-CN.md": "cc23efd4f35c378bbfe6f8112c31222f1155c0d2e7ab5bb11a44c95897dcbe4b",
+    "tests/research/f10_reference/compact_corr/CMakeLists.txt": "3f5a05ba5e6112f9a0467d7b789432e99f8a7cef97f644a576516170d767a88a",
+    "tests/research/f10_reference/compact_corr/check.c": "e2dd8d278967ce5cb5fe63d3643c0fa06954e777275befd4acc305c6a9ffd553",
+    "tests/research/f10_reference/compact_corr/corr48.h": "d477f008b102aa0f39276be5e6e082714bb20c008d69c582a5415eec6210249c",
+    "docs/research/frontend-evolution-v1/FE_F10_112.results.json": "77515599e73fe1ab4b23c5e18cac126462680efd334126322d5e5855d22351bb",
+    "docs/research/frontend-evolution-v1/FE_F10_113_PLAN.zh-CN.md": "3cf6b55a278f849f0daf7acb370b4cb4d6d181861717eb2043d4439e131954d7",
+    "docs/research/frontend-evolution-v1/FE_F10_113_STACK.zh-CN.md": "bd10a660fc7b6e359a5f206f4af2dc69db150e52c86362da7d6eb6694520c7f2",
+    "tests/research/f10_reference/direct_frame/CMakeLists.txt": "0b6e0454868d1d1caa9696a163ed6848ad14ae4bfb1b0decfc4004c1c7d72268",
+    "tests/research/f10_reference/direct_frame/stack_control.cmake": "dcf73eceaf5490c42cf392efa503c8ba36884dd97365ccd67ca425efdee9e363",
+    "docs/research/frontend-evolution-v1/FE_F10_113.results.json": "b665b174019f2e611aa8516b9f3a675cf967507023eb6c04931e0d43da980561",
+    "docs/research/frontend-evolution-v1/FE_F10_138_PLAN.zh-CN.md": "de28384639bbede95b45a8cfa3b037ffef98eae9d91af1b2fa78ce62c3d24999",
+    "tools/codex_assets/f10_gap_voice.py": "0d038b03bf810905b42719b9b10a3f827502c4535f44c6ea456973a9446aa2ba",
+    "docs/research/frontend-evolution-v1/FE_F10_138.results.json": "89742b3622a6bd8bf5a20a6169f3cb595b3b0ae9ed04f34de00294baa37f3a68",
+    "docs/research/frontend-evolution-v1/FE_F10_139_PLAN.zh-CN.md": "d06491afe6aba671b114ce3cb426582e4de1aef4ac26c7abd2a49dc9b3efa14e",
+    "tools/codex_assets/f10_gap_terms.py": "bb4628c1ae1d372e837ed09b6620ab5b6de1bc7d77c2d8c04100bda6587f28b4",
+    "docs/research/frontend-evolution-v1/FE_F10_139.results.json": "ff96fd80b995fb89434e6af701bef7b549ee9ea73e38cf5e301b3ae247dd515c",
+    "docs/research/frontend-evolution-v1/FE_F10_140_PLAN.zh-CN.md": "796c5ef949c7ff6bfdf50cabbfbea273a4e23482bdb1faa504c06c7007a54624",
+    "docs/research/frontend-evolution-v1/FE_F10_140_REPLAN.zh-CN.md": "23273b562e723fa2b705d8b023d4bdd38e88f8cd6af64705c76356e10a766c1b",
+    "tools/codex_assets/f10_gap_path.py": "dcdb48ee38582361b81e251cc892f4be65d8b1a3d127fc4330f3443515b2b5e7",
+    "tests/research/f10_reference/gap_path/CMakeLists.txt": "eea2b0eb35a55b0526cc65f44b5102ed01076a877aa0113fea67c4adce6e487b",
+    "tests/research/f10_reference/gap_path/observe.c": "4be0f69010e01542991172fa0e9237b4ddd468a337c853d1389cd2406d0896cd",
+    "src/aec/ap_aec_mdf.c": "b98a9f9b1ff0bd5c2ddb87dde650a7c426a3331eb26c29c6e3057a067c887b48",
+    "src/aec/ap_aec_nlms.c": "fd9b3f84163481ef729a68ecd8e5b214a6de494f977350edf2e6d9d81cd9c87e",
+    "docs/research/frontend-evolution-v1/FE_F10_140.results.json": "24558b7d3f5620690ff34028be415b142cce6dc69cad2e2e978b83a523787958",
+    "docs/research/frontend-evolution-v1/FE_F10_141_PLAN.zh-CN.md": "f1fd7941a981d3177ac6c76092ed007a138f50cd157de751d7b216a019ca9592",
+    "tools/codex_assets/f10_gap_hold.py": "66285f73e29d3f8e03a3cedb0e2a5140ad3ae9e3d8620cbde03a30bab6c2138b",
+    "tests/research/f10_reference/gap_hold/CMakeLists.txt": "a24172a5809df30480decef73a9e01ada1103084f30e4fd42da4898090586d78",
+    "tests/research/f10_reference/gap_hold/marked.c": "cba163e396847022c2e867494a6d465e3bb3fe7e1e58d6bac0b63718551ee4f6",
+    "docs/research/frontend-evolution-v1/FE_F10_141.results.json": "4f7c319276881db8920af963e92e1f60f2ca20a24af4a7895877c5e98336b97a",
+    "docs/research/frontend-evolution-v1/FE_F10_142_PLAN.zh-CN.md": "00e43d2d6580947b444f4fb222bc7d61f75675993a902981dcfb3b12c750ef1c",
+    "tools/codex_assets/f10_gap_gain.py": "f38067aba135c08ad86fc9776ce8d69f7fba407ae64bee9a33225d08bb060a1c",
+    "docs/research/frontend-evolution-v1/FE_F10_142.results.json": "fd4449db242d34f2ca18008e8455ea8d542e4bf7aacd246a4817a1feea53a40b",
+    "docs/research/frontend-evolution-v1/FE_F10_143_PLAN.zh-CN.md": "893f44238b5387276209be628317f19c0a9634c02af543c0848639dcf836202f",
+    "tools/codex_assets/f10_gap_filter.py": "1c26cb50d43a2630f6640bad40a2b6300bfd10282eb04681a5af3a036a1c7b42",
+    "tests/research/f10_reference/gap_gain.c": "4f06fd05840c5f3af8898458a33ee763980515e6a0a583f0ec7bb7a724e5e349",
+    "docs/research/frontend-evolution-v1/FE_F10_143.results.json": "eb69be7f4e76d784402eb7f935c0c04fbd7151ac26ba793c3030a321f32651e0",
+    "docs/research/frontend-evolution-v1/FE_F10_144_PLAN.zh-CN.md": "3a7e29c6e0516d1e046767176a5586ea67577e369de417995f4f242ec1a1bb3e",
+    "tests/research/f10_reference/gap_shape.cmake": "df324c562abb6c500582eb3e9bb55eefe518fc56c3bc57904431273900a2815b",
+    "tools/codex_assets/f10_gap_shape.py": "7efac3dcbda3145b9cc88d1503a2854fb41b7c236a13d9274e6afd8381cf63fc",
+    "docs/research/frontend-evolution-v1/FE_F10_144.results.json": "a1ecd2bcdec89c22ec453581ac9245e3bd0d38e865d77dab7e809769a16337b9",
+    "docs/research/frontend-evolution-v1/FE_F10_145_PLAN.zh-CN.md": "6f038c5a72ccc114c73201dc98c67964cccbafdbf292496dc98a46054a121b1b",
+    "tests/research/f10_reference/gap_cubic.cmake": "8acfd2793d8713c2c8aadeb68e28b8820003319ece9feb47be7ca9aa815eaaef",
+    "tools/codex_assets/f10_gap_cubic.py": "51f85f0a16b0b2862502aa8b196e1a3a4354f93b2a877372cb4e724c57d85cd6",
+    "docs/research/frontend-evolution-v1/FE_F10_145.results.json": "031cd1961ed9b4f5c39aa4674ca119ad081a98dd9c80bdc5802c70b37e705f1c",
+    "docs/research/frontend-evolution-v1/FE_F10_146_PLAN.zh-CN.md": "42b979cac8239d09d8a2898a052a572e4d770461e54a6d2e5b34ee4ac1acd610",
+    "tests/research/f10_reference/gap_confirm.cmake": "deaab645cca1457c87c849469142ab2d87d25229ba0534e5ffbfe7f85cd66c80",
+    "tools/codex_assets/f10_gap_confirm.py": "f3315e728f10454aef0780e8a5fc109f2cc991a6550b01b125b025ac2afc7a5b",
+    "docs/research/frontend-evolution-v1/FE_F10_146.results.json": "33de083619da01cd0c82213f56f3a23d4527fd66bdecc3201c7442a84212ea41",
+    "docs/research/frontend-evolution-v1/FE_F10_147_PLAN.zh-CN.md": "97b1e9ef4ff071b387f5bc9b2338f2c2e46dd1b9a3504ad29f1ecda531903614",
+    "tests/research/f10_reference/gap_skip_first.cmake": "a69df6fc64f2f67bac07c1c4ad858f085bb0e4e0db87acca4f21ac4ad1ec4a9e",
+    "tools/codex_assets/f10_gap_skip_first.py": "7320b8539ae356eaf068d1057722a906ab4597b7679bd1f77e0aa0dbc654e87b",
+    "docs/research/frontend-evolution-v1/FE_F10_147.results.json": "ec7cb6a98649903612c8e8f7a54b0ed3e2d9bfd5c513149e3d948f972890dac0",
+    "docs/research/frontend-evolution-v1/FE_F10_148_PLAN.zh-CN.md": "79fe24ad3ec6e2f9e0bafe29ec9de71401393de32e33fbc87b1fa0acee79d9a4",
+    "docs/research/frontend-evolution-v1/FE_F10_148_REPLAN.zh-CN.md": "17dd0a7f287e3aa3b666bfa4a2777b7eaf5ea476a6c558ab08de584ace9755dd",
+    "tools/codex_assets/f10_gap_paths.py": "7d530e7deac4f7feb79149ce9ef939803984927a3723ff3714638ce629cddcb2",
+    "docs/research/frontend-evolution-v1/FE_F10_152_PLAN.zh-CN.md": "6c96999db3aac6a26e9dcad29624aff5a445ca192b677d18f601fbea6b6cc786",
+    "tools/codex_assets/f10_voice_ceiling.py": "e175dcc87d9abbd58f7ed8c50de8aa494f05bd53b6649b406b1b2e48fd561d59",
+    "docs/research/frontend-evolution-v1/FE_F10_152.results.json": "5e962e6613dd30782a8717fde6dae70537cede43ba3f122b1843ecc9033bb0bb",
+    "docs/research/frontend-evolution-v1/FE_F10_153_PLAN.zh-CN.md": "a8b8dcde8206c94a4b8009ec587c0c902822ddd308135276e3256f0f580488e0",
+    "tests/research/f10_reference/direction_gate/CMakeLists.txt": "ca8c019251f07003d31114faa8deedefb31c52494e703073c49f074f5f33c149",
+    "tools/codex_assets/f10_direction_gate.py": "14075e041aa92646059b9150b022e5691614180e81b38b03467ed0c108c40204",
+    "docs/research/frontend-evolution-v1/FE_F10_153.results.json": "a73d1af64f3a1662cbedb4517dbe230bc6b1f79dee1c0a011fbc817b8af026dd",
+    "docs/research/frontend-evolution-v1/FE_F10_154_PLAN.zh-CN.md": "0d61454ee709683bde331b06de095f3f89d32c389f4cc2a8fd589014ad1d4f65",
+    "tests/research/f10_reference/direction_power/CMakeLists.txt": "fe9e2662b34569739c49d6fa0daf8c352ed05dbf445fe6a996a32ef9216839c1",
+    "tools/codex_assets/f10_direction_power.py": "e67fbe82161ecac9345fb961333870ca767a24e0bb889deeb49c5613e0513570",
+    "docs/research/frontend-evolution-v1/FE_F10_154.results.json": "7ef646623e9c446509fd68c8b3f062247c97cba30226881877bae8b657e9089b",
+    "tools/codex_assets/f10_voice_certificate.py": "0d18eec3fee35f4b4d2297d2fed57ae1e27dab32d8fe8d9a6ed61ed762836013",
+    "docs/research/frontend-evolution-v1/FE_F10_155_PLAN.zh-CN.md": "f1139c93798946ea678dbc3ca189046b238e76ac2d0dae35acd8245b9b5bb401",
+    "docs/research/frontend-evolution-v1/FE_F10_155.results.json": "3fb965715aff277bd06507fee965102c23bc1ae323e56c95f4c1f3cfae08bea8",
+    "docs/research/frontend-evolution-v1/FE_F10_156_PLAN.zh-CN.md": "b5da3dfe123f899fd18918952f4a43d891222ea4e11fdcc6e90352fa7cd4398c",
+    "docs/research/frontend-evolution-v1/FE_F10_156_REPLAN.zh-CN.md": "d1add9ff3fe5261c5b040d7f36a51422dd2cf7192e47b7b964919f90be07810b",
+    "tools/codex_assets/f10_jump_trace.py": "a4f8110cd88489201f39b9975d58ff507174b50db0393645e4a97cae2d307481",
+    "docs/research/frontend-evolution-v1/FE_F10_156.results.json": "b12975bbd15a904f6a4066d31eae83f06a5d258908a76639befd44f7a0657350",
+    "docs/research/frontend-evolution-v1/FE_F10_157_PLAN.zh-CN.md": "d8aff46a19b010ba9a89c8d5f6b78d31d1ce03c9e1ca879b467e85768aeec361",
+    "tests/research/f10_reference/reference_guard/CMakeLists.txt": "221db67a307b5a5bf3952bec1d8143e9afb4cde4e46a78b8a38792aa24f884e4",
+    "tests/research/f10_reference/reference_guard/guard.inc": "e1ee4567c2aadc8463300a1617dcb2eadf9528b464265c5dcf5719d52d3629d4",
+    "tools/codex_assets/f10_jump_guard.py": "db9d38be3f44643cadefdfb15bd757d8e24824762a7b97bfecdc8de32b6beeba",
+    "docs/research/frontend-evolution-v1/FE_F10_157.results.json": "bea7fe49b356610f836f13bfcd9403c0758209b264a886a021baeb58ef059c35",
+    "docs/research/frontend-evolution-v1/FE_F10_158_PLAN.zh-CN.md": "7081b3e30b57791c81340a0df483d18da1dcfc2bbc9864afc73dfac53076f063",
+    "tests/research/f10_reference/reference_power/CMakeLists.txt": "c590097ef3591657c692467d6fac2ebc2cff6d717fb6520419b68cbbc028d60b",
+    "tools/codex_assets/f10_jump_power.py": "2013e6c3b51594926e3387aa7909f8b449851db358fb95c3944527ef5b0dac14",
+    "docs/research/frontend-evolution-v1/FE_F10_158.results.json": "36c23653da7ca3c4302ac90e3a8ad21f96841a0e4510b7d6ed0e34536389c746",
+    "docs/research/frontend-evolution-v1/FE_F10_159_PLAN.zh-CN.md": "5914816d690c8e30e6af7700610c705669a2a10393bfe1207cb6d32e13fedd9b",
+    "tools/codex_assets/f10_jump_overlap.py": "e3db92b3c8789f6fe616414360bd30cff3dd0bbb1c3f27ef872123bcecc6c3da",
+    "docs/research/frontend-evolution-v1/FE_F10_159.results.json": "102e95db88ba6efd28e56261f8eeb68cc1c248a19fafeb665fd2618116d297c8",
+    "tests/research/f10_reference/rolling_guard/CMakeLists.txt": "e9ba546dd05730604cb508cc4dd39ecd5ae868434e234cf16308b477d74bc77b",
+    "tests/research/f10_reference/rolling_guard/rolling.inc": "58a46b3bd0cc71c77189b621474c2e369102f269822d6756c67ce2544435af4d",
+    "tools/codex_assets/f10_rolling_guard.py": "adf64e5e48dd5d5377c660c45487ab16125eca21021bf838192256b83d934f70",
+    "docs/research/frontend-evolution-v1/FE_F10_160_PLAN.zh-CN.md": "0186d432adf2ad5826a8c297120916a40eb4f7d5624997c0e7efb7a6c5f0587f",
+    "docs/research/frontend-evolution-v1/FE_F10_160.results.json": "11c0242998e37821f5a81ed50459abed0bf904aa539a4c9c9746b973ace345ac",
+    "docs/research/frontend-evolution-v1/FE_F10_161_PLAN.zh-CN.md": "843de14c822bbc0d14b7cbd7cdd4834600452170b75099698057bec62d816c2b",
+    "tools/codex_assets/f10_gap_public.py": "9efc55070ffcd23162315076ee6a02ace13f786b87a9080812608e27b1bde343",
+    "docs/research/frontend-evolution-v1/FE_F10_45_INPUTS.json": "a7c18f71234f9f871f99cd49f2db816d572f693234ea6243ef3228a2babe9fbf",
+    "validation/hosted_real.datasets.lock.json": "90845d8c39e71c8af7dd99d96739670f9a5985b8ebe03fe4a7938f3cc39e8def",
+    "validation/tools/build_hosted_real_corpus.py": "b263ac9412c66d07250bba052865f915f6d08cd5ab5681ed695c6b5d0a10030c",
+    "tests/research/f10_reference/meeting.py": "c0fd5e60a7a3b13dfa5f08ae3bca15f3e2e9a708a53deb31eb054b2afc98781d",
+    "docs/research/frontend-evolution-v1/FE_F10_161.results.json": "811c4557da95e943872aa813a02384bcad65985c95456e0ea39499582a87d1b3",
+    "docs/research/frontend-evolution-v1/FE_F10_162_PLAN.zh-CN.md": "d2e6f1411b15e4f9dc151217d289ee434f0046b8319d6cd4b7a1c3f8c9754bf6",
+    "tools/codex_assets/f10_public_jump.py": "22e1df1202d792755401280389855fe6f6104cdfc8c7510ae33341da724ad2b5"
+  },
+  "command": "python3 -B ./tools/codex_assets/f10_public_jump.py ./.cache/f10.VCUVU7He/ap153.CtrymXKZ ./.cache/f10.VCUVU7He/ap154.8wGF0Vbs ./.cache/f10.VCUVU7He/ap160.JnpKD1Dt /tmp/ap14-ami /tmp/ap10-p808 /tmp/ap45-array",
+  "host_tests": [
+    66,
+    66,
+    61,
+    61
+  ],
+  "summary": {
+    "steady": {
+      "750": {
+        "total": 88,
+        "defined": 80,
+        "original": 46,
+        "local": 72,
+        "passed": 40,
+        "worseNormal": 0,
+        "weakProjectionFail": 34,
+        "mixedWorse": 8,
+        "pairedWorse": 8,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 8,
+        "restoredViews": 20,
+        "restoredFrames": 23
+      },
+      "3000": {
+        "total": 88,
+        "defined": 88,
+        "original": 88,
+        "local": 76,
+        "passed": 76,
+        "worseNormal": 0,
+        "weakProjectionFail": 0,
+        "mixedWorse": 12,
+        "pairedWorse": 12,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 12,
+        "restoredViews": 27,
+        "restoredFrames": 31
+      },
+      "all": {
+        "total": 176,
+        "defined": 168,
+        "original": 134,
+        "local": 148,
+        "passed": 116,
+        "worseNormal": 0,
+        "weakProjectionFail": 34,
+        "mixedWorse": 20,
+        "pairedWorse": 20,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 20,
+        "restoredViews": 47,
+        "restoredFrames": 54
+      },
+      "P808": {
+        "total": 16,
+        "defined": 8,
+        "original": 8,
+        "local": 8,
+        "passed": 8,
+        "worseNormal": 0,
+        "weakProjectionFail": 0,
+        "mixedWorse": 0,
+        "pairedWorse": 0,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 0,
+        "restoredViews": 16,
+        "restoredFrames": 16
+      },
+      "AMI": {
+        "total": 96,
+        "defined": 96,
+        "original": 77,
+        "local": 84,
+        "passed": 67,
+        "worseNormal": 0,
+        "weakProjectionFail": 19,
+        "mixedWorse": 12,
+        "pairedWorse": 12,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 12,
+        "restoredViews": 13,
+        "restoredFrames": 14
+      },
+      "array": {
+        "total": 64,
+        "defined": 64,
+        "original": 49,
+        "local": 56,
+        "passed": 41,
+        "worseNormal": 0,
+        "weakProjectionFail": 15,
+        "mixedWorse": 8,
+        "pairedWorse": 8,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 8,
+        "restoredViews": 18,
+        "restoredFrames": 24
+      },
+      "MDF": {
+        "total": 88,
+        "defined": 84,
+        "original": 71,
+        "local": 76,
+        "passed": 63,
+        "worseNormal": 0,
+        "weakProjectionFail": 13,
+        "mixedWorse": 8,
+        "pairedWorse": 8,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 8,
+        "restoredViews": 20,
+        "restoredFrames": 23
+      },
+      "NLMS": {
+        "total": 88,
+        "defined": 84,
+        "original": 63,
+        "local": 72,
+        "passed": 53,
+        "worseNormal": 0,
+        "weakProjectionFail": 21,
+        "mixedWorse": 12,
+        "pairedWorse": 12,
+        "pairedOnsetBetter": 0,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 12,
+        "restoredViews": 27,
+        "restoredFrames": 31
+      }
+    },
+    "jump": {
+      "750": {
+        "total": 88,
+        "defined": 80,
+        "original": 5,
+        "local": 80,
+        "passed": 5,
+        "worseNormal": 0,
+        "weakProjectionFail": 75,
+        "mixedWorse": 0,
+        "pairedWorse": 0,
+        "pairedOnsetBetter": 80,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 0,
+        "restoredViews": 88,
+        "restoredFrames": 432
+      },
+      "3000": {
+        "total": 88,
+        "defined": 88,
+        "original": 83,
+        "local": 84,
+        "passed": 79,
+        "worseNormal": 5,
+        "weakProjectionFail": 0,
+        "mixedWorse": 4,
+        "pairedWorse": 4,
+        "pairedOnsetBetter": 88,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 4,
+        "restoredViews": 88,
+        "restoredFrames": 364
+      },
+      "all": {
+        "total": 176,
+        "defined": 168,
+        "original": 88,
+        "local": 164,
+        "passed": 84,
+        "worseNormal": 5,
+        "weakProjectionFail": 75,
+        "mixedWorse": 4,
+        "pairedWorse": 4,
+        "pairedOnsetBetter": 168,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 4,
+        "restoredViews": 176,
+        "restoredFrames": 796
+      },
+      "P808": {
+        "total": 16,
+        "defined": 8,
+        "original": 3,
+        "local": 8,
+        "passed": 3,
+        "worseNormal": 5,
+        "weakProjectionFail": 0,
+        "mixedWorse": 0,
+        "pairedWorse": 0,
+        "pairedOnsetBetter": 8,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 0,
+        "restoredViews": 16,
+        "restoredFrames": 80
+      },
+      "AMI": {
+        "total": 96,
+        "defined": 96,
+        "original": 53,
+        "local": 94,
+        "passed": 51,
+        "worseNormal": 0,
+        "weakProjectionFail": 43,
+        "mixedWorse": 2,
+        "pairedWorse": 2,
+        "pairedOnsetBetter": 96,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 2,
+        "restoredViews": 96,
+        "restoredFrames": 446
+      },
+      "array": {
+        "total": 64,
+        "defined": 64,
+        "original": 32,
+        "local": 62,
+        "passed": 30,
+        "worseNormal": 0,
+        "weakProjectionFail": 32,
+        "mixedWorse": 2,
+        "pairedWorse": 2,
+        "pairedOnsetBetter": 64,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 2,
+        "restoredViews": 64,
+        "restoredFrames": 270
+      },
+      "MDF": {
+        "total": 88,
+        "defined": 84,
+        "original": 42,
+        "local": 84,
+        "passed": 42,
+        "worseNormal": 3,
+        "weakProjectionFail": 39,
+        "mixedWorse": 0,
+        "pairedWorse": 0,
+        "pairedOnsetBetter": 84,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 0,
+        "restoredViews": 88,
+        "restoredFrames": 398
+      },
+      "NLMS": {
+        "total": 88,
+        "defined": 84,
+        "original": 46,
+        "local": 80,
+        "passed": 42,
+        "worseNormal": 2,
+        "weakProjectionFail": 36,
+        "mixedWorse": 4,
+        "pairedWorse": 4,
+        "pairedOnsetBetter": 84,
+        "pairedOnsetWorse": 0,
+        "pairedLateWorse": 4,
+        "restoredViews": 88,
+        "restoredFrames": 398
+      }
+    }
+  },
+  "evaluation": {
+    "met": false,
+    "order": "53.evaluation.rows, each steady then jump",
+    "windows": [
+      "onset",
+      "late"
+    ],
+    "columns": [
+      "error_vs_normal",
+      "projection_vs_normal",
+      "error_vs_154",
+      "paired_error_vs_154"
+    ],
+    "controls": [
+      {
+        "key": [
+          "MDF",
+          "call",
+          false
+        ],
+        "restored": 0,
+        "score": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 1.5119774713059335e-7
+          }
+        }
+      },
+      {
+        "key": [
+          "MDF",
+          "assistant",
+          false
+        ],
+        "restored": 0,
+        "score": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 1.8439775693999494e-7
+          }
+        }
+      },
+      {
+        "key": [
+          "NLMS",
+          "call",
+          false
+        ],
+        "restored": 0,
+        "score": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 9.48826752843034e-10
+          }
+        }
+      },
+      {
+        "key": [
+          "NLMS",
+          "assistant",
+          false
+        ],
+        "restored": 0,
+        "score": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 1.2746878633896452e-9
+          }
+        }
+      },
+      {
+        "key": [
+          "MDF",
+          "call",
+          true
+        ],
+        "restored": 5,
+        "score": {
+          "onset": {
+            "power": 0.0005106091244454926
+          },
+          "late": {
+            "power": 0.0000795244939766083
+          }
+        }
+      },
+      {
+        "key": [
+          "MDF",
+          "assistant",
+          true
+        ],
+        "restored": 5,
+        "score": {
+          "onset": {
+            "power": 0.000527898178281668
+          },
+          "late": {
+            "power": 0.00008447764747964234
+          }
+        }
+      },
+      {
+        "key": [
+          "NLMS",
+          "call",
+          true
+        ],
+        "restored": 5,
+        "score": {
+          "onset": {
+            "power": 0.0003798974596184253
+          },
+          "late": {
+            "power": 0.000008664133550666518
+          }
+        }
+      },
+      {
+        "key": [
+          "NLMS",
+          "assistant",
+          true
+        ],
+        "restored": 5,
+        "score": {
+          "onset": {
+            "power": 0.00037949521576279753
+          },
+          "late": {
+            "power": 0.000009580156013517812
+          }
+        }
+      }
+    ],
+    "rows": [
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.07615572456926817,
+          0.041856032697044576,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.0794141796087563,
+          0.04348413131261242,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.05431786998479515,
+          0.030569708729083322,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.07497112133102513,
+          0.03994046818703728,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.05265088859262945,
+          0.0296624189767975,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.06210906373018554,
+          0.03307618484094388,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07422436734464907,
+          0.0467112509364222,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          18.697107633575797,
+          -9.724945382140149,
+          -112082.06047041761,
+          -0.17173773359220368,
+          -0.1877605474416883,
+          0.10511332812020474,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.0731686344969556,
+          0.046070295696436725,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          19.422182644251734,
+          -10.09027731144565,
+          -113990.13432851806,
+          -0.17325780376161926,
+          -0.19392503662330657,
+          0.1081663089038929,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07529932035685755,
+          0.04675536405358344,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          17.601840305142105,
+          -9.108784703002577,
+          -92595.47961641685,
+          -0.1481604508788663,
+          -0.10132947856548424,
+          0.060115394777523534,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07184959069943764,
+          0.0447410197778253,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          18.469653607346117,
+          -9.539790774213856,
+          -92523.7618718408,
+          -0.14824349722352137,
+          -0.10058313609149638,
+          0.059563389310933745,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.07616929227085456,
+          0.0418638137291778,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.07942767625076502,
+          0.04349198377191915,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.054331245903331826,
+          0.0305776339028076,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.07497205726232448,
+          0.0399412152463095,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.0526562676402878,
+          0.0296655599135352,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          -0.062132714856716564,
+          0.033088522778937146,
+          0,
+          0
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07422670905392559,
+          0.04671324693318746,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.0795072242617607,
+          1.1415718131595192,
+          -120383.7633146355,
+          -0.20986212587480768,
+          -0.18769864359062166,
+          0.10508146783879724,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07317253473026317,
+          0.04607349162365254,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          0.8390596117824316,
+          -0.8260719408223656,
+          -122429.33611909067,
+          -0.21164394835896427,
+          -0.19391570936138391,
+          0.10816191404271008,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07530393961212017,
+          0.04675882399056236,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -13.901001914869994,
+          6.619235634803771,
+          -99449.82988164597,
+          -0.18131444509167238,
+          -0.10132689172309095,
+          0.060114502819783644,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07185703142567756,
+          0.0447460038068731,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -11.698506298242137,
+          5.5213741387849975,
+          -99373.06810117466,
+          -0.18141929000598367,
+          -0.10056713577572585,
+          0.05955570184380249,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.10554510349910251,
+          0.05529858721180547,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.8559095383162472,
+          0.9279463148050658,
+          -2.4591949304580467,
+          -0.11159778484839666,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.09418252274262184,
+          0.04932496930094507,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.8620304530442553,
+          0.9310066606544987,
+          -2.501662056993389,
+          -0.11278900833754224,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.06554056996875446,
+          0.03381155692751711,
+          0,
+          0,
+          -0.0917030705051961,
+          0.048419564468297954,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.6620475778731247,
+          0.8310168305311643,
+          -2.024203112413147,
+          -0.09232399344817943,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.07129318487620606,
+          0.036759988538152294,
+          0,
+          0,
+          -0.07910126427232278,
+          0.041714361863066096,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.668072732831817,
+          0.8340293455435727,
+          -2.0220695817389043,
+          -0.09236348254988336,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.15855532829099195,
+          0.08564100330147434,
+          0,
+          0,
+          -0.13945158799535956,
+          0.07602937730520448,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.6025971324516433,
+          0.30129823259126853,
+          -0.06963306820974324,
+          -0.018261640569721294,
+          -0.04852428434541922,
+          0.027561924795570403,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.17359990499826372,
+          0.09360735881563359,
+          0,
+          0,
+          -0.1453609774808181,
+          0.07880848006122415,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5991874857833919,
+          0.29959340239342996,
+          -0.07075293087345935,
+          -0.01860514005697067,
+          -0.050993409365703624,
+          0.028456630107523972,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.09134244740060737,
+          0.04890708596266374,
+          0,
+          0,
+          -0.11583811114772946,
+          0.06340161078461615,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.558340807121116,
+          0.2791701351490757,
+          -0.05285766260771041,
+          -0.012115472871465971,
+          -0.11534396201140107,
+          0.0625612839087713,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.09360091790594671,
+          0.05018776582967849,
+          0,
+          0,
+          -0.1454381747285991,
+          0.0787642001774208,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5534179500817609,
+          0.27670870942016096,
+          -0.052450001121221224,
+          -0.01194644640611775,
+          -0.08623631271399934,
+          0.04723406588586121,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9101978641565438,
+          0.9539327802175176,
+          -349.7160486924504,
+          -0.14934541578868044,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.014622692488956,
+          1.0061223648499946,
+          -355.6537601243117,
+          -0.1507136006541201,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.027340133150637103,
+          0.013959637841232775,
+          0.00024221736305440889,
+          0.00024165697249656226
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.6179143957951965,
+          0.8079942249751781,
+          -288.88580648654806,
+          -0.12724977010127292,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.027034790220358262,
+          0.013788022313757947,
+          0.00023679796733488967,
+          0.00023602525582744338
+        ],
+        "local": false,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7489310028122418,
+          0.8734994455385581,
+          -288.66558206869195,
+          -0.12731634285693083,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05253566571647528,
+          0.027267670229578933,
+          0.00038251472979533574,
+          0.00037744372142589633
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9573011234537603,
+          0.9785774334175837,
+          -21.822477537713723,
+          -0.14592800169103004,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.049249021397415826,
+          0.025588970273043826,
+          0.00039400133044742436,
+          0.000389480362310457
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9846650908222045,
+          0.9922580053602965,
+          -22.19418219401325,
+          -0.14727523324031,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          -0.011148559602957242,
+          0.0056698171410002884,
+          0,
+          0,
+          -0.04226238621202305,
+          0.02235627924970915,
+          0.00031565760928098374,
+          0.0003154611614933911
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7179222301138566,
+          0.8589007329949868,
+          -18.018900523602326,
+          -0.12423458057668402,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04459494029485911,
+          0.023527615053386325,
+          0.0003170987115472812,
+          0.0003168207418690061
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7590799136298187,
+          0.8794792537963871,
+          -18.005677379537644,
+          -0.12431113934770077,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.19163235864949496,
+          0.10302564823258459,
+          0,
+          0,
+          -0.1026868199051828,
+          0.05549408930855315,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.3372813733396125,
+          0.168639574043759,
+          -0.31302797737269206,
+          -0.00677043020513457,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.18940483278713643,
+          0.102199407153716,
+          0,
+          0,
+          -0.1228563236923163,
+          0.0657209065175765,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.33440112742083183,
+          0.16719942897708856,
+          -0.318477225827011,
+          -0.007066797010955583,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.07141766023057672,
+          0.03837119275984047,
+          0,
+          0,
+          -0.0836238304057062,
+          0.04598941018795483,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.35779887837332147,
+          0.1788985283352833,
+          -0.25563155010362504,
+          -0.003757931519760671,
+          -0.00009696411650361725,
+          0.00006620070495397257,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.07158894884024114,
+          0.03852032463610455,
+          0,
+          0,
+          -0.08199768499408494,
+          0.04525825404278555,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.34472418823686635,
+          0.17236118008278273,
+          -0.25565141084720366,
+          -0.0037263157406122183,
+          -0.00020669229544756362,
+          0.00013819033113213197,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.05902305779168576,
+          0.03394746207666066,
+          0,
+          0,
+          -0.13416296472724276,
+          0.07749714456636031,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.08397365782428046,
+          0.04198678010380691,
+          -0.009748258280846689,
+          -0.003800484360164391,
+          -0.12921869349889714,
+          0.07496768310179713,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.05951654452538824,
+          0.034385425280530346,
+          0,
+          0,
+          -0.1619802705177602,
+          0.09201358247456204,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.08227503127878766,
+          0.04113746735271212,
+          -0.009854192014525531,
+          -0.0038712777904424955,
+          -0.10336016722027874,
+          0.061322081307369714,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.04724022807440975,
+          0.0262428960271619,
+          0,
+          0,
+          -0.07968076052600542,
+          0.050061597292583526,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.08301967117317299,
+          0.04150979561318774,
+          -0.0077697761495896245,
+          -0.0027146277536960195,
+          -0.1496766384369702,
+          0.08586662938236234,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.04529850281793518,
+          0.025262302669527892,
+          0,
+          0,
+          -0.06652482201034615,
+          0.04371259731966759,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.0791295798964805,
+          0.039564749767204754,
+          -0.007840785056288158,
+          -0.0027419229288232483,
+          -0.12919508415639203,
+          0.07529471002401422,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07221403522663616,
+          0.038464796500965986,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9339827231665652,
+          0.9669820454135856,
+          -2.6906701880994603,
+          -0.12477564516965867,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07692085475185118,
+          0.04084207407211246,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9372874304835008,
+          0.9686343029728729,
+          -2.7376656217219804,
+          -0.12611656032852103,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.07559992127429371,
+          0.03979429501563414,
+          0,
+          0,
+          -0.05825953369374137,
+          0.03136504577093441,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.76688760775653,
+          0.8834362662947777,
+          -2.2163863730618445,
+          -0.10454228536776466,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.07712070200691601,
+          0.04059050374580003,
+          0,
+          0,
+          -0.0582612212363226,
+          0.031261878916375,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7519772043243478,
+          0.8759809523886766,
+          -2.2152583000713904,
+          -0.1045790647816367,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.14786795566753902,
+          0.08073902554119028,
+          0,
+          0,
+          -0.11141297673010325,
+          0.06248293425265522,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5931187461769074,
+          0.2965590075428525,
+          -0.07898919092677215,
+          -0.018136664878888986,
+          -0.09335402047711494,
+          0.05515918615092302,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.16087259945984517,
+          0.08782421766213266,
+          0,
+          0,
+          -0.11256723072298191,
+          0.06303677113957934,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5952854238198091,
+          0.29764234527644,
+          -0.0801621210802188,
+          -0.018475807453410098,
+          -0.08873511107492038,
+          0.05280272419380111,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.0932889556600997,
+          0.05088818350740759,
+          0,
+          0,
+          -0.10754264636503558,
+          0.061078424408257115,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5423586155424283,
+          0.2711790183115536,
+          -0.06083206819458464,
+          -0.011859131283653235,
+          -0.13776975100795041,
+          0.07676763828237415,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.0919332023262136,
+          0.05023634522642867,
+          0,
+          0,
+          -0.0931019558972691,
+          0.05359377435372281,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5373632346860933,
+          0.2686813266349542,
+          -0.060612557972946846,
+          -0.01173938997367202,
+          -0.13467335340120506,
+          0.07515756649482391,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.050629444185186945,
+          0.03270879094851881,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.373175627519231,
+          1.685828343878088,
+          -229.83249761553816,
+          -0.2695095579415412,
+          -0.05339152307569872,
+          0.02918978701245234,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04751527917551851,
+          0.031061982584535464,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.407625708786327,
+          1.703026889341826,
+          -233.72443984745314,
+          -0.2715288662337634,
+          -0.05494155476482376,
+          0.03007595918750866,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04388105790591229,
+          0.029109938011049497,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.75053040262128,
+          1.3746239746987823,
+          -189.86539065113175,
+          -0.22842140487119078,
+          -0.07447846452540441,
+          0.044619477441561306,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04102946052233525,
+          0.027495327610170206,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.9926353244841266,
+          1.4956882277525367,
+          -189.7271410580356,
+          -0.22859716279535425,
+          -0.07189835167515213,
+          0.0431945298560914,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.03264380578887896,
+          0.023432679565913994,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.2526656105532084,
+          1.626284696345567,
+          -14.288882692040659,
+          -0.25784131360270424,
+          -0.06510149500649398,
+          0.04021929273780911,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.029911445871832504,
+          0.02174442099808227,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.2582687100857015,
+          1.6290856691871505,
+          -14.532901670111812,
+          -0.259812973665535,
+          -0.06672900881692467,
+          0.040783317672466235,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.02074901112455574,
+          0.010492028279303303,
+          0,
+          0,
+          -0.028914665219078567,
+          0.02138484294833254,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.9009646751744924,
+          1.4504425292033156,
+          -11.797950616032665,
+          -0.21818176180010118,
+          -0.029424362462631803,
+          0.021634732779735044,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.02658202100145135,
+          0.01985207351427354,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.969688393550001,
+          1.4848049419150973,
+          -11.788862318185267,
+          -0.21836024642144958,
+          -0.026536860157517772,
+          0.019799776926904267,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05701781844688836,
+          0.030732694248194997,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.609346461806126,
+          1.3037723522944211,
+          -272.336708980426,
+          -0.20808922843690958,
+          -0.0007568494920331403,
+          0.0006158794614812835,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05215366563850432,
+          0.028315422709831617,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.532449369785354,
+          1.2652979985504929,
+          -276.96141736725076,
+          -0.20987687507182295,
+          -0.0008966845027007508,
+          0.0007191652664655934,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04039297229771599,
+          0.022194570372560396,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.3602246198461216,
+          1.1793630092178373,
+          -224.9541584544977,
+          -0.17912041284602775,
+          -0.06967180590628641,
+          0.036967857612810434,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.041204187794089076,
+          0.02257796454571631,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.34420383617271,
+          1.1713497367066057,
+          -224.78038515755452,
+          -0.1792095607441344,
+          -0.07064562699458032,
+          0.03750843983412902,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05992077411950786,
+          0.03401125102308106,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.5309695377669073,
+          1.265428051797428,
+          -16.953700137737485,
+          -0.20119849701181414,
+          -0.03625853126100709,
+          0.020136899042017653,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.061245877020261075,
+          0.0347080540632308,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.5179613997726733,
+          1.258922546132537,
+          -17.242249571180594,
+          -0.20293315408188928,
+          -0.03958157156719477,
+          0.021796946192854605,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05809423256977997,
+          0.03292150752093015,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.327973982171443,
+          1.1639400593627727,
+          -13.99302050556173,
+          -0.1730402212754254,
+          -0.08600039131377174,
+          0.047331656877258765,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05746292101346778,
+          0.03246971177766095,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.325834643172527,
+          1.1628710881783293,
+          -13.98239011563004,
+          -0.17313119916990782,
+          -0.07875168998991422,
+          0.04333830465407329,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.06827358984152554,
+          0.03623906689480866,
+          0,
+          0,
+          -0.08732102481059545,
+          0.046908589735766504,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.7525860416747037,
+          1.3762872544448634,
+          -1.6248508555815206,
+          -0.20723618714604575,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.08102846156695032,
+          0.04308537003623636,
+          0,
+          0,
+          -0.0936888532055502,
+          0.05009101064840271,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.7177589594679503,
+          1.3588736163012503,
+          -1.655141322737606,
+          -0.20923947428202183,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.06934511938443488,
+          0.037134038709593004,
+          0,
+          0,
+          -0.053307389028178664,
+          0.029263656850015668,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.6298727440710614,
+          1.3149316018003563,
+          -1.328107568235719,
+          -0.17517901889203946,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.07066099948695637,
+          0.0378747868057534,
+          0,
+          0,
+          -0.05196623145589274,
+          0.028564320821697603,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.617084538503903,
+          1.3085374449429432,
+          -1.3265645698985153,
+          -0.17529746104313615,
+          -0.0024856535347317354,
+          0.0013080758275556825,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.1076345395795949,
+          0.06122761025636142,
+          0,
+          0,
+          -0.07784619703018397,
+          0.04716114798876536,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.594064205062407,
+          0.29703186277778365,
+          -0.038371846948694444,
+          -0.014773970373647027,
+          -0.14525758310397885,
+          0.08122018705692347,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.11411505171273606,
+          0.06537518196087916,
+          0,
+          0,
+          -0.07591070584263404,
+          0.04612119164380418,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5830732615247318,
+          0.29153638679955823,
+          -0.039455517795787376,
+          -0.015128581749393522,
+          -0.1476481994364104,
+          0.08183764870165144,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.087840999715606,
+          0.04909807907655883,
+          0,
+          0,
+          -0.08229371033390859,
+          0.04883569778348934,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5478753975552157,
+          0.2739375070920599,
+          -0.027485530834538974,
+          -0.009011275508877759,
+          -0.1309830409491869,
+          0.07441066028922183,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.08726616461301984,
+          0.04892784712911202,
+          0,
+          0,
+          -0.07807831715188196,
+          0.04661078049450457,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.5398342910475589,
+          0.2699169575803626,
+          -0.027337920325520182,
+          -0.008918689953131831,
+          -0.13341792558453236,
+          0.0754560998155373,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04863785819952393,
+          0.025474088296879194,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.4712525510050227,
+          0.7355703182230335,
+          -16.543233927258086,
+          -0.11684412954704837,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05163981798525441,
+          0.02702986301554952,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.4852051826497927,
+          0.7425465036607829,
+          -16.823963903135905,
+          -0.11784538716051918,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.056807099398001326,
+          0.02964213684982403,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.3702961571049173,
+          0.6851020373541782,
+          -13.661154361188437,
+          -0.10010743491861307,
+          -0.0001541009268155591,
+          0.00011680822804832625,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.0563411485623061,
+          0.029384137493808166,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.3569512853493961,
+          0.6784297591232994,
+          -13.649102850181748,
+          -0.10014931674915073,
+          -0.00005162781016609941,
+          0.00003781019525098128,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08475284198910826,
+          0.046188609060484886,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.3199939255914224,
+          0.6599935158583509,
+          -0.989903070470838,
+          -0.08788014442238601,
+          -0.011390260456584533,
+          0.006319858715749915,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.0857593986354962,
+          0.04669620536590663,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.3305174035645564,
+          0.6652551589299176,
+          -1.0069975391378847,
+          -0.08867358614445764,
+          -0.011576492405359184,
+          0.006490198673504921,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.008123616660394073,
+          0.004091947061049362,
+          0,
+          0,
+          -0.0920296988190884,
+          0.04997623578423496,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.2245163358428677,
+          0.6122553007779331,
+          -0.8132199382394099,
+          -0.07445645187499661,
+          -0.09462886483990562,
+          0.051110310682580234,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.09132826131901561,
+          0.04949288361961429,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.2165078464429904,
+          0.6082511004662277,
+          -0.8122190325895033,
+          -0.07446095810654807,
+          -0.09786588909098881,
+          0.05268447807373394,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07753107026967565,
+          0.04071743389530694,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.4930298762483574,
+          1.7464996412617466,
+          -4.469851897420554,
+          -0.24805460201714657,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 2,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.0684394892095136,
+          0.03606560132161157,
+          -0.0002020758852301352,
+          -0.00004295472443949233
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.4782321340770324,
+          1.7391004920884194,
+          -4.54054912159846,
+          -0.2501092496048192,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.03731600214186703,
+          0.01932580664643635,
+          0,
+          0,
+          -0.04630159935072753,
+          0.024992780503053563,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.216948677989407,
+          1.608461671378191,
+          -3.6763098927013687,
+          -0.20945885011624465,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.04254152861873994,
+          0.02198584387049743,
+          0,
+          0,
+          -0.04330416159065498,
+          0.023432882363157465,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.1953890740696096,
+          1.5976819496219812,
+          -3.673025821388805,
+          -0.2095350785232668,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.09864034800886934,
+          0.053132510300212876,
+          0,
+          0,
+          -0.07039664222267189,
+          0.0408128957524832,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -1.2111825172890462,
+          0.605590522147051,
+          -0.16608329902411434,
+          -0.03127474548422837,
+          -0.001784582683841851,
+          0.0014551335914110286,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.11143021397755837,
+          0.059874128666646875,
+          0,
+          0,
+          -0.06918531862048966,
+          0.04030058310716628,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -1.2090242595483591,
+          0.6045113681844829,
+          -0.170287654576728,
+          -0.03169352608272297,
+          -0.0017207524314026834,
+          0.001517184353615253,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.045910813903285,
+          0.024925414541901336,
+          0,
+          0,
+          -0.06674983371639814,
+          0.03873383993052609,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -1.1114842716534055,
+          0.5557415437379618,
+          -0.12724703644863133,
+          -0.0208760012303279,
+          -0.15391140059142883,
+          0.08382229941369435,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.0460109979836788,
+          0.02502316258592857,
+          0,
+          0,
+          -0.05994737482501383,
+          0.03513040876774903,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -1.1156497266501528,
+          0.5578242668174294,
+          -0.12692059750161278,
+          -0.02046614600760316,
+          -0.15241773577051954,
+          0.08301464649231621,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.100305848548777,
+          0.05331965420920995,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.2783392592828022,
+          0.6384199381676068,
+          -224.75327125921285,
+          -0.0627200179967008,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.105336761059872,
+          0.05585741113647233,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.3064957634614984,
+          0.6524871633419239,
+          -228.60947863394722,
+          -0.0635828019620146,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07371310090207817,
+          0.039721786051982316,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.1138789204883324,
+          0.5563195868747329,
+          -185.65307103778014,
+          -0.050777485791420385,
+          -0.047403442987864475,
+          0.02497397171703769,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07058440197604021,
+          0.03809007019177535,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.0689486196188227,
+          0.5338532705144429,
+          -185.51410231462023,
+          -0.0508037953977335,
+          -0.04411897779745888,
+          0.023238416624109415,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.1068517160290223,
+          0.06370200261659503,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.2634314658378116,
+          0.6316690100145639,
+          -13.937962470762614,
+          -0.06179250994799901,
+          -0.09884668573207955,
+          0.05653012217559439,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.09544164497045193,
+          0.05793789619833972,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.278109790806127,
+          0.6390073173384367,
+          -14.181289756934518,
+          -0.06265206762465214,
+          -0.0924246640584322,
+          0.05281090419072648,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.10989926407488687,
+          0.06460040022338182,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.1375094366885037,
+          0.568716028027011,
+          -11.505178546633061,
+          -0.04996623458143157,
+          -0.15838419610054394,
+          0.08951985277995894,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.103683817671641,
+          0.06128019070866636,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.1291862662489223,
+          0.5645544944109859,
+          -11.496310644057019,
+          -0.04999263804748799,
+          -0.15330644008299343,
+          0.08666143239139867,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08185116376000623,
+          0.04316899444840783,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.4160384751230595,
+          2.2014749650533787,
+          -1975.3515840830732,
+          -0.4879905094507748,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08367696214805731,
+          0.04414943658604964,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.232450347044505,
+          2.10953571428737,
+          -2008.8776543212516,
+          -0.491690311359517,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05138247030945642,
+          0.02759703834149438,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.172966328209441,
+          2.0810391526066465,
+          -1631.7166530057657,
+          -0.4278046189927869,
+          -0.00015748550199257139,
+          0.00010537452013659188,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.050113625127456984,
+          0.026946149966920296,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.249236633571854,
+          2.119190552793717,
+          -1630.4292538979716,
+          -0.4281910276868537,
+          -0.0001550430262513558,
+          0.0001123431655458973,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08352191886094157,
+          0.04869271790268237,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.4749750025871435,
+          2.2370634341245386,
+          -127.39827444226421,
+          -0.4870231456010803,
+          -0.03946365414432429,
+          0.021801720725441787,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08097077436799982,
+          0.04735308894005047,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.423212226345186,
+          2.2111749615985916,
+          -129.55149174891267,
+          -0.4906945172237265,
+          -0.034906150802546776,
+          0.019347936000547572,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08061981574486454,
+          0.04688369270473974,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.190938207028012,
+          2.0951158321137067,
+          -105.19202439118226,
+          -0.42675494863279706,
+          -0.10693103699814921,
+          0.059961328686363,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07706863225580851,
+          0.044969712539076834,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -4.184097933959492,
+          2.091696088669466,
+          -105.10612563567474,
+          -0.42714332729366866,
+          -0.10066612484375675,
+          0.0564909343335851,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.06177081571573162,
+          0.0326746962985765,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.8952951055514404,
+          0.9475248172488967,
+          -36.26572097797407,
+          -0.12214305207882936,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.061251324015627495,
+          0.03241208987207719,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.8981644780400302,
+          0.9489571892766197,
+          -36.88196083844991,
+          -0.12335211271753055,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.06495194466697773,
+          0.034385226802504304,
+          0.00008038993827108598,
+          0.00008040989028934575
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7628995492200374,
+          0.8813499736990397,
+          -29.951617555850135,
+          -0.10368112735585999,
+          -0.004034596017551184,
+          0.002118052227692735,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.06231180749820031,
+          0.03300133099572716,
+          0.000083049484552844,
+          0.00008310669619904232
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7188459268066936,
+          0.8593224089320547,
+          -29.92914468801723,
+          -0.10377487311709821,
+          -0.003987840395327735,
+          0.002094643977464672,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.11377149707137268,
+          0.06360632156769758,
+          0.00013817429283335958,
+          0.000138033120941905
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.6937028887340375,
+          0.8468437438082321,
+          -2.2148157567180604,
+          -0.10482477726954342,
+          -0.0955895087003864,
+          0.051619929562835176,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.1187718741766371,
+          0.06612324223861765,
+          0.00014109842870219103,
+          0.00014120787336491247
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.6897625380670434,
+          0.8448734936216824,
+          -2.2530130888659556,
+          -0.10590492229976989,
+          -0.0729599480119344,
+          0.03931749211619423,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          -0.03354421741185487,
+          0.017066371775387584,
+          0,
+          0,
+          -0.11168161303119772,
+          0.0623978933526434,
+          0.00011809646071253566,
+          0.0001181046238403205
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 6,
+        "values": [
+          -1.5496749381786046,
+          0.7748312266118904,
+          -1.8236163082315144,
+          -0.08838847142237771,
+          -0.09903158674493406,
+          0.055095984558637845,
+          0.00017709317105446543,
+          0.00017898993102982708
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          -0.03111476964032689,
+          0.015839958531050177,
+          0,
+          0,
+          -0.11524808263216951,
+          0.06402195489747853,
+          0.00012269283017263266,
+          0.0001227163465560288
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 6,
+        "values": [
+          -1.539240685573155,
+          0.7696141139365754,
+          -1.82234371528439,
+          -0.08848282611682512,
+          -0.09619550476563898,
+          0.0532303191767593,
+          0.00017770098007813262,
+          0.00017969146658580737
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.059891919966699514,
+          0.032801611767908384,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.4176976248377287,
+          1.7087408175102392,
+          -32.2970879040505,
+          -0.34448581464822325,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.06733321633609624,
+          0.036683146175784664,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.4319881999249446,
+          1.7158839279664293,
+          -32.84225811886472,
+          -0.3470006373689394,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05111359353183187,
+          0.028338634408935637,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.203893118825931,
+          1.6018583507293964,
+          -26.658049458362598,
+          -0.3007882510517823,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05892696075662107,
+          0.03232165449236066,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -3.2007262921305255,
+          1.6002746504395202,
+          -26.637619438437582,
+          -0.3011059046402145,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.0697256860453796,
+          0.040662255132890734,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.6641539076506078,
+          1.3320701903556642,
+          -1.9324286934784425,
+          -0.22276658355953272,
+          -0.05925030265149145,
+          0.03447172444722446,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08417841648000163,
+          0.04811871537049539,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.668603955866992,
+          1.3342951190888255,
+          -1.965471602994974,
+          -0.22443315951875853,
+          -0.06077705256738952,
+          0.035186242459791794,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.01702610287927986,
+          0.008604201558735598,
+          0,
+          0,
+          -0.06414023713326411,
+          0.03784600175574471,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.504564033917454,
+          1.2522763837737179,
+          -1.5836680818575601,
+          -0.1925204946711192,
+          -0.05993139872116282,
+          0.03406742301394711,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08235105417217198,
+          0.04685121200309411,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.5073394995885536,
+          1.253664160586381,
+          -1.5821381330965707,
+          -0.19276260475345675,
+          -0.06965099095422622,
+          0.03911493764589574,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.006431205255048922,
+          0.003320031895279296,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9762763909926946,
+          0.988131334205473,
+          -2.002879714712897,
+          -0.08304419473717295,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.00578575194515174,
+          0.0029934901264031047,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9842253624998136,
+          0.9921056281184478,
+          -2.0385478854094785,
+          -0.0841072071600153,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.004626372649676469,
+          0.002366657984292725,
+          0,
+          0,
+          -0.01280500481071134,
+          0.006559058812877848,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.807496338861725,
+          0.903742440054043,
+          -1.6480976898432544,
+          -0.06639224355203455,
+          -0.001270516701997959,
+          0.0006635856544044069,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.004703990595928298,
+          0.002410642000741474,
+          0,
+          0,
+          -0.013065422973293939,
+          0.006690564159402147,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7998634887074374,
+          0.8999260361580917,
+          -1.6469856468819728,
+          -0.06639293554853254,
+          -0.0014132907889625734,
+          0.0007361162935724253,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.022505710962948955,
+          0.011981368326229647,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.44660722470749503,
+          0.22330343175466397,
+          -0.03754599555618787,
+          -0.012498701852732497,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.02580716946871431,
+          0.01370741784552583,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.45006224313657883,
+          0.22503093813170152,
+          -0.03807894795432265,
+          -0.012599407490446302,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          -0.007568359723225004,
+          0.003926671773199872,
+          0,
+          0,
+          -0.02857527281935046,
+          0.015076083059132675,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.402900728383492,
+          0.2014502190488658,
+          -0.028442744057621372,
+          -0.00843913251418238,
+          -0.011207666932883553,
+          0.005931107398188612,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          -0.007508175537198181,
+          0.0038988979799158135,
+          0,
+          0,
+          -0.02589091987334069,
+          0.013786091129549469,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.3968313902403824,
+          0.19841554982486248,
+          -0.028262151686660797,
+          -0.008295537097682049,
+          -0.010584321755277237,
+          0.0056028163617263815,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.00457852138094339,
+          0.0023466313408852107,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.062204201123677,
+          1.0310796060343943,
+          -6.701628447762715,
+          -0.15479828683975816,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.0022688437691240626,
+          0.001163971201720626,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -2.061082322804481,
+          1.0305181295836512,
+          -6.818251200401193,
+          -0.1562230748905491,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.03296532029427246,
+          0.016919244924438526,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.978103011183677,
+          0.9890327648481022,
+          -5.524144565419547,
+          -0.1321108264957629,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.030027749635150314,
+          0.015436379660736355,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.9518687373361985,
+          0.9759158787817888,
+          -5.5202086449821905,
+          -0.132190087979563,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.062171297893732325,
+          0.03266088222929492,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -0.8545349664411024,
+          0.42726640549841377,
+          -0.28844027706315956,
+          -0.023492308781763893,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05386834789530215,
+          0.02834514876609026,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -0.8522955160420373,
+          0.42614665998260837,
+          -0.2953867480746162,
+          -0.02367633036522576,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          -0.018476827080494806,
+          0.009449590209174574,
+          0,
+          0,
+          -0.07440522258509186,
+          0.03906672404954248,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -0.8067367041207136,
+          0.4033674946587096,
+          -0.22672607766970465,
+          -0.01618211499576916,
+          -0.055771746164698155,
+          0.029239678234661226,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          -0.01964316576451275,
+          0.010054663156881763,
+          0,
+          0,
+          -0.06550742687901867,
+          0.03443511559062948,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 4,
+        "values": [
+          -0.7962227672595752,
+          0.3981105243632091,
+          -0.2264785941101568,
+          -0.015811064795080876,
+          -0.05360827129282031,
+          0.028118632309305475,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.043841856668191515,
+          0.022895149084136812,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.796802028722869,
+          0.3983984439869979,
+          -0.7386491054491913,
+          -0.04774869502374246,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04433536103292823,
+          0.023103797895198147,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.8036556949512423,
+          0.40182525651544265,
+          -0.7515303517822893,
+          -0.04822114099634445,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.005717529262768362,
+          0.002907198238920189,
+          0,
+          0,
+          -0.0717350865474583,
+          0.03733588735565391,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.7216747696308659,
+          0.3608352712850683,
+          -0.6073923997919461,
+          -0.039577933593790915,
+          -0.00998414821683724,
+          0.005235039517731799,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.05978979666962991,
+          0.0310835022338177,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.7219631043802206,
+          0.3609794313362515,
+          -0.6069632630198942,
+          -0.03960459973062136,
+          -0.004099930621925596,
+          0.0021561707890845327,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.03900737308015867,
+          0.020048000329653176,
+          0,
+          0,
+          -0.1199625126225149,
+          0.06448974885502468,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.13331934016411284,
+          0.06665960680145788,
+          -0.013237368589677168,
+          -0.0027215591584841548,
+          -0.04767971002059945,
+          0.025728522799234432,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.040860765643992214,
+          0.021019719998055936,
+          0,
+          0,
+          -0.12187684753134781,
+          0.06534856718382959,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.13432113803745338,
+          0.06716050269060828,
+          -0.013511836070982053,
+          -0.002793089141541527,
+          -0.023121067041892096,
+          0.01246014174486404,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.03959181640542453,
+          0.020260410564510528,
+          0,
+          0,
+          -0.11320416814049378,
+          0.06101002237880676,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.12030672205211612,
+          0.06015330940674647,
+          -0.009708899099961421,
+          -0.001493286691738538,
+          -0.08543544618408483,
+          0.046047064148087236,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.026888503293694077,
+          0.013690742074892251,
+          0,
+          0,
+          -0.11430705567399635,
+          0.06138449617538716,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.12029809376275424,
+          0.06014899543302396,
+          -0.009647659258277486,
+          -0.001433416603130122,
+          -0.08585303847423864,
+          0.0461739672808516,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.08070726296543596,
+          0.04219661019298104,
+          0.00015165276445283649,
+          0.00015167843588637098
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.6749763010030811,
+          0.3374869272738863,
+          -0.337057554126277,
+          -0.02180663372901659,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07620652710375253,
+          0.03987337052523893,
+          0.00015635530421254096,
+          0.0001567320659655591
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.6806286717736434,
+          0.34031310557028227,
+          -0.34104787115895085,
+          -0.022343484920074652,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 2,
+        "values": [
+          -0.03603232876930795,
+          0.01838374740515833,
+          0,
+          0,
+          -0.06403096371433248,
+          0.03370942840386715,
+          0.000052366329322039995,
+          0.0000523724497120126
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.6467340414301184,
+          0.3233660299071549,
+          -0.268539437003092,
+          -0.014097554727703576,
+          -0.028126589710426586,
+          0.01459303759752556,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 2,
+        "values": [
+          -0.020121122407332437,
+          0.010253713721524352,
+          0,
+          0,
+          -0.06312458283071043,
+          0.03324278139241654,
+          0.0000772544734848335,
+          0.0000772491903018313
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 3,
+        "values": [
+          -0.6462578485781343,
+          0.32312794640504156,
+          -0.26711862917937346,
+          -0.013539500827450368,
+          -0.024772466142165772,
+          0.012859688654702772,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 2,
+        "values": [
+          -0.06832622464427618,
+          0.035727271315926123,
+          0,
+          0,
+          -0.12844093666382583,
+          0.07127664002261097,
+          0.00019250328871550648,
+          0.0001925134004427953
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.1812514954251625,
+          0.09062569182715055,
+          -0.008167023749644287,
+          -0.0043069662034387335,
+          -0.07548721374002787,
+          0.041411470764666336,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 2,
+        "values": [
+          -0.07321780928757504,
+          0.03829021094154819,
+          0,
+          0,
+          -0.12888691102008226,
+          0.071562392589825,
+          0.0001900155069214371,
+          0.00019016798161602955
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 2,
+        "values": [
+          -0.18285215620606943,
+          0.09142602165650326,
+          -0.008277370534311768,
+          -0.004393671878431427,
+          -0.07659290159699939,
+          0.04203338160739484,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 2,
+        "values": [
+          -0.05188154938807055,
+          0.026742570441347785,
+          0,
+          0,
+          -0.10988758430674211,
+          0.06132614716518198,
+          0.00009134692633977481,
+          0.0000913503482118938
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          -0.0010386122594576719,
+          -0.13402645136111085,
+          0.07347820238117203,
+          0.00020399818294369876,
+          0.00020291207981126824
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 2,
+        "values": [
+          -0.052965216124168824,
+          0.027293712385312696,
+          0,
+          0,
+          -0.10963408673975023,
+          0.06123436498327195,
+          0.00014832333373931972,
+          0.00014831996095548972
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 1,
+        "values": [
+          0,
+          0,
+          0,
+          -0.0009908722728227959,
+          -0.1299854564629681,
+          0.07146686666941265,
+          0.00019845243051558326,
+          0.00019823405595265076
+        ],
+        "local": false,
+        "original": true,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.078542712491102,
+          0.0422430437069892,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.6591439320576455,
+          0.8294931244254603,
+          -23.476043241432762,
+          -0.12259108928157914,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.07849337959373981,
+          0.04221192486352665,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.6652929737493878,
+          0.8325667309122372,
+          -23.870637666319,
+          -0.12360041766619623,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.06568859575038188,
+          0.035398322687696715,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.529660480546795,
+          0.7647655972482653,
+          -19.388351029925957,
+          -0.10363022069841166,
+          -0.038098411646261265,
+          0.020068731498823184,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.06433737478224943,
+          0.03470976369732248,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.5476575501675711,
+          0.7737644401985034,
+          -19.372100501512477,
+          -0.10368314019908165,
+          -0.0375340178641006,
+          0.01979273493021466,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.10735644543600192,
+          0.06233848639847506,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.514880791145842,
+          0.7574354309689947,
+          -1.4173212366869663,
+          -0.10192345390056312,
+          -0.08632546777846273,
+          0.04803130496742386,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.1060375624748282,
+          0.06161115388054306,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.521351243528997,
+          0.7606706084078136,
+          -1.4413232002952014,
+          -0.10278723970761239,
+          -0.10407083513382998,
+          0.05777740280543053,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.017443588009078415,
+          0.008873434611239114,
+          0,
+          0,
+          -0.10917435043816759,
+          0.06275599749982036,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.4035046240937845,
+          0.7017482463241514,
+          -1.1654184173532478,
+          -0.08555053753135011,
+          -0.13225759628534522,
+          0.07446898202440172,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.013367887020067859,
+          0.006812690958730883,
+          0,
+          0,
+          -0.10267924359802738,
+          0.05948070065280758,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.4130075633844754,
+          0.7064997695424516,
+          -1.1639348770962066,
+          -0.08557538516372176,
+          -0.13585433758900967,
+          0.07630792510818729,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.11005051784995978,
+          0.058035302023811824,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.9638850180651843,
+          0.4818272743975698,
+          -34.429071522997674,
+          -0.04212464336828359,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.11369181143221174,
+          0.05982031164132692,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.9734978906489005,
+          0.48663324916060596,
+          -35.018221294786485,
+          -0.0425888504215175,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.10062152584590933,
+          0.053329371126087766,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.8117796548154956,
+          0.40579474841025187,
+          -28.44557904374699,
+          -0.03349021021323717,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.09810076143477242,
+          0.05203104547125817,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.8197787268024967,
+          0.40979539034577817,
+          -28.423009841093858,
+          -0.03346158294911494,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.1524814551442484,
+          0.08665077915210861,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.9021197704525008,
+          0.45105278893070644,
+          -2.120856019416813,
+          -0.04012529626282291,
+          -0.17991803317189592,
+          0.099491713540096,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.149978759210534,
+          0.08538706837825705,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.9048121094550581,
+          0.45239872701604245,
+          -2.1575424424808247,
+          -0.040576432247368954,
+          -0.18263040694769916,
+          0.10081717750881902,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.005542291024665302,
+          0.0028308319946378432,
+          0,
+          0,
+          -0.15362840384074122,
+          0.08667416913503861,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.7937760531959555,
+          0.3968821246296587,
+          -1.7504979050486753,
+          -0.03184428104982573,
+          -0.17999893981867782,
+          0.10012590471421651,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.0064051488695838765,
+          0.003268836607110706,
+          0,
+          0,
+          -0.1507808020056403,
+          0.08540475735670522,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -0.7974372673440584,
+          0.39871269777343277,
+          -1.748869161567633,
+          -0.03181204964617601,
+          -0.1870160478012614,
+          0.10401092525189598,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.018300342789580704,
+          0.00933807591169332,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7309273683031279,
+          0.8652318696950876,
+          -69.70845003985733,
+          -0.10013664863656002,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.018544625058919073,
+          0.009460733073156133,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7362434118285819,
+          0.8678857500059682,
+          -70.89856385235657,
+          -0.10119060640159705,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.02381880983415363,
+          0.012209808518970897,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.611720326881823,
+          0.8056671278076699,
+          -57.58361782254815,
+          -0.08277536762011084,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.022942431073942893,
+          0.011766420140540579,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.6295589645294513,
+          0.814586964156849,
+          -57.536399665607405,
+          -0.08278228938350574,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": false,
+        "met": false
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04509095060974011,
+          0.02354273139607968,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7144164871363614,
+          0.8571937366555259,
+          -4.30178868236942,
+          -0.0941423582504779,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          -0.04352093827888648,
+          0.022742652484037007,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.7211785632490262,
+          0.8605745517341489,
+          -4.376186416688526,
+          -0.09514879807604348,
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.005229229265280022,
+          0.0026596209511322924,
+          0,
+          0,
+          -0.04032731359541386,
+          0.021071259508765622,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.580994077996138,
+          0.7904850844225486,
+          -3.5468931590966406,
+          -0.07758318746633419,
+          -0.020030542975122856,
+          0.010555685679641408,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": false,
+        "restored": 0,
+        "values": [
+          -0.005676987749289375,
+          0.002892178898163185,
+          0,
+          0,
+          -0.03841888064981669,
+          0.02011966570985646,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      },
+      {
+        "jump": true,
+        "restored": 5,
+        "values": [
+          -1.5797464668876273,
+          0.7898612478311657,
+          -3.543882531467858,
+          -0.07758863874224708,
+          -0.021395941414117492,
+          0.011262179973745456,
+          0,
+          0
+        ],
+        "local": true,
+        "original": true,
+        "met": true
+      }
+    ]
+  }
+}

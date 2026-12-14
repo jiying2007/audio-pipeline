@@ -1,0 +1,1825 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_66_PLAN.zh-CN.md": "3dd2ecd149a52437b891eb04ad9f0e39a3d66d065881ff530015b3f9fe497564",
+    "tests/research/f10_reference/reach.py": "27584afcb8f9acb5eb36252b832467d30677878ce42f7667070c6c920cd846b4",
+    "tests/research/f10_reference/adapt_hold.py": "3e1296cedcc433434ca9f03b3fabb1435c7f859cea41193e698c1e91079d6fec",
+    "tests/research/f10_reference/local_lag.py": "13eee463c285f7e4665ba462ebec1d59888f0db9298de4e959e2cacf8002250b",
+    "tests/research/f10_reference/proposal.py": "4d3d945edecaf2223d3c45a9611f5fb884a4faa2bafa1c2f12ccdfda003508f3",
+    "tests/research/f10_reference/dynamic.py": "ea2c6bf13a2088220a923745bc535980449ecfef85fc4d96d032fcbc0024f122",
+    "tests/research/f10_reference/rolling_path.py": "235702865d0598edd59a30d2fa1d9be933f80e26499655423ba6a4b0ec77afe1",
+    "tests/research/f10_reference/short_path.py": "87b028be058b35c069108c4f76e7580b43f1c192f62f248a5e885f8eedd7504c",
+    "tests/research/f10_reference/phase_smooth.py": "8c371264522303a2948a4744fda1d267c7e662ef1bfecfae7b1cff47698f2b62",
+    "tests/research/f10_reference/freeze.py": "60e65e7bd110befe2044f0fa782d7e96b3d3e4e5a6c069198b10da3904e455fd",
+    "docs/research/frontend-evolution-v1/FE_F10_61.results.json": "4441fbf7470aae6d471601afcab354cd7cee62b58bfad1c5b4d0a0d11b4a5b40",
+    "docs/research/frontend-evolution-v1/FE_F10_62.results.json": "282e83c60919a5131ef19af533682611d2950ad917cdf41c2f9aacad16993ace",
+    "docs/research/frontend-evolution-v1/FE_F10_65.results.json": "cae09d32d6a5894477490ba0efb45113ce3d0e22fb89b602e3c9b680cf6788c1"
+  },
+  "commands": [
+    "python3 -B tests/research/f10_reference/reach.py /tmp/ap61-mdf/f10_stream /tmp/ap61-nlms/f10_stream",
+    "python3 -B tests/research/f10_reference/reach.py /tmp/ap61-mdfsan/f10_stream /tmp/ap61-nlmssan/f10_stream"
+  ],
+  "san_equal": true,
+  "diagnostics": {
+    "rows": [
+      {
+        "case": "static",
+        "backend": "MDF",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03905381648040964,
+            "dual": 0.05685354095483742,
+            "original": 0.05685354095483742
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03905381648040964,
+            "dual": 0.05685354095483742,
+            "original": 0.05685354095483742
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.013809666088009443,
+            "direction": 0.021429340843124887,
+            "delta": 0.03523900693113433,
+            "same": 0.03536295884586028,
+            "dual": 0.03536315819242867,
+            "original": 0.03536315819242867
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.013809666088009443,
+            "direction": 0.021429340843124887,
+            "delta": 0.03523900693113433,
+            "same": 0.03536295884586028,
+            "dual": 0.03536315819242867,
+            "original": 0.03536315819242867
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "static",
+        "backend": "MDF",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.043939307378690576,
+            "dual": 0.062006700242464026,
+            "original": 0.062006700242464026
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.043939307378690576,
+            "dual": 0.062006700242464026,
+            "original": 0.062006700242464026
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.016031006253522623,
+            "direction": 0.021506859146709408,
+            "delta": 0.03753786540023203,
+            "same": 0.037681401138387895,
+            "dual": 0.037681631623267785,
+            "original": 0.037681631623267785
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.016031006253522623,
+            "direction": 0.021506859146709408,
+            "delta": 0.03753786540023203,
+            "same": 0.037681401138387895,
+            "dual": 0.037681631623267785,
+            "original": 0.037681631623267785
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "static",
+        "backend": "NLMS",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.020476340087938347,
+            "dual": 0.03482214579826278,
+            "original": 0.03482214579826278
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.020476340087938347,
+            "dual": 0.03482214579826278,
+            "original": 0.03482214579826278
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.013420782020500498,
+            "direction": 0.02284705231581712,
+            "delta": 0.036267834336317625,
+            "same": 0.03639067154478403,
+            "dual": 0.03639086538227757,
+            "original": 0.03639086538227757
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.013420782020500498,
+            "direction": 0.02284705231581712,
+            "delta": 0.036267834336317625,
+            "same": 0.03639067154478403,
+            "dual": 0.03639086538227757,
+            "original": 0.03639086538227757
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "static",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02053620334658275,
+            "dual": 0.034795914242778746,
+            "original": 0.034795914242778746
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02053620334658275,
+            "dual": 0.034795914242778746,
+            "original": 0.034795914242778746
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.01436667936659821,
+            "direction": 0.019429542144215148,
+            "delta": 0.03379622151081335,
+            "same": 0.03392932536541607,
+            "dual": 0.03392953199425683,
+            "original": 0.03392953199425683
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.01436667936659821,
+            "direction": 0.019429542144215148,
+            "delta": 0.03379622151081335,
+            "same": 0.03392932536541607,
+            "dual": 0.03392953199425683,
+            "original": 0.03392953199425683
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "color",
+        "backend": "MDF",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03882966976886002,
+            "dual": 0.055803639763770674,
+            "original": 0.055803639763770674
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03882966976886002,
+            "dual": 0.055803639763770674,
+            "original": 0.055803639763770674
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.013029694113233561,
+            "direction": 0.020206362767381053,
+            "delta": 0.03323605688061461,
+            "same": 0.03350233001890229,
+            "dual": 0.03350251793218387,
+            "original": 0.03350251793218387
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.013029694113233561,
+            "direction": 0.020206362767381053,
+            "delta": 0.03323605688061461,
+            "same": 0.03350233001890229,
+            "dual": 0.03350251793218387,
+            "original": 0.03350251793218387
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "color",
+        "backend": "MDF",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.04399939600069984,
+            "dual": 0.06127659078038686,
+            "original": 0.06127659078038686
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.04399939600069984,
+            "dual": 0.06127659078038686,
+            "original": 0.06127659078038686
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.015183202238056337,
+            "direction": 0.0203901384459261,
+            "delta": 0.03557334068398244,
+            "same": 0.03588476895291502,
+            "dual": 0.035884987205551305,
+            "original": 0.035884987205551305
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.015183202238056337,
+            "direction": 0.0203901384459261,
+            "delta": 0.03557334068398244,
+            "same": 0.03588476895291502,
+            "dual": 0.035884987205551305,
+            "original": 0.035884987205551305
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "color",
+        "backend": "NLMS",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.023870137664715223,
+            "dual": 0.03709805312381481,
+            "original": 0.03709805312381481
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.023870137664715223,
+            "dual": 0.03709805312381481,
+            "original": 0.03709805312381481
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.011490975054673381,
+            "direction": 0.023807246115224757,
+            "delta": 0.03529822116989815,
+            "same": 0.03553620565853935,
+            "dual": 0.03553637315253703,
+            "original": 0.03553637315253703
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.011490975054673381,
+            "direction": 0.023807246115224757,
+            "delta": 0.03529822116989815,
+            "same": 0.03553620565853935,
+            "dual": 0.03553637315253703,
+            "original": 0.03553637315253703
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "color",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.023722934477716475,
+            "dual": 0.03690771918336679,
+            "original": 0.03690771918336679
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.023722934477716475,
+            "dual": 0.03690771918336679,
+            "original": 0.03690771918336679
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.012108079824943562,
+            "direction": 0.021262746809025675,
+            "delta": 0.03337082663396923,
+            "same": 0.03359722592630118,
+            "dual": 0.03359740106002374,
+            "original": 0.03359740106002374
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.012108079824943562,
+            "direction": 0.021262746809025675,
+            "delta": 0.03337082663396923,
+            "same": 0.03359722592630118,
+            "dual": 0.03359740106002374,
+            "original": 0.03359740106002374
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "moving",
+        "backend": "MDF",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": -0.593388222406964,
+            "direction": 0.5938815386450732,
+            "delta": 0.0004933162381091948,
+            "same": 0.038246699903200024,
+            "dual": 0.05611926906734112,
+            "original": 1.0421750527394307
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": -0.593388222406964,
+            "direction": 0.5938815386450732,
+            "delta": 0.0004933162381091948,
+            "same": 0.038246699903200024,
+            "dual": 0.05611926906734112,
+            "original": 1.0421750527394307
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": -0.7448818233447493,
+            "direction": 0.7840675551612778,
+            "delta": 0.03918573181652843,
+            "same": 0.03928507308952468,
+            "dual": 0.03928527516827619,
+            "original": 1.3053376801589214
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": -0.7448818233447493,
+            "direction": 0.7840675551612778,
+            "delta": 0.03918573181652843,
+            "same": 0.03928507308952468,
+            "dual": 0.03928527516827619,
+            "original": 1.3053376801589214
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "moving",
+        "backend": "MDF",
+        "profile": "assistant",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": -0.5987211701096948,
+            "direction": 0.5987855649731271,
+            "delta": 0.00006439486343231377,
+            "same": 0.042827076029331015,
+            "dual": 0.06095192765959125,
+            "original": 1.0660604845314408
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": -0.5987211701096948,
+            "direction": 0.5987855649731271,
+            "delta": 0.00006439486343231377,
+            "same": 0.042827076029331015,
+            "dual": 0.06095192765959125,
+            "original": 1.0660604845314408
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": -0.7663625742019914,
+            "direction": 0.7789933731512038,
+            "delta": 0.012630798949212475,
+            "same": 0.012731191535018027,
+            "dual": 0.012731396201394353,
+            "original": 1.2972737970198354
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": -0.7663625742019914,
+            "direction": 0.7789933731512038,
+            "delta": 0.012630798949212475,
+            "same": 0.012731191535018027,
+            "dual": 0.012731396201394353,
+            "original": 1.2972737970198354
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "moving",
+        "backend": "NLMS",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": -0.5236804519130961,
+            "direction": 0.5246628983378004,
+            "delta": 0.0009824464247042953,
+            "same": 0.02045528201019448,
+            "dual": 0.03483211093163422,
+            "original": 0.8914625421587342
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": -0.5236804519130961,
+            "direction": 0.5246628983378004,
+            "delta": 0.0009824464247042953,
+            "same": 0.02045528201019448,
+            "dual": 0.03483211093163422,
+            "original": 0.8914625421587342
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": -0.6858911141993072,
+            "direction": 0.7265468406177731,
+            "delta": 0.04065572641846588,
+            "same": 0.04073514716079969,
+            "dual": 0.040735339428132775,
+            "original": 1.2120607266062955
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": -0.6858911141993072,
+            "direction": 0.7265468406177731,
+            "delta": 0.04065572641846588,
+            "same": 0.04073514716079969,
+            "dual": 0.040735339428132775,
+            "original": 1.2120607266062955
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "moving",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": -0.5236730381222069,
+            "direction": 0.5243225899242081,
+            "delta": 0.0006495518020011529,
+            "same": 0.02035451652860088,
+            "dual": 0.034627614124406576,
+            "original": 0.8931181584356337
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": -0.5236730381222069,
+            "direction": 0.5243225899242081,
+            "delta": 0.0006495518020011529,
+            "same": 0.02035451652860088,
+            "dual": 0.034627614124406576,
+            "original": 0.8931181584356337
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": -0.6858275603980967,
+            "direction": 0.7492209063537004,
+            "delta": 0.0633933459556036,
+            "same": 0.06348856083756524,
+            "dual": 0.0634887666868598,
+            "original": 1.2292471079211171
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": -0.6858275603980967,
+            "direction": 0.7492209063537004,
+            "delta": 0.0633933459556036,
+            "same": 0.06348856083756524,
+            "dual": 0.0634887666868598,
+            "original": 1.2292471079211171
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "gain",
+        "backend": "MDF",
+        "profile": "call",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.029821729811514625,
+            "dual": 0.048257978152899075,
+            "original": 0.048257978152899075
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.029821729811514625,
+            "dual": 0.048257978152899075,
+            "original": 0.048257978152899075
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.015299702626846007,
+            "direction": 0.004819784801714188,
+            "delta": 0.020119487428560193,
+            "same": 0.0549590260424505,
+            "dual": 0.05495920473884081,
+            "original": 0.05495920473884081
+          },
+          "on": {
+            "frames": 55,
+            "magnitude": 0.008003201431923661,
+            "direction": -0.00916166493966936,
+            "delta": -0.0011584635077456964,
+            "same": 0.029543208991703897,
+            "dual": 0.029543333744119975,
+            "original": 0.029543333744119975
+          },
+          "off": {
+            "frames": 44,
+            "magnitude": 0.007296501194922343,
+            "direction": 0.013981449741383545,
+            "delta": 0.02127795093630589,
+            "same": 0.02541581705074661,
+            "dual": 0.025415870994720834,
+            "original": 0.025415870994720834
+          }
+        }
+      },
+      {
+        "case": "gain",
+        "backend": "MDF",
+        "profile": "assistant",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02830073520741999,
+            "dual": 0.046778271863347654,
+            "original": 0.046778271863347654
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02830073520741999,
+            "dual": 0.046778271863347654,
+            "original": 0.046778271863347654
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.01588207004249273,
+            "direction": 0.0023066165204882034,
+            "delta": 0.018188686562980932,
+            "same": 0.05391287863784381,
+            "dual": 0.05391306468918256,
+            "original": 0.05391306468918256
+          },
+          "on": {
+            "frames": 55,
+            "magnitude": 0.008412890680734801,
+            "direction": -0.010740502559137406,
+            "delta": -0.002327611878402606,
+            "same": 0.029803608787199433,
+            "dual": 0.0298037399116971,
+            "original": 0.0298037399116971
+          },
+          "off": {
+            "frames": 44,
+            "magnitude": 0.007469179361757928,
+            "direction": 0.01304711907962561,
+            "delta": 0.02051629844138354,
+            "same": 0.024109269850644367,
+            "dual": 0.024109324777485473,
+            "original": 0.024109324777485473
+          }
+        }
+      },
+      {
+        "case": "gain",
+        "backend": "NLMS",
+        "profile": "call",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.06629662233980062,
+            "dual": 0.0830200169736968,
+            "original": 0.0830200169736968
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.06629662233980062,
+            "dual": 0.0830200169736968,
+            "original": 0.0830200169736968
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.013464241779924028,
+            "direction": 0.014457490181864454,
+            "delta": 0.027921731961788484,
+            "same": 0.0605554368396065,
+            "dual": 0.060555594344462865,
+            "original": 0.060555594344462865
+          },
+          "on": {
+            "frames": 55,
+            "magnitude": 0.006743425570966047,
+            "direction": -0.0036194807300975766,
+            "delta": 0.003123944840868472,
+            "same": 0.029367133137915367,
+            "dual": 0.029367239680138126,
+            "original": 0.029367239680138126
+          },
+          "off": {
+            "frames": 44,
+            "magnitude": 0.006720816208957982,
+            "direction": 0.01807697091196203,
+            "delta": 0.024797787120920012,
+            "same": 0.031188303701691133,
+            "dual": 0.031188354664324746,
+            "original": 0.031188354664324746
+          }
+        }
+      },
+      {
+        "case": "gain",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.0639489500499725,
+            "dual": 0.08049115648213069,
+            "original": 0.08049115648213069
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.0639489500499725,
+            "dual": 0.08049115648213069,
+            "original": 0.08049115648213069
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.014503340845791274,
+            "direction": 0.007201799576775139,
+            "delta": 0.021705140422566414,
+            "same": 0.054465338872882386,
+            "dual": 0.0544655063360881,
+            "original": 0.0544655063360881
+          },
+          "on": {
+            "frames": 55,
+            "magnitude": 0.007288114627983897,
+            "direction": -0.008444342110188813,
+            "delta": -0.0011562274822049163,
+            "same": 0.026972673903279183,
+            "dual": 0.02697278760340415,
+            "original": 0.02697278760340415
+          },
+          "off": {
+            "frames": 44,
+            "magnitude": 0.007215226217807376,
+            "direction": 0.015646141686963953,
+            "delta": 0.02286136790477133,
+            "same": 0.027492664969603207,
+            "dual": 0.027492718732683944,
+            "original": 0.027492718732683944
+          }
+        }
+      },
+      {
+        "case": "jump240",
+        "backend": "MDF",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03905381648040964,
+            "dual": 0.05685354095483742,
+            "original": 0.05685354095483742
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03905381648040964,
+            "dual": 0.05685354095483742,
+            "original": 0.05685354095483742
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.012457161061837098,
+            "direction": 0.10683755093234205,
+            "delta": 0.11929471199417915,
+            "same": 0.7191867874282453,
+            "dual": 0.7336908853669687,
+            "original": 0.7336908853669687
+          },
+          "on": {
+            "frames": 23,
+            "magnitude": 0.004154416844109359,
+            "direction": 0.022401593185369464,
+            "delta": 0.026556010029478824,
+            "same": 0.026580855922220745,
+            "dual": 0.02658091977034957,
+            "original": 0.02658091977034957
+          },
+          "off": {
+            "frames": 76,
+            "magnitude": 0.008302744217727738,
+            "direction": 0.0844359577469726,
+            "delta": 0.09273870196470034,
+            "same": 0.6926059315060246,
+            "dual": 0.7071099655966191,
+            "original": 0.7071099655966191
+          }
+        }
+      },
+      {
+        "case": "jump240",
+        "backend": "MDF",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.043939307378690576,
+            "dual": 0.062006700242464026,
+            "original": 0.062006700242464026
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.043939307378690576,
+            "dual": 0.062006700242464026,
+            "original": 0.062006700242464026
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.015520340009392638,
+            "direction": 0.15359884578286398,
+            "delta": 0.16911918579225663,
+            "same": 0.720786286855753,
+            "dual": 0.7295920661538341,
+            "original": 0.7295920661538341
+          },
+          "on": {
+            "frames": 24,
+            "magnitude": 0.004701365017778392,
+            "direction": 0.029295218594243503,
+            "delta": 0.0339965836120219,
+            "same": 0.03402866758644396,
+            "dual": 0.03402874075428974,
+            "original": 0.03402874075428974
+          },
+          "off": {
+            "frames": 75,
+            "magnitude": 0.010818974991614244,
+            "direction": 0.12430362718862047,
+            "delta": 0.13512260218023472,
+            "same": 0.686757619269309,
+            "dual": 0.6955633253995444,
+            "original": 0.6955633253995444
+          }
+        }
+      },
+      {
+        "case": "jump240",
+        "backend": "NLMS",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.020476340087938347,
+            "dual": 0.03482214579826278,
+            "original": 0.03482214579826278
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.020476340087938347,
+            "dual": 0.03482214579826278,
+            "original": 0.03482214579826278
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.01581261952835327,
+            "direction": 0.21194331247116577,
+            "delta": 0.22775593199951907,
+            "same": 0.6204176275913841,
+            "dual": 0.6234857706733291,
+            "original": 0.6234857706733291
+          },
+          "on": {
+            "frames": 42,
+            "magnitude": 0.007886354062817158,
+            "direction": 0.09081697531176956,
+            "delta": 0.09870332937458672,
+            "same": 0.09874197790142,
+            "dual": 0.09874211050410218,
+            "original": 0.09874211050410218
+          },
+          "off": {
+            "frames": 57,
+            "magnitude": 0.007926265465536118,
+            "direction": 0.12112633715939623,
+            "delta": 0.12905260262493234,
+            "same": 0.521675649689964,
+            "dual": 0.5247436601692268,
+            "original": 0.5247436601692268
+          }
+        }
+      },
+      {
+        "case": "jump240",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02053620334658275,
+            "dual": 0.034795914242778746,
+            "original": 0.034795914242778746
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02053620334658275,
+            "dual": 0.034795914242778746,
+            "original": 0.034795914242778746
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.01749723213110837,
+            "direction": 0.22064501104442352,
+            "delta": 0.23814224317553187,
+            "same": 0.5863532256388505,
+            "dual": 0.5888283552901424,
+            "original": 0.5888283552901424
+          },
+          "on": {
+            "frames": 46,
+            "magnitude": 0.008938134375721838,
+            "direction": 0.10780332859908079,
+            "delta": 0.11674146297480262,
+            "same": 0.1167896010517928,
+            "dual": 0.11678975266092781,
+            "original": 0.11678975266092781
+          },
+          "off": {
+            "frames": 53,
+            "magnitude": 0.008559097755386531,
+            "direction": 0.11284168244534272,
+            "delta": 0.12140078020072925,
+            "same": 0.4695636245870577,
+            "dual": 0.47203860262921454,
+            "original": 0.47203860262921454
+          }
+        }
+      },
+      {
+        "case": "noise",
+        "backend": "MDF",
+        "profile": "call",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.05720393619233023,
+            "dual": 0.07716435443515228,
+            "original": 0.07716435443515228
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.05720393619233023,
+            "dual": 0.07716435443515228,
+            "original": 0.07716435443515228
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.013358416361243138,
+            "direction": -0.01912889628534597,
+            "delta": -0.00577047992410283,
+            "same": 0.05086973165417126,
+            "dual": 0.05086994164684605,
+            "original": 0.05086994164684605
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.013358416361243138,
+            "direction": -0.01912889628534597,
+            "delta": -0.00577047992410283,
+            "same": 0.05086973165417126,
+            "dual": 0.05086994164684605,
+            "original": 0.05086994164684605
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "noise",
+        "backend": "MDF",
+        "profile": "assistant",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.06206425043574499,
+            "dual": 0.08219411145315327,
+            "original": 0.08219411145315327
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.06206425043574499,
+            "dual": 0.08219411145315327,
+            "original": 0.08219411145315327
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.014267635001795067,
+            "direction": -0.02421369285986641,
+            "delta": -0.009946057858071344,
+            "same": 0.05049815963662321,
+            "dual": 0.05049838286885133,
+            "original": 0.05049838286885133
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.014267635001795067,
+            "direction": -0.02421369285986641,
+            "delta": -0.009946057858071344,
+            "same": 0.05049815963662321,
+            "dual": 0.05049838286885133,
+            "original": 0.05049838286885133
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "noise",
+        "backend": "NLMS",
+        "profile": "call",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.030397801890645067,
+            "dual": 0.04684211049771564,
+            "original": 0.04684211049771564
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.030397801890645067,
+            "dual": 0.04684211049771564,
+            "original": 0.04684211049771564
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.01271132468697106,
+            "direction": -0.016382641511593955,
+            "delta": -0.003671316824622896,
+            "same": 0.050348314426723835,
+            "dual": 0.05034851490045953,
+            "original": 0.05034851490045953
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.01271132468697106,
+            "direction": -0.016382641511593955,
+            "delta": -0.003671316824622896,
+            "same": 0.050348314426723835,
+            "dual": 0.05034851490045953,
+            "original": 0.05034851490045953
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "noise",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "met": false,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03085925526690704,
+            "dual": 0.047304215715263186,
+            "original": 0.047304215715263186
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03085925526690704,
+            "dual": 0.047304215715263186,
+            "original": 0.047304215715263186
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.013641786888078739,
+            "direction": -0.025717932349562576,
+            "delta": -0.012076145461483832,
+            "same": 0.04559652826417485,
+            "dual": 0.04559674125906365,
+            "original": 0.04559674125906365
+          },
+          "on": {
+            "frames": 99,
+            "magnitude": 0.013641786888078739,
+            "direction": -0.025717932349562576,
+            "delta": -0.012076145461483832,
+            "same": 0.04559652826417485,
+            "dual": 0.04559674125906365,
+            "original": 0.04559674125906365
+          },
+          "off": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          }
+        }
+      },
+      {
+        "case": "gap",
+        "backend": "MDF",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03905381648040964,
+            "dual": 0.05685354095483742,
+            "original": 0.05685354095483742
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.03905381648040964,
+            "dual": 0.05685354095483742,
+            "original": 0.05685354095483742
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.015508068406730656,
+            "direction": 0.02852810137798738,
+            "delta": 0.044036169784718034,
+            "same": 0.05614173849819561,
+            "dual": 0.05614195435412152,
+            "original": 0.05614195435412152
+          },
+          "on": {
+            "frames": 94,
+            "magnitude": 0.01398793751048061,
+            "direction": 0.01973774946036515,
+            "delta": 0.033725686970845756,
+            "same": 0.033821095826601366,
+            "dual": 0.03382129713727488,
+            "original": 0.03382129713727488
+          },
+          "off": {
+            "frames": 5,
+            "magnitude": 0.0015201308962500477,
+            "direction": 0.008790351917622228,
+            "delta": 0.010310482813872274,
+            "same": 0.02232064267159425,
+            "dual": 0.02232065721684665,
+            "original": 0.02232065721684665
+          }
+        }
+      },
+      {
+        "case": "gap",
+        "backend": "MDF",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.043939307378690576,
+            "dual": 0.062006700242464026,
+            "original": 0.062006700242464026
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.043939307378690576,
+            "dual": 0.062006700242464026,
+            "original": 0.062006700242464026
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.016577842128871492,
+            "direction": 0.030458760285038657,
+            "delta": 0.04703660241391015,
+            "same": 0.05798861416369813,
+            "dual": 0.05798884535669276,
+            "original": 0.05798884535669276
+          },
+          "on": {
+            "frames": 94,
+            "magnitude": 0.015104385803399699,
+            "direction": 0.02021170687631279,
+            "delta": 0.035316092679712495,
+            "same": 0.03542049259207841,
+            "dual": 0.03542070974252229,
+            "original": 0.03542070974252229
+          },
+          "off": {
+            "frames": 5,
+            "magnitude": 0.0014734563254717925,
+            "direction": 0.010247053408725872,
+            "delta": 0.011720509734197663,
+            "same": 0.022568121571619713,
+            "dual": 0.022568135614170464,
+            "original": 0.022568135614170464
+          }
+        }
+      },
+      {
+        "case": "gap",
+        "backend": "NLMS",
+        "profile": "call",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.020476340087938347,
+            "dual": 0.03482214579826278,
+            "original": 0.03482214579826278
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.020476340087938347,
+            "dual": 0.03482214579826278,
+            "original": 0.03482214579826278
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.013904463750938161,
+            "direction": 0.02807773975436218,
+            "delta": 0.04198220350530035,
+            "same": 0.05284439842784319,
+            "dual": 0.05284459138577939,
+            "original": 0.05284459138577939
+          },
+          "on": {
+            "frames": 94,
+            "magnitude": 0.012408485023402398,
+            "direction": 0.019221888363982358,
+            "delta": 0.03163037338738475,
+            "same": 0.03171795484594533,
+            "dual": 0.03171813377814243,
+            "original": 0.03171813377814243
+          },
+          "off": {
+            "frames": 5,
+            "magnitude": 0.0014959787275357658,
+            "direction": 0.008855851390379825,
+            "delta": 0.01035183011791559,
+            "same": 0.021126443581897858,
+            "dual": 0.021126457607636952,
+            "original": 0.021126457607636952
+          }
+        }
+      },
+      {
+        "case": "gap",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "met": true,
+        "onset": {
+          "all": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02053620334658275,
+            "dual": 0.034795914242778746,
+            "original": 0.034795914242778746
+          },
+          "on": {
+            "frames": 0,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0,
+            "dual": 0,
+            "original": 0
+          },
+          "off": {
+            "frames": 10,
+            "magnitude": 0,
+            "direction": 0,
+            "delta": 0,
+            "same": 0.02053620334658275,
+            "dual": 0.034795914242778746,
+            "original": 0.034795914242778746
+          }
+        },
+        "late": {
+          "all": {
+            "frames": 99,
+            "magnitude": 0.014858503217018728,
+            "direction": 0.02653563077315125,
+            "delta": 0.04139413399016997,
+            "same": 0.051786318547337284,
+            "dual": 0.051786524432757275,
+            "original": 0.051786524432757275
+          },
+          "on": {
+            "frames": 94,
+            "magnitude": 0.013314825052562857,
+            "direction": 0.018410843546576912,
+            "delta": 0.03172566859913977,
+            "same": 0.03181872766388173,
+            "dual": 0.03181891929103881,
+            "original": 0.03181891929103881
+          },
+          "off": {
+            "frames": 5,
+            "magnitude": 0.0015436781644558692,
+            "direction": 0.008124787226574335,
+            "delta": 0.009668465391030204,
+            "same": 0.01996759088345556,
+            "dual": 0.019967605141718445,
+            "original": 0.019967605141718445
+          }
+        }
+      }
+    ]
+  },
+  "host_tests": [
+    66,
+    66,
+    61,
+    61
+  ]
+}

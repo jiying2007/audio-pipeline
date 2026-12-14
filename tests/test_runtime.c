@@ -188,7 +188,8 @@ static void test_metadata_command_and_critical_latch(void) {
 static void test_flight_recorder_contract(void) {
     ap_config_t pcfg = ap_config_default(AP_PROFILE_CALL);
     ap_runtime_config_t rcfg = ap_runtime_config_default();
-    ap_flight_recorder_config_t dcfg = ap_flight_recorder_config_default(16000u, 2u);
+    ap_flight_recorder_config_t dcfg =
+        ap_flight_recorder_config_default(pcfg.io_sample_rate_hz, pcfg.mic_channels);
     ap_pipeline_t *pipeline = NULL;
     ap_runtime_t *runtime;
     ap_flight_recorder_t *recorder = NULL;

@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+set(output "${OUT}")
+if(EXISTS "${output}")
+    message(FATAL_ERROR "Expected fresh output")
+endif()
+set(OUT "${output}.302")
+include("${CMAKE_CURRENT_LIST_DIR}/snapshot_return_trace.cmake")
+file(SHA256 "${output}.302" sha)
+if(NOT sha STREQUAL "b726af8116cafe652378bbf651d1d3f9626a5558a8b504082c35323ba9e828e4")
+    message(FATAL_ERROR "Unexpected first-return trace")
+endif()
+file(READ "${output}.302" source)
+string(REPLACE "(arm == 4 && f == 199)" "(arm == 4 && f == 200+n)" source "${source}")
+string(REPLACE "if (fwrite(&correction.confidence" [=[const float fresh = correction.live == 768;
+                if (fwrite(&fresh, sizeof(float), 1, stderr) != 1) return 6;
+                if (fwrite(&correction.confidence]=] source "${source}")
+file(WRITE "${output}" "${source}")

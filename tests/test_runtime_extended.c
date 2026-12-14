@@ -646,21 +646,23 @@ static void test_recorder_attach_geometry(void) {
     runtime = open_default(pipeline, &rcfg);
     assert(ap_runtime_attach_flight_recorder(NULL, NULL) == AP_EINVAL);
 
-    config = ap_flight_recorder_config_default(8000u, 2u);
+    config = ap_flight_recorder_config_default(
+        pcfg.io_sample_rate_hz == 8000u ? 16000u : 8000u, pcfg.mic_channels);
     config.pre_roll_frames = 1u;
     config.post_roll_frames = 0u;
     assert(ap_flight_recorder_init(recorder_state, sizeof(recorder_state),
                                    &config, &recorder) == AP_OK);
     assert(ap_runtime_attach_flight_recorder(runtime, recorder) == AP_EINVAL);
 
-    config = ap_flight_recorder_config_default(16000u, 1u);
+    config = ap_flight_recorder_config_default(
+        pcfg.io_sample_rate_hz, pcfg.mic_channels == 1u ? 2u : 1u);
     config.pre_roll_frames = 1u;
     config.post_roll_frames = 0u;
     assert(ap_flight_recorder_init(recorder_state, sizeof(recorder_state),
                                    &config, &recorder) == AP_OK);
     assert(ap_runtime_attach_flight_recorder(runtime, recorder) == AP_EINVAL);
 
-    config = ap_flight_recorder_config_default(16000u, 2u);
+    config = ap_flight_recorder_config_default(pcfg.io_sample_rate_hz, pcfg.mic_channels);
     config.pre_roll_frames = 1u;
     config.post_roll_frames = 0u;
     assert(ap_flight_recorder_init(recorder_state, sizeof(recorder_state),

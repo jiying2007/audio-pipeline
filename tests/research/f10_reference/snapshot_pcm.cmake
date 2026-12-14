@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+set(destination "${OUT}")
+if(EXISTS "${destination}")
+    message(FATAL_ERROR "Expected fresh destination")
+endif()
+set(OUT "${destination}.291")
+include("${CMAKE_CURRENT_LIST_DIR}/snapshot_interval.cmake")
+file(SHA256 "${OUT}" digest)
+if(NOT digest STREQUAL "9f0b4d632339f17512e63f6435eed80c6e150f47d1062ab57b720b1f660ebdb1")
+    message(FATAL_ERROR "Unexpected interval probe")
+endif()
+file(READ "${OUT}" source)
+string(REPLACE [=[out[i] -= c->confidence*delta;
+            echo_out[i] += c->confidence*delta;]=] [=[const float shift = roundf(c->confidence*delta*32768.f)/32768.f;
+            out[i] -= shift;
+            echo_out[i] += shift;]=] candidate "${source}")
+if(candidate STREQUAL source)
+    message(FATAL_ERROR "Missing correction")
+endif()
+string(REPLACE "static void correct_output" "#include <math.h>\nstatic void correct_output" candidate "${candidate}")
+file(WRITE "${destination}" "${candidate}")

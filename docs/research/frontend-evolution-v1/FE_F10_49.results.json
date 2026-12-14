@@ -1,0 +1,259 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_49_PLAN.zh-CN.md": "765f7c9116614a5e377bd0f3c55219fd833f61ab2796af506c1c9898061b2ab6",
+    "tests/research/f10_reference/playback_ledger.c": "c529013f820badc81977de63ecedf13f17bd700b084074c9ce3c2153fec999e7",
+    "examples/alsa_runtime_duplex.c": "a4a0c71820518d23186c406c9170e562c7174667238848de38b0d0ae494b8c4c",
+    "tests/alsa_stub/alsa/asoundlib.h": "c8ecb9e9daa5da78e01ac2f0be6fdf6bfa5a15396badb5567880cfe456b116b0",
+    "src/platform/linux/ap_runtime.c": "d6fe4ce3170c6968f8521235d65778a5105240d7ce2834ff5ec2f995027414fb",
+    "include/audio_pipeline/audio_runtime.h": "4d300b4e94691cd1a4a63544867724e1c77e9b4a2824d380e884f5739e358680",
+    "examples/alsa_duplex.c": "25c0efae0e11222af72ca1b7c37fb7d8fae6aa889292da13388fdc954902d8bd"
+  },
+  "commands": [
+    "cc -std=c11 -Wall -Wextra -Werror -O2 -Itests/alsa_stub -Iinclude -I/tmp/ap2-release-mdf/generated tests/research/f10_reference/playback_ledger.c /tmp/ap2-release-mdf/libaudio_pipeline_runtime.a /tmp/ap2-release-mdf/libaudio_pipeline.a -lm -lpthread -o /tmp/ap49-mdf",
+    "env -i /tmp/ap49-mdf 0",
+    "env -i /tmp/ap49-mdf 1",
+    "env -i /tmp/ap49-mdf 2",
+    "env -i /tmp/ap49-mdf 3",
+    "cc -std=c11 -Wall -Wextra -Werror -O2 -Itests/alsa_stub -Iinclude -I/tmp/ap2-release-nlms/generated tests/research/f10_reference/playback_ledger.c /tmp/ap2-release-nlms/libaudio_pipeline_runtime.a /tmp/ap2-release-nlms/libaudio_pipeline.a -lm -lpthread -o /tmp/ap49-nlms",
+    "env -i /tmp/ap49-nlms 0",
+    "env -i /tmp/ap49-nlms 1",
+    "env -i /tmp/ap49-nlms 2",
+    "env -i /tmp/ap49-nlms 3",
+    "cc -std=c11 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie -Itests/alsa_stub -Iinclude -I/tmp/ap2-release-mdf/generated tests/research/f10_reference/playback_ledger.c /tmp/ap2-release-mdf/libaudio_pipeline_runtime.a /tmp/ap2-release-mdf/libaudio_pipeline.a -lm -lpthread -o /tmp/ap49-mdf-san",
+    "env -i /tmp/ap49-mdf-san 0",
+    "env -i /tmp/ap49-mdf-san 1",
+    "env -i /tmp/ap49-mdf-san 2",
+    "env -i /tmp/ap49-mdf-san 3",
+    "cc -std=c11 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie -Itests/alsa_stub -Iinclude -I/tmp/ap2-release-nlms/generated tests/research/f10_reference/playback_ledger.c /tmp/ap2-release-nlms/libaudio_pipeline_runtime.a /tmp/ap2-release-nlms/libaudio_pipeline.a -lm -lpthread -o /tmp/ap49-nlms-san",
+    "env -i /tmp/ap49-nlms-san 0",
+    "env -i /tmp/ap49-nlms-san 1",
+    "env -i /tmp/ap49-nlms-san 2",
+    "env -i /tmp/ap49-nlms-san 3"
+  ],
+  "out": {
+    "mdf": [
+      {
+        "case": 0,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 1,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 6,
+        "submitted": 100,
+        "metadata": 2,
+        "declared_lost": 6,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 2,
+        "exit": 0,
+        "accepted_samples": 16064,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 1,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 64,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 3,
+        "exit": 1,
+        "accepted_samples": 6560,
+        "complete_writes": 41,
+        "silent": 0,
+        "submitted": 40,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 1
+      }
+    ],
+    "nlms": [
+      {
+        "case": 0,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 1,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 6,
+        "submitted": 100,
+        "metadata": 2,
+        "declared_lost": 6,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 2,
+        "exit": 0,
+        "accepted_samples": 16064,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 1,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 64,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 3,
+        "exit": 1,
+        "accepted_samples": 6560,
+        "complete_writes": 41,
+        "silent": 0,
+        "submitted": 40,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 1
+      }
+    ],
+    "mdf-san": [
+      {
+        "case": 0,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 1,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 6,
+        "submitted": 100,
+        "metadata": 2,
+        "declared_lost": 6,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 2,
+        "exit": 0,
+        "accepted_samples": 16064,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 1,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 64,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 3,
+        "exit": 1,
+        "accepted_samples": 6560,
+        "complete_writes": 41,
+        "silent": 0,
+        "submitted": 40,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 1
+      }
+    ],
+    "nlms-san": [
+      {
+        "case": 0,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 1,
+        "exit": 0,
+        "accepted_samples": 16000,
+        "complete_writes": 100,
+        "silent": 6,
+        "submitted": 100,
+        "metadata": 2,
+        "declared_lost": 6,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 2,
+        "exit": 0,
+        "accepted_samples": 16064,
+        "complete_writes": 100,
+        "silent": 0,
+        "submitted": 100,
+        "metadata": 1,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 64,
+        "unpaired_frames": 0
+      },
+      {
+        "case": 3,
+        "exit": 1,
+        "accepted_samples": 6560,
+        "complete_writes": 41,
+        "silent": 0,
+        "submitted": 40,
+        "metadata": 0,
+        "declared_lost": 0,
+        "timestamps": 0,
+        "reset_prefix": 0,
+        "unpaired_frames": 1
+      }
+    ]
+  },
+  "regression": [
+    65,
+    65,
+    61,
+    61
+  ],
+  "hardware": "NOT_RUN"
+}

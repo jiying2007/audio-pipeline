@@ -1,5 +1,7 @@
 # 中文文档导航
 
+[D36–D49 双麦研究证据索引](research/frontend-evolution-v1/DEVICE_RESEARCH_D36_D49_EVIDENCE.zh-CN.md)汇总候选判定、D48 复核和 D49 尚缺的终态证据。
+
 [F10 公开证据与复验索引](research/frontend-evolution-v1/F10_INDEX.zh-CN.md)
 
 [第 483 批研究目标逐项验收与交付核验](research/frontend-evolution-v1/FE_F10_483_RESULTS.zh-CN.md)，原三方向两轮复现，扩展评价未通过。

@@ -1,0 +1,10 @@
+# FE-F10-182. Offline single-stream interventions, never a runtime switch.
+include("${CMAKE_CURRENT_LIST_DIR}/cycle_blend.cmake")
+file(READ "${OUT}" body)
+string(REPLACE "single zero/ENERGY, double zero/ENERGY" "double zero, 00, 10, 01, 11" body "${body}")
+string(REPLACE "arm < 5" "arm < 6" body "${body}")
+string(REPLACE "arm >= 3" "arm >= 1" body "${body}")
+string(REPLACE "(arm == 2 || arm == 4)" "(arm >= 2)" body "${body}")
+string(REPLACE "if (lag > 160)" "if (!enable_blend || lag > 160)" body "${body}")
+string(REPLACE "prepare_reference(&state," "enable_blend = arm >= 2 && ((arm-2) & (f == 199 ? 1 : 2));\n            prepare_reference(&state," body "${body}")
+file(WRITE "${OUT}" "static int enable_blend = 1;\n${body}")

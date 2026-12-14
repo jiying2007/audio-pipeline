@@ -1,0 +1,26 @@
+# Offline intervention. Each arm chooses whether to enable the runner-up at each recovery.
+set(loop "${CMAKE_CURRENT_LIST_DIR}/repeat_gap.c")
+file(SHA256 "${PAIR}" a)
+file(SHA256 "${loop}" b)
+if(NOT a STREQUAL "9bfb4e46f1d4bde38f0bfbfa0775996189bcb94ecbdd4a39b37973f93188535c"
+   OR NOT b STREQUAL "384990ec595621744cf30e59992f81e2918e2c88bc1d1f108a0178fc0e663034"
+   OR NOT IS_ABSOLUTE "${OUT}" OR EXISTS "${OUT}")
+    message(FATAL_ERROR "Expected frozen pair probe, schedule and fresh destination")
+endif()
+file(READ "${PAIR}" code)
+string(FIND "${code}" "static void period_process" stop)
+if(stop LESS 1)
+    message(FATAL_ERROR "Missing period function")
+endif()
+string(SUBSTRING "${code}" 0 ${stop} code)
+string(REPLACE "const float *ref) {" "const float *ref, int use_pair) {" code "${code}")
+string(REPLACE "if (second) {" "if (use_pair && second) {" code "${code}")
+file(READ "${loop}" main)
+string(REPLACE "single zero/ENERGY, double zero/ENERGY" "double zero, 00, 10, 01, 11" main "${main}")
+string(REPLACE "arm < 5" "arm < 6" main "${main}")
+string(REPLACE "arm >= 3" "arm >= 1" main "${main}")
+string(REPLACE "(arm == 2 || arm == 4)" "(arm >= 2)" main "${main}")
+string(REPLACE "            ap_aec_backend_process" [=[            if (!pause && arm >= 2 && state.missing)
+                restore_period(&state, ref, (arm-2) & (f == 199 ? 1 : 2));
+            ap_aec_backend_process]=] main "${main}")
+file(WRITE "${OUT}" "${code}\n${main}")

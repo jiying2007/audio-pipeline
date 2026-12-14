@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+file(SHA256 "${BASE}" sha)
+if(NOT sha STREQUAL "d833adf82c2d1734e6c874506a933c909df4ddb8ea2c5549463787b0f833096d" OR EXISTS "${OUT}")
+    message(FATAL_ERROR "Expected frozen 366 and fresh output")
+endif()
+file(READ "${BASE}" code)
+string(REPLACE "FE-F10-366." "FE-F10-368." code "${code}")
+string(REPLACE "(0, -320, -160, -80, -1, 1, 80, 160, 320)" "(0, -140, -120, -100, -60, -40, -20, 20, 40, 60, 100, 120, 140)" code "${code}")
+string(REPLACE "!= 72" "!= 104" code "${code}")
+string(REPLACE "    if dry_run:" [=[    previous = evidence("366.results", "c446f4b48dd6de908c9a5eaabf8124358d2d0b7e1ffc7c100706f625463eb1a8")["development"]["rows"]
+    known.update(r["input"] for r in previous)
+    if len(known) != 704:
+        raise ValueError("old input coverage")
+    if dry_run:]=] code "${code}")
+if(NOT code MATCHES "140, -120" OR NOT code MATCHES "old input coverage")
+    message(FATAL_ERROR "Substitution failed")
+endif()
+file(WRITE "${OUT}" "${code}")

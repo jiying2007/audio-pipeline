@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(f10_gap_path C)
+add_subdirectory(../direct_frame direct EXCLUDE_FROM_ALL)
+target_sources(f10_stream PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/observe.c")
+target_link_options(f10_stream PRIVATE "-Wl,--wrap=ap_aec_backend_process")
+set_property(TARGET f10_stream PROPERTY RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")

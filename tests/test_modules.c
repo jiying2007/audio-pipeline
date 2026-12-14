@@ -101,6 +101,15 @@ static void test_sync(void) {
     assert(ap_module_sync_state_size() <= AP_MODULE_STATE_MAX_BYTES);
     assert(ap_module_sync_init(memory, sizeof(memory), 0u, &m) == AP_OK);
     assert(ap_module_sync_push_render(m, a, frame, 0u) == AP_OK);
+    /* A rejected render packet, I/O clock rate or short read must leave
+     * the last valid zero-delay reference available to the consumer. */
+    assert(ap_module_sync_push_render(m, a, 0u, 1u) == AP_EINVAL);
+    assert(ap_module_sync_observe_timestamps(m, 1050000000ull, 1000000000ull,
+                                             48000u, max_delay, &event) == AP_EINVAL);
+    assert(ap_module_sync_get_reference(m, frame - 1u, out, &underrun) == AP_EINVAL);
+    assert(ap_module_sync_get_reference(m, frame, out, &underrun) == AP_OK);
+    assert(!underrun);
+    for (size_t i = 0; i < frame; ++i) assert(out[i] == a[i]);
     assert(ap_module_sync_track(m, a, frame, test_rate(), max_delay, 0, 0, &event) == AP_OK);
     assert(ap_module_sync_observe_timestamps(m, 1050000000ull, 1000000000ull,
                                              test_rate(), max_delay, &event) == AP_OK);

@@ -111,10 +111,20 @@ jobs:
           lock = json.loads(Path('validation/hosted_aec.datasets.lock.json').read_text())
           policy = json.loads(Path('validation/policies/validation-hosted-aec-smoke.json').read_text())
           assert lock['source_revision'] == '6c633d0a9d2a143a0e364899b91b06f127315b18'
-          assert len(lock['cases']) == 4
-          assert sum(not case['movement'] for case in lock['cases']) == 2
-          assert sum(case['movement'] for case in lock['cases']) == 2
-          assert policy['minimum_cases'] == 4
+          assert len(lock['cases']) == 7
+          counts = {scenario: sum(case['scenario'] == scenario for case in lock['cases'])
+                    for scenario in policy['required_scenarios']}
+          assert counts == policy['minimum_cases_by_scenario']
+          assert sum(not case['movement'] for case in lock['cases']) == 4
+          assert sum(case['movement'] for case in lock['cases']) == 3
+          assert policy['minimum_cases'] == 7
+          # Compile all embedded Python, including the always-run summary.
+          import re, textwrap
+          workflow = Path('.github/workflows/hosted-aec-real-validation.yml').read_text()
+          blocks = re.findall(r"<<'PY'[^\n]*\n(.*?)^ +PY$", workflow, re.M | re.S)
+          assert len(blocks) == 4
+          for block in blocks:
+              compile(textwrap.dedent(block), 'hosted-aec-workflow', 'exec')
           assert policy['aggregate']['min_median_output_render_corr_reduction'] >= 0.0
           PY
 
@@ -176,7 +186,11 @@ jobs:
           from pathlib import Path
           report = json.loads(Path('hosted-aec-out/report.json').read_text())
           assert report['validation_result'] == 'PASS'
-          assert report['summary']['cases'] == 4
+          assert report['summary']['cases'] == 7
+          far = [c['metrics']['output_render_corr_reduction'] for c in report['cases']
+                 if c['scenario'].startswith('aec-farend-singletalk')]
+          assert len(far) == 4 and statistics.median(far) >= 0.0
+          assert all(c['metrics'].get('near_si_sdr_db') is None for c in report['cases'])
           assert report['summary']['pass_rate'] == 1.0
           assert report['summary']['median_output_render_corr_reduction'] is not None
           if os.environ.get('QUALIFICATION_MODE') == 'one-way':
@@ -189,8 +203,10 @@ jobs:
               raise SystemExit(0)
           groups = defaultdict(list)
           for case in report['cases']:
-              groups[case['scenario']].append(case['metrics']['output_render_corr_reduction'])
-          scenario_medians = {name: statistics.median(values) for name, values in sorted(groups.items())}
+              value = case['metrics'].get('output_render_corr_reduction')
+              if value is not None:
+                  groups[case['scenario']].append(value)
+          scenario_medians = {name: statistics.median(values) for name, values in sorted(groups.items()) if values}
           print(json.dumps({
               'result': report['validation_result'],
               'median_output_render_corr_reduction': report['summary']['median_output_render_corr_reduction'],
@@ -202,7 +218,9 @@ jobs:
                       'input_render_corr': case['metrics'].get('input_render_max_abs_corr'),
                       'output_render_corr': case['metrics'].get('output_render_max_abs_corr'),
                       'corr_reduction': case['metrics'].get('output_render_corr_reduction'),
-                      'output_rms_delta_db': case['metrics'].get('output_rms_delta_db')
+                      'output_rms_delta_db': case['metrics'].get('output_rms_delta_db'),
+                      'near_si_sdr_db': case['metrics'].get('near_si_sdr_db'),
+                      'near_si_sdr_improvement_db': case['metrics'].get('near_si_sdr_improvement_db')
                   }
                   for case in report['cases']
               ]
@@ -254,16 +272,22 @@ jobs:
               print('- Authority: one-way real AEC qualification; do not tune from this result.')
               raise SystemExit(0)
           print(f"- Result: `{report['validation_result']}`")
-          print(f"- Cases: `{report['summary']['cases']}` (2 static + 2 movement)")
+          print(f"- Cases: `{report['summary']['cases']}` (far-end static/movement, near-end single-talk, double-talk static/movement)")
           print(f"- Overall median render-correlation reduction: `{report['summary']['median_output_render_corr_reduction']:.6f}`")
           groups = defaultdict(list)
+          def fmt(value, digits=6):
+              return "NA" if value is None else f"{value:.{digits}f}"
           for case in report['cases']:
               m = case['metrics']
-              groups[case['scenario']].append(m.get('output_render_corr_reduction'))
-              print(f"- `{case['case_id']}`: input_corr={m.get('input_render_max_abs_corr'):.6f}, output_corr={m.get('output_render_max_abs_corr'):.6f}, reduction={m.get('output_render_corr_reduction'):.6f}, rms_delta={m.get('output_rms_delta_db'):.3f} dB")
+              value = m.get('output_render_corr_reduction')
+              if value is not None:
+                  groups[case['scenario']].append(value)
+              rms = fmt(m.get('output_rms_delta_db'), 3)
+              print(f"- `{case['case_id']}` / `{case['scenario']}`: corr_reduction={fmt(value)}, rms_delta={rms} dB")
+          print("- Near SI-SDR and component ERLE unavailable (no independent clean components).")
           for name, values in sorted(groups.items()):
               print(f"- Scenario median `{name}`: `{statistics.median(values):.6f}`")
-          print('- Authority: real AEC regression only; blind/full public, target/HIL and certification remain mandatory for shipping.')
+          print('- Scope: recorded AEC regression only. No physical target or speech quality approval.')
           PY
           fi
 

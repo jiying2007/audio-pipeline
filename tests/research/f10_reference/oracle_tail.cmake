@@ -1,0 +1,17 @@
+# FE-F10-92. Offline only. Known endpoint is supplied by the private test probe.
+file(SHA256 "${BASE}/follow_stream.c" source)
+file(SHA256 "${BASE}/follow_probe.c" probe_sha)
+if(NOT source STREQUAL "6b2f28d6b803357eb1d3ad629248390dd8e48a8037bf821032af88790b03426c"
+   OR NOT probe_sha STREQUAL "32ff7f0020f8b417e5093dcf3de6c1812afff9f2e6b2b2b3a1d690f23955ee84")
+    message(FATAL_ERROR "Unexpected FE-F10-90 source")
+endif()
+foreach(name spatial.c spatial.h recombine.inc)
+    configure_file("${BASE}/${name}" "${OUT}/${name}" COPYONLY)
+endforeach()
+file(READ "${BASE}/follow_stream.c" body)
+file(READ "${BASE}/follow_probe.c" probe)
+string(REPLACE "    const int mask = decision(f);" "    int mask = decision(f);\n    if (offline_tail) mask = 0;" body "${body}")
+string(REPLACE "    int flag;" "    int flag;\n    unsigned index = 0;" probe "${probe}")
+string(REPLACE "        int vote = follow_step" "        offline_tail = index++ >= 101;\n        int vote = follow_step" probe "${probe}")
+file(WRITE "${OUT}/follow_stream.c" "static int offline_tail;\n${body}")
+file(WRITE "${OUT}/follow_probe.c" "${probe}")

@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+include("${CMAKE_CURRENT_LIST_DIR}/digit_mid_floor.cmake")
+file(READ "${OUT}/spatial.c" src)
+string(REPLACE "process_bins(f10_spatial_t *s)" "process_bins(f10_spatial_t *s, int allow_floor)" src "${src}")
+string(REPLACE "process_bins(s);" "process_bins(s, 0);" src "${src}")
+string(REPLACE "common = both >" "common = allow_floor && both >" src "${src}")
+if(NOT src MATCHES "allow_floor && both")
+    message(FATAL_ERROR "Unexpected gain source")
+endif()
+file(WRITE "${OUT}/spatial.c" "${src}")
+file(READ "${OUT}/follow_stream.c" stream)
+string(REPLACE "process_bins(s);" [=[const int current_hot = f->background > 0 && f->reference > 0 &&
+        f->level[s->pos] > 2*f->background*fmax(1., f->high[s->pos]/f->reference);
+    process_bins(s, current_hot);]=] stream "${stream}")
+if(NOT stream MATCHES "current_hot")
+    message(FATAL_ERROR "Missing frame gate")
+endif()
+file(WRITE "${OUT}/follow_stream.c" "${stream}")

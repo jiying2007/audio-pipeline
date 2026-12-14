@@ -1,0 +1,12 @@
+set(src "${CMAKE_CURRENT_LIST_DIR}/period_external.py")
+file(SHA256 "${src}" sha)
+if(NOT sha STREQUAL "a6ad4256d783fb965404308f18be2f17294218410ae5d340f67ce97ea6492ed0"
+   OR NOT IS_ABSOLUTE "${OUT}" OR EXISTS "${OUT}")
+    message(FATAL_ERROR "Expected FE-F10-108 and fresh output")
+endif()
+file(READ "${src}" body)
+string(REPLACE "FE_F10_107.results.json" "FE_F10_136.results.json" updated "${body}")
+if(updated STREQUAL body)
+    message(FATAL_ERROR "No candidate reference")
+endif()
+file(WRITE "${OUT}" "${updated}")

@@ -1,0 +1,3288 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "src/core/ap_pipeline.c": "b77a5330823c7f46f5ef4169d54ad8571a8cd5d753038992fef82dbbf52b7881",
+    "src/enhance/ap_ns.c": "92e35db7f13269d52ae9b01b5b5b830813940e1397b40ca6fdf659fa9dc78e3b",
+    "src/dsp/ap_fft.c": "c87c2b8ecafa14f33eff09d48fbc42d98419a04f14844a6a2e837544a3ff7c73",
+    "validation/hosted_real.datasets.lock.json": "90845d8c39e71c8af7dd99d96739670f9a5985b8ebe03fe4a7938f3cc39e8def",
+    "tests/research/f10_reference/replay.c": "d6f71a6bb3e05b160ab1881c56af11f0409a478ed0092ff01c87fb006dd7c1e9",
+    "tests/research/f10_reference/period.py": "7604e87baf6daddc4ef8d02670e915c513a4dadaf70ccb680906e41dcccaca0c",
+    "tests/research/f10_reference/period_diagnosis.py": "db44d74d97aa1c016eeb81c1ea88e25448e878916e628855eb284f3509f97569",
+    "tests/research/f10_reference/period_transfer.py": "4dbf6c4b46690cee75295dc33731452a080d1b5cd0aa0c09985fd96cc2eb92e4",
+    "tests/research/f10_reference/verify_period.py": "2455f4e8fa60f42443b663effb0d73df86bc53346ae6a9d82f1c3d0b5b5a61d0",
+    "tests/research/f10_reference/freeze.py": "60e65e7bd110befe2044f0fa782d7e96b3d3e4e5a6c069198b10da3904e455fd",
+    "tests/research/f10_reference/injection.py": "4804438c0f536f5eba03d9dac6dd14fc7c13c33d1c2a7ce30cf320b24a54ba99",
+    "tests/research/f10_reference/fixed.c": "d63886c647ca1304306d26daecdaf4992c1fd19f9ac767dd6fdcf2c5a570b4c0",
+    "tests/research/f10_reference/CMakeLists.txt": "52c1adf49c6d25466e26366515ec69289a99cf2464c583ef6ace11414cabc5f7"
+  },
+  "diagnosis": {
+    "rows": [
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "echo",
+        "power": 200,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "double",
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 83
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "weak",
+        "power": 200,
+        "continuous": 59,
+        "eligible": 33,
+        "extra": 14
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "tone",
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 23
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "jump",
+        "power": 200,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "echo",
+        "power": 200,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "double",
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 91
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "weak",
+        "power": 200,
+        "continuous": 51,
+        "eligible": 10,
+        "extra": 6
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "tone",
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 14
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "jump",
+        "power": 200,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "echo",
+        "power": 198,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "double",
+        "power": 200,
+        "continuous": 162,
+        "eligible": 77,
+        "extra": 42
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "weak",
+        "power": 200,
+        "continuous": 160,
+        "eligible": 77,
+        "extra": 41
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "tone",
+        "power": 200,
+        "continuous": 127,
+        "eligible": 58,
+        "extra": 13
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "jump",
+        "power": 200,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "echo",
+        "power": 200,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "double",
+        "power": 200,
+        "continuous": 168,
+        "eligible": 107,
+        "extra": 56
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "weak",
+        "power": 200,
+        "continuous": 164,
+        "eligible": 90,
+        "extra": 40
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "tone",
+        "power": 200,
+        "continuous": 141,
+        "eligible": 65,
+        "extra": 16
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "jump",
+        "power": 200,
+        "continuous": 0,
+        "eligible": 0,
+        "extra": 0
+      }
+    ],
+    "ideal": [
+      {
+        "hz": 200,
+        "phase": 0,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 200,
+        "phase": 1,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 200,
+        "phase": 2,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 200,
+        "phase": 3,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 263,
+        "phase": 0,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 263,
+        "phase": 1,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 263,
+        "phase": 2,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 263,
+        "phase": 3,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 320,
+        "phase": 0,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 320,
+        "phase": 1,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 320,
+        "phase": 2,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 320,
+        "phase": 3,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 400,
+        "phase": 0,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 400,
+        "phase": 1,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 400,
+        "phase": 2,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 400,
+        "phase": 3,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 640,
+        "phase": 0,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 640,
+        "phase": 1,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 640,
+        "phase": 2,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      },
+      {
+        "hz": 640,
+        "phase": 3,
+        "power": 200,
+        "continuous": 200,
+        "eligible": 190,
+        "extra": 0
+      }
+    ]
+  },
+  "filtered": {
+    "mdf": {
+      "rows": [
+        {
+          "profile": "call",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0128488063385256,
+              "power": 0.00000309828457431849
+            },
+            "late": {
+              "noise": 0.0023004534792008605,
+              "power": 1.5119774713059335e-7
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0128488063385256,
+              "power": 0.00000309828457431849
+            },
+            "late": {
+              "noise": 0.0023004534792008605,
+              "power": 1.5119774713059335e-7
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0128488063385256,
+              "power": 0.00000309828457431849
+            },
+            "late": {
+              "noise": 0.0023004534792008605,
+              "power": 1.5119774713059335e-7
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 89,
+          "first": 210,
+          "baseline": {
+            "onset": {
+              "noise": 1.5064929177064341,
+              "power": 0.0011512186381720702,
+              "projection": 0.4889922783159975,
+              "relative_error": 0.29610584186526084
+            },
+            "late": {
+              "noise": 44.256875045383566,
+              "power": 0.0010831480668680876,
+              "projection": 0.4674530073040692,
+              "relative_error": 0.3234905730158405
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.5064929177064341,
+              "power": 0.0011512186381720702,
+              "projection": 0.4889922783159975,
+              "relative_error": 0.29610584186526084
+            },
+            "late": {
+              "noise": 44.256875045383566,
+              "power": 0.0010831480668680876,
+              "projection": 0.4674530073040692,
+              "relative_error": 0.3234905730158405
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.5064929177064341,
+              "power": 0.0011516931695603862,
+              "projection": 0.4890748914960461,
+              "relative_error": 0.29605359534497033
+            },
+            "late": {
+              "noise": 21.41975645535877,
+              "power": 0.00220881359358403,
+              "projection": 0.6857697078571476,
+              "relative_error": 0.15539675556087496
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 88,
+          "first": 210,
+          "baseline": {
+            "onset": {
+              "noise": 0.103947506265811,
+              "power": 0.00006969297598390214,
+              "projection": 0.4674523598985848,
+              "relative_error": 0.33058337804053145
+            },
+            "late": {
+              "noise": 3.1247613321084406,
+              "power": 0.00004680573833954799,
+              "projection": 0.3824415660994347,
+              "relative_error": 0.41377386471740485
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.103947506265811,
+              "power": 0.00006969297598390214,
+              "projection": 0.4674523598985848,
+              "relative_error": 0.33058337804053145
+            },
+            "late": {
+              "noise": 3.1247613321084406,
+              "power": 0.00004680573833954799,
+              "projection": 0.3824415660994347,
+              "relative_error": 0.41377386471740485
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.103947506265811,
+              "power": 0.00006972090635119333,
+              "projection": 0.46753114569594406,
+              "relative_error": 0.3305322042567739
+            },
+            "late": {
+              "noise": 1.368652275800104,
+              "power": 0.00012002101176392147,
+              "projection": 0.6403654247876297,
+              "relative_error": 0.17738805398826715
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 23,
+          "first": 220,
+          "baseline": {
+            "onset": {
+              "noise": 0.41144275524686796,
+              "power": 0.0010676219882491205
+            },
+            "late": {
+              "noise": 47.01959522383071,
+              "power": 0.0008359154684895639
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.41144275524686796,
+              "power": 0.0010676219882491205
+            },
+            "late": {
+              "noise": 47.01959522383071,
+              "power": 0.0008359154684895639
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.41144275524686796,
+              "power": 0.0010676219882491205
+            },
+            "late": {
+              "noise": 45.238844036205414,
+              "power": 0.0009465567826651447
+            }
+          },
+          "met": false
+        },
+        {
+          "profile": "call",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.012847363557932184,
+              "power": 0.000510609275633913
+            },
+            "late": {
+              "noise": 0.0029453529046466996,
+              "power": 0.0000795244939766083
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.012847363557932184,
+              "power": 0.000510609275633913
+            },
+            "late": {
+              "noise": 0.0029453529046466996,
+              "power": 0.0000795244939766083
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.012847363557932184,
+              "power": 0.000510609275633913
+            },
+            "late": {
+              "noise": 0.0029453529046466996,
+              "power": 0.0000795244939766083
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.014830270448455826,
+              "power": 0.0000040514735856274425
+            },
+            "late": {
+              "noise": 0.0027773088891965636,
+              "power": 1.8439775693999494e-7
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.014830270448455826,
+              "power": 0.0000040514735856274425
+            },
+            "late": {
+              "noise": 0.0027773088891965636,
+              "power": 1.8439775693999494e-7
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.014830270448455826,
+              "power": 0.0000040514735856274425
+            },
+            "late": {
+              "noise": 0.0027773088891965636,
+              "power": 1.8439775693999494e-7
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 89,
+          "first": 210,
+          "baseline": {
+            "onset": {
+              "noise": 1.495503662263261,
+              "power": 0.0011646647476293145,
+              "projection": 0.4925176510849998,
+              "relative_error": 0.2922564426025614
+            },
+            "late": {
+              "noise": 45.12691391375521,
+              "power": 0.0011069754815119222,
+              "projection": 0.48034881155036624,
+              "relative_error": 0.3033832498247669
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.495503662263261,
+              "power": 0.0011646647476293145,
+              "projection": 0.4925176510849998,
+              "relative_error": 0.2922564426025614
+            },
+            "late": {
+              "noise": 45.12691391375521,
+              "power": 0.0011069754815119222,
+              "projection": 0.48034881155036624,
+              "relative_error": 0.3033832498247669
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.495503662263261,
+              "power": 0.001165126667943823,
+              "projection": 0.4925989840517865,
+              "relative_error": 0.29220375397380177
+            },
+            "late": {
+              "noise": 20.991730073706258,
+              "power": 0.0023644036691225887,
+              "projection": 0.7136301379096889,
+              "relative_error": 0.13679357660862868
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 89,
+          "first": 212,
+          "baseline": {
+            "onset": {
+              "noise": 0.10428697385506101,
+              "power": 0.00007151141973239603,
+              "projection": 0.4701835988333848,
+              "relative_error": 0.33204807130972763
+            },
+            "late": {
+              "noise": 2.860283455236975,
+              "power": 0.000059743662429129135,
+              "projection": 0.44561447004216465,
+              "relative_error": 0.3368119731245815
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.10428697385506101,
+              "power": 0.00007151141973239603,
+              "projection": 0.4701835988333848,
+              "relative_error": 0.33204807130972763
+            },
+            "late": {
+              "noise": 2.860283455236975,
+              "power": 0.000059743662429129135,
+              "projection": 0.44561447004216465,
+              "relative_error": 0.3368119731245815
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.10428697385506101,
+              "power": 0.00007151141973239603,
+              "projection": 0.4701835988333848,
+              "relative_error": 0.33204807130972763
+            },
+            "late": {
+              "noise": 1.3370537221856404,
+              "power": 0.00012893620014246555,
+              "projection": 0.6669590865335349,
+              "relative_error": 0.1582299080964126
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 14,
+          "first": 222,
+          "baseline": {
+            "onset": {
+              "noise": 0.41507985531801334,
+              "power": 0.0011425311844449938
+            },
+            "late": {
+              "noise": 49.26512979121252,
+              "power": 0.0006154266709841285
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.41507985531801334,
+              "power": 0.0011425311844449938
+            },
+            "late": {
+              "noise": 49.26512979121252,
+              "power": 0.0006154266709841285
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.41507985531801334,
+              "power": 0.0011425311844449938
+            },
+            "late": {
+              "noise": 46.83966664941951,
+              "power": 0.0007917300350327258
+            }
+          },
+          "met": false
+        },
+        {
+          "profile": "assistant",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.014610693659536845,
+              "power": 0.00052789833062259
+            },
+            "late": {
+              "noise": 0.0035744383456840856,
+              "power": 0.00008447764747964234
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.014610693659536845,
+              "power": 0.00052789833062259
+            },
+            "late": {
+              "noise": 0.0035744383456840856,
+              "power": 0.00008447764747964234
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.014610693659536845,
+              "power": 0.00052789833062259
+            },
+            "late": {
+              "noise": 0.0035744383456840856,
+              "power": 0.00008447764747964234
+            }
+          },
+          "met": true
+        }
+      ],
+      "met": false
+    },
+    "nlms": {
+      "rows": [
+        {
+          "profile": "call",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0010315479353343844,
+              "power": 1.7527761355946544e-8
+            },
+            "late": {
+              "noise": 0.00005409878866238298,
+              "power": 9.48826752843034e-10
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0010315479353343844,
+              "power": 1.7527761355946544e-8
+            },
+            "late": {
+              "noise": 0.00005409878866238298,
+              "power": 9.48826752843034e-10
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0010315479353343844,
+              "power": 1.7527761355946544e-8
+            },
+            "late": {
+              "noise": 0.00005409878866238298,
+              "power": 9.48826752843034e-10
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 94,
+          "first": 210,
+          "baseline": {
+            "onset": {
+              "noise": 1.5034115550677993,
+              "power": 0.000824978866233838,
+              "projection": 0.403989904488457,
+              "relative_error": 0.38843708239385394
+            },
+            "late": {
+              "noise": 52.96667214203612,
+              "power": 0.0009321839273811174,
+              "projection": 0.40340939339318466,
+              "relative_error": 0.41556368634094953
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.5034115550677993,
+              "power": 0.000824978866233838,
+              "projection": 0.403989904488457,
+              "relative_error": 0.38843708239385394
+            },
+            "late": {
+              "noise": 52.96667214203612,
+              "power": 0.0009321839273811174,
+              "projection": 0.40340939339318466,
+              "relative_error": 0.41556368634094953
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.5034115550677993,
+              "power": 0.0008253962539593713,
+              "projection": 0.4040675114648187,
+              "relative_error": 0.3883812431074416
+            },
+            "late": {
+              "noise": 26.388001028048865,
+              "power": 0.0019568648857063373,
+              "projection": 0.6247987664650883,
+              "relative_error": 0.21723357204495372
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 94,
+          "first": 210,
+          "baseline": {
+            "onset": {
+              "noise": 0.09411662448711361,
+              "power": 0.00004763218068348701,
+              "projection": 0.387745664013952,
+              "relative_error": 0.4059584790292893
+            },
+            "late": {
+              "noise": 3.3108743371456453,
+              "power": 0.00004901691452191839,
+              "projection": 0.37067876028045643,
+              "relative_error": 0.4457395119238485
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.09411662448711361,
+              "power": 0.00004763218068348701,
+              "projection": 0.387745664013952,
+              "relative_error": 0.4059584790292893
+            },
+            "late": {
+              "noise": 3.3108743371456453,
+              "power": 0.00004901691452191839,
+              "projection": 0.37067876028045643,
+              "relative_error": 0.4457395119238485
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.09411662448711361,
+              "power": 0.000047656683721778534,
+              "projection": 0.3878207553324952,
+              "relative_error": 0.40590163815204916
+            },
+            "late": {
+              "noise": 1.62433059926282,
+              "power": 0.00010596171989820929,
+              "projection": 0.5829813368965889,
+              "relative_error": 0.2384920648067285
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 46,
+          "first": 220,
+          "baseline": {
+            "onset": {
+              "noise": 0.36669634085899044,
+              "power": 0.0006433741863518413
+            },
+            "late": {
+              "noise": 55.60097623078248,
+              "power": 0.0004563616029157958
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.36669634085899044,
+              "power": 0.0006433741863518413
+            },
+            "late": {
+              "noise": 55.60097623078248,
+              "power": 0.0004563616029157958
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.36669634085899044,
+              "power": 0.0006433741863518413
+            },
+            "late": {
+              "noise": 44.18683132822423,
+              "power": 0.001182564876635358
+            }
+          },
+          "met": false
+        },
+        {
+          "profile": "call",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0015637504267330333,
+              "power": 0.00037989758454474824
+            },
+            "late": {
+              "noise": 0.006210651500633034,
+              "power": 0.000008664133550666518
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0015637504267330333,
+              "power": 0.00037989758454474824
+            },
+            "late": {
+              "noise": 0.006210651500633034,
+              "power": 0.000008664133550666518
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0015637504267330333,
+              "power": 0.00037989758454474824
+            },
+            "late": {
+              "noise": 0.006210651500633034,
+              "power": 0.000008664133550666518
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0012000966125464427,
+              "power": 2.4472775020381996e-8
+            },
+            "late": {
+              "noise": 0.00007210141181057764,
+              "power": 1.2746878633896452e-9
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0012000966125464427,
+              "power": 2.4472775020381996e-8
+            },
+            "late": {
+              "noise": 0.00007210141181057764,
+              "power": 1.2746878633896452e-9
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0012000966125464427,
+              "power": 2.4472775020381996e-8
+            },
+            "late": {
+              "noise": 0.00007210141181057764,
+              "power": 1.2746878633896452e-9
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 86,
+          "first": 211,
+          "baseline": {
+            "onset": {
+              "noise": 1.5001050265862876,
+              "power": 0.0008095177144592666,
+              "projection": 0.4005477713445574,
+              "relative_error": 0.3916402466645355
+            },
+            "late": {
+              "noise": 51.349795920529274,
+              "power": 0.0009707791003437437,
+              "projection": 0.4354745439584772,
+              "relative_error": 0.36064067763635416
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.5001050265862876,
+              "power": 0.0008095177144592666,
+              "projection": 0.4005477713445574,
+              "relative_error": 0.3916402466645355
+            },
+            "late": {
+              "noise": 51.349795920529274,
+              "power": 0.0009707791003437437,
+              "projection": 0.4354745439584772,
+              "relative_error": 0.36064067763635416
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.5001050265862876,
+              "power": 0.0008095177144592666,
+              "projection": 0.4005477713445574,
+              "relative_error": 0.3916402466645355
+            },
+            "late": {
+              "noise": 24.832808485876672,
+              "power": 0.0021248279296159677,
+              "projection": 0.6661297234301071,
+              "relative_error": 0.17464104356715493
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 87,
+          "first": 211,
+          "baseline": {
+            "onset": {
+              "noise": 0.09440414744530327,
+              "power": 0.000046962645107660245,
+              "projection": 0.38523590018673937,
+              "relative_error": 0.4084274809822152
+            },
+            "late": {
+              "noise": 3.210155003848005,
+              "power": 0.00005079514592131952,
+              "projection": 0.39927470363667594,
+              "relative_error": 0.3953351152267267
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.09440414744530327,
+              "power": 0.000046962645107660245,
+              "projection": 0.38523590018673937,
+              "relative_error": 0.4084274809822152
+            },
+            "late": {
+              "noise": 3.210155003848005,
+              "power": 0.00005079514592131952,
+              "projection": 0.39927470363667594,
+              "relative_error": 0.3953351152267267
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.09440414744530327,
+              "power": 0.000046962645107660245,
+              "projection": 0.38523590018673937,
+              "relative_error": 0.4084274809822152
+            },
+            "late": {
+              "noise": 1.5532519252426304,
+              "power": 0.00011400064539615575,
+              "projection": 0.6180769106938423,
+              "relative_error": 0.19898540887599867
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 53,
+          "first": 220,
+          "baseline": {
+            "onset": {
+              "noise": 0.37034556704915333,
+              "power": 0.000666328636710956
+            },
+            "late": {
+              "noise": 55.162352869792414,
+              "power": 0.0004486790848155427
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.37034556704915333,
+              "power": 0.000666328636710956
+            },
+            "late": {
+              "noise": 55.162352869792414,
+              "power": 0.0004486790848155427
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.37034556704915333,
+              "power": 0.000666328636710956
+            },
+            "late": {
+              "noise": 43.009980138029896,
+              "power": 0.00122497401124287
+            }
+          },
+          "met": false
+        },
+        {
+          "profile": "assistant",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0018026028901616806,
+              "power": 0.00037949534098690796
+            },
+            "late": {
+              "noise": 0.005478708096353689,
+              "power": 0.000009580156013517812
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0018026028901616806,
+              "power": 0.00037949534098690796
+            },
+            "late": {
+              "noise": 0.005478708096353689,
+              "power": 0.000009580156013517812
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0018026028901616806,
+              "power": 0.00037949534098690796
+            },
+            "late": {
+              "noise": 0.005478708096353689,
+              "power": 0.000009580156013517812
+            }
+          },
+          "met": true
+        }
+      ],
+      "met": false
+    }
+  },
+  "moving": {
+    "mdf": {
+      "rows": [
+        {
+          "profile": "call",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0128488063385256,
+              "power": 0.00000309828457431849
+            },
+            "late": {
+              "noise": 0.0023004534792008605,
+              "power": 1.5119774713059335e-7
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0128488063385256,
+              "power": 0.00000309828457431849
+            },
+            "late": {
+              "noise": 0.0023004534792008605,
+              "power": 1.5119774713059335e-7
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0128488063385256,
+              "power": 0.00000309828457431849
+            },
+            "late": {
+              "noise": 0.0023004534792008605,
+              "power": 1.5119774713059335e-7
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 71,
+          "first": 230,
+          "baseline": {
+            "onset": {
+              "noise": 1.5064929177064341,
+              "power": 0.0011512186381720702,
+              "projection": 0.4889922783159975,
+              "relative_error": 0.29610584186526084
+            },
+            "late": {
+              "noise": 44.256875045383566,
+              "power": 0.0010831480668680876,
+              "projection": 0.4674530073040692,
+              "relative_error": 0.3234905730158405
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.5064929177064341,
+              "power": 0.0011512186381720702,
+              "projection": 0.4889922783159975,
+              "relative_error": 0.29610584186526084
+            },
+            "late": {
+              "noise": 44.256875045383566,
+              "power": 0.0010831480668680876,
+              "projection": 0.4674530073040692,
+              "relative_error": 0.3234905730158405
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.5064929177064341,
+              "power": 0.0011512186381720702,
+              "projection": 0.4889922783159975,
+              "relative_error": 0.29610584186526084
+            },
+            "late": {
+              "noise": 24.01591505095648,
+              "power": 0.0020564088720160193,
+              "projection": 0.660983663481846,
+              "relative_error": 0.16861106350979482
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 72,
+          "first": 230,
+          "baseline": {
+            "onset": {
+              "noise": 0.103947506265811,
+              "power": 0.00006969297598390214,
+              "projection": 0.4674523598985848,
+              "relative_error": 0.33058337804053145
+            },
+            "late": {
+              "noise": 3.1247613321084406,
+              "power": 0.00004680573833954799,
+              "projection": 0.3824415660994347,
+              "relative_error": 0.41377386471740485
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.103947506265811,
+              "power": 0.00006969297598390214,
+              "projection": 0.4674523598985848,
+              "relative_error": 0.33058337804053145
+            },
+            "late": {
+              "noise": 3.1247613321084406,
+              "power": 0.00004680573833954799,
+              "projection": 0.3824415660994347,
+              "relative_error": 0.41377386471740485
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.103947506265811,
+              "power": 0.00006969297598390214,
+              "projection": 0.4674523598985848,
+              "relative_error": 0.33058337804053145
+            },
+            "late": {
+              "noise": 1.4512895578913132,
+              "power": 0.00011563116634315892,
+              "projection": 0.6282736526020708,
+              "relative_error": 0.1848156058759284
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.41144275524686796,
+              "power": 0.0010676219882491205
+            },
+            "late": {
+              "noise": 47.01959522383071,
+              "power": 0.0008359154684895639
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.41144275524686796,
+              "power": 0.0010676219882491205
+            },
+            "late": {
+              "noise": 47.01959522383071,
+              "power": 0.0008359154684895639
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.41144275524686796,
+              "power": 0.0010676219882491205
+            },
+            "late": {
+              "noise": 47.01959522383071,
+              "power": 0.0008359154684895639
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.012847363557932184,
+              "power": 0.000510609275633913
+            },
+            "late": {
+              "noise": 0.0029453529046466996,
+              "power": 0.0000795244939766083
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.012847363557932184,
+              "power": 0.000510609275633913
+            },
+            "late": {
+              "noise": 0.0029453529046466996,
+              "power": 0.0000795244939766083
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.012847363557932184,
+              "power": 0.000510609275633913
+            },
+            "late": {
+              "noise": 0.0029453529046466996,
+              "power": 0.0000795244939766083
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.014830270448455826,
+              "power": 0.0000040514735856274425
+            },
+            "late": {
+              "noise": 0.0027773088891965636,
+              "power": 1.8439775693999494e-7
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.014830270448455826,
+              "power": 0.0000040514735856274425
+            },
+            "late": {
+              "noise": 0.0027773088891965636,
+              "power": 1.8439775693999494e-7
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.014830270448455826,
+              "power": 0.0000040514735856274425
+            },
+            "late": {
+              "noise": 0.0027773088891965636,
+              "power": 1.8439775693999494e-7
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 70,
+          "first": 230,
+          "baseline": {
+            "onset": {
+              "noise": 1.495503662263261,
+              "power": 0.0011646647476293145,
+              "projection": 0.4925176510849998,
+              "relative_error": 0.2922564426025614
+            },
+            "late": {
+              "noise": 45.12691391375521,
+              "power": 0.0011069754815119222,
+              "projection": 0.48034881155036624,
+              "relative_error": 0.3033832498247669
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.495503662263261,
+              "power": 0.0011646647476293145,
+              "projection": 0.4925176510849998,
+              "relative_error": 0.2922564426025614
+            },
+            "late": {
+              "noise": 45.12691391375521,
+              "power": 0.0011069754815119222,
+              "projection": 0.48034881155036624,
+              "relative_error": 0.3033832498247669
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.495503662263261,
+              "power": 0.0011646647476293145,
+              "projection": 0.4925176510849998,
+              "relative_error": 0.2922564426025614
+            },
+            "late": {
+              "noise": 23.3948148603117,
+              "power": 0.002189930152719109,
+              "projection": 0.6869053724880254,
+              "relative_error": 0.14862057896443887
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 71,
+          "first": 236,
+          "baseline": {
+            "onset": {
+              "noise": 0.10428697385506101,
+              "power": 0.00007151141973239603,
+              "projection": 0.4701835988333848,
+              "relative_error": 0.33204807130972763
+            },
+            "late": {
+              "noise": 2.860283455236975,
+              "power": 0.000059743662429129135,
+              "projection": 0.44561447004216465,
+              "relative_error": 0.3368119731245815
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.10428697385506101,
+              "power": 0.00007151141973239603,
+              "projection": 0.4701835988333848,
+              "relative_error": 0.33204807130972763
+            },
+            "late": {
+              "noise": 2.860283455236975,
+              "power": 0.000059743662429129135,
+              "projection": 0.44561447004216465,
+              "relative_error": 0.3368119731245815
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.10428697385506101,
+              "power": 0.00007151141973239603,
+              "projection": 0.4701835988333848,
+              "relative_error": 0.33204807130972763
+            },
+            "late": {
+              "noise": 1.4749645957150384,
+              "power": 0.00012109372926569543,
+              "projection": 0.6459348365056811,
+              "relative_error": 0.170343781652206
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.41507985531801334,
+              "power": 0.0011425311844449938
+            },
+            "late": {
+              "noise": 49.26512979121252,
+              "power": 0.0006154266709841285
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.41507985531801334,
+              "power": 0.0011425311844449938
+            },
+            "late": {
+              "noise": 49.26512979121252,
+              "power": 0.0006154266709841285
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.41507985531801334,
+              "power": 0.0011425311844449938
+            },
+            "late": {
+              "noise": 49.26512979121252,
+              "power": 0.0006154266709841285
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.014610693659536845,
+              "power": 0.00052789833062259
+            },
+            "late": {
+              "noise": 0.0035744383456840856,
+              "power": 0.00008447764747964234
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.014610693659536845,
+              "power": 0.00052789833062259
+            },
+            "late": {
+              "noise": 0.0035744383456840856,
+              "power": 0.00008447764747964234
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.014610693659536845,
+              "power": 0.00052789833062259
+            },
+            "late": {
+              "noise": 0.0035744383456840856,
+              "power": 0.00008447764747964234
+            }
+          },
+          "met": true
+        }
+      ],
+      "met": true
+    },
+    "nlms": {
+      "rows": [
+        {
+          "profile": "call",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0010315479353343844,
+              "power": 1.7527761355946544e-8
+            },
+            "late": {
+              "noise": 0.00005409878866238298,
+              "power": 9.48826752843034e-10
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0010315479353343844,
+              "power": 1.7527761355946544e-8
+            },
+            "late": {
+              "noise": 0.00005409878866238298,
+              "power": 9.48826752843034e-10
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0010315479353343844,
+              "power": 1.7527761355946544e-8
+            },
+            "late": {
+              "noise": 0.00005409878866238298,
+              "power": 9.48826752843034e-10
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 76,
+          "first": 230,
+          "baseline": {
+            "onset": {
+              "noise": 1.5034115550677993,
+              "power": 0.000824978866233838,
+              "projection": 0.403989904488457,
+              "relative_error": 0.38843708239385394
+            },
+            "late": {
+              "noise": 52.96667214203612,
+              "power": 0.0009321839273811174,
+              "projection": 0.40340939339318466,
+              "relative_error": 0.41556368634094953
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.5034115550677993,
+              "power": 0.000824978866233838,
+              "projection": 0.403989904488457,
+              "relative_error": 0.38843708239385394
+            },
+            "late": {
+              "noise": 52.96667214203612,
+              "power": 0.0009321839273811174,
+              "projection": 0.40340939339318466,
+              "relative_error": 0.41556368634094953
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.5034115550677993,
+              "power": 0.000824978866233838,
+              "projection": 0.403989904488457,
+              "relative_error": 0.38843708239385394
+            },
+            "late": {
+              "noise": 30.19465520313094,
+              "power": 0.0017628085012154683,
+              "projection": 0.5899902349607894,
+              "relative_error": 0.24055640336639436
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 76,
+          "first": 230,
+          "baseline": {
+            "onset": {
+              "noise": 0.09411662448711361,
+              "power": 0.00004763218068348701,
+              "projection": 0.387745664013952,
+              "relative_error": 0.4059584790292893
+            },
+            "late": {
+              "noise": 3.3108743371456453,
+              "power": 0.00004901691452191839,
+              "projection": 0.37067876028045643,
+              "relative_error": 0.4457395119238485
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.09411662448711361,
+              "power": 0.00004763218068348701,
+              "projection": 0.387745664013952,
+              "relative_error": 0.4059584790292893
+            },
+            "late": {
+              "noise": 3.3108743371456453,
+              "power": 0.00004901691452191839,
+              "projection": 0.37067876028045643,
+              "relative_error": 0.4457395119238485
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.09411662448711361,
+              "power": 0.00004763218068348701,
+              "projection": 0.387745664013952,
+              "relative_error": 0.4059584790292893
+            },
+            "late": {
+              "noise": 1.8885703925245962,
+              "power": 0.00009437655630092258,
+              "projection": 0.546670969244681,
+              "relative_error": 0.2668923559833732
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.36669634085899044,
+              "power": 0.0006433741863518413
+            },
+            "late": {
+              "noise": 55.60097623078248,
+              "power": 0.0004563616029157958
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.36669634085899044,
+              "power": 0.0006433741863518413
+            },
+            "late": {
+              "noise": 55.60097623078248,
+              "power": 0.0004563616029157958
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.36669634085899044,
+              "power": 0.0006433741863518413
+            },
+            "late": {
+              "noise": 55.60097623078248,
+              "power": 0.0004563616029157958
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "call",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0015637504267330333,
+              "power": 0.00037989758454474824
+            },
+            "late": {
+              "noise": 0.006210651500633034,
+              "power": 0.000008664133550666518
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0015637504267330333,
+              "power": 0.00037989758454474824
+            },
+            "late": {
+              "noise": 0.006210651500633034,
+              "power": 0.000008664133550666518
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0015637504267330333,
+              "power": 0.00037989758454474824
+            },
+            "late": {
+              "noise": 0.006210651500633034,
+              "power": 0.000008664133550666518
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "echo",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0012000966125464427,
+              "power": 2.4472775020381996e-8
+            },
+            "late": {
+              "noise": 0.00007210141181057764,
+              "power": 1.2746878633896452e-9
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0012000966125464427,
+              "power": 2.4472775020381996e-8
+            },
+            "late": {
+              "noise": 0.00007210141181057764,
+              "power": 1.2746878633896452e-9
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0012000966125464427,
+              "power": 2.4472775020381996e-8
+            },
+            "late": {
+              "noise": 0.00007210141181057764,
+              "power": 1.2746878633896452e-9
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "double",
+          "early_extra": 0,
+          "extra": 69,
+          "first": 230,
+          "baseline": {
+            "onset": {
+              "noise": 1.5001050265862876,
+              "power": 0.0008095177144592666,
+              "projection": 0.4005477713445574,
+              "relative_error": 0.3916402466645355
+            },
+            "late": {
+              "noise": 51.349795920529274,
+              "power": 0.0009707791003437437,
+              "projection": 0.4354745439584772,
+              "relative_error": 0.36064067763635416
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 1.5001050265862876,
+              "power": 0.0008095177144592666,
+              "projection": 0.4005477713445574,
+              "relative_error": 0.3916402466645355
+            },
+            "late": {
+              "noise": 51.349795920529274,
+              "power": 0.0009707791003437437,
+              "projection": 0.4354745439584772,
+              "relative_error": 0.36064067763635416
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 1.5001050265862876,
+              "power": 0.0008095177144592666,
+              "projection": 0.4005477713445574,
+              "relative_error": 0.3916402466645355
+            },
+            "late": {
+              "noise": 29.813026761339795,
+              "power": 0.001846612336287287,
+              "projection": 0.6194451446307044,
+              "relative_error": 0.2016388876411335
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "weak",
+          "early_extra": 0,
+          "extra": 70,
+          "first": 230,
+          "baseline": {
+            "onset": {
+              "noise": 0.09440414744530327,
+              "power": 0.000046962645107660245,
+              "projection": 0.38523590018673937,
+              "relative_error": 0.4084274809822152
+            },
+            "late": {
+              "noise": 3.210155003848005,
+              "power": 0.00005079514592131952,
+              "projection": 0.39927470363667594,
+              "relative_error": 0.3953351152267267
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.09440414744530327,
+              "power": 0.000046962645107660245,
+              "projection": 0.38523590018673937,
+              "relative_error": 0.4084274809822152
+            },
+            "late": {
+              "noise": 3.210155003848005,
+              "power": 0.00005079514592131952,
+              "projection": 0.39927470363667594,
+              "relative_error": 0.3953351152267267
+            },
+            "dt_frames": 0,
+            "met": false
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.09440414744530327,
+              "power": 0.000046962645107660245,
+              "projection": 0.38523590018673937,
+              "relative_error": 0.4084274809822152
+            },
+            "late": {
+              "noise": 1.9258542846856883,
+              "power": 0.00009664736536714057,
+              "projection": 0.5674677334488648,
+              "relative_error": 0.233966481216054
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "tone",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.37034556704915333,
+              "power": 0.000666328636710956
+            },
+            "late": {
+              "noise": 55.162352869792414,
+              "power": 0.0004486790848155427
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.37034556704915333,
+              "power": 0.000666328636710956
+            },
+            "late": {
+              "noise": 55.162352869792414,
+              "power": 0.0004486790848155427
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.37034556704915333,
+              "power": 0.000666328636710956
+            },
+            "late": {
+              "noise": 55.162352869792414,
+              "power": 0.0004486790848155427
+            }
+          },
+          "met": true
+        },
+        {
+          "profile": "assistant",
+          "scene": "jump",
+          "early_extra": 0,
+          "extra": 0,
+          "first": null,
+          "baseline": {
+            "onset": {
+              "noise": 0.0018026028901616806,
+              "power": 0.00037949534098690796
+            },
+            "late": {
+              "noise": 0.005478708096353689,
+              "power": 0.000009580156013517812
+            }
+          },
+          "joint": {
+            "onset": {
+              "noise": 0.0018026028901616806,
+              "power": 0.00037949534098690796
+            },
+            "late": {
+              "noise": 0.005478708096353689,
+              "power": 0.000009580156013517812
+            },
+            "dt_frames": 0,
+            "met": true
+          },
+          "candidate": {
+            "onset": {
+              "noise": 0.0018026028901616806,
+              "power": 0.00037949534098690796
+            },
+            "late": {
+              "noise": 0.005478708096353689,
+              "power": 0.000009580156013517812
+            }
+          },
+          "met": true
+        }
+      ],
+      "met": true
+    }
+  },
+  "validation": {
+    "speech": [
+      {
+        "source": "p808-math1",
+        "peak": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "projection": 0.5041020237753016,
+          "relative_error": 0.29733411437308294
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.5041020237753016,
+          "relative_error": 0.29733411437308294
+        },
+        "filtered": {
+          "projection": 0.5262368934927558,
+          "relative_error": 0.2802868182958923,
+          "extra": 137
+        },
+        "moving": {
+          "projection": 0.5041020237753016,
+          "relative_error": 0.29733411437308294,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math1",
+        "peak": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.5023196522575506,
+          "relative_error": 0.2981970578813065
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.5023196522575506,
+          "relative_error": 0.2981970578813065
+        },
+        "filtered": {
+          "projection": 0.5223734692174669,
+          "relative_error": 0.28261106580428025,
+          "extra": 118
+        },
+        "moving": {
+          "projection": 0.5023196522575506,
+          "relative_error": 0.2981970578813065,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math1",
+        "peak": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "projection": 0.47276933857880216,
+          "relative_error": 0.3237742895414754
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.47276933857880216,
+          "relative_error": 0.3237742895414754
+        },
+        "filtered": {
+          "projection": 0.4946601996869532,
+          "relative_error": 0.3065077238411337,
+          "extra": 139
+        },
+        "moving": {
+          "projection": 0.47276933857880216,
+          "relative_error": 0.3237742895414754,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math1",
+        "peak": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.4712931138723367,
+          "relative_error": 0.32376796236385763
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.4712931138723367,
+          "relative_error": 0.32376796236385763
+        },
+        "filtered": {
+          "projection": 0.49274474422172293,
+          "relative_error": 0.3063100574293469,
+          "extra": 141
+        },
+        "moving": {
+          "projection": 0.4712931138723367,
+          "relative_error": 0.32376796236385763,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math1",
+        "peak": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "projection": 0.3190160182871903,
+          "relative_error": 0.5385450443772235
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.3190160182871903,
+          "relative_error": 0.5385450443772235
+        },
+        "filtered": {
+          "projection": 0.32374282591373116,
+          "relative_error": 0.5331871317016162,
+          "extra": 69
+        },
+        "moving": {
+          "projection": 0.3190160182871903,
+          "relative_error": 0.5385450443772235,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math1",
+        "peak": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.3188726461416075,
+          "relative_error": 0.549391521594546
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.3188726461416075,
+          "relative_error": 0.549391521594546
+        },
+        "filtered": {
+          "projection": 0.32321395815710113,
+          "relative_error": 0.5446480885922572,
+          "extra": 63
+        },
+        "moving": {
+          "projection": 0.3188726461416075,
+          "relative_error": 0.549391521594546,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math1",
+        "peak": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "projection": 0.29396939361698415,
+          "relative_error": 0.5238504261509476
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.29396939361698415,
+          "relative_error": 0.5238504261509476
+        },
+        "filtered": {
+          "projection": 0.3052777384332339,
+          "relative_error": 0.509400738352656,
+          "extra": 136
+        },
+        "moving": {
+          "projection": 0.29396939361698415,
+          "relative_error": 0.5238504261509476,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math1",
+        "peak": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.29406023274803017,
+          "relative_error": 0.5229574987952837
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.29406023274803017,
+          "relative_error": 0.5229574987952837
+        },
+        "filtered": {
+          "projection": 0.3044693882892488,
+          "relative_error": 0.5095425716920676,
+          "extra": 139
+        },
+        "moving": {
+          "projection": 0.29406023274803017,
+          "relative_error": 0.5229574987952837,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 3000,
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "projection": 0.504121484766459,
+          "relative_error": 0.297314762624013
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.504121484766459,
+          "relative_error": 0.297314762624013
+        },
+        "filtered": {
+          "projection": 0.5262569849016688,
+          "relative_error": 0.2802675055396643,
+          "extra": 137
+        },
+        "moving": {
+          "projection": 0.504121484766459,
+          "relative_error": 0.297314762624013,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 3000,
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.5023481016253751,
+          "relative_error": 0.29817024948616455
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.5023481016253751,
+          "relative_error": 0.29817024948616455
+        },
+        "filtered": {
+          "projection": 0.5223991973906496,
+          "relative_error": 0.28258707535721955,
+          "extra": 118
+        },
+        "moving": {
+          "projection": 0.5023481016253751,
+          "relative_error": 0.29817024948616455,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 3000,
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "projection": 0.4727902259980981,
+          "relative_error": 0.32375299584443396
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.4727902259980981,
+          "relative_error": 0.32375299584443396
+        },
+        "filtered": {
+          "projection": 0.49468107460584915,
+          "relative_error": 0.30648764688527674,
+          "extra": 139
+        },
+        "moving": {
+          "projection": 0.4727902259980981,
+          "relative_error": 0.32375299584443396,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 3000,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.4713163374395155,
+          "relative_error": 0.3237436271189585
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.4713163374395155,
+          "relative_error": 0.3237436271189585
+        },
+        "filtered": {
+          "projection": 0.4927671144724515,
+          "relative_error": 0.30628612356529666,
+          "extra": 141
+        },
+        "moving": {
+          "projection": 0.4713163374395155,
+          "relative_error": 0.3237436271189585,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 750,
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "projection": 0.31904939480117983,
+          "relative_error": 0.5385049351828001
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.31904939480117983,
+          "relative_error": 0.5385049351828001
+        },
+        "filtered": {
+          "projection": 0.3237653918544454,
+          "relative_error": 0.5331680152443565,
+          "extra": 69
+        },
+        "moving": {
+          "projection": 0.31904939480117983,
+          "relative_error": 0.5385049351828001,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 750,
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.31890301225858064,
+          "relative_error": 0.5493533217547129
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.31890301225858064,
+          "relative_error": 0.5493533217547129
+        },
+        "filtered": {
+          "projection": 0.3232478139262015,
+          "relative_error": 0.5445700583022737,
+          "extra": 63
+        },
+        "moving": {
+          "projection": 0.31890301225858064,
+          "relative_error": 0.5493533217547129,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 750,
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "projection": 0.29400758532883403,
+          "relative_error": 0.5238030094334969
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.29400758532883403,
+          "relative_error": 0.5238030094334969
+        },
+        "filtered": {
+          "projection": 0.3053069183996624,
+          "relative_error": 0.5093645663034393,
+          "extra": 136
+        },
+        "moving": {
+          "projection": 0.29400758532883403,
+          "relative_error": 0.5238030094334969,
+          "extra": 0
+        }
+      },
+      {
+        "source": "p808-math2",
+        "peak": 750,
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "projection": 0.29407928105526293,
+          "relative_error": 0.5229357185480736
+        },
+        "dt_frames": 0,
+        "joint": {
+          "projection": 0.29407928105526293,
+          "relative_error": 0.5229357185480736
+        },
+        "filtered": {
+          "projection": 0.3044906986298636,
+          "relative_error": 0.5095176869835287,
+          "extra": 139
+        },
+        "moving": {
+          "projection": 0.29407928105526293,
+          "relative_error": 0.5229357185480736,
+          "extra": 0
+        }
+      }
+    ],
+    "stress": [
+      {
+        "scene": "240",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "noise": 0.10367138133698503,
+            "power": 0.00006966654641309728
+          },
+          "late": {
+            "noise": 3.413528840496278,
+            "power": 0.00001732656609448522
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.10367138133698503,
+            "power": 0.00006966654641309728
+          },
+          "late": {
+            "noise": 3.413528840496278,
+            "power": 0.00001732656609448522
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.10367138133698503,
+            "power": 0.00006966654641309728
+          },
+          "late": {
+            "noise": 3.3965160758847306,
+            "power": 0.000018035789611317702
+          },
+          "extra": 52,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.10367138133698503,
+            "power": 0.00006966654641309728
+          },
+          "late": {
+            "noise": 3.413528840496278,
+            "power": 0.00001732656609448522
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "240",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "noise": 0.10517372183866704,
+            "power": 0.00007517059644969477
+          },
+          "late": {
+            "noise": 3.479849866783471,
+            "power": 0.000019236842783191552
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.10517372183866704,
+            "power": 0.00007517059644969477
+          },
+          "late": {
+            "noise": 3.479849866783471,
+            "power": 0.000019236842783191552
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.10517372183866704,
+            "power": 0.00007517059644969477
+          },
+          "late": {
+            "noise": 3.47936203157823,
+            "power": 0.00001932148361668603
+          },
+          "extra": 48,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.10517372183866704,
+            "power": 0.00007517059644969477
+          },
+          "late": {
+            "noise": 3.479849866783471,
+            "power": 0.000019236842783191552
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "240",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "noise": 0.09342388645798855,
+            "power": 0.00004877350125163581
+          },
+          "late": {
+            "noise": 3.8167648490571566,
+            "power": 0.000020389129517004134
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.09342388645798855,
+            "power": 0.00004877350125163581
+          },
+          "late": {
+            "noise": 3.8167648490571566,
+            "power": 0.000020389129517004134
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.09342388645798855,
+            "power": 0.00004877350125163581
+          },
+          "late": {
+            "noise": 3.816718425313686,
+            "power": 0.000020414990811188945
+          },
+          "extra": 34,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.09342388645798855,
+            "power": 0.00004877350125163581
+          },
+          "late": {
+            "noise": 3.8167648490571566,
+            "power": 0.000020389129517004134
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "240",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "noise": 0.09369937386478035,
+            "power": 0.00004897817630042803
+          },
+          "late": {
+            "noise": 3.7931783923868867,
+            "power": 0.00002071387701191626
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.09369937386478035,
+            "power": 0.00004897817630042803
+          },
+          "late": {
+            "noise": 3.7931783923868867,
+            "power": 0.00002071387701191626
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.09369937386478035,
+            "power": 0.00004897817630042803
+          },
+          "late": {
+            "noise": 3.793177841127566,
+            "power": 0.000020719918075739152
+          },
+          "extra": 37,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.09369937386478035,
+            "power": 0.00004897817630042803
+          },
+          "late": {
+            "noise": 3.7931783923868867,
+            "power": 0.00002071387701191626
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "480",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "noise": 0.10930840409300946,
+            "power": 0.00007218869403181194
+          },
+          "late": {
+            "noise": 4.080920379602237,
+            "power": 0.000023872864560191516
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.10930840409300946,
+            "power": 0.00007218869403181194
+          },
+          "late": {
+            "noise": 4.080920379602237,
+            "power": 0.000023872864560191516
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.10930840409300946,
+            "power": 0.00007218869403181194
+          },
+          "late": {
+            "noise": 4.080612079555155,
+            "power": 0.00002389942859971381
+          },
+          "extra": 33,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.10930840409300946,
+            "power": 0.00007218869403181194
+          },
+          "late": {
+            "noise": 4.080920379602237,
+            "power": 0.000023872864560191516
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "480",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "noise": 0.1147253312922975,
+            "power": 0.00007793919097003375
+          },
+          "late": {
+            "noise": 4.076493072097794,
+            "power": 0.000026276764501141125
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.1147253312922975,
+            "power": 0.00007793919097003375
+          },
+          "late": {
+            "noise": 4.076493072097794,
+            "power": 0.000026276764501141125
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.1147253312922975,
+            "power": 0.00007793919097003375
+          },
+          "late": {
+            "noise": 4.06991789885277,
+            "power": 0.000026432411354673415
+          },
+          "extra": 33,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.1147253312922975,
+            "power": 0.00007793919097003375
+          },
+          "late": {
+            "noise": 4.076493072097794,
+            "power": 0.000026276764501141125
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "480",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "noise": 0.09457189484282916,
+            "power": 0.00005180535183482845
+          },
+          "late": {
+            "noise": 4.0203772772567055,
+            "power": 0.00003758185373797641
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.09457189484282916,
+            "power": 0.00005180535183482845
+          },
+          "late": {
+            "noise": 4.0203772772567055,
+            "power": 0.00003758185373797641
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.09457189484282916,
+            "power": 0.00005180535183482845
+          },
+          "late": {
+            "noise": 4.014227356168589,
+            "power": 0.00003791281464444786
+          },
+          "extra": 35,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.09457189484282916,
+            "power": 0.00005180535183482845
+          },
+          "late": {
+            "noise": 4.0203772772567055,
+            "power": 0.00003758185373797641
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "480",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "noise": 0.09833222941248666,
+            "power": 0.00005362900876177917
+          },
+          "late": {
+            "noise": 4.204221159112734,
+            "power": 0.00003260080400904839
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.09833222941248666,
+            "power": 0.00005362900876177917
+          },
+          "late": {
+            "noise": 4.204221159112734,
+            "power": 0.00003260080400904839
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.09833222941248666,
+            "power": 0.00005362900876177917
+          },
+          "late": {
+            "noise": 4.20308958334397,
+            "power": 0.00003270350313812299
+          },
+          "extra": 40,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.09833222941248666,
+            "power": 0.00005362900876177917
+          },
+          "late": {
+            "noise": 4.204221159112734,
+            "power": 0.00003260080400904839
+          },
+          "extra": 0,
+          "met": true
+        }
+      },
+      {
+        "scene": "down",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "noise": 0.1149991276685754,
+            "power": 0.00007422182581102675,
+            "projection": 0.49536394749973295,
+            "relative_error": 0.2925104234019284
+          },
+          "late": {
+            "noise": 2.006497733091122,
+            "power": 0.0000916087093925656,
+            "projection": 0.5644398601930691,
+            "relative_error": 0.2208364766397398
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.1149991276685754,
+            "power": 0.00007422182581102675,
+            "projection": 0.49536394749973295,
+            "relative_error": 0.2925104234019284
+          },
+          "late": {
+            "noise": 2.006497733091122,
+            "power": 0.0000916087093925656,
+            "projection": 0.5644398601930691,
+            "relative_error": 0.2208364766397398
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.1149991276685754,
+            "power": 0.00007422182581102675,
+            "projection": 0.49536394749973295,
+            "relative_error": 0.2925104234019284
+          },
+          "late": {
+            "noise": 0.6441889741390346,
+            "power": 0.0001672333103385425,
+            "projection": 0.7739421842692749,
+            "relative_error": 0.0905287004309575
+          },
+          "extra": 138,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.1149991276685754,
+            "power": 0.00007422182581102675,
+            "projection": 0.49536394749973295,
+            "relative_error": 0.2925104234019284
+          },
+          "late": {
+            "noise": 0.763462064847934,
+            "power": 0.00015692152390227,
+            "projection": 0.7499390570862928,
+            "relative_error": 0.09916971582621625
+          },
+          "extra": 128,
+          "met": true
+        }
+      },
+      {
+        "scene": "down",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "noise": 0.11476387764773255,
+            "power": 0.00007604096883232926,
+            "projection": 0.49964773038588084,
+            "relative_error": 0.2908848993357638
+          },
+          "late": {
+            "noise": 2.0405342067786982,
+            "power": 0.00009201540490715318,
+            "projection": 0.5712964371148486,
+            "relative_error": 0.20867588269634915
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.11476387764773255,
+            "power": 0.00007604096883232926,
+            "projection": 0.49964773038588084,
+            "relative_error": 0.2908848993357638
+          },
+          "late": {
+            "noise": 2.0405342067786982,
+            "power": 0.00009201540490715318,
+            "projection": 0.5712964371148486,
+            "relative_error": 0.20867588269634915
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.11476387764773255,
+            "power": 0.00007604096883232926,
+            "projection": 0.49964773038588084,
+            "relative_error": 0.2908848993357638
+          },
+          "late": {
+            "noise": 0.6258035897795047,
+            "power": 0.00016920226545018708,
+            "projection": 0.7826436140402386,
+            "relative_error": 0.08064232592986034
+          },
+          "extra": 139,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.11476387764773255,
+            "power": 0.00007604096883232926,
+            "projection": 0.49964773038588084,
+            "relative_error": 0.2908848993357638
+          },
+          "late": {
+            "noise": 0.714872767819286,
+            "power": 0.00016201514133477995,
+            "projection": 0.7661537304636702,
+            "relative_error": 0.08618525077991034
+          },
+          "extra": 129,
+          "met": true
+        }
+      },
+      {
+        "scene": "down",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "noise": 0.09978891455649443,
+            "power": 0.00004957450800574213,
+            "projection": 0.4061546420260021,
+            "relative_error": 0.3768722690786492
+          },
+          "late": {
+            "noise": 2.1805754588929815,
+            "power": 0.00009278414697795082,
+            "projection": 0.5489156108201633,
+            "relative_error": 0.25637220771234537
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.09978891455649443,
+            "power": 0.00004957450800574213,
+            "projection": 0.4061546420260021,
+            "relative_error": 0.3768722690786492
+          },
+          "late": {
+            "noise": 2.1805754588929815,
+            "power": 0.00009278414697795082,
+            "projection": 0.5489156108201633,
+            "relative_error": 0.25637220771234537
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.09978891455649443,
+            "power": 0.00004957450800574213,
+            "projection": 0.4061546420260021,
+            "relative_error": 0.3768722690786492
+          },
+          "late": {
+            "noise": 0.8705146828725694,
+            "power": 0.00015260250532439195,
+            "projection": 0.7201623035146103,
+            "relative_error": 0.14223537195678015
+          },
+          "extra": 123,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.09978891455649443,
+            "power": 0.00004957450800574213,
+            "projection": 0.4061546420260021,
+            "relative_error": 0.3768722690786492
+          },
+          "late": {
+            "noise": 0.9497734589995059,
+            "power": 0.00014758150861740607,
+            "projection": 0.707696644066332,
+            "relative_error": 0.1479990387240834
+          },
+          "extra": 117,
+          "met": true
+        }
+      },
+      {
+        "scene": "down",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "noise": 0.0993350451528833,
+            "power": 0.0000489067311326005,
+            "projection": 0.404920530825833,
+            "relative_error": 0.37679218447428586
+          },
+          "late": {
+            "noise": 2.0878507279427003,
+            "power": 0.00009624395645509482,
+            "projection": 0.5693075632449709,
+            "relative_error": 0.22879612361256685
+          }
+        },
+        "joint": {
+          "onset": {
+            "noise": 0.0993350451528833,
+            "power": 0.0000489067311326005,
+            "projection": 0.404920530825833,
+            "relative_error": 0.37679218447428586
+          },
+          "late": {
+            "noise": 2.0878507279427003,
+            "power": 0.00009624395645509482,
+            "projection": 0.5693075632449709,
+            "relative_error": 0.22879612361256685
+          }
+        },
+        "filtered": {
+          "onset": {
+            "noise": 0.0993350451528833,
+            "power": 0.0000489067311326005,
+            "projection": 0.404920530825833,
+            "relative_error": 0.37679218447428586
+          },
+          "late": {
+            "noise": 0.6905346541830322,
+            "power": 0.0001629160833868183,
+            "projection": 0.7548602416462656,
+            "relative_error": 0.11221157419601797
+          },
+          "extra": 134,
+          "met": true
+        },
+        "moving": {
+          "onset": {
+            "noise": 0.0993350451528833,
+            "power": 0.0000489067311326005,
+            "projection": 0.404920530825833,
+            "relative_error": 0.37679218447428586
+          },
+          "late": {
+            "noise": 0.7485196629662596,
+            "power": 0.00015868972245313917,
+            "projection": 0.7445562538042614,
+            "relative_error": 0.11668541937228945
+          },
+          "extra": 128,
+          "met": true
+        }
+      }
+    ]
+  },
+  "arm": {
+    "mdf": {
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4573\t      0\t   3600\t   8173\t   1fed\tCMakeFiles/f10_replay.dir/replay.c.o\n",
+      "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:19:6:replay_ns_init\t24\tstatic\nap_ns.c:33:6:replay_ns_process\t168\tstatic\nreplay.c:150:5:main\t15304\tstatic\n",
+      "nm": [
+        "00000000 b .LANCHOR0",
+        "000006e4 00000004 b arm",
+        "000006f8 00000008 b average.7554",
+        "00000d70 000000a0 b bins.7529",
+        "00000288 00000004 b count.7490",
+        "000006e8 00000004 b double_talk",
+        "00000d68 00000004 b frames.7530",
+        "00000290 00000050 b history.7489",
+        "00000d6c 00000004 b index.7531",
+        "00000000 00000280 b last.7487",
+        "00000280 00000008 b last_power.7488",
+        "00000708 00000020 b past.7541",
+        "000006ec 00000004 b pitch_gate",
+        "000002e0 00000404 b previous.7571",
+        "000006f0 00000004 b residual_gate",
+        "00000728 00000640 b samples.7528",
+        "00000700 00000008 b sum.7542"
+      ],
+      "identity": "d22a3197554e5d0ae6db55a5bec84d4973cbed154e103536bc0be223fabbeff1  CMakeFiles/f10_replay.dir/replay.c.o\ncccca020994c25b9a8103f033775a64b05e4e91bf87b0a291b46074a95bd98dc  f10_replay\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+    },
+    "nlms": {
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4573\t      0\t   3600\t   8173\t   1fed\tCMakeFiles/f10_replay.dir/replay.c.o\n",
+      "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:19:6:replay_ns_init\t24\tstatic\nap_ns.c:33:6:replay_ns_process\t168\tstatic\nreplay.c:150:5:main\t15304\tstatic\n",
+      "nm": [
+        "00000000 b .LANCHOR0",
+        "000006e4 00000004 b arm",
+        "000006f8 00000008 b average.7554",
+        "00000d70 000000a0 b bins.7529",
+        "00000288 00000004 b count.7490",
+        "000006e8 00000004 b double_talk",
+        "00000d68 00000004 b frames.7530",
+        "00000290 00000050 b history.7489",
+        "00000d6c 00000004 b index.7531",
+        "00000000 00000280 b last.7487",
+        "00000280 00000008 b last_power.7488",
+        "00000708 00000020 b past.7541",
+        "000006ec 00000004 b pitch_gate",
+        "000002e0 00000404 b previous.7571",
+        "000006f0 00000004 b residual_gate",
+        "00000728 00000640 b samples.7528",
+        "00000700 00000008 b sum.7542"
+      ],
+      "identity": "d22a3197554e5d0ae6db55a5bec84d4973cbed154e103536bc0be223fabbeff1  CMakeFiles/f10_replay.dir/replay.c.o\n09399b97f652a3029daba24bff4cae14331e2e60b22a1eac01463b225402985c  f10_replay\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+    }
+  }
+}

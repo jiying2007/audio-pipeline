@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+set(base "${CMAKE_CURRENT_LIST_DIR}/../../../tools/codex_assets/f10_snapshot_boundary.py")
+file(SHA256 "${base}" sha)
+if(NOT sha STREQUAL "fec9eb288197687688423aa046bbe39c60355484df5521869217b65dfe04ab13" OR EXISTS "${OUT}")
+    message(FATAL_ERROR "Expected frozen 238 diagnostic and fresh output")
+endif()
+file(READ "${base}" code)
+string(REPLACE "FE-F10-238" "FE-F10-240 diagnostic" code "${code}")
+string(REPLACE "04ccd0f06c9d1a9b0add31936f36a881b7a4d38493d06de77b44821836687c92" "c8748d5d1e657d5cbfac6d105472b6608ebf7d3bac5ae46ca9b1035c2d66abc9" code "${code}")
+string(REPLACE "47e97415a0440034055efb8f9965e415a1b3f29b9e8b50b848d71385ab5f184a" "cdbcf0616487a5ccaa82eec579a4709d4d266fe2875c873cfca701146b0a53a7" code "${code}")
+string(REPLACE "all(v and max(v)<176 for v in affected.values())"
+    "all(not r[k]['beyond'] and r[k]['error_change'] <= 0 for r in rows for k in affected)" code "${code}")
+file(WRITE "${OUT}" "${code}")

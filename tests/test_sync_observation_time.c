@@ -381,7 +381,7 @@ static void test_sparse_credit(uint32_t rate) {
         for (sign = -1; sign <= 1; sign += 2) {
             uint32_t at = credit_prepare(rate);
             const uint32_t initial = rate / 125u;
-            ap_sync_event_t event;
+            ap_sync_event_t event = {0};
             credit_state.drift_credit = (float)sign * 0.98f;
             for (i = 0u; i < intervals[n]; ++i) {
                 event = credit_step(&at, rate, (uint32_t)((int32_t)initial + sign),

@@ -1,0 +1,799 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_103_PLAN.zh-CN.md": "3f60708a3ffe51531568efd070e6d165e41f4d628a311a85c6a47c298d949f57",
+    "docs/research/frontend-evolution-v1/FE_F10_101.results.json": "24f8eb3af98e15844c1d068fd61073f8fea824ac025c37e14afdf8df9611c7ee",
+    "tests/research/f10_reference/interleave.c": "058c62d22255c4eef51c6e62b8d204b7eecaac33f754866fd5a356a8f914b357",
+    "tests/research/f10_reference/interleave.py": "9e248a6df45f733fca52a467b5ffc6ab4b47d2aad524a548f67b1007d6a45a4c",
+    "tests/research/f10_reference/history.py": "271888041d59724d983b365c297f937b79aee30a5321eef9ce2bf35997e9732d",
+    "src/aec/ap_aec.h": "407dfaa993f9644d6b38eaf99556413acd394097deec33bc3a4d9fae28dec555",
+    "src/arch/scalar/ap_kernels_scalar.c": "94ee574c5343d42591e71a56b568cfc860517497734046a94770ed87a40b3a72",
+    "docs/research/frontend-evolution-v1/FE_F10_103.results.json": "4c7bf1637da6d5b50134364a56d19947060d1bc885fe1c8d6ce50b4346ae18da",
+    "docs/research/frontend-evolution-v1/FE_F10_104_PLAN.zh-CN.md": "d34681c7727d2f68c4d9c39b71ecf2762072c4a86f57ca778af85ea7265ffa6c",
+    "tests/research/f10_reference/instance.cmake": "03640a2731dab0de5d14755ae54913f275b353fc59ac7ab3a2bd0745350e4658",
+    "tests/research/f10_reference/instance_reset.c": "81129d877b68262e82d760d8479fc51fc057429162787558c1fc40bedb8c147d",
+    "docs/research/frontend-evolution-v1/FE_F10_104.results.json": "7b6311dd02517ac4e2a7c3354ed8043a9753e2df2d084f05826bf40e7b33082b",
+    "docs/research/frontend-evolution-v1/FE_F10_105_PLAN.zh-CN.md": "ee3c91c8e974d8fabd6c306151bdcbbe40be97330c07d72f73d6c00b0788f7a2",
+    "tests/research/f10_reference/repeat_gap.c": "384990ec595621744cf30e59992f81e2918e2c88bc1d1f108a0178fc0e663034",
+    "tests/research/f10_reference/repeat_gap.py": "1ea331937b66a7a5f7d468c609ea88e7dc200e12b08d2695c0b8e2870384b510",
+    "tests/research/f10_reference/stress.py": "28ce32deadaa825ebc57f72191231a072034a66252a0e02ba8bba34073250509",
+    "docs/research/frontend-evolution-v1/FE_F10_08.results.json": "30a56ad8ad10821360919a410bc3ede9a908e1037227c462cbcaac509129060e",
+    "docs/research/frontend-evolution-v1/FE_F10_105.results.json": "6461deb63f3043ef761c76210485c7a9fc9c7dca261a77b51fd1c8d24b62353d",
+    "docs/research/frontend-evolution-v1/FE_F10_15.results.json": "d6472de9c0a7d750a94a26d51ce68e21b435ebcca48e3fbd4feb84661621fe4a",
+    "docs/research/frontend-evolution-v1/FE_F10_106_PLAN.zh-CN.md": "6b3d51ca8deed09f3e604a8e64adf62bb73f13802a04dab38944532a4ac1870f",
+    "tests/research/f10_reference/repeat_external.py": "b6606e3854ffe42ca71ad84f60e8b04c792bc3daa789fa0ef95ccd70cd64fee9",
+    "tests/research/f10_reference/gap_external.py": "4bc6492027724bbb68eb873fe81f1d3120f0594dd23ba260e5f5682ec560e0c7",
+    "validation/hosted_aec.datasets.lock.json": "5e8727eb88fffa4a1dc774cb64fb070fc09a8249c8382a5fe4f30cb04e6aeffc",
+    "validation/tools/build_hosted_aec_corpus.py": "44c2c41a18c79de2e644cc25adda1ebbffdf5cd56063042e07e7cb64d65be7ea"
+  },
+  "builds": [
+    "cmake -DENERGY=/tmp/ap101.8xubX2VR/ap6-nlms15e/f10_energy.c -DOUT=/tmp/f104.ZfcoI3NC/instance -P tests/research/f10_reference/instance.cmake",
+    "cc -O3 -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/f104.ZfcoI3NC/instance -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc tests/research/f10_reference/repeat_gap.c /tmp/f104.ZfcoI3NC/instance/instance.c src/arch/scalar/ap_kernels_scalar.c -lm -o /tmp/f104.ZfcoI3NC/repeat"
+  ],
+  "executable_sha256": "c5baa3baa22111011c6f330e601c7c60d6fac88998701dd3e94668c518245d67",
+  "command": "python3 -B tests/research/f10_reference/repeat_external.py /tmp/ap9-corpus /tmp/f104.ZfcoI3NC/repeat",
+  "repeat_equal": true,
+  "evaluation": {
+    "met": false,
+    "groups": [
+      {
+        "frames": 1,
+        "values": [
+          -0.02312900483760636,
+          -0.00034479792832013304,
+          -0.24102574062956972,
+          -0.003531160086956866
+        ],
+        "met": false
+      },
+      {
+        "frames": 2,
+        "values": [
+          0.023938813729978803,
+          0.07031006372310614,
+          -0.16313792001729838,
+          0.0025809643563944073
+        ],
+        "met": false
+      },
+      {
+        "frames": 3,
+        "values": [
+          -0.15659617924137892,
+          -0.0314543887404312,
+          -0.09606915227924943,
+          0.12323078003369849
+        ],
+        "met": false
+      },
+      {
+        "frames": 10,
+        "values": [
+          -4.214052693186074,
+          -0.008553791030505794,
+          -0.13954641688025268,
+          -0.012532385799749853
+        ],
+        "met": true
+      },
+      {
+        "frames": 100,
+        "values": [
+          -2.983208311150529,
+          -0.02310155634054295,
+          0.13731913590213912,
+          0.22115431555420006
+        ],
+        "met": true
+      }
+    ],
+    "rows": [
+      {
+        "case": "aec-farend-static-00113069",
+        "frames": 1,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.0016862023119227892,
+          "pause": 0.0016787836876726017,
+          "delta_db": -0.01914939792038671
+        },
+        "late": {
+          "zero": 0.000009111861293028515,
+          "pause": 0.000008892615997937004,
+          "delta_db": -0.10577561032751508
+        },
+        "total": {
+          "zero": 0.00017682090635600455,
+          "pause": 0.00017588172316540347,
+          "delta_db": -0.02312900483760636
+        }
+      },
+      {
+        "case": "aec-farend-static-00113069",
+        "frames": 2,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.001696585436555881,
+          "pause": 0.0017022850748532625,
+          "delta_db": 0.014565566845497356
+        },
+        "late": {
+          "zero": 0.000016552515492508685,
+          "pause": 0.000017052668810764483,
+          "delta_db": 0.12928354432196584
+        },
+        "total": {
+          "zero": 0.00018455580759884596,
+          "pause": 0.0001855759094150143,
+          "delta_db": 0.023938813729978803
+        }
+      },
+      {
+        "case": "aec-farend-static-00113069",
+        "frames": 3,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.0009912974157753585,
+          "pause": 0.0009750301618354995,
+          "delta_db": -0.07185923528222846
+        },
+        "late": {
+          "zero": 0.000013160054800432383,
+          "pause": 0.000010600675386367677,
+          "delta_db": -0.9392416199071087
+        },
+        "total": {
+          "zero": 0.00011097379089792497,
+          "pause": 0.00010704362403128087,
+          "delta_db": -0.15659617924137892
+        }
+      },
+      {
+        "case": "aec-farend-static-00113069",
+        "frames": 10,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.00010430472122380225,
+          "pause": 0.00009389393629296124,
+          "delta_db": -0.4566642040773067
+        },
+        "late": {
+          "zero": 0.0001946444768589073,
+          "pause": 0.00006772198004588797,
+          "delta_db": -4.5851243742637156
+        },
+        "total": {
+          "zero": 0.0001856105012953968,
+          "pause": 0.0000703391756705953,
+          "delta_db": -4.214052693186074
+        }
+      },
+      {
+        "case": "aec-farend-static-00113069",
+        "frames": 100,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.0013980202790758968,
+          "pause": 0.0012440036835311586,
+          "delta_db": -0.5069180482744928
+        },
+        "late": {
+          "zero": 0.0008910546710967005,
+          "pause": 0.00038824643231330497,
+          "delta_db": -3.6079687761945154
+        },
+        "total": {
+          "zero": 0.0009417512318946202,
+          "pause": 0.0004738221574350904,
+          "delta_db": -2.983208311150529
+        }
+      },
+      {
+        "case": "aec-farend-static-02462e78",
+        "frames": 1,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.0002718958846213196,
+          "pause": 0.00027187963599679553,
+          "delta_db": -0.00025954415761101897
+        },
+        "late": {
+          "zero": 2.2172305487449973e-7,
+          "pause": 2.2111244624686627e-7,
+          "delta_db": -0.011976642566977287
+        },
+        "total": {
+          "zero": 0.00002738913921151901,
+          "pause": 0.000027386964801301732,
+          "delta_db": -0.00034479792832013304
+        }
+      },
+      {
+        "case": "aec-farend-static-02462e78",
+        "frames": 2,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.0001120611269166515,
+          "pause": 0.00011427241804531274,
+          "delta_db": 0.08486431769769688
+        },
+        "late": {
+          "zero": 2.460536145658197e-7,
+          "pause": 2.0759024804645295e-7,
+          "delta_db": -0.7382280143830904
+        },
+        "total": {
+          "zero": 0.000011427560944774389,
+          "pause": 0.000011614073027773081,
+          "delta_db": 0.07031006372310614
+        }
+      },
+      {
+        "case": "aec-farend-static-02462e78",
+        "frames": 3,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.00020147295863134568,
+          "pause": 0.00019975614394025055,
+          "delta_db": -0.037166182236164386
+        },
+        "late": {
+          "zero": 0.000005210292861617396,
+          "pause": 0.00000520190290089089,
+          "delta_db": -0.0069989357069708096
+        },
+        "total": {
+          "zero": 0.000024836559438590228,
+          "pause": 0.000024657327004826854,
+          "delta_db": -0.0314543887404312
+        }
+      },
+      {
+        "case": "aec-farend-static-02462e78",
+        "frames": 10,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.00001474330148406808,
+          "pause": 0.000014604696250287692,
+          "delta_db": -0.04102217554882107
+        },
+        "late": {
+          "zero": 0.0001402018530029034,
+          "pause": 0.00013993816284851626,
+          "delta_db": -0.008175855381184639
+        },
+        "total": {
+          "zero": 0.00012765599785101984,
+          "pause": 0.0001274048161886934,
+          "delta_db": -0.008553791030505794
+        }
+      },
+      {
+        "case": "aec-farend-static-02462e78",
+        "frames": 100,
+        "scenario": "aec-farend-singletalk",
+        "early": {
+          "zero": 0.02788413404951216,
+          "pause": 0.027867982785384805,
+          "delta_db": -0.0025162829613347253
+        },
+        "late": {
+          "zero": 0.0013182653760379535,
+          "pause": 0.0012966294994908852,
+          "delta_db": -0.07186947604346874
+        },
+        "total": {
+          "zero": 0.003974852243385374,
+          "pause": 0.0039537648280802765,
+          "delta_db": -0.02310155634054295
+        }
+      },
+      {
+        "case": "aec-farend-moving-00dppl",
+        "frames": 1,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.0000011217530288403112,
+          "pause": 0.0000010714651725417836,
+          "delta_db": -0.1991919176849735
+        },
+        "late": {
+          "zero": 4.629770932047734e-8,
+          "pause": 4.2656996311774334e-8,
+          "delta_db": -0.35569232502109693
+        },
+        "total": {
+          "zero": 1.5384324127246073e-7,
+          "pause": 1.455378139347753e-7,
+          "delta_db": -0.24102574062956972
+        }
+      },
+      {
+        "case": "aec-farend-moving-00dppl",
+        "frames": 2,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.0000018321122678692834,
+          "pause": 0.000001738683443151381,
+          "delta_db": -0.227315642579769
+        },
+        "late": {
+          "zero": 4.92131066078817e-8,
+          "pause": 5.027477390549902e-8,
+          "delta_db": 0.09269345166519256
+        },
+        "total": {
+          "zero": 2.2750302273402186e-7,
+          "pause": 2.191156408300872e-7,
+          "delta_db": -0.16313792001729838
+        }
+      },
+      {
+        "case": "aec-farend-moving-00dppl",
+        "frames": 3,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.0000022577873348387555,
+          "pause": 0.000002237695522262777,
+          "delta_db": -0.03882039687446922
+        },
+        "late": {
+          "zero": 6.425492078313073e-8,
+          "pause": 5.959318595772411e-8,
+          "delta_db": -0.32709788302406084
+        },
+        "total": {
+          "zero": 2.8360816218869315e-7,
+          "pause": 2.774034195882294e-7,
+          "delta_db": -0.09606915227924943
+        }
+      },
+      {
+        "case": "aec-farend-moving-00dppl",
+        "frames": 10,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.0000020815602441194497,
+          "pause": 0.0000022912047843193477,
+          "delta_db": 0.41674922816646787
+        },
+        "late": {
+          "zero": 1.5887159622005573e-7,
+          "pause": 1.2324062942528112e-7,
+          "delta_db": -1.10292351305568
+        },
+        "total": {
+          "zero": 3.511404610099951e-7,
+          "pause": 3.4003704491468774e-7,
+          "delta_db": -0.13954641688025268
+        }
+      },
+      {
+        "case": "aec-farend-moving-00dppl",
+        "frames": 100,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.00001624485032210263,
+          "pause": 0.000016587747550448266,
+          "delta_db": 0.09071703030624116
+        },
+        "late": {
+          "zero": 0.00010089616500234052,
+          "pause": 0.00010415724597362222,
+          "delta_db": 0.13814828876589824
+        },
+        "total": {
+          "zero": 0.00009243103353431673,
+          "pause": 0.00009540029613130484,
+          "delta_db": 0.13731913590213912
+        }
+      },
+      {
+        "case": "aec-farend-moving-01866103",
+        "frames": 1,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.000020134862696243412,
+          "pause": 0.00002012244676069792,
+          "delta_db": -0.002678853872143701
+        },
+        "late": {
+          "zero": 3.820363113345995e-9,
+          "pause": 3.3785183425987174e-9,
+          "delta_db": -0.5337836204861364
+        },
+        "total": {
+          "zero": 0.0000020169245964263527,
+          "pause": 0.000002015285342578131,
+          "delta_db": -0.003531160086956866
+        }
+      },
+      {
+        "case": "aec-farend-moving-01866103",
+        "frames": 2,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.000010691129643599966,
+          "pause": 0.000010702655809611554,
+          "delta_db": 0.004679630719502503
+        },
+        "late": {
+          "zero": 5.5600471052121295e-9,
+          "pause": 4.988834929554208e-9,
+          "delta_db": -0.47079336727085885
+        },
+        "total": {
+          "zero": 0.0000010741170067546874,
+          "pause": 0.0000010747555323977543,
+          "delta_db": 0.0025809643563944073
+        }
+      },
+      {
+        "case": "aec-farend-moving-01866103",
+        "frames": 3,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.000013500586119722914,
+          "pause": 0.000013896998440082024,
+          "delta_db": 0.12568385231996423
+        },
+        "late": {
+          "zero": 2.5162133018142463e-8,
+          "pause": 2.5014402364437e-8,
+          "delta_db": -0.02557322565561068
+        },
+        "total": {
+          "zero": 0.0000013727045316886194,
+          "pause": 0.000001412212806136196,
+          "delta_db": 0.12323078003369849
+        }
+      },
+      {
+        "case": "aec-farend-moving-01866103",
+        "frames": 10,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.0000011381229369457501,
+          "pause": 0.0000011382314050258246,
+          "delta_db": 0.0004138818619406228
+        },
+        "late": {
+          "zero": 0.0000036714303540807776,
+          "pause": 0.0000036604745768144552,
+          "delta_db": -0.012978993038902462
+        },
+        "total": {
+          "zero": 0.000003418099612367275,
+          "pause": 0.0000034082502596355925,
+          "delta_db": -0.012532385799749853
+        }
+      },
+      {
+        "case": "aec-farend-moving-01866103",
+        "frames": 100,
+        "scenario": "aec-farend-singletalk-movement",
+        "early": {
+          "zero": 0.00002632951866961685,
+          "pause": 0.000027121479249337094,
+          "delta_db": 0.12870453130615997
+        },
+        "late": {
+          "zero": 0.00000734674879672264,
+          "pause": 0.000007795391103770364,
+          "delta_db": 0.2574271861731844
+        },
+        "total": {
+          "zero": 0.00000924502578401206,
+          "pause": 0.000009727999918327038,
+          "delta_db": 0.22115431555420006
+        }
+      },
+      {
+        "case": "aec-nearend-static-07psr2",
+        "frames": 1,
+        "scenario": "aec-nearend-singletalk",
+        "early": {
+          "zero": 0.00037074200122253815,
+          "pause": 0.00037345379401980405,
+          "delta_db": 0.031650860381990525
+        },
+        "late": {
+          "zero": 0.000004886242141007537,
+          "pause": 0.000004813148519569121,
+          "delta_db": -0.06545721994043646
+        },
+        "total": {
+          "zero": 0.00004147181804916059,
+          "pause": 0.00004167721306959261,
+          "delta_db": 0.021455957867069584
+        }
+      },
+      {
+        "case": "aec-nearend-static-07psr2",
+        "frames": 2,
+        "scenario": "aec-nearend-singletalk",
+        "early": {
+          "zero": 0.00014887673459777558,
+          "pause": 0.00016198886757699617,
+          "delta_db": 0.36658334794844893
+        },
+        "late": {
+          "zero": 0.000004180990187488198,
+          "pause": 0.000003874542447087463,
+          "delta_db": -0.33058725174296233
+        },
+        "total": {
+          "zero": 0.000018650564628516938,
+          "pause": 0.00001968597496007833,
+          "delta_db": 0.23464944155856127
+        }
+      },
+      {
+        "case": "aec-nearend-static-07psr2",
+        "frames": 3,
+        "scenario": "aec-nearend-singletalk",
+        "early": {
+          "zero": 0.00006072501746250918,
+          "pause": 0.00007005689343956198,
+          "delta_db": 0.6208322695132793
+        },
+        "late": {
+          "zero": 0.000004310152872255185,
+          "pause": 0.0000016644159776057606,
+          "delta_db": -4.13230797803279
+        },
+        "total": {
+          "zero": 0.000009951639331280584,
+          "pause": 0.000008503663723801383,
+          "delta_db": -0.6828855012999914
+        }
+      },
+      {
+        "case": "aec-nearend-static-07psr2",
+        "frames": 10,
+        "scenario": "aec-nearend-singletalk",
+        "early": {
+          "zero": 0.00009342714713736657,
+          "pause": 0.00010488574305787919,
+          "delta_db": 0.5024337172162914
+        },
+        "late": {
+          "zero": 0.0000048617394936344755,
+          "pause": 0.0000031505563573235204,
+          "delta_db": -1.8840443164539022
+        },
+        "total": {
+          "zero": 0.000013718280258007687,
+          "pause": 0.000013324075027379086,
+          "delta_db": -0.1266260152255132
+        }
+      },
+      {
+        "case": "aec-nearend-static-07psr2",
+        "frames": 100,
+        "scenario": "aec-nearend-singletalk",
+        "early": {
+          "zero": 0.0003675678395889806,
+          "pause": 0.00035786310420570666,
+          "delta_db": -0.11620580900724412
+        },
+        "late": {
+          "zero": 0.00013797540099094486,
+          "pause": 0.0001330184887906346,
+          "delta_db": -0.15889655356038251
+        },
+        "total": {
+          "zero": 0.00016093464485074843,
+          "pause": 0.0001555029503321418,
+          "delta_db": -0.14910912710928603
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 1,
+        "scenario": "aec-doubletalk",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 2,
+        "scenario": "aec-doubletalk",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 3,
+        "scenario": "aec-doubletalk",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 10,
+        "scenario": "aec-doubletalk",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-static-00113069",
+        "frames": 100,
+        "scenario": "aec-doubletalk",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-moving-00dppl",
+        "frames": 1,
+        "scenario": "aec-doubletalk-movement",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-moving-00dppl",
+        "frames": 2,
+        "scenario": "aec-doubletalk-movement",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-moving-00dppl",
+        "frames": 3,
+        "scenario": "aec-doubletalk-movement",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-moving-00dppl",
+        "frames": 10,
+        "scenario": "aec-doubletalk-movement",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "total": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        }
+      },
+      {
+        "case": "aec-doubletalk-moving-00dppl",
+        "frames": 100,
+        "scenario": "aec-doubletalk-movement",
+        "early": {
+          "zero": 0,
+          "pause": 0,
+          "delta_db": null
+        },
+        "late": {
+          "zero": 1.1919851383177763e-11,
+          "pause": 1.1919851383177763e-11,
+          "delta_db": 0
+        },
+        "total": {
+          "zero": 1.0727866244859988e-11,
+          "pause": 1.0727866244859988e-11,
+          "delta_db": 0
+        }
+      }
+    ]
+  },
+  "host_tests": [
+    66,
+    66,
+    61,
+    61
+  ]
+}

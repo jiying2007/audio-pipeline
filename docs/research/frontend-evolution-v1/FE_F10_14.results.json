@@ -1,0 +1,610 @@
+{
+  "sha256": {
+    "ami_public_manual_1.6.2.zip": "b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d",
+    "ES2004a.Mix-Headset.wav": "3e2560b19bee6952c7c7ce041b0f1ea8a7ea9468044c4eea79d2a2c67e24ab0f",
+    "IS1009a.Mix-Headset.wav": "6eb5a0ede0d9e72794f976ce7bea5b78133eae969f99b4c5418b43c2468d25b1",
+    "TS3003a.Mix-Headset.wav": "b6ce59ff735c234afdd94b13744aa26f6785af746170543fd03b33160e920a6d"
+  },
+  "results": [
+    {
+      "source": "ES2004a.Mix-Headset.wav",
+      "backend": "MDF",
+      "profile": "call",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 11406,
+        "frames": 18000,
+        "on": {
+          "f1": 0.523414609922034,
+          "precision": 0.6035963807124041,
+          "recall": 0.4620375241101175,
+          "false_positive_rate": 0.5248710949347892,
+          "false_negative_rate": 0.5379624758898826
+        },
+        "off": {
+          "f1": 0.5233010677577088,
+          "precision": 0.6072255673923113,
+          "recall": 0.4597580220936349,
+          "false_positive_rate": 0.5144070367000303,
+          "false_negative_rate": 0.5402419779063651
+        },
+        "added_tp": 60,
+        "lost_tp": 34,
+        "added_fp": 83,
+        "lost_fp": 14
+      },
+      "shifted": {
+        "positive": 11405,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5232419547079857,
+          "precision": 0.6033673118772191,
+          "recall": 0.46190267426567294,
+          "false_positive_rate": 0.5251744009705793,
+          "false_negative_rate": 0.538097325734327
+        },
+        "off": {
+          "f1": 0.5231275884436904,
+          "precision": 0.6069939786938398,
+          "recall": 0.45962297238053484,
+          "false_positive_rate": 0.5147103427358204,
+          "false_negative_rate": 0.5403770276194652
+        },
+        "added_tp": 60,
+        "lost_tp": 34,
+        "added_fp": 83,
+        "lost_fp": 14
+      }
+    },
+    {
+      "source": "ES2004a.Mix-Headset.wav",
+      "backend": "MDF",
+      "profile": "assistant",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 11406,
+        "frames": 18000,
+        "on": {
+          "f1": 0.5231962607528219,
+          "precision": 0.6043653072946582,
+          "recall": 0.4612484657197966,
+          "false_positive_rate": 0.5222929936305732,
+          "false_negative_rate": 0.5387515342802034
+        },
+        "off": {
+          "f1": 0.5233318361032091,
+          "precision": 0.6074614760746148,
+          "recall": 0.4596703489391548,
+          "false_positive_rate": 0.5138004246284501,
+          "false_negative_rate": 0.5403296510608452
+        },
+        "added_tp": 27,
+        "lost_tp": 9,
+        "added_fp": 69,
+        "lost_fp": 13
+      },
+      "shifted": {
+        "positive": 11405,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5230233714569866,
+          "precision": 0.6041355542791499,
+          "recall": 0.4611135466900482,
+          "false_positive_rate": 0.5225962996663633,
+          "false_negative_rate": 0.5388864533099518
+        },
+        "off": {
+          "f1": 0.5231583150329406,
+          "precision": 0.6072297532151547,
+          "recall": 0.4595352915387988,
+          "false_positive_rate": 0.5141037306642402,
+          "false_negative_rate": 0.5404647084612012
+        },
+        "added_tp": 27,
+        "lost_tp": 9,
+        "added_fp": 69,
+        "lost_fp": 13
+      }
+    },
+    {
+      "source": "ES2004a.Mix-Headset.wav",
+      "backend": "NLMS",
+      "profile": "call",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 11406,
+        "frames": 18000,
+        "on": {
+          "f1": 0.523414609922034,
+          "precision": 0.6035963807124041,
+          "recall": 0.4620375241101175,
+          "false_positive_rate": 0.5248710949347892,
+          "false_negative_rate": 0.5379624758898826
+        },
+        "off": {
+          "f1": 0.5233010677577088,
+          "precision": 0.6072255673923113,
+          "recall": 0.4597580220936349,
+          "false_positive_rate": 0.5144070367000303,
+          "false_negative_rate": 0.5402419779063651
+        },
+        "added_tp": 60,
+        "lost_tp": 34,
+        "added_fp": 83,
+        "lost_fp": 14
+      },
+      "shifted": {
+        "positive": 11405,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5232419547079857,
+          "precision": 0.6033673118772191,
+          "recall": 0.46190267426567294,
+          "false_positive_rate": 0.5251744009705793,
+          "false_negative_rate": 0.538097325734327
+        },
+        "off": {
+          "f1": 0.5231275884436904,
+          "precision": 0.6069939786938398,
+          "recall": 0.45962297238053484,
+          "false_positive_rate": 0.5147103427358204,
+          "false_negative_rate": 0.5403770276194652
+        },
+        "added_tp": 60,
+        "lost_tp": 34,
+        "added_fp": 83,
+        "lost_fp": 14
+      }
+    },
+    {
+      "source": "ES2004a.Mix-Headset.wav",
+      "backend": "NLMS",
+      "profile": "assistant",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 11406,
+        "frames": 18000,
+        "on": {
+          "f1": 0.5231962607528219,
+          "precision": 0.6043653072946582,
+          "recall": 0.4612484657197966,
+          "false_positive_rate": 0.5222929936305732,
+          "false_negative_rate": 0.5387515342802034
+        },
+        "off": {
+          "f1": 0.5233318361032091,
+          "precision": 0.6074614760746148,
+          "recall": 0.4596703489391548,
+          "false_positive_rate": 0.5138004246284501,
+          "false_negative_rate": 0.5403296510608452
+        },
+        "added_tp": 27,
+        "lost_tp": 9,
+        "added_fp": 69,
+        "lost_fp": 13
+      },
+      "shifted": {
+        "positive": 11405,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5230233714569866,
+          "precision": 0.6041355542791499,
+          "recall": 0.4611135466900482,
+          "false_positive_rate": 0.5225962996663633,
+          "false_negative_rate": 0.5388864533099518
+        },
+        "off": {
+          "f1": 0.5231583150329406,
+          "precision": 0.6072297532151547,
+          "recall": 0.4595352915387988,
+          "false_positive_rate": 0.5141037306642402,
+          "false_negative_rate": 0.5404647084612012
+        },
+        "added_tp": 27,
+        "lost_tp": 9,
+        "added_fp": 69,
+        "lost_fp": 13
+      }
+    },
+    {
+      "source": "IS1009a.Mix-Headset.wav",
+      "backend": "MDF",
+      "profile": "call",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 9780,
+        "frames": 18000,
+        "on": {
+          "f1": 0.554846478025286,
+          "precision": 0.6746705710102489,
+          "recall": 0.47116564417177914,
+          "false_positive_rate": 0.270316301703163,
+          "false_negative_rate": 0.5288343558282208
+        },
+        "off": {
+          "f1": 0.5811914484746578,
+          "precision": 0.7041618160651921,
+          "recall": 0.4947852760736196,
+          "false_positive_rate": 0.247323600973236,
+          "false_negative_rate": 0.5052147239263803
+        },
+        "added_tp": 589,
+        "lost_tp": 820,
+        "added_fp": 261,
+        "lost_fp": 72
+      },
+      "shifted": {
+        "positive": 9780,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5550872968091511,
+          "precision": 0.6749633967789166,
+          "recall": 0.47137014314928427,
+          "false_positive_rate": 0.27010585229346634,
+          "false_negative_rate": 0.5286298568507157
+        },
+        "off": {
+          "f1": 0.581791976939707,
+          "precision": 0.7048894062863795,
+          "recall": 0.4952965235173824,
+          "false_positive_rate": 0.24674534614916657,
+          "false_negative_rate": 0.5047034764826176
+        },
+        "added_tp": 587,
+        "lost_tp": 821,
+        "added_fp": 263,
+        "lost_fp": 71
+      }
+    },
+    {
+      "source": "IS1009a.Mix-Headset.wav",
+      "backend": "MDF",
+      "profile": "assistant",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 9780,
+        "frames": 18000,
+        "on": {
+          "f1": 0.56540793660323,
+          "precision": 0.6847462556347245,
+          "recall": 0.48149284253578734,
+          "false_positive_rate": 0.2637469586374696,
+          "false_negative_rate": 0.5185071574642127
+        },
+        "off": {
+          "f1": 0.5820328975115985,
+          "precision": 0.7085228106205076,
+          "recall": 0.4938650306748466,
+          "false_positive_rate": 0.24172749391727494,
+          "false_negative_rate": 0.5061349693251533
+        },
+        "added_tp": 571,
+        "lost_tp": 692,
+        "added_fp": 232,
+        "lost_fp": 51
+      },
+      "shifted": {
+        "positive": 9780,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5661283544455784,
+          "precision": 0.68561872909699,
+          "recall": 0.48210633946830267,
+          "false_positive_rate": 0.26304903272904245,
+          "false_negative_rate": 0.5178936605316974
+        },
+        "off": {
+          "f1": 0.5826354160390432,
+          "precision": 0.7092562710869884,
+          "recall": 0.4943762781186094,
+          "false_positive_rate": 0.2411485582187614,
+          "false_negative_rate": 0.5056237218813906
+        },
+        "added_tp": 572,
+        "lost_tp": 692,
+        "added_fp": 231,
+        "lost_fp": 51
+      }
+    },
+    {
+      "source": "IS1009a.Mix-Headset.wav",
+      "backend": "NLMS",
+      "profile": "call",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 9780,
+        "frames": 18000,
+        "on": {
+          "f1": 0.554846478025286,
+          "precision": 0.6746705710102489,
+          "recall": 0.47116564417177914,
+          "false_positive_rate": 0.270316301703163,
+          "false_negative_rate": 0.5288343558282208
+        },
+        "off": {
+          "f1": 0.5811914484746578,
+          "precision": 0.7041618160651921,
+          "recall": 0.4947852760736196,
+          "false_positive_rate": 0.247323600973236,
+          "false_negative_rate": 0.5052147239263803
+        },
+        "added_tp": 589,
+        "lost_tp": 820,
+        "added_fp": 261,
+        "lost_fp": 72
+      },
+      "shifted": {
+        "positive": 9780,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5550872968091511,
+          "precision": 0.6749633967789166,
+          "recall": 0.47137014314928427,
+          "false_positive_rate": 0.27010585229346634,
+          "false_negative_rate": 0.5286298568507157
+        },
+        "off": {
+          "f1": 0.581791976939707,
+          "precision": 0.7048894062863795,
+          "recall": 0.4952965235173824,
+          "false_positive_rate": 0.24674534614916657,
+          "false_negative_rate": 0.5047034764826176
+        },
+        "added_tp": 587,
+        "lost_tp": 821,
+        "added_fp": 263,
+        "lost_fp": 71
+      }
+    },
+    {
+      "source": "IS1009a.Mix-Headset.wav",
+      "backend": "NLMS",
+      "profile": "assistant",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 9780,
+        "frames": 18000,
+        "on": {
+          "f1": 0.56540793660323,
+          "precision": 0.6847462556347245,
+          "recall": 0.48149284253578734,
+          "false_positive_rate": 0.2637469586374696,
+          "false_negative_rate": 0.5185071574642127
+        },
+        "off": {
+          "f1": 0.5820328975115985,
+          "precision": 0.7085228106205076,
+          "recall": 0.4938650306748466,
+          "false_positive_rate": 0.24172749391727494,
+          "false_negative_rate": 0.5061349693251533
+        },
+        "added_tp": 571,
+        "lost_tp": 692,
+        "added_fp": 232,
+        "lost_fp": 51
+      },
+      "shifted": {
+        "positive": 9780,
+        "frames": 17999,
+        "on": {
+          "f1": 0.5661283544455784,
+          "precision": 0.68561872909699,
+          "recall": 0.48210633946830267,
+          "false_positive_rate": 0.26304903272904245,
+          "false_negative_rate": 0.5178936605316974
+        },
+        "off": {
+          "f1": 0.5826354160390432,
+          "precision": 0.7092562710869884,
+          "recall": 0.4943762781186094,
+          "false_positive_rate": 0.2411485582187614,
+          "false_negative_rate": 0.5056237218813906
+        },
+        "added_tp": 572,
+        "lost_tp": 692,
+        "added_fp": 231,
+        "lost_fp": 51
+      }
+    },
+    {
+      "source": "TS3003a.Mix-Headset.wav",
+      "backend": "MDF",
+      "profile": "call",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 13360,
+        "frames": 18000,
+        "on": {
+          "f1": 0.45659405515613266,
+          "precision": 0.8061765820386511,
+          "recall": 0.3184880239520958,
+          "false_positive_rate": 0.2204741379310345,
+          "false_negative_rate": 0.6815119760479041
+        },
+        "off": {
+          "f1": 0.4536316472114138,
+          "precision": 0.8159020217729394,
+          "recall": 0.31414670658682636,
+          "false_positive_rate": 0.2040948275862069,
+          "false_negative_rate": 0.6858532934131737
+        },
+        "added_tp": 115,
+        "lost_tp": 57,
+        "added_fp": 76,
+        "lost_fp": 0
+      },
+      "shifted": {
+        "positive": 13359,
+        "frames": 17999,
+        "on": {
+          "f1": 0.4560819874443311,
+          "precision": 0.8052292535051155,
+          "recall": 0.318137585148589,
+          "false_positive_rate": 0.22155172413793103,
+          "false_negative_rate": 0.6818624148514111
+        },
+        "off": {
+          "f1": 0.45311571096578934,
+          "precision": 0.8149300155520995,
+          "recall": 0.3137959428100906,
+          "false_positive_rate": 0.20517241379310344,
+          "false_negative_rate": 0.6862040571899094
+        },
+        "added_tp": 115,
+        "lost_tp": 57,
+        "added_fp": 76,
+        "lost_fp": 0
+      }
+    },
+    {
+      "source": "TS3003a.Mix-Headset.wav",
+      "backend": "MDF",
+      "profile": "assistant",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 13360,
+        "frames": 18000,
+        "on": {
+          "f1": 0.4529500430663221,
+          "precision": 0.8065567484662577,
+          "recall": 0.31489520958083833,
+          "false_positive_rate": 0.21745689655172415,
+          "false_negative_rate": 0.6851047904191617
+        },
+        "off": {
+          "f1": 0.4536216216216216,
+          "precision": 0.8163424124513619,
+          "recall": 0.3140718562874252,
+          "false_positive_rate": 0.20344827586206896,
+          "false_negative_rate": 0.6859281437125748
+        },
+        "added_tp": 40,
+        "lost_tp": 29,
+        "added_fp": 68,
+        "lost_fp": 3
+      },
+      "shifted": {
+        "positive": 13359,
+        "frames": 17999,
+        "on": {
+          "f1": 0.45243606998654107,
+          "precision": 0.8055981595092024,
+          "recall": 0.3145445018339696,
+          "false_positive_rate": 0.2185344827586207,
+          "false_negative_rate": 0.6854554981660304
+        },
+        "off": {
+          "f1": 0.453105573274231,
+          "precision": 0.8153696498054475,
+          "recall": 0.3137210869077027,
+          "false_positive_rate": 0.20452586206896553,
+          "false_negative_rate": 0.6862789130922974
+        },
+        "added_tp": 40,
+        "lost_tp": 29,
+        "added_fp": 68,
+        "lost_fp": 3
+      }
+    },
+    {
+      "source": "TS3003a.Mix-Headset.wav",
+      "backend": "NLMS",
+      "profile": "call",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 13360,
+        "frames": 18000,
+        "on": {
+          "f1": 0.45659405515613266,
+          "precision": 0.8061765820386511,
+          "recall": 0.3184880239520958,
+          "false_positive_rate": 0.2204741379310345,
+          "false_negative_rate": 0.6815119760479041
+        },
+        "off": {
+          "f1": 0.4536316472114138,
+          "precision": 0.8159020217729394,
+          "recall": 0.31414670658682636,
+          "false_positive_rate": 0.2040948275862069,
+          "false_negative_rate": 0.6858532934131737
+        },
+        "added_tp": 115,
+        "lost_tp": 57,
+        "added_fp": 76,
+        "lost_fp": 0
+      },
+      "shifted": {
+        "positive": 13359,
+        "frames": 17999,
+        "on": {
+          "f1": 0.4560819874443311,
+          "precision": 0.8052292535051155,
+          "recall": 0.318137585148589,
+          "false_positive_rate": 0.22155172413793103,
+          "false_negative_rate": 0.6818624148514111
+        },
+        "off": {
+          "f1": 0.45311571096578934,
+          "precision": 0.8149300155520995,
+          "recall": 0.3137959428100906,
+          "false_positive_rate": 0.20517241379310344,
+          "false_negative_rate": 0.6862040571899094
+        },
+        "added_tp": 115,
+        "lost_tp": 57,
+        "added_fp": 76,
+        "lost_fp": 0
+      }
+    },
+    {
+      "source": "TS3003a.Mix-Headset.wav",
+      "backend": "NLMS",
+      "profile": "assistant",
+      "zero_duration": 0,
+      "direct": {
+        "positive": 13360,
+        "frames": 18000,
+        "on": {
+          "f1": 0.4529500430663221,
+          "precision": 0.8065567484662577,
+          "recall": 0.31489520958083833,
+          "false_positive_rate": 0.21745689655172415,
+          "false_negative_rate": 0.6851047904191617
+        },
+        "off": {
+          "f1": 0.4536216216216216,
+          "precision": 0.8163424124513619,
+          "recall": 0.3140718562874252,
+          "false_positive_rate": 0.20344827586206896,
+          "false_negative_rate": 0.6859281437125748
+        },
+        "added_tp": 40,
+        "lost_tp": 29,
+        "added_fp": 68,
+        "lost_fp": 3
+      },
+      "shifted": {
+        "positive": 13359,
+        "frames": 17999,
+        "on": {
+          "f1": 0.45243606998654107,
+          "precision": 0.8055981595092024,
+          "recall": 0.3145445018339696,
+          "false_positive_rate": 0.2185344827586207,
+          "false_negative_rate": 0.6854554981660304
+        },
+        "off": {
+          "f1": 0.453105573274231,
+          "precision": 0.8153696498054475,
+          "recall": 0.3137210869077027,
+          "false_positive_rate": 0.20452586206896553,
+          "false_negative_rate": 0.6862789130922974
+        },
+        "added_tp": 40,
+        "lost_tp": 29,
+        "added_fp": 68,
+        "lost_fp": 3
+      }
+    }
+  ]
+}

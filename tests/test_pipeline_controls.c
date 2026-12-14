@@ -211,7 +211,39 @@ static void test_readback_round_trip(void) {
     assert(ap_pipeline_apply_tuning(pipeline, &applied) == AP_OK);
 }
 
+static void test_stale_render_excludes_erle(void) {
+    ap_config_t cfg = ap_config_default(AP_PROFILE_CALL);
+    int16_t render[AP_MAX_IO_FRAME_SAMPLES], mic[AP_MAX_IO_FRAME_SAMPLES];
+    int16_t out[AP_MAX_IO_FRAME_SAMPLES];
+    ap_metrics_t before, after;
+    if (!(cfg.stages & AP_STAGE_AEC)) return;
+    cfg.stages &= ~AP_STAGE_BF;
+    cfg.mic_channels = 1;
+    cfg.initial_delay_ms = 0;
+    cfg.enable_delay_tracking = cfg.enable_clock_drift_compensation = 0;
+    ap_pipeline_t *p = new_pipeline(&cfg);
+    const size_t n = ap_pipeline_frame_samples(p);
+    for (size_t i = 0; i < n; ++i) {
+        render[i] = (int16_t)(12000 * sin(0.18 * i));
+        mic[i] = (int16_t)(700 * sin(0.09 * i));
+    }
+    for (int frame = 0; frame < 12; ++frame) {
+        if (frame < 6 || frame == 11)
+            assert(ap_pipeline_push_render(p, render, n) == AP_OK);
+        ap_pipeline_get_metrics(p, &before);
+        assert(ap_pipeline_process_capture(p, mic, n, out) == AP_OK);
+        ap_pipeline_get_metrics(p, &after);
+        if (frame >= 7 && frame < 11) {
+            assert(after.render_underruns == before.render_underruns + 1);
+            assert(!after.erle_valid);
+            assert(after.aec_convergence_frames == before.aec_convergence_frames);
+        }
+        if (frame == 5 || frame == 11) assert(after.erle_valid);
+    }
+}
+
 int main(void) {
+    test_stale_render_excludes_erle();
     test_query_and_discontinuity_validation();
     test_tuning_validation();
     test_tuning_survives_processing();

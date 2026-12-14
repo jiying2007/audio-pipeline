@@ -1,0 +1,3771 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_62_PLAN.zh-CN.md": "6611a323c599942279798a96fb81e4d39188acf635c0fb04c541adf3cae28aa6",
+    "docs/research/frontend-evolution-v1/FE_F10_61.results.json": "4441fbf7470aae6d471601afcab354cd7cee62b58bfad1c5b4d0a0d11b4a5b40",
+    "tests/research/f10_reference/dynamic.py": "ea2c6bf13a2088220a923745bc535980449ecfef85fc4d96d032fcbc0024f122",
+    "tests/research/f10_reference/rolling_path.py": "235702865d0598edd59a30d2fa1d9be933f80e26499655423ba6a4b0ec77afe1",
+    "tests/research/f10_reference/sparse_path.py": "edc86d14a53578f66644470c80217dcfbe84c76ccfbb5de66f44c5f5f723edd4",
+    "tests/research/f10_reference/short_path.py": "87b028be058b35c069108c4f76e7580b43f1c192f62f248a5e885f8eedd7504c",
+    "tests/research/f10_reference/freeze.py": "60e65e7bd110befe2044f0fa782d7e96b3d3e4e5a6c069198b10da3904e455fd",
+    "tests/research/f10_reference/adapt_hold.py": "3e1296cedcc433434ca9f03b3fabb1435c7f859cea41193e698c1e91079d6fec",
+    "tests/research/f10_reference/isolate.py": "bb0d5dd56d962c113b6e557ac31f4651e5e1979227e8b783f63436a186ca4911"
+  },
+  "commands": [
+    "python3 -B tests/research/f10_reference/dynamic.py /tmp/ap61-mdf/f10_stream /tmp/ap61-nlms/f10_stream",
+    "python3 -B tests/research/f10_reference/dynamic.py /tmp/ap61-mdfsan/f10_stream /tmp/ap61-nlmssan/f10_stream"
+  ],
+  "repeat_equal": true,
+  "san_equal": true,
+  "development": {
+    "rows": [
+      {
+        "scene": "echo",
+        "case": "static",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 1.5119774713059335e-7
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 1.5119774713059335e-7
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 1.5119774713059335e-7
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "static",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 1.8439775693999494e-7
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 1.8439775693999494e-7
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 1.8439775693999494e-7
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "static",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 9.48826752843034e-10
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 9.48826752843034e-10
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 9.48826752843034e-10
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "static",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 1.2746878633896452e-9
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 1.2746878633896452e-9
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 1.2746878633896452e-9
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "color",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.000002655755916924876
+          },
+          "late": {
+            "power": 1.4310433018716648e-7
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000002655755916924876
+          },
+          "late": {
+            "power": 1.4310433018716648e-7
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000002655755916924876
+          },
+          "late": {
+            "power": 1.4310433018716648e-7
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "color",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000003507109639054491
+          },
+          "late": {
+            "power": 1.7321153685814974e-7
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000003507109639054491
+          },
+          "late": {
+            "power": 1.7321153685814974e-7
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000003507109639054491
+          },
+          "late": {
+            "power": 1.7321153685814974e-7
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "color",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 2.1134658238699804e-7
+          },
+          "late": {
+            "power": 6.27186689627227e-8
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 2.1134658238699804e-7
+          },
+          "late": {
+            "power": 6.27186689627227e-8
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 2.1134658238699804e-7
+          },
+          "late": {
+            "power": 6.27186689627227e-8
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "color",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 2.9335392693094995e-7
+          },
+          "late": {
+            "power": 8.126702085587514e-8
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 2.9335392693094995e-7
+          },
+          "late": {
+            "power": 8.126702085587514e-8
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 2.9335392693094995e-7
+          },
+          "late": {
+            "power": 8.126702085587514e-8
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "moving",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00050952268462761
+          },
+          "late": {
+            "power": 0.0006510814780971408
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00050952268462761
+          },
+          "late": {
+            "power": 0.0006510814780971408
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00050952268462761
+          },
+          "late": {
+            "power": 0.0006510814780971408
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "moving",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0005269100630312473
+          },
+          "late": {
+            "power": 0.0006690120926347907
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0005269100630312473
+          },
+          "late": {
+            "power": 0.0006690120926347907
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0005269100630312473
+          },
+          "late": {
+            "power": 0.0006690120926347907
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "moving",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00037956079478806986
+          },
+          "late": {
+            "power": 0.0005611622142168605
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00037956079478806986
+          },
+          "late": {
+            "power": 0.0005611622142168605
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00037956079478806986
+          },
+          "late": {
+            "power": 0.0005611622142168605
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "moving",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00037924732670799885
+          },
+          "late": {
+            "power": 0.000581607526325906
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00037924732670799885
+          },
+          "late": {
+            "power": 0.000581607526325906
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00037924732670799885
+          },
+          "late": {
+            "power": 0.000581607526325906
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gain",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.000002204471778068604
+          },
+          "late": {
+            "power": 0.0000034213669836762776
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000002204471778068604
+          },
+          "late": {
+            "power": 0.0000034213669836762776
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000002204471778068604
+          },
+          "late": {
+            "power": 0.0000034213669836762776
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gain",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000001641076043481153
+          },
+          "late": {
+            "power": 0.0000034852458290168824
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000001641076043481153
+          },
+          "late": {
+            "power": 0.0000034852458290168824
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000001641076043481153
+          },
+          "late": {
+            "power": 0.0000034852458290168824
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gain",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.000011309328015184643
+          },
+          "late": {
+            "power": 0.0000036104760220604185
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000011309328015184643
+          },
+          "late": {
+            "power": 0.0000036104760220604185
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000011309328015184643
+          },
+          "late": {
+            "power": 0.0000036104760220604185
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gain",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000010609810566396761
+          },
+          "late": {
+            "power": 0.00000350233398984776
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000010609810566396761
+          },
+          "late": {
+            "power": 0.00000350233398984776
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000010609810566396761
+          },
+          "late": {
+            "power": 0.00000350233398984776
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "jump240",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 0.0003178077790228742
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 0.0003178077790228742
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 0.0003178077790228742
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "jump240",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 0.0003174623241976324
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 0.0003174623241976324
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 0.0003174623241976324
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "jump240",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 0.00022895745651973901
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 0.00022895745651973901
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 0.00022895745651973901
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "jump240",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 0.00022776218910096455
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 0.00022776218910096455
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 0.00022776218910096455
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "noise",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.000008444556040678605
+          },
+          "late": {
+            "power": 0.000002638960459964985
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000008444556040678605
+          },
+          "late": {
+            "power": 0.000002638960459964985
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000008444556040678605
+          },
+          "late": {
+            "power": 0.000002638960459964985
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "noise",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000009460985288207067
+          },
+          "late": {
+            "power": 0.000002730437492423973
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000009460985288207067
+          },
+          "late": {
+            "power": 0.000002730437492423973
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000009460985288207067
+          },
+          "late": {
+            "power": 0.000002730437492423973
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "noise",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.0000020527350945382135
+          },
+          "late": {
+            "power": 0.0000018090119882619069
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0000020527350945382135
+          },
+          "late": {
+            "power": 0.0000018090119882619069
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000020527350945382135
+          },
+          "late": {
+            "power": 0.0000018090119882619069
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "noise",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000002090276473168807
+          },
+          "late": {
+            "power": 0.000001774064677943662
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000002090276473168807
+          },
+          "late": {
+            "power": 0.000001774064677943662
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000002090276473168807
+          },
+          "late": {
+            "power": 0.000001774064677943662
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gap",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 0.000008744556302687892
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 0.000008744556302687892
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 0.000008744556302687892
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gap",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 0.000008978039340231276
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 0.000008978039340231276
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 0.000008978039340231276
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gap",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 0.000007679340426500322
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 0.000007679340426500322
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 0.000007679340426500322
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "echo",
+        "case": "gap",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 0.000007705204028712504
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 0.000007705204028712504
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 0.000007705204028712504
+          }
+        },
+        "max_error": 0,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "static",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00005015322827289662,
+            "projection": 0.41315617202024957,
+            "relative_error": 0.36512198573955784
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00005015320435569588,
+            "projection": 0.41768057303056905,
+            "relative_error": 0.35607309242722246
+          }
+        },
+        "max_error": 0,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "static",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.00006401645711638812,
+            "projection": 0.479670995004674,
+            "relative_error": 0.2850081342994443
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.00006401642659583,
+            "projection": 0.48315233544239666,
+            "relative_error": 0.27804533692735867
+          }
+        },
+        "max_error": 0,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "static",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00005252254519927143,
+            "projection": 0.3990177581730804,
+            "relative_error": 0.4024424705115448
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00005252252019751308,
+            "projection": 0.4069465946167741,
+            "relative_error": 0.3865847021927163
+          }
+        },
+        "max_error": 0,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "static",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005442795347270405,
+            "projection": 0.42760257130316154,
+            "relative_error": 0.35254576701912926
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005442792753718266,
+            "projection": 0.43307092514748935,
+            "relative_error": 0.3416089603348692
+          }
+        },
+        "max_error": 0,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "color",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00006352156424987437,
+            "projection": 0.44417896626062353,
+            "relative_error": 0.3536208182250231
+          },
+          "late": {
+            "power": 0.00004192357556206017,
+            "projection": 0.3608474171499055,
+            "relative_error": 0.4383270001080789
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006352156424987437,
+            "projection": 0.44417896626062353,
+            "relative_error": 0.3536208182250231
+          },
+          "late": {
+            "power": 0.0000449218991377965,
+            "projection": 0.389853748116132,
+            "relative_error": 0.3917589068295448
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006352156424987437,
+            "projection": 0.44417896626062353,
+            "relative_error": 0.3536208182250231
+          },
+          "late": {
+            "power": 0.00004492187775897307,
+            "projection": 0.39408347403052013,
+            "relative_error": 0.3832993733980307
+          }
+        },
+        "max_error": 2.2737367544323206e-13,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "color",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00006554571234574454,
+            "projection": 0.4476377570904423,
+            "relative_error": 0.35441401688618157
+          },
+          "late": {
+            "power": 0.000053883407940402045,
+            "projection": 0.4220378679413264,
+            "relative_error": 0.3615966493366788
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006554571234574454,
+            "projection": 0.4476377570904423,
+            "relative_error": 0.35441401688618157
+          },
+          "late": {
+            "power": 0.00005773708432179391,
+            "projection": 0.4541100372623857,
+            "relative_error": 0.31216175175480126
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006554571234574454,
+            "projection": 0.4476377570904423,
+            "relative_error": 0.35441401688618157
+          },
+          "late": {
+            "power": 0.000057737056806285044,
+            "projection": 0.45761120862530885,
+            "relative_error": 0.30515930400255525
+          }
+        },
+        "max_error": 2.2737367544323206e-13,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "color",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00004046180923276672,
+            "projection": 0.352541356247946,
+            "relative_error": 0.44905231498177534
+          },
+          "late": {
+            "power": 0.00004114095745321262,
+            "projection": 0.3152919095998847,
+            "relative_error": 0.5264507703526996
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00004046180923276672,
+            "projection": 0.352541356247946,
+            "relative_error": 0.44905231498177534
+          },
+          "late": {
+            "power": 0.00004408330912099297,
+            "projection": 0.33954660177626933,
+            "relative_error": 0.48917231048666276
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004046180923276672,
+            "projection": 0.352541356247946,
+            "relative_error": 0.44905231498177534
+          },
+          "late": {
+            "power": 0.00004408328804659678,
+            "projection": 0.35059013076978285,
+            "relative_error": 0.46708517205889355
+          }
+        },
+        "max_error": 2.2737367544323206e-13,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "color",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0000399621821002863,
+            "projection": 0.3514612374589606,
+            "relative_error": 0.44930927529029835
+          },
+          "late": {
+            "power": 0.00003974511277199579,
+            "projection": 0.33410266341671463,
+            "relative_error": 0.4835013386705253
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0000399621821002863,
+            "projection": 0.3514612374589606,
+            "relative_error": 0.44930927529029835
+          },
+          "late": {
+            "power": 0.00004258763533651644,
+            "projection": 0.35819689745069755,
+            "relative_error": 0.4461627484820611
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000399621821002863,
+            "projection": 0.3514612374589606,
+            "relative_error": 0.44930927529029835
+          },
+          "late": {
+            "power": 0.00004258761505647468,
+            "projection": 0.36747349005068386,
+            "relative_error": 0.4276094858733884
+          }
+        },
+        "max_error": 2.2737367544323206e-13,
+        "active": 99,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "moving",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.0005773519896841227,
+            "projection": 0.47033233357586984,
+            "relative_error": 2.2586973110116655
+          },
+          "late": {
+            "power": 0.0007027685990616446,
+            "projection": 0.3843889134500045,
+            "relative_error": 2.9136823134483105
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0005773519896841227,
+            "projection": 0.47033233357586984,
+            "relative_error": 2.2586973110116655
+          },
+          "late": {
+            "power": 0.0007078401727178738,
+            "projection": 0.4048048701192301,
+            "relative_error": 2.892208541893428
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0005773519896841227,
+            "projection": 0.47033233357586984,
+            "relative_error": 2.2586973110116655
+          },
+          "late": {
+            "power": 0.0007078401727178738,
+            "projection": 0.4048048701192301,
+            "relative_error": 2.892208541893428
+          }
+        },
+        "max_error": 9.094947017729282e-13,
+        "active": 0,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "moving",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0005956693469702856,
+            "projection": 0.47293086785731575,
+            "relative_error": 2.323278297907909
+          },
+          "late": {
+            "power": 0.000723193430544585,
+            "projection": 0.41722732006367186,
+            "relative_error": 2.9259668610436913
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0005956693469702856,
+            "projection": 0.47293086785731575,
+            "relative_error": 2.323278297907909
+          },
+          "late": {
+            "power": 0.0007309942814533823,
+            "projection": 0.4481630126704346,
+            "relative_error": 2.893871239362556
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0005956693469702856,
+            "projection": 0.47293086785731575,
+            "relative_error": 2.323278297907909
+          },
+          "late": {
+            "power": 0.0007309942814533823,
+            "projection": 0.4481630126704346,
+            "relative_error": 2.893871239362556
+          }
+        },
+        "max_error": 9.094947017729282e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "moving",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00042887175268965376,
+            "projection": 0.38864951373622847,
+            "relative_error": 1.8564430280281843
+          },
+          "late": {
+            "power": 0.000610005582670498,
+            "projection": 0.36252089143981653,
+            "relative_error": 2.603342927376936
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00042887175268965376,
+            "projection": 0.38864951373622847,
+            "relative_error": 1.8564430280281843
+          },
+          "late": {
+            "power": 0.0006199486514694795,
+            "projection": 0.40337671099450656,
+            "relative_error": 2.5595838743131227
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00042887175268965376,
+            "projection": 0.38864951373622847,
+            "relative_error": 1.8564430280281843
+          },
+          "late": {
+            "power": 0.0006199486514694795,
+            "projection": 0.40337671099450656,
+            "relative_error": 2.5595838743131227
+          }
+        },
+        "max_error": 9.094947017729282e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "moving",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00042811293181295673,
+            "projection": 0.385798516835595,
+            "relative_error": 1.8592543731190219
+          },
+          "late": {
+            "power": 0.0006278594968342592,
+            "projection": 0.36840707334283906,
+            "relative_error": 2.659718760797456
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00042811293181295673,
+            "projection": 0.385798516835595,
+            "relative_error": 1.8592543731190219
+          },
+          "late": {
+            "power": 0.0006393922498804423,
+            "projection": 0.4180837696996261,
+            "relative_error": 2.6043857617044472
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00042811293181295673,
+            "projection": 0.385798516835595,
+            "relative_error": 1.8592543731190219
+          },
+          "late": {
+            "power": 0.0006393922498804423,
+            "projection": 0.4180837696996261,
+            "relative_error": 2.6043857617044472
+          }
+        },
+        "max_error": 9.094947017729282e-13,
+        "active": 0,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "gain",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00007470740522482421,
+            "projection": 0.4947972701951366,
+            "relative_error": 0.29499550082292164
+          },
+          "late": {
+            "power": 0.00006144509349740401,
+            "projection": 0.43300232184612786,
+            "relative_error": 0.36853061349885874
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00007470740522482421,
+            "projection": 0.4947972701951366,
+            "relative_error": 0.29499550082292164
+          },
+          "late": {
+            "power": 0.00006583957249844752,
+            "projection": 0.47915102610676324,
+            "relative_error": 0.2930068837868526
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007470740522482421,
+            "projection": 0.4947972701951366,
+            "relative_error": 0.29499550082292164
+          },
+          "late": {
+            "power": 0.00006583955642477207,
+            "projection": 0.45312180927468804,
+            "relative_error": 0.3450652560979577
+          }
+        },
+        "max_error": 0,
+        "active": 55,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "gain",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0000747973005900351,
+            "projection": 0.497493158621799,
+            "relative_error": 0.28994617095478187
+          },
+          "late": {
+            "power": 0.00006461574416194217,
+            "projection": 0.45080917077117444,
+            "relative_error": 0.34501925493647534
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0000747973005900351,
+            "projection": 0.497493158621799,
+            "relative_error": 0.28994617095478187
+          },
+          "late": {
+            "power": 0.0000692369842438108,
+            "projection": 0.49625298088111763,
+            "relative_error": 0.27177085811835233
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000747973005900351,
+            "projection": 0.497493158621799,
+            "relative_error": 0.28994617095478187
+          },
+          "late": {
+            "power": 0.00006923696666680437,
+            "projection": 0.4689978573341554,
+            "relative_error": 0.32628103812103343
+          }
+        },
+        "max_error": 0,
+        "active": 55,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "gain",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00006353084796319965,
+            "projection": 0.4095816803980327,
+            "relative_error": 0.4228507552844699
+          },
+          "late": {
+            "power": 0.000054809282656598475,
+            "projection": 0.3760364811662419,
+            "relative_error": 0.4571334766628268
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006353084796319965,
+            "projection": 0.4095816803980327,
+            "relative_error": 0.4228507552844699
+          },
+          "late": {
+            "power": 0.0000587291764508298,
+            "projection": 0.42477387489147733,
+            "relative_error": 0.3746208814210916
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006353084796319965,
+            "projection": 0.4095816803980327,
+            "relative_error": 0.4228507552844699
+          },
+          "late": {
+            "power": 0.00005872916334033428,
+            "projection": 0.40395821312803043,
+            "relative_error": 0.416252154905366
+          }
+        },
+        "max_error": 0,
+        "active": 55,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "gain",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00006207404802737386,
+            "projection": 0.4067734895508127,
+            "relative_error": 0.42291761009428075
+          },
+          "late": {
+            "power": 0.00005730634498278593,
+            "projection": 0.4091704350914126,
+            "relative_error": 0.4003968286993201
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006207404802737386,
+            "projection": 0.4067734895508127,
+            "relative_error": 0.42291761009428075
+          },
+          "late": {
+            "power": 0.00006140482560486263,
+            "projection": 0.4542472904497854,
+            "relative_error": 0.32588697418131507
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006207404802737386,
+            "projection": 0.4067734895508127,
+            "relative_error": 0.42291761009428075
+          },
+          "late": {
+            "power": 0.00006140481183932433,
+            "projection": 0.43087557551397904,
+            "relative_error": 0.37263035151001705
+          }
+        },
+        "max_error": 0,
+        "active": 55,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "jump240",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.0003817264371953406,
+            "projection": 0.43548757537448457,
+            "relative_error": 1.586070530661532
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00039748141196921133,
+            "projection": 0.54172234709151,
+            "relative_error": 1.4337375555083223
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.0003974813982179997,
+            "projection": 0.5547822873686636,
+            "relative_error": 1.4076176224657886
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 23,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "jump240",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.00038241737401495255,
+            "projection": 0.4456402523478459,
+            "relative_error": 1.5684024750809902
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.0004024979242915163,
+            "projection": 0.5982873916116773,
+            "relative_error": 1.3397554397355993
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.0004024979079398766,
+            "projection": 0.6147594381401025,
+            "relative_error": 1.306811284264717
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 24,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "jump240",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00027999018930875713,
+            "projection": 0.359494583279849,
+            "relative_error": 1.3497303572098043
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00029788517378159904,
+            "projection": 0.5465091752525707,
+            "relative_error": 1.0440061354164047
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.0002978851450279874,
+            "projection": 0.587250515279368,
+            "relative_error": 0.9625233456105857
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 42,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "jump240",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00028373616987316266,
+            "projection": 0.4052375303376199,
+            "relative_error": 1.2725428303860773
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00030208346078528344,
+            "projection": 0.5959260073030704,
+            "relative_error": 0.9611972873930769
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00030208342819227897,
+            "projection": 0.6433797735131518,
+            "relative_error": 0.8662896305657688
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 46,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "noise",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00008674733572992428,
+            "projection": 0.5107866042018263,
+            "relative_error": 0.3088816879512633
+          },
+          "late": {
+            "power": 0.000051454887849933885,
+            "projection": 0.3895296409037187,
+            "relative_error": 0.41734346849733756
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00008674733572992428,
+            "projection": 0.5107866042018263,
+            "relative_error": 0.3088816879512633
+          },
+          "late": {
+            "power": 0.00005513487939279484,
+            "projection": 0.4342714097050242,
+            "relative_error": 0.3419064188051483
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00008674733572992428,
+            "projection": 0.5107866042018263,
+            "relative_error": 0.3088816879512633
+          },
+          "late": {
+            "power": 0.00005513485309326949,
+            "projection": 0.3837591609796159,
+            "relative_error": 0.44293081587096117
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 99,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "noise",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.0000880801848818143,
+            "projection": 0.5107479270570087,
+            "relative_error": 0.31403639158700214
+          },
+          "late": {
+            "power": 0.00005682849250266232,
+            "projection": 0.4179010826058085,
+            "relative_error": 0.38111157592311384
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.0000880801848818143,
+            "projection": 0.5107479270570087,
+            "relative_error": 0.31403639158700214
+          },
+          "late": {
+            "power": 0.00006089279777481737,
+            "projection": 0.4629635068761096,
+            "relative_error": 0.30650013664029646
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000880801848818143,
+            "projection": 0.5107479270570087,
+            "relative_error": 0.31403639158700214
+          },
+          "late": {
+            "power": 0.000060892768777426416,
+            "projection": 0.40795502474773715,
+            "relative_error": 0.4165169902143138
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 99,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "noise",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00006062908035984462,
+            "projection": 0.43753887250730295,
+            "relative_error": 0.3558823910843638
+          },
+          "late": {
+            "power": 0.00005165712907523679,
+            "projection": 0.369766429624444,
+            "relative_error": 0.45764184362510335
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006062908035984462,
+            "projection": 0.43753887250730295,
+            "relative_error": 0.3558823910843638
+          },
+          "late": {
+            "power": 0.000055351584680715124,
+            "projection": 0.4099799487696721,
+            "relative_error": 0.39131650241561305
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006062908035984462,
+            "projection": 0.43753887250730295,
+            "relative_error": 0.3558823910843638
+          },
+          "late": {
+            "power": 0.00005535155820747074,
+            "projection": 0.3660951127998211,
+            "relative_error": 0.4790860733072275
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 99,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "noise",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00006047094199358074,
+            "projection": 0.43709596782473764,
+            "relative_error": 0.3561657888942144
+          },
+          "late": {
+            "power": 0.0000539458363036158,
+            "projection": 0.4008309349125071,
+            "relative_error": 0.40424880378137934
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006047094199358074,
+            "projection": 0.43709596782473764,
+            "relative_error": 0.3561657888942144
+          },
+          "late": {
+            "power": 0.00005780397748308346,
+            "projection": 0.4387600851826717,
+            "relative_error": 0.34311698638724814
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006047094199358074,
+            "projection": 0.43709596782473764,
+            "relative_error": 0.3561657888942144
+          },
+          "late": {
+            "power": 0.00005780394986439916,
+            "projection": 0.3887547894510232,
+            "relative_error": 0.4431274724303257
+          }
+        },
+        "max_error": 4.547473508864641e-13,
+        "active": 99,
+        "met": false
+      },
+      {
+        "scene": "weak",
+        "case": "gap",
+        "backend": "MDF",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00006767014524075376,
+            "projection": 0.4272833165448021,
+            "relative_error": 0.4037295792657529
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00007250983246852309,
+            "projection": 0.46707857718343804,
+            "relative_error": 0.34261209178307356
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00007250980741921682,
+            "projection": 0.47131948632952014,
+            "relative_error": 0.3341301778779782
+          }
+        },
+        "max_error": 0,
+        "active": 94,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "gap",
+        "backend": "MDF",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.00007325718771255171,
+            "projection": 0.4567764060988149,
+            "relative_error": 0.36606908083418654
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.00007849645355007181,
+            "projection": 0.5002866060509827,
+            "relative_error": 0.2990469019553802
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.00007849642509825075,
+            "projection": 0.503813008512725,
+            "relative_error": 0.29199398843160224
+          }
+        },
+        "max_error": 0,
+        "active": 94,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "gap",
+        "backend": "NLMS",
+        "profile": "call",
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00005991578362838104,
+            "projection": 0.38187204631654836,
+            "relative_error": 0.4649538053314202
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00006420088832686926,
+            "projection": 0.418122788993455,
+            "relative_error": 0.4088085182571857
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00006420086667800616,
+            "projection": 0.42385424982184877,
+            "relative_error": 0.3973455139669219
+          }
+        },
+        "max_error": 0,
+        "active": 94,
+        "met": true
+      },
+      {
+        "scene": "weak",
+        "case": "gap",
+        "backend": "NLMS",
+        "profile": "assistant",
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00006294034547686203,
+            "projection": 0.40977816287577323,
+            "relative_error": 0.42068629207012054
+          }
+        },
+        "parent": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00006744176309402152,
+            "projection": 0.4459471582044465,
+            "relative_error": 0.3655301637629342
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00006744174002827307,
+            "projection": 0.4511722968659432,
+            "relative_error": 0.35507979839822845
+          }
+        },
+        "max_error": 0,
+        "active": 94,
+        "met": true
+      }
+    ],
+    "diagnostics": [
+      {
+        "scene": "echo",
+        "case": "static",
+        "sha256": "baf063d8a5d9f5652fddd4b194295e25b26de1b794e9c025d79c5981fe41d6d5",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 5.684186050070999e-8,
+          "325": 5.569548585080819e-8
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "echo",
+        "case": "color",
+        "sha256": "4277bf89947894180b7a9b6dc1824a9742114a8f0f5427a65bc59e6d14a204c8",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 5.833829201695582e-8,
+          "325": 5.495676580733043e-8
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "echo",
+        "case": "moving",
+        "sha256": "f04ac710c82189095cfd52b3344dcbfd9ec1ed4f508c394bbb52872aa60f992d",
+        "wrong": 58,
+        "residual_fraction": {
+          "320": 1.3105417557773789,
+          "325": 0.7465371831532744
+        },
+        "lags": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "scene": "echo",
+        "case": "gain",
+        "sha256": "ef101e3daf79a8b1a39d492cf244dc08ae39d0b0b5f3f5f4cf004b797c78445a",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 0.6521842548239702,
+          "325": 0.15353231650122448
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "echo",
+        "case": "jump240",
+        "sha256": "28cc5db8db0d959388dd61bb455957ae7a9a62c3d959106936284567f1e324d5",
+        "wrong": 5,
+        "residual_fraction": {
+          "320": 1.330427186814458,
+          "325": 0.11525341955462051
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      },
+      {
+        "scene": "echo",
+        "case": "noise",
+        "sha256": "d94205bacf59581d7b107ecb1efd509002bf18a218ce5244ebacb34b6634dd78",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 0.05087373670663666,
+          "325": 0.05739187438663541
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "echo",
+        "case": "gap",
+        "sha256": "a79a27b19abb0257baf7a0f8b3828e50b8b3cceedf5babb2881b6e45e17cdaab",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 1,
+          "325": 5.575381173652089e-8
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "weak",
+        "case": "static",
+        "sha256": "926da98e10782122828159931e7379d8e10e5bbd6dd32e1ed03e09b47000fa89",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 0.00017957747861942346,
+          "325": 0.0004043716355673065
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "weak",
+        "case": "color",
+        "sha256": "32154fb22936d5507b64c64d613a7fec8e6867dc8c97ed15facb4799d6e62f77",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 0.00035328893005280896,
+          "325": 0.0010567807558674452
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "weak",
+        "case": "moving",
+        "sha256": "0f29136a6c52ca77221d107adce9dfeabe178f0d43fcf2a4c2d3b2d2dbee908b",
+        "wrong": 58,
+        "residual_fraction": {
+          "320": 1.3159632483542232,
+          "325": 0.751152571842755
+        },
+        "lags": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "scene": "weak",
+        "case": "gain",
+        "sha256": "fa956ffb78f2db37df7871661d0cfb5992c447bcfe48ffcf3cc6939c252076ec",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 0.6843592048544311,
+          "325": 0.15025203605605433
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "weak",
+        "case": "jump240",
+        "sha256": "2651966d11db1c105c9597338fa98d3fcce5244791476058209188c067d62740",
+        "wrong": 6,
+        "residual_fraction": {
+          "320": 1.3482797830590016,
+          "325": 0.12897968313713518
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      },
+      {
+        "scene": "weak",
+        "case": "noise",
+        "sha256": "76d1158112ba07626abd8e73e662f7954c4b5a99f225b62c725a737b6ab2d180",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 0.051347103101643185,
+          "325": 0.05700613855895952
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "scene": "weak",
+        "case": "gap",
+        "sha256": "2035c856656ab3411c37af32ad0fec19d8e4dc0ed5b3c1a84f671857b9dbd3d2",
+        "wrong": 0,
+        "residual_fraction": {
+          "320": 1,
+          "325": 0.00027404202398918727
+        },
+        "lags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "met": false
+  },
+  "host_tests": [
+    66,
+    66,
+    61,
+    61
+  ]
+}

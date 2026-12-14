@@ -57,7 +57,7 @@ int main(int argc, char **argv) {
     int16_t mic[AP_MAX_IO_FRAME_SAMPLES * AP_MAX_MIC_CHANNELS];
     int16_t render[AP_MAX_IO_FRAME_SAMPLES], out[AP_MAX_IO_FRAME_SAMPLES];
     unsigned seconds = 30u, frames, f, i;
-    unsigned rate = 16000u, mic_channels = 2u, frame;
+    unsigned rate = c.io_sample_rate_hz, mic_channels = c.mic_channels, frame;
     double rtf_limit = 0.0;
     uint32_t p99_limit_us = 0u;
     uint64_t total_t0, total_t1;
@@ -87,7 +87,7 @@ int main(int argc, char **argv) {
     }
     if (!seconds) seconds = 1u;
     c.io_sample_rate_hz = rate;
-    c.internal_sample_rate_hz = rate < 16000u ? rate : 16000u;
+    if (rate < c.internal_sample_rate_hz) c.internal_sample_rate_hz = rate;
     c.mic_channels = mic_channels;
     if (mic_channels == 1u) c.stages &= ~AP_STAGE_BF;
     if (ap_pipeline_validate_config(&c) != AP_OK ||
@@ -115,7 +115,8 @@ int main(int argc, char **argv) {
             }
         }
         t0 = now_ns();
-        (void)ap_pipeline_push_render(p, render, frame);
+        if ((c.stages & AP_STAGE_SYNC) &&
+            ap_pipeline_push_render(p, render, frame) != AP_OK) return 3;
         if (ap_pipeline_process_capture(p, mic, frame, out) != AP_OK) return 3;
         t1 = now_ns();
         frame_us = (uint32_t)((t1 - t0 + 999ull) / 1000ull);

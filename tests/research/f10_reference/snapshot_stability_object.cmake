@@ -1,0 +1,4 @@
+cmake_minimum_required(VERSION 3.16)
+set(pin237 3e1774615740359b6e719f9123623f300382181a786318992c34299d91dbedc9)
+set(pin240 e88e878e19ec7cb951d8771da5637a4d53270644ef7b3177a408ecb863c8a6a9)
+include("${CMAKE_CURRENT_LIST_DIR}/reference_gain_object.cmake")

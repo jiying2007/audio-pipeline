@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+include("${CMAKE_CURRENT_LIST_DIR}/attack_cross_wave.cmake")
+file(READ "${OUT}/follow_stream.c" stream)
+string(REPLACE "const int mask = decision(f);" [=[const int mask = decision(f);
+    const int incoherent = f->peak[s->pos] < 1.0/sqrt(2.0);]=] stream "${stream}")
+string(REPLACE "mask && release_requested" "mask && (release_requested || incoherent)" stream "${stream}")
+string(REGEX MATCHALL "release_requested \\|\\| incoherent" changes "${stream}")
+list(LENGTH changes count)
+if(NOT count EQUAL 2 OR NOT stream MATCHES "const int incoherent")
+    message(FATAL_ERROR "Unexpected spatial control")
+endif()
+file(WRITE "${OUT}/follow_stream.c" "${stream}")

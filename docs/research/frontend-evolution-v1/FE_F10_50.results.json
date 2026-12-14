@@ -1,0 +1,95 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_50_PLAN.zh-CN.md": "c2a92764291c05e78455e53f129dd754b21a65d15b9f487de15a1d7182baacad",
+    "examples/alsa_duplex.c": "c69c123947cf9020b0b42fdc3412f0924ce811ce193c2bdfdf000928ab154b4d",
+    "tests/test_alsa_duplex.c": "e49349d53d950df6c2ce37f64e7329c19b724957a3df05a71863fbcdf07546cb",
+    "tests/alsa_stub/alsa/asoundlib.h": "c8ecb9e9daa5da78e01ac2f0be6fdf6bfa5a15396badb5567880cfe456b116b0",
+    "CMakeLists.txt": "3dfd9437fbea77e94ec449005252b5898a8d6d78c0fcc787d7c12cdf4372e7fc",
+    "src/core/ap_pipeline_query.c": "6b7f8746213aa57a242ab74b8cb37b552c34f844ff16baf8100329bb37017387",
+    "examples/alsa_runtime_duplex.c": "a4a0c71820518d23186c406c9170e562c7174667238848de38b0d0ae494b8c4c"
+  },
+  "before": [
+    {
+      "cmd": "cc -std=c11 -Wall -Wextra -O2 -Iinclude -Itests/alsa_stub -I/tmp/ap2-release-mdf/generated tests/test_alsa_duplex.c /tmp/ap2-release-mdf/libaudio_pipeline.a -lm -o /tmp/ap50-oldmdf",
+      "exit": 1,
+      "results": [
+        "stream=1 fault=1 queued=160 wrong_channels_samples=128 flags=0 expected=9",
+        "stream=1 fault=2 queued=160 wrong_channels_samples=128 flags=0 expected=9",
+        "stream=2 fault=1 queued=96 wrong_channels_samples=0 flags=0 expected=10",
+        "stream=2 fault=2 queued=96 wrong_channels_samples=0 flags=0 expected=10",
+        "failed=4/12"
+      ]
+    },
+    {
+      "cmd": "cc -std=c11 -Wall -Wextra -O2 -Iinclude -Itests/alsa_stub -I/tmp/ap2-release-nlms/generated tests/test_alsa_duplex.c /tmp/ap2-release-nlms/libaudio_pipeline.a -lm -o /tmp/ap50-oldnlms",
+      "exit": 1,
+      "results": [
+        "stream=1 fault=1 queued=160 wrong_channels_samples=128 flags=0 expected=9",
+        "stream=1 fault=2 queued=160 wrong_channels_samples=128 flags=0 expected=9",
+        "stream=2 fault=1 queued=96 wrong_channels_samples=0 flags=0 expected=10",
+        "stream=2 fault=2 queued=96 wrong_channels_samples=0 flags=0 expected=10",
+        "failed=4/12"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "cmd": "cc -std=c11 -Wall -Wextra -Werror -O2 -Iinclude -Itests/alsa_stub -I/tmp/ap2-release-mdf/generated tests/test_alsa_duplex.c /tmp/ap2-release-mdf/libaudio_pipeline.a -lm -o /tmp/ap50-fixmdf",
+      "exit": 0,
+      "results": [
+        "failed=0/12"
+      ]
+    },
+    {
+      "cmd": "cc -std=c11 -Wall -Wextra -Werror -O2 -Iinclude -Itests/alsa_stub -I/tmp/ap2-release-nlms/generated tests/test_alsa_duplex.c /tmp/ap2-release-nlms/libaudio_pipeline.a -lm -o /tmp/ap50-fixnlms",
+      "exit": 0,
+      "results": [
+        "failed=0/12"
+      ]
+    }
+  ],
+  "sanitized": [
+    {
+      "cmd": "cc -std=c11 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie -Iinclude -Itests/alsa_stub -I/tmp/ap2-release-mdf/generated tests/test_alsa_duplex.c /tmp/ap2-release-mdf/libaudio_pipeline.a -lm -o /tmp/ap50-sanmdf",
+      "exit": 0,
+      "results": [
+        "failed=0/12"
+      ]
+    },
+    {
+      "cmd": "cc -std=c11 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie -Iinclude -Itests/alsa_stub -I/tmp/ap2-release-nlms/generated tests/test_alsa_duplex.c /tmp/ap2-release-nlms/libaudio_pipeline.a -lm -o /tmp/ap50-sannlms",
+      "exit": 0,
+      "results": [
+        "failed=0/12"
+      ]
+    }
+  ],
+  "regression": [
+    66,
+    66,
+    61,
+    61
+  ],
+  "alsa": {
+    "package": "libasound2-dev_1.2.2-2.1ubuntu2.5_amd64.deb",
+    "sha256": "f10cbb3ccdab80e162e64255e3dfe1e04b02fe1d59d082a7a3d760f0623da9dc",
+    "commands": [
+      "dpkg-deb -x /tmp/libasound2-dev_1.2.2-2.1ubuntu2.5_amd64.deb /tmp/ap50-dev",
+      "cmake -S . -B /tmp/ap50-real-MDF -DCMAKE_BUILD_TYPE=Release -DAP_AEC_BACKEND=MDF -DAP_BUILD_ALSA_EXAMPLE=ON -DALSA_INCLUDE_DIR=/tmp/ap50-dev/usr/include -DALSA_LIBRARY=/usr/lib/x86_64-linux-gnu/libasound.so.2",
+      "cmake --build /tmp/ap50-real-MDF --parallel 3 --target ap_alsa_duplex ap_alsa_runtime_duplex",
+      "cmake -S . -B /tmp/ap50-real-NLMS -DCMAKE_BUILD_TYPE=Release -DAP_AEC_BACKEND=NLMS -DAP_BUILD_ALSA_EXAMPLE=ON -DALSA_INCLUDE_DIR=/tmp/ap50-dev/usr/include -DALSA_LIBRARY=/usr/lib/x86_64-linux-gnu/libasound.so.2",
+      "cmake --build /tmp/ap50-real-NLMS --parallel 3 --target ap_alsa_duplex ap_alsa_runtime_duplex"
+    ],
+    "syntax": "cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -I/tmp/ap50-real-MDF/generated -isystem /tmp/ap50-dev/usr/include -fsyntax-only examples/alsa_duplex.c examples/alsa_runtime_duplex.c",
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "hardware": "NOT_RUN"
+}

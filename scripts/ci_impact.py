@@ -154,6 +154,11 @@ RELEASE_NEUTRAL_VALIDATION_FILES = {
     "validation/tools/build_extended_real_corpus.py",
     # Exact offline research corpus builder, never installed DSP/SDK.
     "validation/tools/build_aec_research_corpus.py",
+    # Exact hosted AEC source catalog, scenario builder and diagnostic policy.
+    # These alter research validation coverage, not installed DSP/SDK/ABI.
+    "validation/tools/build_hosted_aec_corpus.py",
+    "validation/hosted_aec.datasets.lock.json",
+    "validation/policies/validation-hosted-aec-smoke.json",
     "validation/research-authority.json",
     "validation/tools/authority.py",
     # Exact host-side optimizer admission; no installed DSP/SDK change.
@@ -720,6 +725,9 @@ def analyze(paths: list[str], force_full: bool = False, cmake_version_only_chang
     if any(p in ("validation/research-authority.json", "validation/tools/authority.py",
                  "validation/tools/downstream_metrics.py",
                  "validation/tools/build_aec_research_corpus.py",
+                 "validation/tools/build_hosted_aec_corpus.py",
+                 "validation/hosted_aec.datasets.lock.json",
+                 "validation/policies/validation-hosted-aec-smoke.json",
                  "validation/tools/tuning_iteration.py",
                  "validation/tools/tuning_iteration_engine.py",
                  "validation/tools/tuning_replay.py")
@@ -952,6 +960,14 @@ def self_test() -> None:
                  "validation/tools/prepare_extended_validation.py",
                  "validation/tools/build_extended_real_corpus.py"):
         assert is_release_neutral(path), path
+    for path in ("validation/tools/build_hosted_aec_corpus.py",
+                 "validation/hosted_aec.datasets.lock.json",
+                 "validation/policies/validation-hosted-aec-smoke.json"):
+        assert is_release_neutral(path), path
+        classified = analyze([path])
+        assert classified["full"] and classified["run_audio"], path
+        mixed = analyze([path, "docs/README.zh-CN.md"])
+        assert mixed["full"] and mixed["run_audio"], path
     builder = "validation/tools/build_aec_research_corpus.py"
     assert is_release_neutral(builder)
     selection = analyze([builder])

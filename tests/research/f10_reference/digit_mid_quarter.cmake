@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+include("${CMAKE_CURRENT_LIST_DIR}/digit_mid_magnitude.cmake")
+file(READ "${OUT}/follow_stream.c" stream)
+string(REPLACE "yy < xx ? .25f*" "yy < xx ? .125f*" stream "${stream}")
+if(NOT stream MATCHES "yy < xx \\? .125f")
+    message(FATAL_ERROR "Expected magnitude branch")
+endif()
+file(WRITE "${OUT}/follow_stream.c" "${stream}")
+
+include("${CMAKE_CURRENT_LIST_DIR}/digit_quarter_runner.cmake")

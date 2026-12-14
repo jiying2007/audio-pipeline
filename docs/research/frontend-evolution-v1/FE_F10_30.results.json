@@ -1,0 +1,1063 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "src/aec/ap_aec_mdf.c": "b98a9f9b1ff0bd5c2ddb87dde650a7c426a3331eb26c29c6e3057a067c887b48",
+    "src/aec/ap_aec_nlms.c": "fd9b3f84163481ef729a68ecd8e5b214a6de494f977350edf2e6d9d81cd9c87e",
+    "src/core/ap_pipeline.c": "b77a5330823c7f46f5ef4169d54ad8571a8cd5d753038992fef82dbbf52b7881",
+    "tests/research/f10_reference/CMakeLists.txt": "fbb88a55ef3c62e4a97042b43e35a80b530d2083e7d742ee270b39d81137799c",
+    "tests/research/f10_reference/adapt_hold.cmake": "fadc8c5d0d025c3736af1b01754a08411aebbfdaf686784abb084af5ef592528",
+    "tests/research/f10_reference/adapt_hold.py": "3e1296cedcc433434ca9f03b3fabb1435c7f859cea41193e698c1e91079d6fec",
+    "tests/research/f10_reference/fixed.c": "d63886c647ca1304306d26daecdaf4992c1fd19f9ac767dd6fdcf2c5a570b4c0",
+    "tests/research/f10_reference/activity_trace.c": "9c1990b5c106095f445ccd1fe1884ebb311cab3a0e060b8ecea03259715ae955",
+    "tests/research/f10_reference/adapt_trace.c": "5fa53fd1971865ec3733ccb7a08e5e6703c066dab2f7b3bcadf987094a046659",
+    "tests/research/f10_reference/freeze.py": "60e65e7bd110befe2044f0fa782d7e96b3d3e4e5a6c069198b10da3904e455fd",
+    "tests/research/f10_reference/isolate.py": "bb0d5dd56d962c113b6e557ac31f4651e5e1979227e8b783f63436a186ca4911"
+  },
+  "executables": {
+    "/tmp/ap6-mdf30/f10_fixed": "95873fc6ea2f3315795f3695ea30a1c878c018a310362eaf885c010546a6c8a1",
+    "/tmp/ap6-mdf30/f10_hold": "d2ded8258841df158c70af490e167cdf73a9484c32a57358c86069b7b9bc2288",
+    "/tmp/ap6-mdf30/f10_adapt": "f4c19ff8db35dcb93b16c31f98ea0fd4b153de1990459d3c1b78b320962b61b6",
+    "/tmp/ap6-nlms30/f10_fixed": "a3b6bc52865929148c603f9be00b48ab4d5bba99bbf927f400b13609d0a8c5fe",
+    "/tmp/ap6-nlms30/f10_hold": "63c089f8a40af238c0ca0c320d333e9475e46eb3c3f1c6e20210e34d5b405f6e",
+    "/tmp/ap6-nlms30/f10_adapt": "165f8c920a296c12d2bd4bb75082d232c3e23a8cbe690e5b3b6d12f54693a380",
+    "/tmp/ap6-mdfsan30/f10_fixed": "a56721ec90580334b2fe54b002ee887ae208f1a1eb292c2f0efd569e6f9a1f2e",
+    "/tmp/ap6-mdfsan30/f10_hold": "e4d9526b52d926126630a0b554b26742fde680b55b3996c95d8b684399a93b8b",
+    "/tmp/ap6-mdfsan30/f10_adapt": "3b48ee21d2e5ddc58d9c501dd9ea97da24dd45a1d5d779055c6e7caf0ef15b1f",
+    "/tmp/ap6-nlmssan30/f10_fixed": "16ba6c4578a7439ad23aa970fbe127ee971da0023ddec00e106536c554ac5c32",
+    "/tmp/ap6-nlmssan30/f10_hold": "04fa8962d0db1724545008cf1620866f19705f8200a456444b77dc7f1a6be0b1",
+    "/tmp/ap6-nlmssan30/f10_adapt": "287c69611d1c9df9367d4e35b82a509a0c9f34b252091292ef685a4361ff7657"
+  },
+  "hold": {
+    "rows": [
+      {
+        "backend": "MDF",
+        "scene": "echo",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.00011633448186114661
+            },
+            "late": {
+              "power": 0.000025334900619051167
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00012174154070324173
+            },
+            "late": {
+              "power": 0.00012410613310428738
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.00000309828457431849
+            },
+            "late": {
+              "power": 1.5119774713059335e-7
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0000034608443660450018
+            },
+            "late": {
+              "power": 0.000004257946888934388
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "jump",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0024012680001102064
+            },
+            "late": {
+              "power": 0.0004988992229988782
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0025121395236971968
+            },
+            "late": {
+              "power": 0.0024992770030559408
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.000510609275633913
+            },
+            "late": {
+              "power": 0.0000795244939766083
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0005418884983985798
+            },
+            "late": {
+              "power": 0.0009497652320188042
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "tone",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0038140763199097684
+            },
+            "late": {
+              "power": 0.004440474678401381
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.004167296028323861
+            },
+            "late": {
+              "power": 0.004192379739996739
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.0010676219882491205
+            },
+            "late": {
+              "power": 0.0008359154684895639
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.001195294953377247
+            },
+            "late": {
+              "power": 0.0004911328432976683
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "double",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.004093400092466137,
+              "projection": 0.9273405244515488,
+              "relative_error": 0.11990503348888205
+            },
+            "late": {
+              "power": 0.004314043095103409,
+              "projection": 0.9530021374156135,
+              "relative_error": 0.12315697166460315
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0040305955178865805,
+              "projection": 0.9211500157526534,
+              "relative_error": 0.11733308686821808
+            },
+            "late": {
+              "power": 0.004172635973588196,
+              "projection": 0.9497048200481633,
+              "relative_error": 0.0960174210346969
+            }
+          },
+          "met": true
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.0011512186381720702,
+              "projection": 0.4889922783159975,
+              "relative_error": 0.29610584186526084
+            },
+            "late": {
+              "power": 0.0010831480668680876,
+              "projection": 0.4674530073040692,
+              "relative_error": 0.3234905730158405
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0011454874793616996,
+              "projection": 0.4878481089356285,
+              "relative_error": 0.2970296651898348
+            },
+            "late": {
+              "power": 0.001377524647272654,
+              "projection": 0.5501091874048973,
+              "relative_error": 0.2284049031252329
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "weak",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0003564684633388844,
+              "projection": 0.9066156117983974,
+              "relative_error": 0.544698078960588
+            },
+            "late": {
+              "power": 0.00029380198768958973,
+              "projection": 0.9538498503474547,
+              "relative_error": 0.21373930808371358
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0003580381705068572,
+              "projection": 0.9009514942639478,
+              "relative_error": 0.5620059491979379
+            },
+            "late": {
+              "power": 0.00037841723639311833,
+              "projection": 0.9511874933698632,
+              "relative_error": 0.5420395110063051
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.00006969297598390214,
+              "projection": 0.4674523598985848,
+              "relative_error": 0.33058337804053145
+            },
+            "late": {
+              "power": 0.00004680573833954799,
+              "projection": 0.3824415660994347,
+              "relative_error": 0.41377386471740485
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00006992963578918364,
+              "projection": 0.46701468753690156,
+              "relative_error": 0.3323602535229423
+            },
+            "late": {
+              "power": 0.0000741975628148388,
+              "projection": 0.49316505145183226,
+              "relative_error": 0.29688119172097954
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "echo",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0001279136933774924
+            },
+            "late": {
+              "power": 0.000028148086321785785
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0001341983428932146
+            },
+            "late": {
+              "power": 0.00013648345384482778
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.0000040514735856274425
+            },
+            "late": {
+              "power": 1.8439775693999494e-7
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.000004532083086739918
+            },
+            "late": {
+              "power": 0.000005421470684428998
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "jump",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.00235195965215569
+            },
+            "late": {
+              "power": 0.0004949804751820929
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00246302655405875
+            },
+            "late": {
+              "power": 0.0024570325364993207
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.00052789833062259
+            },
+            "late": {
+              "power": 0.00008447764747964234
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0005608401631768797
+            },
+            "late": {
+              "power": 0.0009540723428435324
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "tone",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0038661236592862757
+            },
+            "late": {
+              "power": 0.004349691385634475
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0041843368320748945
+            },
+            "late": {
+              "power": 0.004203935186195585
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.0011425311844449938
+            },
+            "late": {
+              "power": 0.0006154266709841285
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0012605242053290882
+            },
+            "late": {
+              "power": 0.00048236707164635973
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "double",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.004050425555304049,
+              "projection": 0.9200341820134371,
+              "relative_error": 0.12428603202384311
+            },
+            "late": {
+              "power": 0.0043351973202916515,
+              "projection": 0.9607913569878686,
+              "relative_error": 0.11262509980823554
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.004038770130572794,
+              "projection": 0.9203899030825379,
+              "relative_error": 0.12079958268603867
+            },
+            "late": {
+              "power": 0.004186187442048512,
+              "projection": 0.9497954669508926,
+              "relative_error": 0.09906897536381007
+            }
+          },
+          "met": true
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.0011646647476293145,
+              "projection": 0.4925176510849998,
+              "relative_error": 0.2922564426025614
+            },
+            "late": {
+              "power": 0.0011069754815119222,
+              "projection": 0.48034881155036624,
+              "relative_error": 0.3033832498247669
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0011786000197581917,
+              "projection": 0.49516458180729406,
+              "relative_error": 0.2902803907940609
+            },
+            "late": {
+              "power": 0.0014574963862391875,
+              "projection": 0.5661989660887856,
+              "relative_error": 0.21530346174861417
+            }
+          },
+          "met": true
+        }
+      },
+      {
+        "backend": "MDF",
+        "scene": "weak",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.000364012147933007,
+              "projection": 0.8967702565816116,
+              "relative_error": 0.5931256663219548
+            },
+            "late": {
+              "power": 0.0002979603012955707,
+              "projection": 0.9619533933586576,
+              "relative_error": 0.2134044601123613
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00036942551355120075,
+              "projection": 0.8979131789299502,
+              "relative_error": 0.6114614713766996
+            },
+            "late": {
+              "power": 0.0003910877791013532,
+              "projection": 0.9515495227534505,
+              "relative_error": 0.589678776691593
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.00007151141973239603,
+              "projection": 0.4701835988333848,
+              "relative_error": 0.33204807130972763
+            },
+            "late": {
+              "power": 0.000059743662429129135,
+              "projection": 0.44561447004216465,
+              "relative_error": 0.3368119731245815
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00007292956402247812,
+              "projection": 0.47342048328941794,
+              "relative_error": 0.3309765746455885
+            },
+            "late": {
+              "power": 0.0000736242287978609,
+              "projection": 0.4850099855974243,
+              "relative_error": 0.31100291368908906
+            }
+          },
+          "met": true
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "echo",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.000005598654593062908
+            },
+            "late": {
+              "power": 3.333171193883232e-7
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.000006187849867220307
+            },
+            "late": {
+              "power": 0.000006216183221479945
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 1.7527761355946544e-8
+            },
+            "late": {
+              "power": 9.48826752843034e-10
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 2.1983137126805706e-8
+            },
+            "late": {
+              "power": 3.340458190725185e-8
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "jump",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0028134968735987666
+            },
+            "late": {
+              "power": 0.00017508901274052526
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0031359889736370895
+            },
+            "late": {
+              "power": 0.0031182803655151474
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.00037989758454474824
+            },
+            "late": {
+              "power": 0.000008664133550666518
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0004367145668566091
+            },
+            "late": {
+              "power": 0.0011536846035919924
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "tone",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0033749176962424767
+            },
+            "late": {
+              "power": 0.004674060494830456
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.004058964298174344
+            },
+            "late": {
+              "power": 0.004077033552763153
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.0006433741863518413
+            },
+            "late": {
+              "power": 0.0004563616029157958
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0008166864385648706
+            },
+            "late": {
+              "power": 0.00048407334021191117
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "double",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0040806965855715435,
+              "projection": 0.9347952697376414,
+              "relative_error": 0.10197100079098888
+            },
+            "late": {
+              "power": 0.0044335809741003415,
+              "projection": 0.9545770198102589,
+              "relative_error": 0.14852424989965948
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.003947971831181662,
+              "projection": 0.9264140861456294,
+              "relative_error": 0.08713330555860185
+            },
+            "late": {
+              "power": 0.00404763199086583,
+              "projection": 0.9491731765626626,
+              "relative_error": 0.06725966731616129
+            }
+          },
+          "met": true
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.000824978866233838,
+              "projection": 0.403989904488457,
+              "relative_error": 0.38843708239385394
+            },
+            "late": {
+              "power": 0.0009321839273811174,
+              "projection": 0.40340939339318466,
+              "relative_error": 0.41556368634094953
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0008071803228005151,
+              "projection": 0.4017412452137676,
+              "relative_error": 0.38869679593880346
+            },
+            "late": {
+              "power": 0.001385685405268832,
+              "projection": 0.5527310251333177,
+              "relative_error": 0.22510806400881456
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "weak",
+        "profile": "call",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.00025837221114077136,
+              "projection": 0.9303353636830963,
+              "relative_error": 0.12357116934558544
+            },
+            "late": {
+              "power": 0.00027734560941250274,
+              "projection": 0.9546020312672298,
+              "relative_error": 0.1494211283790487
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00025071154962969357,
+              "projection": 0.9219968818654628,
+              "relative_error": 0.11106564473089892
+            },
+            "late": {
+              "power": 0.0002587479528886614,
+              "projection": 0.94905894409948,
+              "relative_error": 0.08952024894506513
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.00004763218068348701,
+              "projection": 0.387745664013952,
+              "relative_error": 0.4059584790292893
+            },
+            "late": {
+              "power": 0.00004901691452191839,
+              "projection": 0.37067876028045643,
+              "relative_error": 0.4457395119238485
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00004678684176863934,
+              "projection": 0.386034702197906,
+              "relative_error": 0.4061601725397269
+            },
+            "late": {
+              "power": 0.00007317684986134902,
+              "projection": 0.5074844152345285,
+              "relative_error": 0.26434641385378144
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "echo",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0000073966998744098894
+            },
+            "late": {
+              "power": 4.318967862791362e-7
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.000008229479176605259
+            },
+            "late": {
+              "power": 0.000008223967399063015
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 2.4472775020381996e-8
+            },
+            "late": {
+              "power": 1.2746878633896452e-9
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 3.109060225353959e-8
+            },
+            "late": {
+              "power": 4.618162288316355e-8
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "jump",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0027927888461499128
+            },
+            "late": {
+              "power": 0.0001727636160906606
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0031009173089078567
+            },
+            "late": {
+              "power": 0.003086668044650952
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.00037949534098690796
+            },
+            "late": {
+              "power": 0.000009580156013517812
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00043386104195761025
+            },
+            "late": {
+              "power": 0.001157632456565063
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "tone",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.0034484570176072944
+            },
+            "late": {
+              "power": 0.004569688425633013
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.004064117999315366
+            },
+            "late": {
+              "power": 0.00407701019385575
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.000666328636710956
+            },
+            "late": {
+              "power": 0.0004486790848155427
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0008195182103794463
+            },
+            "late": {
+              "power": 0.0005221226895287915
+            }
+          },
+          "met": false
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "double",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.004046939418996144,
+              "projection": 0.929524346661488,
+              "relative_error": 0.10447569836699988
+            },
+            "late": {
+              "power": 0.004378824416758551,
+              "projection": 0.9620508809004863,
+              "relative_error": 0.12051376372603541
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.003952983283519518,
+              "projection": 0.9266653948152029,
+              "relative_error": 0.08782385077154302
+            },
+            "late": {
+              "power": 0.004049605386746565,
+              "projection": 0.9491104543790606,
+              "relative_error": 0.06785588643449214
+            }
+          },
+          "met": true
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.0008095177144592666,
+              "projection": 0.4005477713445574,
+              "relative_error": 0.3916402466645355
+            },
+            "late": {
+              "power": 0.0009707791003437437,
+              "projection": 0.4354745439584772,
+              "relative_error": 0.36064067763635416
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.0008049562870020793,
+              "projection": 0.4010408380558306,
+              "relative_error": 0.38956809584442337
+            },
+            "late": {
+              "power": 0.0014611207154595469,
+              "projection": 0.5680450712379744,
+              "relative_error": 0.21247587405504295
+            }
+          },
+          "met": true
+        }
+      },
+      {
+        "backend": "NLMS",
+        "scene": "weak",
+        "profile": "assistant",
+        "changed": 200,
+        "dt": 0,
+        "aec": {
+          "base": {
+            "onset": {
+              "power": 0.00025843523030235916,
+              "projection": 0.9258752190777604,
+              "relative_error": 0.13273152345664463
+            },
+            "late": {
+              "power": 0.0002739985034091443,
+              "projection": 0.9621198851400157,
+              "relative_error": 0.12160955322631342
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00025349514727006855,
+              "projection": 0.9230011959656628,
+              "relative_error": 0.11966084040594038
+            },
+            "late": {
+              "power": 0.0002607472242792915,
+              "projection": 0.9488082211381963,
+              "relative_error": 0.09765289213834853
+            }
+          },
+          "met": false
+        },
+        "output": {
+          "base": {
+            "onset": {
+              "power": 0.000046962645107660245,
+              "projection": 0.38523590018673937,
+              "relative_error": 0.4084274809822152
+            },
+            "late": {
+              "power": 0.00005079514592131952,
+              "projection": 0.39927470363667594,
+              "relative_error": 0.3953351152267267
+            }
+          },
+          "held": {
+            "onset": {
+              "power": 0.00004684710142942041,
+              "projection": 0.38603396193281025,
+              "relative_error": 0.4063912059407961
+            },
+            "late": {
+              "power": 0.00007739038183287995,
+              "projection": 0.5220965458589316,
+              "relative_error": 0.2512051585600029
+            }
+          },
+          "met": true
+        }
+      }
+    ],
+    "met": false
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_33.results.json": "2bf53dd62a7d6cc228dd4f5ac6f5eea5c1c1dc5111c3c2c1cef24d02034c3817",
+    "docs/research/frontend-evolution-v1/FE_F10_33N.results.json": "6063be66cecb1428c7eb4bdaf2f88005d8b6db67632c9c9fd49f0ffc47ee3303",
+    "docs/research/frontend-evolution-v1/FE_F10_34.results.json": "a34a88ff02a6632759b368f355f0ea22d5b10ebcbc1d1d784bc46930f194014c",
+    "docs/research/frontend-evolution-v1/FE_F10_35.results.json": "82a57941df80519a60c73b5562e958de9d5b64765c04030c80aa855219ac320c",
+    "docs/research/frontend-evolution-v1/FE_F10_36_PLAN.zh-CN.md": "ee32e2edb055eb3b6a10e834bfb0f8213104dbba672d41080f4b13d37443387f",
+    "docs/research/frontend-evolution-v1/FE_F10_35_REPLAN.zh-CN.md": "9b1a9283c773a3e27d3070b12810c6872e84a036ad37509fb85f59634594b018",
+    "tests/research/f10_reference/feasibility.py": "70666d692d293794fadca334475f7986799dd7b95bc82528329002b39f0419d8",
+    "tests/research/f10_reference/input_roles.py": "1bbdd76b5517800a2e04d27aca4ff47f88aab9a102e494f3f492ed938e4fdcdc",
+    "tests/research/f10_reference/phase_analysis.py": "915b640d709273a4dc2eeb20f65077da1b784c9d239822b0fe18560dfd10cd48",
+    "tests/research/f10_reference/peak_analysis.py": "bd609c7af05b0ebf0d59d4d8542b19717722ef794ea808f6081067b586ab3bf7",
+    "tests/research/f10_reference/isolate.py": "bb0d5dd56d962c113b6e557ac31f4651e5e1979227e8b783f63436a186ca4911",
+    "tests/research/f10_reference/adapt_hold.py": "3e1296cedcc433434ca9f03b3fabb1435c7f859cea41193e698c1e91079d6fec",
+    "tests/research/f10_reference/freeze.py": "60e65e7bd110befe2044f0fa782d7e96b3d3e4e5a6c069198b10da3904e455fd",
+    "tests/research/f10_reference/injection.py": "4804438c0f536f5eba03d9dac6dd14fc7c13c33d1c2a7ce30cf320b24a54ba99",
+    "tests/research/f10_reference/meeting.py": "c0fd5e60a7a3b13dfa5f08ae3bca15f3e2e9a708a53deb31eb054b2afc98781d",
+    "tests/research/f10_reference/meeting_transfer.py": "18acb19c45d51b7e1365b39bd4b360eb3cd7dec219ec1c2252edac674562935d",
+    "tests/research/f10_reference/gap_external.py": "4bc6492027724bbb68eb873fe81f1d3120f0594dd23ba260e5f5682ec560e0c7",
+    "tests/research/f10_reference/motor.py": "b31377f22f4798fcf8e0eaaeb666d9203062c1b5a0967639e2378ae28916477b",
+    "tests/research/f10_reference/transfer.py": "04287baafca27047147c0efbaa8e8d467cb016f76ae04026416f0082980dc5b6",
+    "tests/research/f10_reference/rpm.py": "b0290ed417f038743e09d6c09ce204578addca122c6c05c02009a7fc2249187a",
+    "validation/hosted_aec.datasets.lock.json": "5e8727eb88fffa4a1dc774cb64fb070fc09a8249c8382a5fe4f30cb04e6aeffc",
+    "validation/hosted_real.datasets.lock.json": "90845d8c39e71c8af7dd99d96739670f9a5985b8ebe03fe4a7938f3cc39e8def",
+    "validation/tools/build_hosted_aec_corpus.py": "44c2c41a18c79de2e644cc25adda1ebbffdf5cd56063042e07e7cb64d65be7ea",
+    "validation/tools/build_hosted_real_corpus.py": "b263ac9412c66d07250bba052865f915f6d08cd5ab5681ed695c6b5d0a10030c"
+  },
+  "feasibility": {
+    "groups": 52,
+    "collisions": [
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "input_sha256": "5b5e4f642edb36e04516fdf611b541b556bc4a1ba072518af6b3d2e2b5274d0c",
+        "baseline_feasible": true,
+        "onset": {
+          "projection": 0.4889922783159975,
+          "ceiling": 0.5419346393893625,
+          "headroom": 0.052942361073364974
+        },
+        "late": {
+          "projection": 0.4674530073040692,
+          "ceiling": 0.5261909653791239,
+          "headroom": 0.05873795807505472
+        }
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "input_sha256": "5b5e4f642edb36e04516fdf611b541b556bc4a1ba072518af6b3d2e2b5274d0c",
+        "baseline_feasible": true,
+        "onset": {
+          "projection": 0.4925176510849998,
+          "ceiling": 0.5450903206871482,
+          "headroom": 0.05257266960214846
+        },
+        "late": {
+          "projection": 0.48034881155036624,
+          "ceiling": 0.53194713410608,
+          "headroom": 0.05159832255571373
+        }
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "input_sha256": "5b5e4f642edb36e04516fdf611b541b556bc4a1ba072518af6b3d2e2b5274d0c",
+        "baseline_feasible": true,
+        "onset": {
+          "projection": 0.403989904488457,
+          "ceiling": 0.4587640907683772,
+          "headroom": 0.0547741862799202
+        },
+        "late": {
+          "projection": 0.40340939339318466,
+          "ceiling": 0.4881466102539332,
+          "headroom": 0.08473721686074853
+        }
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "input_sha256": "5b5e4f642edb36e04516fdf611b541b556bc4a1ba072518af6b3d2e2b5274d0c",
+        "baseline_feasible": true,
+        "onset": {
+          "projection": 0.4005477713445574,
+          "ceiling": 0.4544448471516043,
+          "headroom": 0.053897075807046946
+        },
+        "late": {
+          "projection": 0.4354745439584772,
+          "ceiling": 0.4981494802625225,
+          "headroom": 0.0626749363040453
+        }
+      }
+    ],
+    "hypothetical_weak": [
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "onset": {
+          "projection": 0.4674523598985848,
+          "ceiling": 0.5333625616256799,
+          "headroom": 0.06591020172709505
+        },
+        "late": {
+          "projection": 0.3824415660994347,
+          "ceiling": 0.437532194485804,
+          "headroom": 0.0550906283863693
+        },
+        "excluded": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "onset": {
+          "projection": 0.4701835988333848,
+          "ceiling": 0.5402760588345664,
+          "headroom": 0.07009246000118163
+        },
+        "late": {
+          "projection": 0.44561447004216465,
+          "ceiling": 0.4943179552548759,
+          "headroom": 0.04870348521271123
+        },
+        "excluded": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "onset": {
+          "projection": 0.387745664013952,
+          "ceiling": 0.44093873859462784,
+          "headroom": 0.05319307458067585
+        },
+        "late": {
+          "projection": 0.37067876028045643,
+          "ceiling": 0.4477477886713562,
+          "headroom": 0.07706902839089974
+        },
+        "excluded": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "onset": {
+          "projection": 0.38523590018673937,
+          "ceiling": 0.43782877208534426,
+          "headroom": 0.0525928718986049
+        },
+        "late": {
+          "projection": 0.39927470363667594,
+          "ceiling": 0.4557971136872296,
+          "headroom": 0.05652241005055364
+        },
+        "excluded": false
+      }
+    ]
+  },
+  "inputs": {
+    "ami_sha256": [
+      "897611cfbad0f0dde5ccd20b2ba6bd061e8d31c2f67df2b7a98f4432d6ff6d0f",
+      "a980e8a0b424a8158dc0509763d4f5d447fcad2584917d48170778b5b3df0026",
+      "f74f0e378176e1649cf804c375faae1bd9d6fa4a60ad2402010476f69f8303e9",
+      "d736cc63df9c67c7b3ce9e0c39dba69c3b406f8de5198829589d470e69b73b97",
+      "15eb5ce30da14c713178763323995e77f86b63d7948462ceb8a30f669f791ff5",
+      "a4df2b53f2c640c2b9e83e1f73ecd28b5460dc8eded6a2a0556548ec42e160c9",
+      "46aae4c73eef068153d6e53e60f9a61baaff3b5fbc305a2b538ba7d8d0aa96d1",
+      "8fd72e7377bc3e3844afc0bc0d6e6f61ffefa938715305067bcff1b16799670a",
+      "1b3e2de555e1f387ae93fab59ae5943f9bea18de2ad07de75008fc9edc145547",
+      "442efc6d9448492e8b09a7a103f36b31d933f661e489264ca6755b1ba341b527",
+      "30e5e8b0bfffe3090b12a553cc4064f724335fc65bf83623bded81a37571349c",
+      "f0287fb007c11670e32e1984d2faf6f3c374bcf6505009f3eda950b9349ccde0"
+    ],
+    "p808": [
+      {
+        "source": "p808-math1",
+        "frames": 100460,
+        "identical_channels": false
+      },
+      {
+        "source": "p808-math2",
+        "frames": 118594,
+        "identical_channels": false
+      }
+    ],
+    "aec": [
+      {
+        "scenario": "aec-farend-singletalk",
+        "moving": false,
+        "geometry": [
+          [
+            48000,
+            1157760
+          ],
+          [
+            48000,
+            1152000
+          ]
+        ]
+      },
+      {
+        "scenario": "aec-farend-singletalk",
+        "moving": false,
+        "geometry": [
+          [
+            48000,
+            1157760
+          ],
+          [
+            48000,
+            1152000
+          ]
+        ]
+      },
+      {
+        "scenario": "aec-farend-singletalk-movement",
+        "moving": true,
+        "geometry": [
+          [
+            48000,
+            1166880
+          ],
+          [
+            48000,
+            1164480
+          ]
+        ]
+      },
+      {
+        "scenario": "aec-farend-singletalk-movement",
+        "moving": true,
+        "geometry": [
+          [
+            48000,
+            1157760
+          ],
+          [
+            48000,
+            1152000
+          ]
+        ]
+      },
+      {
+        "scenario": "aec-nearend-singletalk",
+        "moving": false,
+        "geometry": [
+          [
+            48000,
+            787680
+          ],
+          [
+            48000,
+            787680
+          ]
+        ]
+      },
+      {
+        "scenario": "aec-doubletalk",
+        "moving": false,
+        "geometry": [
+          [
+            48000,
+            1883520
+          ],
+          [
+            48000,
+            1872000
+          ]
+        ]
+      },
+      {
+        "scenario": "aec-doubletalk-movement",
+        "moving": true,
+        "geometry": [
+          [
+            48000,
+            1877760
+          ],
+          [
+            48000,
+            1877280
+          ]
+        ]
+      }
+    ],
+    "local": [
+      {
+        "case": 1,
+        "samples": 480480,
+        "reference_nonzero": false,
+        "identical_channels": false
+      },
+      {
+        "case": 2,
+        "samples": 480480,
+        "reference_nonzero": false,
+        "identical_channels": false
+      },
+      {
+        "case": 3,
+        "samples": 481280,
+        "reference_nonzero": true,
+        "identical_channels": false
+      },
+      {
+        "case": 4,
+        "samples": 481280,
+        "reference_nonzero": true,
+        "identical_channels": false
+      },
+      {
+        "case": 5,
+        "samples": 483040,
+        "reference_nonzero": false,
+        "identical_channels": false,
+        "active_hops": [
+          101,
+          101
+        ]
+      },
+      {
+        "case": 6,
+        "samples": 483040,
+        "reference_nonzero": false,
+        "identical_channels": false
+      },
+      {
+        "case": 7,
+        "samples": 483840,
+        "reference_nonzero": true,
+        "identical_channels": false
+      },
+      {
+        "case": 8,
+        "samples": 483840,
+        "reference_nonzero": true,
+        "identical_channels": false
+      },
+      {
+        "case": 9,
+        "samples": 480480,
+        "reference_nonzero": false,
+        "identical_channels": false
+      },
+      {
+        "case": 10,
+        "samples": 480480,
+        "reference_nonzero": false,
+        "identical_channels": false
+      },
+      {
+        "case": 11,
+        "samples": 481760,
+        "reference_nonzero": true,
+        "identical_channels": false
+      },
+      {
+        "case": 12,
+        "samples": 481280,
+        "reference_nonzero": true,
+        "identical_channels": false
+      },
+      {
+        "case": 13,
+        "samples": 483040,
+        "reference_nonzero": false,
+        "identical_channels": false,
+        "active_hops": [
+          101,
+          101
+        ]
+      },
+      {
+        "case": 14,
+        "samples": 483040,
+        "reference_nonzero": false,
+        "identical_channels": false
+      },
+      {
+        "case": 15,
+        "samples": 483840,
+        "reference_nonzero": true,
+        "identical_channels": false
+      },
+      {
+        "case": 16,
+        "samples": 483840,
+        "reference_nonzero": true,
+        "identical_channels": false
+      }
+    ]
+  },
+  "repeat_equal": true,
+  "negative_checks": [
+    "wrong hash",
+    "missing",
+    "duplicate"
+  ],
+  "host_tests": [
+    65,
+    65,
+    61,
+    61
+  ]
+}

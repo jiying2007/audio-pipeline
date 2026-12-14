@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.16)
+if(NOT IS_DIRECTORY "${SOURCE}" OR NOT DEFINED OUT OR EXISTS "${OUT}")
+    message(FATAL_ERROR "Specify the frozen 476 source and a fresh OUT")
+endif()
+function(verify name digest)
+    file(SHA256 "${SOURCE}/${name}" actual)
+    if(NOT actual STREQUAL digest)
+        message(FATAL_ERROR "Unexpected ${name}")
+    endif()
+endfunction()
+verify(follow_stream.c 852e175edaa6ef99af477abf11d5bc807c3dad00cab685653a5365932a2048f9)
+verify(spatial.c e79f1440ded53a84d8a00c39932b71694492e511753a5b3a3070347b4988b3b1)
+verify(spatial.h c9d0e4af098ea9fc47a09424927a1c7fcaf8c8293b784a8b9e7e5c483723ec0e)
+verify(recombine.inc f73d8fafc2f75478ba2b603743b9c10784874b7e3221b135f180ba8c93996aa6)
+file(MAKE_DIRECTORY "${OUT}")
+foreach(name spatial.c spatial.h recombine.inc)
+    configure_file("${SOURCE}/${name}" "${OUT}/${name}" COPYONLY)
+endforeach()
+foreach(name decision.h driver.c)
+    configure_file("${CMAKE_CURRENT_LIST_DIR}/../online/${name}" "${OUT}/${name}" COPYONLY)
+endforeach()
+file(READ "${SOURCE}/follow_stream.c" stream)
+string(REPLACE "static int release_requested;" "" stream "${stream}")
+string(REPLACE "typedef struct {" "#include \"decision.h\"\ntypedef struct {\n    online_state detector;" stream "${stream}")
+string(REPLACE "f->run = f->pending = 0;\n    f->background" "memset(&f->detector, 0, sizeof(f->detector));\n    f->run = f->pending = 0;\n    f->background" stream "${stream}")
+string(REPLACE "if (!active) f->run = f->pending = 0;" [=[if (!active) {
+        for (int i = 0; i < 320; ++i)
+            if (!isfinite(hop[i]) || fabsf(hop[i]) > 65536) return -1;
+        memset(&f->detector, 0, sizeof(f->detector));
+        f->run = f->pending = 0;
+    }]=] stream "${stream}")
+string(REPLACE "analyze64(s, hop);" [=[analyze64(s, hop);
+    online_observe(&f->detector, s);
+    const int release_requested = (int)f->detector.request;]=] stream "${stream}")
+file(WRITE "${OUT}/online.c" "${stream}")

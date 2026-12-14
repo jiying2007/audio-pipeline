@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+set(src "${CMAKE_CURRENT_LIST_DIR}/../../../../tools/codex_assets/f10_adjacent_regression.py")
+file(SHA256 "${src}" digest)
+if(EXISTS "${OUT}" OR NOT digest STREQUAL "0922bd5a2740ad764fe9c8519c54fddc25af0a8bc20fe744cef099b809ca57ef")
+    message(FATAL_ERROR "Expected frozen 210 evaluator and unused output")
+endif()
+file(READ "${src}" code)
+string(REPLACE "FE-F10-210" "FE-F10-284" code "${code}")
+string(REPLACE "import argparse" "import argparse\nfrom f10_bounded_trace import check_bounds, reconstruct" code "${code}")
+string(REPLACE "    check()" "    check()\n    check_bounds()" code "${code}")
+string(REPLACE [=[evidence("208.results", "25f315ff95a0e0009eed7b7f165a078670960ab67cc986d2e33b8b03152ad15e")]=] [=[evidence("279.results", "8e1dea7a9172565e6335015fbcdfb7db0cceb4999702447d1712521465541f1f")]=] revised "${code}")
+string(REPLACE [=[    keep = np.r_[False, eligible(a["shadow"][:-1])]
+    added = (bits == 8) & keep & np.r_[False, keep[:-1]]
+    expected[~added] = a["audio"][~added, 3]
+    original = a["audio"][added, 3].astype(float)
+    expected[added] = original+(expected[added].astype(float)-original)*(3/32)]=] [=[    added, expected = reconstruct(a, mic, ref, bits, expected)]=] result "${revised}")
+if(revised STREQUAL code OR result STREQUAL revised)
+    message(FATAL_ERROR "Missing expected evaluator anchors")
+endif()
+file(WRITE "${OUT}" "${result}")

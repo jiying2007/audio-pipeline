@@ -1,5 +1,7 @@
 # 中文文档导航
 
+[F10 公开证据与复验索引](research/frontend-evolution-v1/F10_INDEX.zh-CN.md)
+
 [第 483 批研究目标逐项验收与交付核验](research/frontend-evolution-v1/FE_F10_483_RESULTS.zh-CN.md)，原三方向两轮复现，扩展评价未通过。
 
 [第 482 批功率插值单流三端固定复验](research/frontend-evolution-v1/FE_F10_482_RESULTS.zh-CN.md)，原窗通过，固定集恢复 14/15，五项 85/240，联合 2/240。

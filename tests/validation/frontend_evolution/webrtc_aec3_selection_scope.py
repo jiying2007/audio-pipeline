@@ -343,6 +343,10 @@ def select(event: str, selected: str, changes: dict, current: str):
     if event == "workflow_dispatch":
         return dict(false, f07_selection="true") if selected == EXPERIMENT else None
     require(event in ("pull_request", "push"), "SELECTION unsupported event")
+    if REL + "f10_delivery_scope.py" in changes:
+        from f10_delivery_scope import verify
+        verify(changes, ROOT)
+        return false
     if lt7_delivery.claims(changes):
         lt7_delivery.validate_transition(changes, git_bytes, ROOT)
         return false

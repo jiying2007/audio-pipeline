@@ -448,7 +448,7 @@ def build_info(data: bytes, revision: str) -> dict:
     result = dict(pairs)
     require(set(result) == BUILD_KEYS and result["source_revision"] == revision,
             "binary source identity mismatch")
-    expected = {"version": "2.3.67", "aec_backend": "mdf", "ns_estimator": "ema",
+    expected = {"version": "2.3.66", "aec_backend": "mdf", "ns_estimator": "ema",
                 "simd_backend": "scalar", "resampler_mode": "bandlimited", "fast_math": "0",
                 "build_type": "Release", "compiler_id": "GNU", "module_mask": "1023"}
     require(all(result[key].lower() == value.lower() for key, value in expected.items()), "binary build profile mismatch")

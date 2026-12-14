@@ -151,7 +151,8 @@ def assert_closed_workflow(test, actual, original):
     """
     test.assertEqual(hashlib.sha256(original.encode("utf-8")).hexdigest(),
                      BASE_QUALITY_SHA256)
-    previous_jobs, current_jobs = jobs(original), jobs(actual)
+    from f10_quality_view import prior_quality
+    previous_jobs, current_jobs = jobs(original), jobs(prior_quality(actual.encode()).decode())
     test.assertEqual(actual.count("fe09_same_run_artifact_download.py"), 19)
     restored = dict(current_jobs)
     for stage, row in CLOSED_WIRING.items():

@@ -123,6 +123,7 @@ FORWARD_MAINTENANCE = {
  'patch_blob': 'da483fe655bdf9bca61efe25bd79364bfffaba1f'},
     "2.3.65": {'blobs': {'CMakeLists.txt': 'e585febf1181327a0072dc1cef11890789dc1d8c', 'docs/API_CONTRACT.md': 'f45a474321af1406ed6d5b6b9df2f43317e6f3c2', 'include/audio_pipeline/audio_runtime.h': 'ad72e40b5b343aee4589ee50dfd07fe1a85e0ea9', 'src/core/ap_pipeline.c': '9bbd0fd15fcec7b9624f5bc69b550db91e789167', 'src/frontend/ap_beamformer.c': 'cb9f5c3a0f8d2c910eff62e9599f866b444de3c3', 'src/platform/linux/ap_runtime.c': 'c8e4edfd0ac398b7830ba4d849e2c756a87c61f2'}, 'patch': 'fe09_maintenance_forward_2_3_65.patch.b64', 'patch_blob': '47f55e3659d9501e50f457dabe31cff8c421849b'},
     "2.3.66": {'blobs': {'CMakeLists.txt': '692a93ce37da7daf8548190467eb69dca2769105', 'docs/API_CONTRACT.md': 'f45a474321af1406ed6d5b6b9df2f43317e6f3c2', 'include/audio_pipeline/audio_runtime.h': 'ad72e40b5b343aee4589ee50dfd07fe1a85e0ea9', 'src/core/ap_pipeline.c': '9bbd0fd15fcec7b9624f5bc69b550db91e789167', 'src/frontend/ap_beamformer.c': 'cb9f5c3a0f8d2c910eff62e9599f866b444de3c3', 'src/platform/linux/ap_runtime.c': 'c8e4edfd0ac398b7830ba4d849e2c756a87c61f2'}, 'patch': 'fe09_maintenance_forward_2_3_66.patch.b64', 'patch_blob': 'a90186817cfa13ec3af25c092cde1c32623536c9'},
+    "2.3.67": {'blobs': {'CMakeLists.txt': '73aa7d9eda5ddf26c84608e3f6c3da54cfe864ad', 'docs/API_CONTRACT.md': '3b30e259703ed8ef12140df1e144a676becb502f', 'include/audio_pipeline/audio_runtime.h': 'ad72e40b5b343aee4589ee50dfd07fe1a85e0ea9', 'src/core/ap_pipeline.c': '8c100eb0d9cbc2fac5d93bb657ddf162111ed5a9', 'src/frontend/ap_beamformer.c': 'cb9f5c3a0f8d2c910eff62e9599f866b444de3c3', 'src/platform/linux/ap_runtime.c': 'c8e4edfd0ac398b7830ba4d849e2c756a87c61f2'}, 'patch': 'fe09_maintenance_forward_2_3_67.patch.b64', 'patch_blob': 'debee9d9f9574ff2c40ebe2819837a52ecfae84e'},
 }
 
 
@@ -163,7 +164,7 @@ DUALMIC_2_3_62_PATHS = AUDIT_2_3_59_PATHS | {"src/frontend/ap_beamformer.c", "sr
 
 
 def current_registered_paths(version: str) -> frozenset[str]:
-    if version in ("2.3.62", "2.3.63", "2.3.64", "2.3.64-r9", "2.3.65", "2.3.66"):
+    if version in ("2.3.62", "2.3.63", "2.3.64", "2.3.64-r9", "2.3.65", "2.3.66", "2.3.67"):
         return frozenset(DUALMIC_2_3_62_PATHS)
     return AUDIT_2_3_59_PATHS if version in ("2.3.59", "2.3.60", "2.3.61") else frozenset(CHANGED)
 
@@ -202,7 +203,7 @@ def check_forward_patch_scope(version: str, patch: bytes, destination: Path) -> 
     need(version in FORWARD_MAINTENANCE, "UNREGISTERED_FORWARD_MAINTENANCE_VERSION")
     expected = (AUDIT_2_3_59_PATHS if version in ("2.3.59", "2.3.60", "2.3.61") else
                 frozenset({"CMakeLists.txt", "src/platform/linux/ap_runtime.c"}))
-    if version in ("2.3.62", "2.3.63", "2.3.64", "2.3.64-r9", "2.3.65", "2.3.66"):
+    if version in ("2.3.62", "2.3.63", "2.3.64", "2.3.64-r9", "2.3.65", "2.3.66", "2.3.67"):
         expected = frozenset(DUALMIC_2_3_62_PATHS)
     inventory = subprocess.run(["git", "apply", "--numstat", "-"],
                                input=patch, cwd=destination, capture_output=True,
@@ -242,8 +243,14 @@ def preserved_forward_registry() -> None:
     need(len(old) == 9 and set(old10) == set(old) | {"2.3.65"} and
          all(old10[key] == value for key, value in old.items()),
          "R10_PREVIOUS_REGISTRATIONS_CHANGED")
-    need(len(old10) == 10 and set(FORWARD_MAINTENANCE) == set(old10) | {"2.3.66"} and
-         all(FORWARD_MAINTENANCE[key] == value for key, value in old10.items()),
+    raw11 = raw_file(ROOT / "docs/research/frontend-evolution-v1/F10_2367_SOURCE_R12_20261214/R11_RUNTIME_MAINTENANCE_REBIND.py")
+    need(major.git_blob(raw11) == "28f8ca8bbf830962b41c5321fab1263563e217eb", "R12_HISTORICAL_REGISTRY_CHANGED")
+    old11 = registry_value(raw11)
+    need(len(old11) == 11 and set(FORWARD_MAINTENANCE) == set(old11) | {"2.3.67"} and
+         all(FORWARD_MAINTENANCE[key] == value for key, value in old11.items()),
+         "R12_PREVIOUS_REGISTRATIONS_CHANGED")
+    need(len(old10) == 10 and set(old11) == set(old10) | {"2.3.66"} and
+         all(old11[key] == value for key, value in old10.items()),
          "R11_PREVIOUS_REGISTRATIONS_CHANGED")
 
 
@@ -397,7 +404,7 @@ def self_test() -> None:
     prior = types.ModuleType("r11_preserved_r10_registry")
     prior.__file__ = str(HERE / "fe09_runtime_maintenance_rebind.py")
     exec(compile(prior_raw, str(ROOT / R10_REGISTRY), "exec"), prior.__dict__)
-    audit_rejected = {"2.3.59": 0, "2.3.60": 0, "2.3.61": 0, "2.3.62": 0, "2.3.63": 0, "2.3.64": 0, "2.3.64-r9": 0, "2.3.65": 0, "2.3.66": 0}
+    audit_rejected = {"2.3.59": 0, "2.3.60": 0, "2.3.61": 0, "2.3.62": 0, "2.3.63": 0, "2.3.64": 0, "2.3.64-r9": 0, "2.3.65": 0, "2.3.66": 0, "2.3.67": 0}
 
     def reject(fn, reason: str | None = None, *, audit: str | None = None) -> None:
         nonlocal rejected, audit_rejected
@@ -560,6 +567,7 @@ def self_test() -> None:
                 reject(lambda: check_forward_patch_scope(candidate_version, b"invalid patch\n", case_root),
                        "REGISTERED_FORWARD_INVENTORY_INVALID", audit=candidate_version)
     need(preserved_r10_unknown_rejections == 1, "R11_PRESERVED_R10_NEGATIVE_INCOMPLETE")
+    need(audit_rejected["2.3.67"] == 14, "F10_2_3_67_NEGATIVES_INCOMPLETE")
     need(audit_rejected["2.3.66"] == 14, "VALIDATION_2_3_66_NEGATIVES_INCOMPLETE")
     need(rejected == 16, "MAINTENANCE_NEGATIVES_INCOMPLETE")
     need(audit_rejected["2.3.59"] == 12, "AUDIT_2_3_59_NEGATIVES_INCOMPLETE")
@@ -571,7 +579,7 @@ def self_test() -> None:
     need(audit_rejected["2.3.64-r9"] == 14, "DUALMIC_2_3_64_R9_NEGATIVES_INCOMPLETE")
     need(audit_rejected["2.3.65"] == 14, "RUNTIME_2_3_65_NEGATIVES_INCOMPLETE")
     print("FE09_EXACT_MAINTENANCE_REBIND_SELF_TEST_PASS negatives=16 "
-          "audit2359_negatives=12 io2360_negatives=12 pcm2361_negatives=12 dualmic2362_negatives=14 dualmic2363_negatives=14 dualmic2364_negatives=14 dualmic2364r9_negatives=14 runtime2365_negatives=14 validation2366_negatives=14 preserved_r10_unknown=1 preregistered=11")
+          "audit2359_negatives=12 io2360_negatives=12 pcm2361_negatives=12 dualmic2362_negatives=14 dualmic2363_negatives=14 dualmic2364_negatives=14 dualmic2364r9_negatives=14 runtime2365_negatives=14 validation2366_negatives=14 preserved_r10_unknown=1 f10_2367_negatives=14 preregistered=12")
 
 
 def main() -> None:

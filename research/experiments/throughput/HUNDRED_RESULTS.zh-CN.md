@@ -1,6 +1,6 @@
 # 整链百倍目标与架构复审
 
-**未达到百倍，保留研究候选，默认实现不变。** [实验协议](HUNDRED_PROTOCOL.zh-CN.md) · [原基线](ARM_COST.zh-CN.md) · [34 次设备测量与数值结果](hundred_results.json) · [下一代架构](HUNDRED_DESIGN.zh-CN.md)
+**未达到百倍，保留研究候选，默认实现不变。** [实验协议](HUNDRED_PROTOCOL.zh-CN.md) · [原基线](../performance/ARM_COST.zh-CN.md) · [34 次设备测量与数值结果](hundred_results.json) · [下一代架构](HUNDRED_DESIGN.zh-CN.md)
 
 ## 分母和失败条件
 

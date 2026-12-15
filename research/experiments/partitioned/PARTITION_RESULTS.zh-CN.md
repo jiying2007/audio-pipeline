@@ -2,7 +2,7 @@
 
 已通过原合成窗口对照。**实机整链 16 ms 截止时间未通过**。单核需求从上一轮约 4.3 核降至约 0.21 核。原算法仍是默认模式。输入、功耗、长稳、真实声学质量及生产应用内的调度尚未验证。
 
-[原实测](ARM_COST.zh-CN.md) · [分区协议](PARTITION_PROTOCOL.zh-CN.md) · [向量化](PARTITION_VECTOR.zh-CN.md) · [定时诊断](PARTITION_PACING.zh-CN.md) · [数据和失败版本](partition_results.json)
+[原实测](../performance/ARM_COST.zh-CN.md) · [分区协议](PARTITION_PROTOCOL.zh-CN.md) · [向量化](PARTITION_VECTOR.zh-CN.md) · [定时诊断](PARTITION_PACING.zh-CN.md) · [数据和失败版本](partition_results.json)
 
 ## 实现和失败记录
 

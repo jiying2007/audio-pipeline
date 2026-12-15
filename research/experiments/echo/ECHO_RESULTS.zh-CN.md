@@ -1,6 +1,6 @@
 # 带参考流式回声消除
 
-[调用示例](README.zh-CN.md) · [研究协议](ECHO_PROTOCOL.zh-CN.md) · [常增益重建](UNIFORM_GAIN_PROTOCOL.zh-CN.md) · [旋转因子压缩](TWIDDLE_PROTOCOL.zh-CN.md) · [最终三端记录](echo_results.json)
+[调用示例](../../acoustic_lab/README.zh-CN.md) · [研究协议](ECHO_PROTOCOL.zh-CN.md) · [常增益重建](UNIFORM_GAIN_PROTOCOL.zh-CN.md) · [旋转因子压缩](TWIDDLE_PROTOCOL.zh-CN.md) · [最终三端记录](echo_results.json)
 
 已实现双麦稀疏回声估计、双路 1537 抽头 FIR 校正、频谱降噪与语音保护的纯 C11 流式组合。每跳 256 点。每 5 跳更新一次，拟合只用历史，预留最近 1280 点比较稀疏和 FIR 误差。参考缺口送零，并不恢复缺失的播放波形。校正采用 24 步预条件共轭梯度和 10240 点混合基 FFT。
 
@@ -29,4 +29,4 @@
 
 每流回声状态从 978,304 降至 822,656 B，减少 152 KiB。主机基础和空间整链分别 896,368 和 896,384 B，ARMv7 仿真分别 896,352 和 896,368 B，不含调用栈与分配器。当前稀疏和校正模式共用相同的预分配空间。原有无播放轻量路径不申请回声状态。
 
-[计时协议](TIMING_PROTOCOL.zh-CN.md) · [主机测量](host_timing.json)。执行 timing_baseline 或 timing_spatial，返回码零表示采样成功，依据 steady.over_16ms 判定时限。主机两模式稳定段均有 23/115 跳超过 16 ms，均未达标。最大耗时约 114.84、117.91 ms。应优先降低集中计算峰值。物理设备测量独立记录，不用仿真代替。
+[计时协议](../performance/TIMING_PROTOCOL.zh-CN.md) · [主机测量](../performance/host_timing.json)。执行 timing_baseline 或 timing_spatial，返回码零表示采样成功，依据 steady.over_16ms 判定时限。主机两模式稳定段均有 23/115 跳超过 16 ms，均未达标。最大耗时约 114.84、117.91 ms。应优先降低集中计算峰值。物理设备测量独立记录，不用仿真代替。

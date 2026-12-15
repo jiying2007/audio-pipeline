@@ -1,14 +1,14 @@
 # 双麦语音增强实验室
 
-[整链百倍目标复审](HUNDRED_RESULTS.zh-CN.md)记录分阶段耗时、合成反例及复验入口。所有新开关默认关闭。
+[整链百倍目标复审](../experiments/throughput/HUNDRED_RESULTS.zh-CN.md)记录分阶段耗时、合成反例及复验入口。所有新开关默认关闭。
 
-[分区模式及 ARM 实测](PARTITION_RESULTS.zh-CN.md)提供当前研究包的构建选项和入口。分区模式需要显式选择，现有默认接口仍保留对照。
+[分区模式及 ARM 实测](../experiments/partitioned/PARTITION_RESULTS.zh-CN.md)提供当前研究包的构建选项和入口。分区模式需要显式选择，现有默认接口仍保留对照。
 
 本实验研究双通道声学信号中的回声估计、频谱降噪和弱语音保护。所有算法按输入、状态和输出定义，可独立编译与测量。音频采集、播放、设备驱动和业务策略由调用方决定。
 
 ## 快速复验
 
-默认构建保留对照。分帧实验包中的预编译程序启用了五个实验选项，复现命令和资源测量范围见[分帧实验结果](SCHEDULE_RESULTS.zh-CN.md)。
+默认构建保留对照。分帧实验包中的预编译程序启用了五个实验选项，复现命令和资源测量范围见[分帧实验结果](../experiments/performance/SCHEDULE_RESULTS.zh-CN.md)。
 
 从源码树或解包后的根目录运行。需要 CMake 3.16 以上、C11 编译器、Python 3.8 以上及 NumPy，实测 NumPy 1.24.4。回放程序使用小端数据。预编译的 Linux x86-64 包可先运行 `sha256sum -c SHA256SUMS`，再用 `host/bin` 替换命令里的 `build/lab` 跳过构建。
 
@@ -49,7 +49,7 @@ int process_hop(acoustic_enhancer *state, const int16_t *left,
 
 参考暂缺时送零，采集时间轴中断时调用 enhancer_reset。结束时送两跳零，再调用 enhancer_destroy。enhancer_get_stats 返回稀疏更新及 FIR 采用、拒绝次数。enhance_baseline 和 enhance_spatial 从标准输入逐跳接收原左、原右、参考各 256 点，标准输出为保留延迟的单声道 PCM16。每 1280 点进行集中更新，当前版本用于离线和计算验证，不能假设每次回调可在 16 ms 内完成。
 
-[回声协议](ECHO_PROTOCOL.zh-CN.md) · [验证与限制](ECHO_RESULTS.zh-CN.md)
+[回声协议](../experiments/echo/ECHO_PROTOCOL.zh-CN.md) · [验证与限制](../experiments/echo/ECHO_RESULTS.zh-CN.md)
 
 ## C 流式接口
 
@@ -71,7 +71,7 @@ int enhance(acoustic_stream *s, const int16_t *left, const int16_t *right,
 
 ## 科学证据与适用范围
 
-[频谱协议](PROTOCOL.zh-CN.md) · [流式协议](STREAM_PROTOCOL.zh-CN.md) · [频谱数值记录](numerics.json) · [后级配对记录](guard_checks.json)。后级采用 24 位历史功率和仅用合成信号训练的冻结检测器。频谱模块使用 512 点正弦窗、50% 重叠，以一次复数 FFT 同时计算和、差频谱。逐频点估计差通道噪声，结合时域相关和保持计数计算增益，再逆变换叠加。
+[频谱协议](../experiments/frontend/PROTOCOL.zh-CN.md) · [流式协议](../experiments/frontend/STREAM_PROTOCOL.zh-CN.md) · [频谱数值记录](../experiments/frontend/numerics.json) · [后级配对记录](../experiments/frontend/guard_checks.json)。后级采用 24 位历史功率和仅用合成信号训练的冻结检测器。频谱模块使用 512 点正弦窗、50% 重叠，以一次复数 FFT 同时计算和、差频谱。逐频点估计差通道噪声，结合时域相关和保持计数计算增益，再逆变换叠加。
 
 |模块|主机状态 B|ARMv7 仿真状态 B|
 |---|---:|---:|
@@ -79,6 +79,6 @@ int enhance(acoustic_stream *s, const int16_t *left, const int16_t *right,
 |组合基础模式|69,600|69,592|
 |组合空间模式|69,616|69,608|
 
-上表是不含回声模块的状态，不含调用栈与分配器。带参考整链状态见回声验证报告。主机、ASan/UBSan、ARMv7 QEMU 各通过七项 C 测试。八类合成信号及双模式 WAV 对照最大偏差 1 个 PCM 量化单位，见[本轮结果](echo_numerics.json)。原后级在三端各有 175 条历史配对记录。不能将这些历史记录视为带参考整链的新测量。
+上表是不含回声模块的状态，不含调用栈与分配器。带参考整链状态见回声验证报告。主机、ASan/UBSan、ARMv7 QEMU 各通过七项 C 测试。八类合成信号及双模式 WAV 对照最大偏差 1 个 PCM 量化单位，见[本轮结果](../experiments/echo/echo_numerics.json)。原后级在三端各有 175 条历史配对记录。不能将这些历史记录视为带参考整链的新测量。
 
 此前开发语音评价为两种模式各 129/160，空间控制只在部分合成噪声上有可测收益。当前仍需独立的多方向、多距离双麦录音及可追溯的干净近端信号。ARMv7 包以 Cortex-A7、hard-float、NEON VFPv4 编译，未测物理设备时延、CPU 或功耗。

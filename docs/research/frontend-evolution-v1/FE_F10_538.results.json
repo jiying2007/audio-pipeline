@@ -1,0 +1,81 @@
+{
+  "base": "e2a8eb61588e022c4fc5d68594fa42f75563c655",
+  "package_sha256": "e76b271711105743de7d2b13e821001f64a451103f965f378d76ad6fc8542751",
+  "sources": {
+    "LICENSE": "0aee055cfaeb1546d14c8f6aac152c5c13d67fa3ef387a119df08b89dfcf836b",
+    "src/dsp/ap_fft.c": "c87c2b8ecafa14f33eff09d48fbc42d98419a04f14844a6a2e837544a3ff7c73",
+    "src/dsp/ap_dsp.h": "1be20dd26ee1a567e122cf642f69450c0b636ffe345533d6d6d650c7cb89cdad",
+    "src/dsp/ap_internal.h": "8a2179375d8107a629c2611210ca48013e1f54d2a08ee4d50dad675cd2b6abfd",
+    "tests/research/f10_reference/pending_gain.c": "c9f1da0aaaf3ddd90dd734137d2027d31818670be925341a6fe627ff91e00cee",
+    "tests/research/f10_reference/learned_weights.h": "755b539d5ae1648bf6871d9a935d7829523d400709265c45242124425d37dc60",
+    "tests/research/f10_reference/f10_guard.h": "c18b6eeebd9fc1b322170374a44f10971af8260c75ebcfd4d3be55f765c53b53",
+    "tests/research/f10_reference/portable/runner.c": "2dfcb77ae374e195d20014f84644bcf238423135935a988469022051715d9667",
+    "tests/research/f10_reference/portable/test.c": "60a11151a53dac094dd6ed242e27234b79baa4d4a599052fb461f77f612d74fc",
+    "tests/research/f10_reference/portable/CMakeLists.txt": "5b892addc9726de8c987f7360539bc657b0f416c2eef4dda8ff4bede84a1d99f",
+    "tests/research/f10_reference/portable/README.zh-CN.md": "05e4eab2e4bad8f888f7de7147fa23dd1d6447a986590ea0ea7a8c692a83d0bc",
+    "tools/codex_assets/__init__.py": "95288d00f6a5653cff2b9fd6837cfccca6863dcdde4c8ac58e23f13381f8b8a2",
+    "tools/codex_assets/f10_wav.py": "c24c7b643213448f5d3fab7028034a18f231e3387e6c4bf74662473073e17627",
+    "tools/codex_assets/test_f10_wav.py": "a27bce115305078047b6595d2ff84a0f7b7680910bb6466891f2e924377bfacb",
+    "tools/codex_assets/f10_joined.py": "4f40697531f3e0e3a86ecdc1f27c97fe0f4f35283b71f204abe3cff13ccd6be0",
+    "tools/codex_assets/f10_causal_fit.py": "f21c44bcd93ca1068dfb33e7bf972d7e881b80b5dfbcd04f6d3e6c0ffb4a02a3",
+    "tools/codex_assets/f10_sparse_replay.py": "3613282ea340cfd2c8a8dc299904842153c34d9e69a19d85e86691e4cdc204da",
+    "tools/codex_assets/f10_common_replay.py": "cd65d970d353cd5a5d01b22757c6e6ec2f7ebf4bcdea9e6c30685c53a027bec5",
+    "tools/codex_assets/f10_dense_replay.py": "e384693e0956740ad4e7cb5c1d0c5d0ff16aa810e27a1a7329f89094882ef48d",
+    "tools/codex_assets/f10_onset_eval.py": "d1f9e9a7ee99fda1e4e1f1b29fcd2ef29ed7fa75ffae151ce767f50a29611f80",
+    "tools/codex_assets/f10_stationary.py": "8537ac48437424439f74d0a653bfe81e515be6aeb8bc84a17296c6bcb44f0f66"
+  },
+  "modes": {
+    "529": {
+      "original": "44c45b914374349cb205cb8683dbca73890743569e494f9b4beeb3b56539bde7",
+      "checks": {
+        "host": {
+          "rows": 175,
+          "max_error": 1,
+          "state": 40384,
+          "binary": "28a8733f25454a773371bdbc1ae7a2eeac967b4aa21fabe5bc111d4c894c4a8c",
+          "original_rows_equal": true
+        },
+        "san": {
+          "rows": 175,
+          "max_error": 1,
+          "state": 40384,
+          "binary": "50be3d3b05709ad6a2e18b60f66580cf4423e9e0b8c6e1ba995f950a12f2ad47",
+          "original_rows_equal": true
+        },
+        "arm": {
+          "rows": 175,
+          "max_error": 1,
+          "state": 40384,
+          "binary": "edf4b2d75720822af55c73cb9b2a725f199beadb032cec60fccc18183342b61e",
+          "original_rows_equal": true
+        }
+      }
+    },
+    "537": {
+      "original": "777fd7e69600bd3179aecca34b857ef10b6612769987b56dd5846810fddb6f44",
+      "checks": {
+        "host": {
+          "rows": 175,
+          "max_error": 1,
+          "state": 40400,
+          "binary": "0a2b99dc977294aca90d3b3ddffbade092087398a50d5da1b74d451832404a8a",
+          "original_rows_equal": true
+        },
+        "san": {
+          "rows": 175,
+          "max_error": 1,
+          "state": 40400,
+          "binary": "3e7a7cdd56fb0196ae6008b44b06cd1a9533d38817c81a766739003e3723eecc",
+          "original_rows_equal": true
+        },
+        "arm": {
+          "rows": 175,
+          "max_error": 1,
+          "state": 40400,
+          "binary": "da4dcca8983d3b43124251ba0d20e4355748736dbafd56aa61f5b3df5877603b",
+          "original_rows_equal": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {
+      "name": "reference",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/../build/research/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ACOUSTIC_PROFILE": "reference"
+      }
+    },
+    {
+      "name": "partitioned",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/../build/research/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ACOUSTIC_PROFILE": "partitioned"
+      }
+    },
+    {
+      "name": "throughput",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/../build/research/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ACOUSTIC_PROFILE": "throughput"
+      }
+    }
+  ]
+}

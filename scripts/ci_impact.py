@@ -90,6 +90,85 @@ DEVICE_RESEARCH_FILES = {
     # FE-DUALMIC-STAGES-D1: isolated host research observer build, no SDK change.
     "tools/codex_assets/dualmic_stages_build.py",
 }
+# Standalone research build and offline replay only. Keep explicit paths so
+# new sources still require classification. Full verification remains active.
+ACOUSTIC_RESEARCH_FILES = {
+    "research/CMakeLists.txt",
+    "research/CMakePresets.json",
+    "research/acoustic_lab/CMakeLists.txt",
+    "research/acoustic_lab/benchmarks/timing.c",
+    "research/acoustic_lab/include/acoustic_echo.h",
+    "research/acoustic_lab/include/acoustic_enhancer.h",
+    "research/acoustic_lab/include/acoustic_guard.h",
+    "research/acoustic_lab/include/acoustic_spectrum.h",
+    "research/acoustic_lab/include/acoustic_stream.h",
+    "research/acoustic_lab/models/learned_weights.h",
+    "research/acoustic_lab/src/core/enhancer.c",
+    "research/acoustic_lab/src/core/stream.c",
+    "research/acoustic_lab/src/echo/echo.c",
+    "research/acoustic_lab/src/noise/spectrum.c",
+    "research/acoustic_lab/src/speech/guard.c",
+    "research/acoustic_lab/tests/test_echo.c",
+    "research/acoustic_lab/tests/test_guard.c",
+    "research/acoustic_lab/tests/test_partition.c",
+    "research/acoustic_lab/tests/test_spectrum.c",
+    "research/acoustic_lab/tests/test_stream.c",
+    "research/acoustic_lab/tools/echo_runner.c",
+    "research/acoustic_lab/tools/enhance_runner.c",
+    "research/acoustic_lab/tools/guard_runner.c",
+    "research/acoustic_lab/tools/spectrum_runner.c",
+    "research/experiments/echo/echo_host.json",
+    "research/experiments/echo/echo_initial.json",
+    "research/experiments/echo/echo_numerics.json",
+    "research/experiments/echo/echo_results.json",
+    "research/experiments/echo/residuals.json",
+    "research/experiments/frontend/guard_checks.json",
+    "research/experiments/frontend/numerics.json",
+    "research/experiments/partitioned/partition_results.json",
+    "research/experiments/performance/arm_cost.json",
+    "research/experiments/performance/host_timing.json",
+    "research/experiments/performance/schedule_results.json",
+    "research/experiments/registry.json",
+    "research/experiments/throughput/hundred_results.json",
+    "research/experiments/throughput/rotation_results.json",
+    "tools/codex_assets/acoustic_lab/__init__.py",
+    "tools/codex_assets/acoustic_lab/check_registry.py",
+    "tools/codex_assets/acoustic_lab/compare_schedule.py",
+    "tools/codex_assets/acoustic_lab/echo_verify.py",
+    "tools/codex_assets/acoustic_lab/guard_history_check.py",
+    "tools/codex_assets/acoustic_lab/partition_verify.py",
+    "tools/codex_assets/acoustic_lab/reference.py",
+    "tools/codex_assets/acoustic_lab/residual_report.py",
+    "tools/codex_assets/acoustic_lab/test_registry.py",
+    "tools/codex_assets/acoustic_lab/timing_equivalence.py",
+    "tools/codex_assets/acoustic_lab/tracking_stress.py",
+    "tools/codex_assets/acoustic_lab/verify.py",
+    "tools/codex_assets/acoustic_lab/wav.py",
+    "tools/codex_assets/f10_background_attribution.py",
+    "tools/codex_assets/f10_band_guard.py",
+    "tools/codex_assets/f10_causal_fit.py",
+    "tools/codex_assets/f10_common_replay.py",
+    "tools/codex_assets/f10_dense_replay.py",
+    "tools/codex_assets/f10_dual_window.py",
+    "tools/codex_assets/f10_joined.py",
+    "tools/codex_assets/f10_learned_guard.py",
+    "tools/codex_assets/f10_onset_eval.py",
+    "tools/codex_assets/f10_pending_check.py",
+    "tools/codex_assets/f10_recorded_compare.py",
+    "tools/codex_assets/f10_sparse_replay.py",
+    "tools/codex_assets/f10_spatial_mix.py",
+    "tools/codex_assets/f10_spatial_probe.py",
+    "tools/codex_assets/f10_stationary.py",
+    "tools/codex_assets/f10_temporal_guard.py",
+    "tools/codex_assets/f10_wav.py",
+    "tools/codex_assets/test_f10_causal.py",
+    "tools/codex_assets/test_f10_dual_window.py",
+    "tools/codex_assets/test_f10_learned_guard.py",
+    "tools/codex_assets/test_f10_sparse_replay.py",
+    "tools/codex_assets/test_f10_spatial_mix.py",
+    "tools/codex_assets/test_f10_temporal_guard.py",
+    "tools/codex_assets/test_f10_wav.py",
+}
 RELEASE_NEUTRAL_FILES = {
     "tools/codex_assets/__init__.py", "tools/codex_assets/immutable_whitespace.py",
     ".gitignore", ".gitattributes",
@@ -136,7 +215,7 @@ RELEASE_NEUTRAL_FILES = {
     "tools/runner_preflight.py",
     # Research acoustic-threshold decisions do not modify published DSP/ABI.
     "tools/acoustic_upgrade_decision.py",
-} | DEVICE_RESEARCH_FILES
+} | DEVICE_RESEARCH_FILES | ACOUSTIC_RESEARCH_FILES
 RELEASE_NEUTRAL_VALIDATION_FILES = {
     # Canonical host-side transcript/event measurement for the explicitly
     # authorized dual-mic downstream study. No SDK, DSP or public ABI change;
@@ -779,7 +858,8 @@ def analyze(paths: list[str], force_full: bool = False, cmake_version_only_chang
             flags["validation"] = True
         elif p == "tools/acoustic_upgrade_decision.py":
             flags["unknown"] = True
-        elif p in ("tools/runner_preflight.py", "tools/codex_assets/dualmic_stages_build.py"):
+        elif p in ACOUSTIC_RESEARCH_FILES or p in (
+                "tools/runner_preflight.py", "tools/codex_assets/dualmic_stages_build.py"):
             # Research source-bound readiness and isolated observer builds are
             # release-neutral; their source/ABI decisions require full CI.
             flags["unknown"] = True
@@ -1047,6 +1127,16 @@ def self_test() -> None:
     assert runner["full"] and not runner["docs_only"]
     for path in sorted(DEVICE_RESEARCH_FILES):
         assert is_release_neutral(path)
+    for path in sorted(ACOUSTIC_RESEARCH_FILES):
+        assert is_release_neutral(path), path
+        impact = analyze([path])
+        assert impact["full"] and not impact["docs_only"], path
+    for path in ("research/acoustic_lab/src/unregistered.c",
+                 "tools/codex_assets/acoustic_lab/unregistered.py",
+                 "tools/codex_assets/f10_unregistered.py",
+                 "research/experiments/other.json", "CMakeLists.txt",
+                 "include/acoustic_guard.h", "src/echo/echo.c"):
+        assert not is_release_neutral(path), path
     assert not is_release_neutral("tools/codex_assets/unregistered_backend.py")
     assert not is_release_neutral("tools/codex_assets/dualmic_stages_build_unregistered.py")
     dualmic_observer = analyze(["tools/codex_assets/dualmic_stages_build.py"])

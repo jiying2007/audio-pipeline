@@ -1,5 +1,7 @@
 # 双麦语音增强实验室
 
+首次构建请先看[研究导航与固定配置](../README.zh-CN.md)。本页提供独立构建和单变量实验入口。
+
 [整链百倍目标复审](../experiments/throughput/HUNDRED_RESULTS.zh-CN.md)记录分阶段耗时、合成反例及复验入口。所有新开关默认关闭。
 
 [分区模式及 ARM 实测](../experiments/partitioned/PARTITION_RESULTS.zh-CN.md)提供当前研究包的构建选项和入口。分区模式需要显式选择，现有默认接口仍保留对照。

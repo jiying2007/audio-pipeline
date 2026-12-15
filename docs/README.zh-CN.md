@@ -2,6 +2,8 @@
 
 ## 双麦语音增强实验
 
+[研究工程导航、实验索引与一键复验](../research/README.zh-CN.md)
+
 [整链百倍目标、性能实测与架构复审](../research/experiments/throughput/HUNDRED_RESULTS.zh-CN.md)
 
 [分区更新、ARM 向量化和调度实测](../research/experiments/partitioned/PARTITION_RESULTS.zh-CN.md)

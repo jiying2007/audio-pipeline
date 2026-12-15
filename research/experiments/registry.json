@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "legacy": {
+    "path": "docs/research/frontend-evolution-v1/FE_F10_538.results.json",
+    "sha256": "be87854a0c8dec96c18e9308a98786e62b8371194b8b5c16fc35a1489ad9ebfd"
+  },
+  "model": {
+    "path": "research/acoustic_lab/models/learned_weights.h",
+    "sha256": "a447c59ee9e06a8ed4ec59969bf91cb796f3578030f4b568fda09547d60dc34b",
+    "source": "tests/research/f10_reference/learned_weights.h"
+  },
+  "studies": [
+    {
+      "id": "frontend",
+      "profile": "reference",
+      "status": "baseline",
+      "documents": [
+        "research/experiments/frontend/PROTOCOL.zh-CN.md",
+        "research/experiments/frontend/STREAM_PROTOCOL.zh-CN.md"
+      ],
+      "evidence": [
+        {
+          "path": "research/experiments/frontend/guard_checks.json",
+          "sha256": "6803f0f09cac0de3ebd2e06fc6f15bc3b6899be3f2073910dcf8fc70bd0d3ab5"
+        },
+        {
+          "path": "research/experiments/frontend/numerics.json",
+          "sha256": "4739ce3b678baa2d48bb2934869030f98cafa1248af3ce62d5048053f85f3a6a"
+        }
+      ]
+    },
+    {
+      "id": "echo",
+      "profile": "reference",
+      "status": "exploratory",
+      "documents": [
+        "research/experiments/echo/ECHO_PROTOCOL.zh-CN.md",
+        "research/experiments/echo/ECHO_RESULTS.zh-CN.md",
+        "research/experiments/echo/RESIDUAL_PROTOCOL.zh-CN.md",
+        "research/experiments/echo/TWIDDLE_PROTOCOL.zh-CN.md",
+        "research/experiments/echo/UNIFORM_GAIN_PROTOCOL.zh-CN.md"
+      ],
+      "evidence": [
+        {
+          "path": "research/experiments/echo/echo_host.json",
+          "sha256": "31c7c2d79514388cca73fc9753dead760bf586551b8550c48c1ceaa9eabfcf9a"
+        },
+        {
+          "path": "research/experiments/echo/echo_initial.json",
+          "sha256": "61ade00f93bfc7a827cf10420ea289add32c71dd9e721666136489998abfe532"
+        },
+        {
+          "path": "research/experiments/echo/echo_numerics.json",
+          "sha256": "06755c7297e05a7c4475c4a96e8efecb1f243e216614fe3ecc556622c691df11"
+        },
+        {
+          "path": "research/experiments/echo/echo_results.json",
+          "sha256": "08e8e7e5e462a1bba0c0c79a6e3020d8ec43185d038a05e0f1871bb56545cd55"
+        },
+        {
+          "path": "research/experiments/echo/residuals.json",
+          "sha256": "66af3319c4ecc6ad66efd794d40ebbc4cab8739589057fd041df359bea974411"
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "profile": "reference",
+      "status": "exploratory",
+      "documents": [
+        "research/experiments/performance/ARM_COST.zh-CN.md",
+        "research/experiments/performance/ARM_COST_PROTOCOL.zh-CN.md",
+        "research/experiments/performance/CACHE_PROTOCOL.zh-CN.md",
+        "research/experiments/performance/COMPACT_PROTOCOL.zh-CN.md",
+        "research/experiments/performance/CPU_PROTOCOL.zh-CN.md",
+        "research/experiments/performance/SCHEDULE_PROTOCOL.zh-CN.md",
+        "research/experiments/performance/SCHEDULE_RESULTS.zh-CN.md",
+        "research/experiments/performance/SCHEDULING_NEXT.zh-CN.md",
+        "research/experiments/performance/TIMING_PROTOCOL.zh-CN.md"
+      ],
+      "evidence": [
+        {
+          "path": "research/experiments/performance/arm_cost.json",
+          "sha256": "040f82f92d38218a2181e065bdacbf9123af1b828d501708c3b55ace097df02d"
+        },
+        {
+          "path": "research/experiments/performance/host_timing.json",
+          "sha256": "b8963b8209ed6dfe0735a0bb4963bfbfd7e4502f1834ec8b2299ac8ad76f302e"
+        },
+        {
+          "path": "research/experiments/performance/schedule_results.json",
+          "sha256": "dd5b1c8e9560ffe838ceb556f63fdf15583af15e14b1a0dcfe568b4933dc0161"
+        }
+      ]
+    },
+    {
+      "id": "partitioned",
+      "profile": "partitioned",
+      "status": "candidate",
+      "documents": [
+        "research/experiments/partitioned/PARTITION_AFFINITY.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_DECAY.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_GUARD.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_PACING.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_PERIOD.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_POWER.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_PRIORITY.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_PROTOCOL.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_REFINE.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_REPLAY.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_RESULTS.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_SUPPORT.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_VECTOR.zh-CN.md",
+        "research/experiments/partitioned/PARTITION_WEIGHT.zh-CN.md"
+      ],
+      "evidence": [
+        {
+          "path": "research/experiments/partitioned/partition_results.json",
+          "sha256": "0a7b275e946a85f8f12896d39c9d284ed13be16164a02ba41337cab571c6ee1d"
+        }
+      ]
+    },
+    {
+      "id": "throughput",
+      "profile": "throughput",
+      "status": "quality-regression",
+      "documents": [
+        "research/experiments/throughput/HUNDRED_COMBINED.zh-CN.md",
+        "research/experiments/throughput/HUNDRED_DESIGN.zh-CN.md",
+        "research/experiments/throughput/HUNDRED_PROTOCOL.zh-CN.md",
+        "research/experiments/throughput/HUNDRED_RESULTS.zh-CN.md",
+        "research/experiments/throughput/HUNDRED_ROTATION.zh-CN.md",
+        "research/experiments/throughput/HUNDRED_STRESS.zh-CN.md",
+        "research/experiments/throughput/HUNDRED_SYNTHESIS.zh-CN.md",
+        "research/experiments/throughput/HUNDRED_TRACKING.zh-CN.md"
+      ],
+      "evidence": [
+        {
+          "path": "research/experiments/throughput/hundred_results.json",
+          "sha256": "3b780df7013ded071b4ea95c644d50816490496f5aac73dcad7c8d3623d8d821"
+        },
+        {
+          "path": "research/experiments/throughput/rotation_results.json",
+          "sha256": "207ad9b375d9ddb1d4bcb1dc573179bef0a237229eea585ede809750d3948579"
+        }
+      ]
+    }
+  ]
+}

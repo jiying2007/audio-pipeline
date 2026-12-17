@@ -1,0 +1,11 @@
+# FE-F10-186. Private single-erasure probe, split at the recovery boundary.
+include("${CMAKE_CURRENT_LIST_DIR}/match_tail.cmake")
+file(READ "${OUT}" body)
+string(REPLACE "if (lag > 160)" "if (!blend || lag > 160)" body "${body}")
+string(FIND "${body}" "    /* Intact," stop)
+if(stop LESS 0)
+    message(FATAL_ERROR "Missing probe loop")
+endif()
+string(SUBSTRING "${body}" 0 ${stop} prefix)
+file(READ "${CMAKE_CURRENT_LIST_DIR}/blend_freeze.inc" loop)
+file(WRITE "${OUT}" "static int blend = 1;\n${prefix}${loop}\n")

@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.16)
+if(NOT IS_DIRECTORY "${OUT}" OR NOT IS_DIRECTORY "${BASE}")
+    message(FATAL_ERROR "Supply OUT and BASE directories")
+endif()
+function(check_source name sha)
+    file(SHA256 "${BASE}/${name}" actual)
+    if(NOT actual STREQUAL sha)
+        message(FATAL_ERROR "Expected FE-F10-177 ${name}")
+    endif()
+endfunction()
+check_source(follow_stream.c 220c1459e7482f14d50f4e36515873bd7d43294f06af61f3f5f13269f30bcf12)
+check_source(follow_probe.c 1fb39ba4d7e8a8b530670ab78d3e60a6339a409f2cfca4aa262f3def0174794f)
+check_source(spatial.c b2e7fafa23e197b899dd846dc603eeb3638699e6847f5022b4eb291c5ead3fee)
+check_source(spatial.h 2e73b6a54f90c200954975c7993046833649a9253fa8970ce9a93473979c385a)
+check_source(recombine.inc f73d8fafc2f75478ba2b603743b9c10784874b7e3221b135f180ba8c93996aa6)
+foreach(name spatial.c spatial.h recombine.inc)
+    configure_file("${BASE}/${name}" "${OUT}/${name}" COPYONLY)
+endforeach()
+file(READ "${BASE}/follow_stream.c" code)
+string(REPLACE "return sustained(f, power && !near && !hot);" [=[if (f->run >= 10 && f->run < 19 && power && hot && !near)
+        return sustained(f, 1);
+    return sustained(f, power && !near && !hot);]=] revised "${code}")
+if(revised STREQUAL code)
+    message(FATAL_ERROR "Expected release rule")
+endif()
+file(WRITE "${OUT}/follow_stream.c" "${revised}")
+file(READ "${BASE}/follow_probe.c" probe)
+file(WRITE "${OUT}/legacy.c" "${probe}")
+string(REPLACE "if (released(&a, 1, 0, 1) || a.run) return 24;" [=[if (!released(&a, 1, 0, 1) || a.run != 19) return 24;
+    a.run = 9;
+    if (released(&a, 1, 0, 1) || a.run) return 28;
+    a.run = 10;
+    if (!released(&a, 1, 0, 1) || a.run != 11) return 29;
+    if (released(&a, 1, 1, 1) || a.run) return 30;]=] test "${probe}")
+if(test STREQUAL probe)
+    message(FATAL_ERROR "Expected legacy check")
+endif()
+file(WRITE "${OUT}/follow_probe.c" "${test}")

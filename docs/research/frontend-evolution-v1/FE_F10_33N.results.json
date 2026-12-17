@@ -1,0 +1,106 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_33.results.json": "2bf53dd62a7d6cc228dd4f5ac6f5eea5c1c1dc5111c3c2c1cef24d02034c3817",
+    "docs/research/frontend-evolution-v1/FE_F10_33_NEGATIVE.zh-CN.md": "156147452b4ac7a1078fee575c7dca79838bf740b741ee423cfa5508ce29012d",
+    "tests/research/f10_reference/peak_analysis.py": "bd609c7af05b0ebf0d59d4d8542b19717722ef794ea808f6081067b586ab3bf7",
+    "tests/research/f10_reference/isolate.py": "bb0d5dd56d962c113b6e557ac31f4651e5e1979227e8b783f63436a186ca4911"
+  },
+  "order": [
+    "MDF call",
+    "MDF assistant",
+    "NLMS call",
+    "NLMS assistant"
+  ],
+  "rows": [
+    {
+      "profile": "call",
+      "scene": "interference",
+      "capped": 374,
+      "normal": {
+        "onset": {
+          "power": 0.0011512186381720702
+        },
+        "late": {
+          "power": 0.0010831480668680876
+        }
+      },
+      "candidate": {
+        "onset": {
+          "power": 0.0011512186381720702
+        },
+        "late": {
+          "power": 0.0020287391200216323
+        }
+      },
+      "met": false
+    },
+    {
+      "profile": "assistant",
+      "scene": "interference",
+      "capped": 362,
+      "normal": {
+        "onset": {
+          "power": 0.0011646647476293145
+        },
+        "late": {
+          "power": 0.0011069754815119222
+        }
+      },
+      "candidate": {
+        "onset": {
+          "power": 0.0011646647476293145
+        },
+        "late": {
+          "power": 0.0022317062790984154
+        }
+      },
+      "met": false
+    },
+    {
+      "profile": "call",
+      "scene": "interference",
+      "capped": 371,
+      "normal": {
+        "onset": {
+          "power": 0.000824978866233838
+        },
+        "late": {
+          "power": 0.0009321839273811174
+        }
+      },
+      "candidate": {
+        "onset": {
+          "power": 0.000824978866233838
+        },
+        "late": {
+          "power": 0.00207362472852686
+        }
+      },
+      "met": false
+    },
+    {
+      "profile": "assistant",
+      "scene": "interference",
+      "capped": 366,
+      "normal": {
+        "onset": {
+          "power": 0.0008095177144592666
+        },
+        "late": {
+          "power": 0.0009707791003437437
+        }
+      },
+      "candidate": {
+        "onset": {
+          "power": 0.0008095177144592666
+        },
+        "late": {
+          "power": 0.0021601278521551784
+        }
+      },
+      "met": false
+    }
+  ],
+  "command": "rtk proxy python3 -B -c 'import sys,json,numpy as np\nfrom pathlib import Path\nsys.path.insert(0,\"tests/research/f10_reference\")\nfrom peak_analysis import development\nfrom isolate import signals\na,b=signals(\"double\"),signals(\"interference\")\nassert all(np.array_equal(a[i],b[i]) for i in (0,1)) and not b[2].any() and a[2].any()\nprint(json.dumps([development(Path(\"/tmp/ap6-\"+backend+\"33\"),p,\"interference\",Path(\"/tmp/ap6-\"+backend+\"30\")) for backend in (\"mdf\",\"nlms\") for p in (\"call\",\"assistant\")],allow_nan=False))'"
+}

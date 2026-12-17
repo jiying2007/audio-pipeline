@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.16)
+set(base "${CMAKE_CURRENT_LIST_DIR}/../../../tools/codex_assets/f10_snapshot_boundary.py")
+file(SHA256 "${base}" sha)
+if(NOT sha STREQUAL "fec9eb288197687688423aa046bbe39c60355484df5521869217b65dfe04ab13" OR EXISTS "${OUT}")
+    message(FATAL_ERROR "Expected frozen 238 diagnostic and fresh output")
+endif()
+file(READ "${base}" code)
+string(REPLACE "FE-F10-238" "FE-F10-292 diagnostic" code "${code}")
+string(REPLACE "04ccd0f06c9d1a9b0add31936f36a881b7a4d38493d06de77b44821836687c92" "fb843a3b85151248bb5ac865fdb7c434fa1467cd554e1a2dd3d194f5ec33fdba" code "${code}")
+string(REPLACE "47e97415a0440034055efb8f9965e415a1b3f29b9e8b50b848d71385ab5f184a" "78ac659964bf6cf66e93f201d3ce6a75a4fdd31930604a97bcf7bfcc42da3f5e" code "${code}")
+string(REPLACE "all(v and max(v)<176 for v in affected.values())"
+    "all(not r[k]['beyond'] and r[k]['error_change'] <= 0 for r in rows for k in affected)" code "${code}")
+string(REPLACE "    return dict(met=" [=[    changes = [int(np.count_nonzero(clean[0][k, 203:208] != clean[1][k, 203:208])) for k in (2, 4)]
+    return dict(changes=changes, met=all(changes) and ]=] code "${code}")
+file(WRITE "${OUT}" "${code}")

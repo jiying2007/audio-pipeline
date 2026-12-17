@@ -27,6 +27,10 @@ Stage code must never depend on `src/modules`, core or Linux runtime. Sibling st
 
 ## Composition and build envelope
 
+`ap_bench` uses the compiled CALL defaults for omitted I/O rate and microphone count. An explicit I/O rate cannot raise the internal rate above the configured default. A failed render push or capture exits with code 3 before timing that frame.
+
+Fresh single-microphone builds omit BF from the default module set. An explicit or cached module list containing BF requires two microphones. Remove BF from a custom list or use `-UAP_MODULES` to restore the defaults for the selected geometry. The ALSA runtime duplex example caps the internal rate at the configured default while retaining the requested I/O rate.
+
 A research build has both module composition and a bounded geometry envelope:
 
 ```text

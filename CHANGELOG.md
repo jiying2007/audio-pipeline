@@ -1,3 +1,13 @@
+# 2.3.67
+
+- Skip ERLE and convergence updates for stale render references observed by SYNC.
+- Exclude beamforming from the single-microphone default and reject incompatible
+  cached configurations. Respect the internal sample rate limit in the runtime example.
+- Restart partial ALSA transfers after queue resets, propagate discontinuities,
+  and make the benchmark reject failed frames.
+- Add F10 host research probes and recorded AEC validation cases. The extended
+  speech and reference-gap evaluations still have failures. No target qualification.
+
 # 2.3.66
 
 - Research validation: bind each report to the exact bytes of the research

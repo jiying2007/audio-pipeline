@@ -17,6 +17,7 @@ import unittest
 from unittest import mock
 
 import ap_current_ci as ap
+from f10_quality_view import prior_quality
 
 
 class SelectorTests(unittest.TestCase):
@@ -108,13 +109,62 @@ class SelectorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ROLLBACK"):
                 ap.select("pull_request", "", invalid, self.current)
 
+    def historical_ci_transport_after(self, path, row):
+        # Keep the old transition's exact payload; only project the two known
+        # successor paths after validating actual current bytes and old parent.
+        actual = (ap.ROOT / path).read_bytes()
+        if path == "tests/validation/frontend_evolution/test_fe09_same_run_artifact_download.py":
+            self.assertEqual(ap.sha256(actual), "a3d2ce0b1d45fef1a7179cd673747fc1de082149ca6c3831b98bd55c93f96a7d")
+            prior = actual.replace(
+                b"    from f10_quality_view import prior_quality\n", b"", 1
+            ).replace(b"jobs(prior_quality(actual.encode()).decode())", b"jobs(actual)", 1)
+            self.assertEqual(ap.sha256(prior), row["sha256"])
+            return prior
+        if path == ".github/workflows/quality.yml":
+            actual = prior_quality(actual)
+        successor = self.config["workflow"]["reviewed_fe03_source_recovery"]
+        registered = successor["files"].get(path)
+        if registered is None:
+            return actual
+        before = ap.git_bytes(successor["public_parent"], path)
+        self.assertEqual(ap.digest_or_none(before), registered["base_sha256"], path)
+        self.assertEqual(ap.sha256(actual), registered["sha256"], path)
+        self.assertEqual(len(actual), registered["size_bytes"], path)
+        self.assertEqual(ap.git_bytes(successor["public_revision"], path), actual)
+        self.assertEqual(ap.validate_transition(path, before, actual, self.config), "support")
+        self.assertEqual(ap.sha256(before), row["sha256"], path)
+        self.assertEqual(len(before), row["size_bytes"], path)
+        return before
+
+    def test_exact_fe03_successor_scope_has_no_engineering_authority_or_rollback(self):
+        registry = self.config["workflow"]["reviewed_fe03_source_recovery"]
+        self.assertEqual(registry["file_count"], len(registry["files"]))
+        changes = {}
+        for path, row in registry["files"].items():
+            before = ap.git_bytes(registry["public_parent"], path)
+            after = (ap.ROOT / path).read_bytes()
+            if path == ".github/workflows/quality.yml":
+                after = prior_quality(after)
+            self.assertEqual(ap.digest_or_none(before), row["base_sha256"], path)
+            self.assertEqual(ap.sha256(after), row["sha256"], path)
+            self.assertEqual(len(after), row["size_bytes"], path)
+            self.assertEqual(after, ap.git_bytes(registry["public_revision"], path))
+            self.assertEqual(ap.validate_transition(path, before, after, self.config), "support")
+            for bad_before, bad_after in ((after, before), (b"unregistered base", after),
+                                          (before, after + b"\nextra\n"), (before, None)):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    ap.validate_transition(path, bad_before, bad_after, self.config)
+            changes[path] = (before, after)
+        self.assert_flags(ap.select("pull_request", "", changes, self.current), False, False)
+        self.assert_flags(ap.select("push", "", changes, self.current), False, False)
+
     def test_closed_ci_transport_rows_bind_actual_bytes_from_both_public_bases(self):
         registry = self.config["workflow"]["reviewed_ci_source_transport"]
         for base in (registry["public_parent"], registry["base_main"]):
             changes = {}
             for path, row in registry["files"].items():
                 before = ap.git_bytes(base, path)
-                after = (ap.ROOT / path).read_bytes()
+                after = self.historical_ci_transport_after(path, row)
                 key = "base_sha256" if base == registry["public_parent"] else "main_base_sha256"
                 self.assertEqual(ap.digest_or_none(before), row[key], path)
                 self.assertEqual(ap.sha256(after), row["sha256"], path)
@@ -125,9 +175,9 @@ class SelectorTests(unittest.TestCase):
 
     def test_closed_ci_transport_cannot_admit_reverse_unknown_base_or_changed_payload(self):
         registry = self.config["workflow"]["reviewed_ci_source_transport"]
-        for path in registry["files"]:
+        for path, row in registry["files"].items():
             before = ap.git_bytes(registry["public_parent"], path)
-            after = (ap.ROOT / path).read_bytes()
+            after = self.historical_ci_transport_after(path, row)
             self.assertEqual(ap.validate_transition(path, before, after, self.config), "support")
             for bad_before, bad_after in ((after, before),
                     (b"unregistered predecessor\n", after),
@@ -142,8 +192,8 @@ class SelectorTests(unittest.TestCase):
             for path in registry["files"]:
                 changes[path] = (ap.git_bytes(ap.MAIN_REFERENCE, path),
                                  ap.git_bytes(registry["public_revision"], path))
-        for path in self.config["workflow"]["reviewed_ci_source_transport"]["files"]:
-            changes[path] = (ap.git_bytes(ap.MAIN_REFERENCE, path), (ap.ROOT / path).read_bytes())
+        for path, row in self.config["workflow"]["reviewed_ci_source_transport"]["files"].items():
+            changes[path] = (ap.git_bytes(ap.MAIN_REFERENCE, path), self.historical_ci_transport_after(path, row))
         self.assert_flags(ap.select("pull_request", "", changes, self.current), True, True)
 
     def test_after_transport_merge_actual_base_is_used(self):
@@ -164,6 +214,8 @@ class SelectorTests(unittest.TestCase):
         changes = {name: (None, b"selector-only future result fixture; no measurement claim\n") for name in ap.RESULT_PATHS}
         self.assert_flags(ap.select("pull_request", "", changes, self.current), False, False)
         current = (ap.ROOT / ap.NAVIGATION).read_bytes()
+        from webrtc_aec3_linear_tap_ci import strip_navigation
+        current = strip_navigation(current)
         result_link = ap.NAVIGATION_ENTRIES[-1].encode()
         self.assertLessEqual(current.count(result_link), 1)
         unpublished = current.replace(result_link, b"")
@@ -520,9 +572,22 @@ class EngineeringDataTests(unittest.TestCase):
     def test_main_dsp_and_observer_pins_are_actual_git_bytes(self):
         pins = ap.plan()["source"]["main_reference_files_sha256"]
         self.assertEqual(len(pins), 59)
+        # AP still refers to its original engineering source. Validate the
+        # two F10 changes separately against the reviewed R12 proposal.
+        forward = {
+            "CMakeLists.txt": "1126c8b845e1258aa344f922333e996cdb52732fcd5721a1d4c17750242b99e7",
+            "src/core/ap_pipeline.c": "b77a5330823c7f46f5ef4169d54ad8571a8cd5d753038992fef82dbbf52b7881",
+        }
+        self.assertTrue(forward.keys() <= pins.keys())
         for name, digest in pins.items():
-            self.assertEqual(ap.sha256((ap.ROOT / name).read_bytes()), digest)
-            self.assertEqual((ap.ROOT / name).read_bytes(), ap.git_bytes(ap.MAIN_REFERENCE, name))
+            original = ap.git_bytes(ap.MAIN_REFERENCE, name)
+            self.assertEqual(ap.sha256(original), digest)
+            actual = (ap.ROOT / name).read_bytes()
+            self.assertEqual(ap.sha256(actual), forward.get(name, digest))
+            if name in forward:
+                self.assertNotEqual(actual, original)
+            else:
+                self.assertEqual(actual, original)
 
     def test_configuration_has_no_revision_or_dsp_override(self):
         tools = {name: {"path": "/usr/bin/" + name} for name in ("gcc", "cmake", "make")}

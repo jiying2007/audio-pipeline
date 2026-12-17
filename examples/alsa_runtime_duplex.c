@@ -302,7 +302,7 @@ int main(int argc, char **argv) {
         (playback && configure_pcm(playback, 1u, rate) < 0)) goto done;
 
     cfg.io_sample_rate_hz = rate;
-    cfg.internal_sample_rate_hz = rate < 16000u ? rate : 16000u;
+    if (rate < cfg.internal_sample_rate_hz) cfg.internal_sample_rate_hz = rate;
     cfg.mic_channels = mic_channels;
     if (mic_channels == 1u) cfg.stages &= ~AP_STAGE_BF;
     if (ap_pipeline_validate_config(&cfg) != AP_OK) {

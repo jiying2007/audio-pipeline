@@ -1,0 +1,101 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_149_PLAN.zh-CN.md": "96ecc9034af69f70628a37fa74e9b83220ce25b7256b00b7aff6bc550f7b04a2",
+    "tests/research/f10_reference/gap_object.cmake": "4b501f720d1918cb81d967d9354605e5ab48c41744d609fc9b3a05f53f6e54a8",
+    "tests/research/f10_reference/gap_skip_first.cmake": "a69df6fc64f2f67bac07c1c4ad858f085bb0e4e0db87acca4f21ac4ad1ec4a9e",
+    "tests/research/f10_reference/gap_cubic.cmake": "8acfd2793d8713c2c8aadeb68e28b8820003319ece9feb47be7ca9aa815eaaef",
+    "tests/research/f10_reference/gap_shape.cmake": "df324c562abb6c500582eb3e9bb55eefe518fc56c3bc57904431273900a2815b",
+    "tests/research/f10_reference/gap_gain.c": "4f06fd05840c5f3af8898458a33ee763980515e6a0a583f0ec7bb7a724e5e349",
+    "docs/research/frontend-evolution-v1/FE_F10_147.results.json": "ec7cb6a98649903612c8e8f7a54b0ed3e2d9bfd5c513149e3d948f972890dac0",
+    "docs/research/frontend-evolution-v1/FE_F10_113.results.json": "b665b174019f2e611aa8516b9f3a675cf967507023eb6c04931e0d43da980561"
+  },
+  "commands": [
+    {
+      "cmd": "sha256sum /opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc",
+      "output": "82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  /opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc\n"
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc --version",
+      "output": "arm-linux-gnueabihf-gcc (Linaro GCC 6.3-2017.02) 6.3.1 20170109\nCopyright (C) 2016 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    {
+      "cmd": "mkdir /tmp/ap149.rroU5Xeq/a",
+      "output": ""
+    },
+    {
+      "cmd": "cmake -DOUT=/tmp/ap149.rroU5Xeq/a/gap.c -P tests/research/f10_reference/gap_object.cmake",
+      "output": ""
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc -std=c11 -O3 -Wall -Wextra -Werror -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -ffp-contract=off -fstack-usage -c /tmp/ap149.rroU5Xeq/a/gap.c -o /tmp/ap149.rroU5Xeq/a/gap.o",
+      "output": ""
+    },
+    {
+      "cmd": "sha256sum /tmp/ap149.rroU5Xeq/a/gap.c /tmp/ap149.rroU5Xeq/a/gap.o",
+      "output": "5aac9f96e524440d2ad7e2a96067cde120db1375a2de91c94790511487f1d5c2  /tmp/ap149.rroU5Xeq/a/gap.c\n213e7c650243e7af17937945cab7e78da7c2380a0fe8bb9c84a8a981158a2e73  /tmp/ap149.rroU5Xeq/a/gap.o\n"
+    },
+    {
+      "cmd": "head /tmp/ap149.rroU5Xeq/a/gap.su",
+      "output": "gap.c:9:13:shape\t2584\tstatic\ngap.c:23:5:process\t16\tstatic\n"
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-size /tmp/ap149.rroU5Xeq/a/gap.o",
+      "output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    532\t      0\t      0\t    532\t    214\t/tmp/ap149.rroU5Xeq/a/gap.o\n"
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-nm -S /tmp/ap149.rroU5Xeq/a/gap.o",
+      "output": "000001b8 0000005c T process\n00000000 000001b6 t shape\n"
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-objdump -dr /tmp/ap149.rroU5Xeq/a/gap.o",
+      "output": "\n/tmp/ap149.rroU5Xeq/a/gap.o:     file format elf32-littlearm\n\n\nDisassembly of section .text:\n\n00000000 <shape>:\n   0:\tb5f0      \tpush\t{r4, r5, r6, r7, lr}\n   2:\tf6ad 2d04 \tsubw\tsp, sp, #2564\t; 0xa04\n   6:\teef5 3b00 \tvmov.f64\td19, #80\t; 0x3e800000  0.250\n   a:\t4604      \tmov\tr4, r0\n   c:\t4603      \tmov\tr3, r0\n   e:\t466d      \tmov\tr5, sp\n  10:\t466e      \tmov\tr6, sp\n  12:\t2101      \tmovs\tr1, #1\n  14:\t2200      \tmovs\tr2, #0\n  16:\tb1da      \tcbz\tr2, 50 <shape+0x50>\n  18:\ted93 7a00 \tvldr\ts14, [r3]\n  1c:\t29a0      \tcmp\tr1, #160\t; 0xa0\n  1e:\ted53 6a01 \tvldr\ts13, [r3, #-4]\n  22:\teeb7 7ac7 \tvcvt.f64.f32\td7, s14\n  26:\teef7 0ae6 \tvcvt.f64.f32\td16, s13\n  2a:\tee77 1b07 \tvadd.f64\td17, d7, d7\n  2e:\tee70 1ba1 \tvadd.f64\td17, d16, d17\n  32:\td01a      \tbeq.n\t6a <shape+0x6a>\n  34:\tedd3 7a01 \tvldr\ts15, [r3, #4]\n  38:\t3304      \tadds\tr3, #4\n  3a:\t3201      \tadds\tr2, #1\n  3c:\t3101      \tadds\tr1, #1\n  3e:\teef7 0ae7 \tvcvt.f64.f32\td16, s15\n  42:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  46:\tee60 0ba3 \tvmul.f64\td16, d16, d19\n  4a:\tece6 0b02 \tvstmia\tr6!, {d16}\n  4e:\te7e2      \tb.n\t16 <shape+0x16>\n  50:\tedd3 7a00 \tvldr\ts15, [r3]\n  54:\ted90 7a00 \tvldr\ts14, [r0]\n  58:\teef7 0ae7 \tvcvt.f64.f32\td16, s15\n  5c:\teef7 1ac7 \tvcvt.f64.f32\td17, s14\n  60:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n  64:\tee70 1ba1 \tvadd.f64\td17, d16, d17\n  68:\te7e4      \tb.n\t34 <shape+0x34>\n  6a:\tee77 0b21 \tvadd.f64\td16, d7, d17\n  6e:\tf50d 6ca0 \tadd.w\tip, sp, #1280\t; 0x500\n  72:\teef5 2b00 \tvmov.f64\td18, #80\t; 0x3e800000  0.250\n  76:\t4663      \tmov\tr3, ip\n  78:\teb0d 01c2 \tadd.w\tr1, sp, r2, lsl #3\n  7c:\t46e6      \tmov\tlr, ip\n  7e:\t466a      \tmov\tr2, sp\n  80:\t2701      \tmovs\tr7, #1\n  82:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n  86:\t2600      \tmovs\tr6, #0\n  88:\tedc1 0b00 \tvstr\td16, [r1]\n  8c:\teddd 4b00 \tvldr\td20, [sp]\n  90:\te014      \tb.n\tbc <shape+0xbc>\n  92:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n  96:\t2fa0      \tcmp\tr7, #160\t; 0xa0\n  98:\ted52 1b02 \tvldr\td17, [r2, #-8]\n  9c:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  a0:\td063      \tbeq.n\t16a <shape+0x16a>\n  a2:\tedd2 1b02 \tvldr\td17, [r2, #8]\n  a6:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  aa:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n  ae:\tedce 0b00 \tvstr\td16, [lr]\n  b2:\t3601      \tadds\tr6, #1\n  b4:\t3701      \tadds\tr7, #1\n  b6:\t3208      \tadds\tr2, #8\n  b8:\tf10e 0e08 \tadd.w\tlr, lr, #8\n  bc:\tedd2 0b00 \tvldr\td16, [r2]\n  c0:\t2e00      \tcmp\tr6, #0\n  c2:\td1e6      \tbne.n\t92 <shape+0x92>\n  c4:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n  c8:\t2fa0      \tcmp\tr7, #160\t; 0xa0\n  ca:\tedd2 1b02 \tvldr\td17, [r2, #8]\n  ce:\tee70 0ba4 \tvadd.f64\td16, d16, d20\n  d2:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  d6:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n  da:\tedce 0b00 \tvstr\td16, [lr]\n  de:\td1e8      \tbne.n\tb2 <shape+0xb2>\n  e0:\teddc 6b00 \tvldr\td22, [ip]\n  e4:\teef5 5b00 \tvmov.f64\td21, #80\t; 0x3e800000  0.250\n  e8:\t2201      \tmovs\tr2, #1\n  ea:\teef0 2b08 \tvmov.f64\td18, #8\t; 0x40400000  3.0\n  ee:\t2100      \tmovs\tr1, #0\n  f0:\te020      \tb.n\t134 <shape+0x134>\n  f2:\tee70 1ba0 \tvadd.f64\td17, d16, d16\n  f6:\t2aa0      \tcmp\tr2, #160\t; 0xa0\n  f8:\ted53 3b02 \tvldr\td19, [r3, #-8]\n  fc:\tee71 1ba3 \tvadd.f64\td17, d17, d19\n 100:\td042      \tbeq.n\t188 <shape+0x188>\n 102:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n 106:\tedd5 3b00 \tvldr\td19, [r5]\n 10a:\tedd3 4b02 \tvldr\td20, [r3, #8]\n 10e:\tee71 1ba4 \tvadd.f64\td17, d17, d20\n 112:\tee53 0ba2 \tvnmls.f64\td16, d19, d18\n 116:\tee41 0ba5 \tvmla.f64\td16, d17, d21\n 11a:\teef7 7be0 \tvcvt.f32.f64\ts15, d16\n 11e:\tedc4 7a00 \tvstr\ts15, [r4]\n 122:\teb0d 06c2 \tadd.w\tr6, sp, r2, lsl #3\n 126:\t3101      \tadds\tr1, #1\n 128:\t3308      \tadds\tr3, #8\n 12a:\t3404      \tadds\tr4, #4\n 12c:\tedd6 4b00 \tvldr\td20, [r6]\n 130:\t3508      \tadds\tr5, #8\n 132:\t3201      \tadds\tr2, #1\n 134:\tedd3 0b00 \tvldr\td16, [r3]\n 138:\t2900      \tcmp\tr1, #0\n 13a:\td1da      \tbne.n\tf2 <shape+0xf2>\n 13c:\tee60 1ba2 \tvmul.f64\td17, d16, d18\n 140:\t2aa0      \tcmp\tr2, #160\t; 0xa0\n 142:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n 146:\tedd3 3b02 \tvldr\td19, [r3, #8]\n 14a:\tee70 0ba6 \tvadd.f64\td16, d16, d22\n 14e:\tee54 1ba2 \tvnmls.f64\td17, d20, d18\n 152:\tee70 0ba3 \tvadd.f64\td16, d16, d19\n 156:\tee40 1ba5 \tvmla.f64\td17, d16, d21\n 15a:\teef7 7be1 \tvcvt.f32.f64\ts15, d17\n 15e:\tedc4 7a00 \tvstr\ts15, [r4]\n 162:\td1de      \tbne.n\t122 <shape+0x122>\n 164:\tf60d 2d04 \taddw\tsp, sp, #2564\t; 0xa04\n 168:\tbdf0      \tpop\t{r4, r5, r6, r7, pc}\n 16a:\teef5 1b00 \tvmov.f64\td17, #80\t; 0x3e800000  0.250\n 16e:\tf50d 629f \tadd.w\tr2, sp, #1272\t; 0x4f8\n 172:\teb0c 06c6 \tadd.w\tr6, ip, r6, lsl #3\n 176:\tedd2 2b00 \tvldr\td18, [r2]\n 17a:\tee70 0ba2 \tvadd.f64\td16, d16, d18\n 17e:\tee60 0ba1 \tvmul.f64\td16, d16, d17\n 182:\tedc6 0b00 \tvstr\td16, [r6]\n 186:\te7ab      \tb.n\te0 <shape+0xe0>\n 188:\teef0 2b08 \tvmov.f64\td18, #8\t; 0x40400000  3.0\n 18c:\tf60d 13f8 \taddw\tr3, sp, #2552\t; 0x9f8\n 190:\teef5 3b00 \tvmov.f64\td19, #80\t; 0x3e800000  0.250\n 194:\tedd3 5b00 \tvldr\td21, [r3]\n 198:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n 19c:\tee71 1ba5 \tvadd.f64\td17, d17, d21\n 1a0:\teb00 0181 \tadd.w\tr1, r0, r1, lsl #2\n 1a4:\tee54 0ba2 \tvnmls.f64\td16, d20, d18\n 1a8:\tee41 0ba3 \tvmla.f64\td16, d17, d19\n 1ac:\teef7 7be0 \tvcvt.f32.f64\ts15, d16\n 1b0:\tedc1 7a00 \tvstr\ts15, [r1]\n 1b4:\te7d6      \tb.n\t164 <shape+0x164>\n 1b6:\tbf00      \tnop\n\n000001b8 <process>:\n 1b8:\t2901      \tcmp\tr1, #1\n 1ba:\td901      \tbls.n\t1c0 <process+0x8>\n 1bc:\t2001      \tmovs\tr0, #1\n 1be:\t4770      \tbx\tlr\n 1c0:\tb510      \tpush\t{r4, lr}\n 1c2:\t4613      \tmov\tr3, r2\n 1c4:\ted9f 7a12 \tvldr\ts14, [pc, #72]\t; 210 <process+0x58>\n 1c8:\tb082      \tsub\tsp, #8\n 1ca:\tf502 7420 \tadd.w\tr4, r2, #640\t; 0x280\n 1ce:\te001      \tb.n\t1d4 <process+0x1c>\n 1d0:\t429c      \tcmp\tr4, r3\n 1d2:\td00b      \tbeq.n\t1ec <process+0x34>\n 1d4:\tecf3 7a01 \tvldmia\tr3!, {s15}\n 1d8:\teef0 7ae7 \tvabs.f32\ts15, s15\n 1dc:\teef4 7a47 \tvcmp.f32\ts15, s14\n 1e0:\teef1 fa10 \tvmrs\tAPSR_nzcv, fpscr\n 1e4:\td9f4      \tbls.n\t1d0 <process+0x18>\n 1e6:\t2001      \tmovs\tr0, #1\n 1e8:\tb002      \tadd\tsp, #8\n 1ea:\tbd10      \tpop\t{r4, pc}\n 1ec:\t6803      \tldr\tr3, [r0, #0]\n 1ee:\t4604      \tmov\tr4, r0\n 1f0:\t2b03      \tcmp\tr3, #3\n 1f2:\td006      \tbeq.n\t202 <process+0x4a>\n 1f4:\tea41 0143 \torr.w\tr1, r1, r3, lsl #1\n 1f8:\t2000      \tmovs\tr0, #0\n 1fa:\tf001 0103 \tand.w\tr1, r1, #3\n 1fe:\t6021      \tstr\tr1, [r4, #0]\n 200:\te7f2      \tb.n\t1e8 <process+0x30>\n 202:\t9101      \tstr\tr1, [sp, #4]\n 204:\t4610      \tmov\tr0, r2\n 206:\tf7ff fefb \tbl\t0 <shape>\n 20a:\t6823      \tldr\tr3, [r4, #0]\n 20c:\t9901      \tldr\tr1, [sp, #4]\n 20e:\te7f1      \tb.n\t1f4 <process+0x3c>\n 210:\t7f7fffff \t.word\t0x7f7fffff\n"
+    },
+    {
+      "cmd": "mkdir /tmp/ap149.rroU5Xeq/b",
+      "output": ""
+    },
+    {
+      "cmd": "cmake -DOUT=/tmp/ap149.rroU5Xeq/b/gap.c -P tests/research/f10_reference/gap_object.cmake",
+      "output": ""
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc -std=c11 -O3 -Wall -Wextra -Werror -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -ffp-contract=off -fstack-usage -c /tmp/ap149.rroU5Xeq/b/gap.c -o /tmp/ap149.rroU5Xeq/b/gap.o",
+      "output": ""
+    },
+    {
+      "cmd": "sha256sum /tmp/ap149.rroU5Xeq/b/gap.c /tmp/ap149.rroU5Xeq/b/gap.o",
+      "output": "5aac9f96e524440d2ad7e2a96067cde120db1375a2de91c94790511487f1d5c2  /tmp/ap149.rroU5Xeq/b/gap.c\n213e7c650243e7af17937945cab7e78da7c2380a0fe8bb9c84a8a981158a2e73  /tmp/ap149.rroU5Xeq/b/gap.o\n"
+    },
+    {
+      "cmd": "head /tmp/ap149.rroU5Xeq/b/gap.su",
+      "output": "gap.c:9:13:shape\t2584\tstatic\ngap.c:23:5:process\t16\tstatic\n"
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-size /tmp/ap149.rroU5Xeq/b/gap.o",
+      "output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    532\t      0\t      0\t    532\t    214\t/tmp/ap149.rroU5Xeq/b/gap.o\n"
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-nm -S /tmp/ap149.rroU5Xeq/b/gap.o",
+      "output": "000001b8 0000005c T process\n00000000 000001b6 t shape\n"
+    },
+    {
+      "cmd": "/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-objdump -dr /tmp/ap149.rroU5Xeq/b/gap.o",
+      "output": "\n/tmp/ap149.rroU5Xeq/b/gap.o:     file format elf32-littlearm\n\n\nDisassembly of section .text:\n\n00000000 <shape>:\n   0:\tb5f0      \tpush\t{r4, r5, r6, r7, lr}\n   2:\tf6ad 2d04 \tsubw\tsp, sp, #2564\t; 0xa04\n   6:\teef5 3b00 \tvmov.f64\td19, #80\t; 0x3e800000  0.250\n   a:\t4604      \tmov\tr4, r0\n   c:\t4603      \tmov\tr3, r0\n   e:\t466d      \tmov\tr5, sp\n  10:\t466e      \tmov\tr6, sp\n  12:\t2101      \tmovs\tr1, #1\n  14:\t2200      \tmovs\tr2, #0\n  16:\tb1da      \tcbz\tr2, 50 <shape+0x50>\n  18:\ted93 7a00 \tvldr\ts14, [r3]\n  1c:\t29a0      \tcmp\tr1, #160\t; 0xa0\n  1e:\ted53 6a01 \tvldr\ts13, [r3, #-4]\n  22:\teeb7 7ac7 \tvcvt.f64.f32\td7, s14\n  26:\teef7 0ae6 \tvcvt.f64.f32\td16, s13\n  2a:\tee77 1b07 \tvadd.f64\td17, d7, d7\n  2e:\tee70 1ba1 \tvadd.f64\td17, d16, d17\n  32:\td01a      \tbeq.n\t6a <shape+0x6a>\n  34:\tedd3 7a01 \tvldr\ts15, [r3, #4]\n  38:\t3304      \tadds\tr3, #4\n  3a:\t3201      \tadds\tr2, #1\n  3c:\t3101      \tadds\tr1, #1\n  3e:\teef7 0ae7 \tvcvt.f64.f32\td16, s15\n  42:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  46:\tee60 0ba3 \tvmul.f64\td16, d16, d19\n  4a:\tece6 0b02 \tvstmia\tr6!, {d16}\n  4e:\te7e2      \tb.n\t16 <shape+0x16>\n  50:\tedd3 7a00 \tvldr\ts15, [r3]\n  54:\ted90 7a00 \tvldr\ts14, [r0]\n  58:\teef7 0ae7 \tvcvt.f64.f32\td16, s15\n  5c:\teef7 1ac7 \tvcvt.f64.f32\td17, s14\n  60:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n  64:\tee70 1ba1 \tvadd.f64\td17, d16, d17\n  68:\te7e4      \tb.n\t34 <shape+0x34>\n  6a:\tee77 0b21 \tvadd.f64\td16, d7, d17\n  6e:\tf50d 6ca0 \tadd.w\tip, sp, #1280\t; 0x500\n  72:\teef5 2b00 \tvmov.f64\td18, #80\t; 0x3e800000  0.250\n  76:\t4663      \tmov\tr3, ip\n  78:\teb0d 01c2 \tadd.w\tr1, sp, r2, lsl #3\n  7c:\t46e6      \tmov\tlr, ip\n  7e:\t466a      \tmov\tr2, sp\n  80:\t2701      \tmovs\tr7, #1\n  82:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n  86:\t2600      \tmovs\tr6, #0\n  88:\tedc1 0b00 \tvstr\td16, [r1]\n  8c:\teddd 4b00 \tvldr\td20, [sp]\n  90:\te014      \tb.n\tbc <shape+0xbc>\n  92:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n  96:\t2fa0      \tcmp\tr7, #160\t; 0xa0\n  98:\ted52 1b02 \tvldr\td17, [r2, #-8]\n  9c:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  a0:\td063      \tbeq.n\t16a <shape+0x16a>\n  a2:\tedd2 1b02 \tvldr\td17, [r2, #8]\n  a6:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  aa:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n  ae:\tedce 0b00 \tvstr\td16, [lr]\n  b2:\t3601      \tadds\tr6, #1\n  b4:\t3701      \tadds\tr7, #1\n  b6:\t3208      \tadds\tr2, #8\n  b8:\tf10e 0e08 \tadd.w\tlr, lr, #8\n  bc:\tedd2 0b00 \tvldr\td16, [r2]\n  c0:\t2e00      \tcmp\tr6, #0\n  c2:\td1e6      \tbne.n\t92 <shape+0x92>\n  c4:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n  c8:\t2fa0      \tcmp\tr7, #160\t; 0xa0\n  ca:\tedd2 1b02 \tvldr\td17, [r2, #8]\n  ce:\tee70 0ba4 \tvadd.f64\td16, d16, d20\n  d2:\tee70 0ba1 \tvadd.f64\td16, d16, d17\n  d6:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n  da:\tedce 0b00 \tvstr\td16, [lr]\n  de:\td1e8      \tbne.n\tb2 <shape+0xb2>\n  e0:\teddc 6b00 \tvldr\td22, [ip]\n  e4:\teef5 5b00 \tvmov.f64\td21, #80\t; 0x3e800000  0.250\n  e8:\t2201      \tmovs\tr2, #1\n  ea:\teef0 2b08 \tvmov.f64\td18, #8\t; 0x40400000  3.0\n  ee:\t2100      \tmovs\tr1, #0\n  f0:\te020      \tb.n\t134 <shape+0x134>\n  f2:\tee70 1ba0 \tvadd.f64\td17, d16, d16\n  f6:\t2aa0      \tcmp\tr2, #160\t; 0xa0\n  f8:\ted53 3b02 \tvldr\td19, [r3, #-8]\n  fc:\tee71 1ba3 \tvadd.f64\td17, d17, d19\n 100:\td042      \tbeq.n\t188 <shape+0x188>\n 102:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n 106:\tedd5 3b00 \tvldr\td19, [r5]\n 10a:\tedd3 4b02 \tvldr\td20, [r3, #8]\n 10e:\tee71 1ba4 \tvadd.f64\td17, d17, d20\n 112:\tee53 0ba2 \tvnmls.f64\td16, d19, d18\n 116:\tee41 0ba5 \tvmla.f64\td16, d17, d21\n 11a:\teef7 7be0 \tvcvt.f32.f64\ts15, d16\n 11e:\tedc4 7a00 \tvstr\ts15, [r4]\n 122:\teb0d 06c2 \tadd.w\tr6, sp, r2, lsl #3\n 126:\t3101      \tadds\tr1, #1\n 128:\t3308      \tadds\tr3, #8\n 12a:\t3404      \tadds\tr4, #4\n 12c:\tedd6 4b00 \tvldr\td20, [r6]\n 130:\t3508      \tadds\tr5, #8\n 132:\t3201      \tadds\tr2, #1\n 134:\tedd3 0b00 \tvldr\td16, [r3]\n 138:\t2900      \tcmp\tr1, #0\n 13a:\td1da      \tbne.n\tf2 <shape+0xf2>\n 13c:\tee60 1ba2 \tvmul.f64\td17, d16, d18\n 140:\t2aa0      \tcmp\tr2, #160\t; 0xa0\n 142:\tee70 0ba0 \tvadd.f64\td16, d16, d16\n 146:\tedd3 3b02 \tvldr\td19, [r3, #8]\n 14a:\tee70 0ba6 \tvadd.f64\td16, d16, d22\n 14e:\tee54 1ba2 \tvnmls.f64\td17, d20, d18\n 152:\tee70 0ba3 \tvadd.f64\td16, d16, d19\n 156:\tee40 1ba5 \tvmla.f64\td17, d16, d21\n 15a:\teef7 7be1 \tvcvt.f32.f64\ts15, d17\n 15e:\tedc4 7a00 \tvstr\ts15, [r4]\n 162:\td1de      \tbne.n\t122 <shape+0x122>\n 164:\tf60d 2d04 \taddw\tsp, sp, #2564\t; 0xa04\n 168:\tbdf0      \tpop\t{r4, r5, r6, r7, pc}\n 16a:\teef5 1b00 \tvmov.f64\td17, #80\t; 0x3e800000  0.250\n 16e:\tf50d 629f \tadd.w\tr2, sp, #1272\t; 0x4f8\n 172:\teb0c 06c6 \tadd.w\tr6, ip, r6, lsl #3\n 176:\tedd2 2b00 \tvldr\td18, [r2]\n 17a:\tee70 0ba2 \tvadd.f64\td16, d16, d18\n 17e:\tee60 0ba1 \tvmul.f64\td16, d16, d17\n 182:\tedc6 0b00 \tvstr\td16, [r6]\n 186:\te7ab      \tb.n\te0 <shape+0xe0>\n 188:\teef0 2b08 \tvmov.f64\td18, #8\t; 0x40400000  3.0\n 18c:\tf60d 13f8 \taddw\tr3, sp, #2552\t; 0x9f8\n 190:\teef5 3b00 \tvmov.f64\td19, #80\t; 0x3e800000  0.250\n 194:\tedd3 5b00 \tvldr\td21, [r3]\n 198:\tee60 0ba2 \tvmul.f64\td16, d16, d18\n 19c:\tee71 1ba5 \tvadd.f64\td17, d17, d21\n 1a0:\teb00 0181 \tadd.w\tr1, r0, r1, lsl #2\n 1a4:\tee54 0ba2 \tvnmls.f64\td16, d20, d18\n 1a8:\tee41 0ba3 \tvmla.f64\td16, d17, d19\n 1ac:\teef7 7be0 \tvcvt.f32.f64\ts15, d16\n 1b0:\tedc1 7a00 \tvstr\ts15, [r1]\n 1b4:\te7d6      \tb.n\t164 <shape+0x164>\n 1b6:\tbf00      \tnop\n\n000001b8 <process>:\n 1b8:\t2901      \tcmp\tr1, #1\n 1ba:\td901      \tbls.n\t1c0 <process+0x8>\n 1bc:\t2001      \tmovs\tr0, #1\n 1be:\t4770      \tbx\tlr\n 1c0:\tb510      \tpush\t{r4, lr}\n 1c2:\t4613      \tmov\tr3, r2\n 1c4:\ted9f 7a12 \tvldr\ts14, [pc, #72]\t; 210 <process+0x58>\n 1c8:\tb082      \tsub\tsp, #8\n 1ca:\tf502 7420 \tadd.w\tr4, r2, #640\t; 0x280\n 1ce:\te001      \tb.n\t1d4 <process+0x1c>\n 1d0:\t429c      \tcmp\tr4, r3\n 1d2:\td00b      \tbeq.n\t1ec <process+0x34>\n 1d4:\tecf3 7a01 \tvldmia\tr3!, {s15}\n 1d8:\teef0 7ae7 \tvabs.f32\ts15, s15\n 1dc:\teef4 7a47 \tvcmp.f32\ts15, s14\n 1e0:\teef1 fa10 \tvmrs\tAPSR_nzcv, fpscr\n 1e4:\td9f4      \tbls.n\t1d0 <process+0x18>\n 1e6:\t2001      \tmovs\tr0, #1\n 1e8:\tb002      \tadd\tsp, #8\n 1ea:\tbd10      \tpop\t{r4, pc}\n 1ec:\t6803      \tldr\tr3, [r0, #0]\n 1ee:\t4604      \tmov\tr4, r0\n 1f0:\t2b03      \tcmp\tr3, #3\n 1f2:\td006      \tbeq.n\t202 <process+0x4a>\n 1f4:\tea41 0143 \torr.w\tr1, r1, r3, lsl #1\n 1f8:\t2000      \tmovs\tr0, #0\n 1fa:\tf001 0103 \tand.w\tr1, r1, #3\n 1fe:\t6021      \tstr\tr1, [r4, #0]\n 200:\te7f2      \tb.n\t1e8 <process+0x30>\n 202:\t9101      \tstr\tr1, [sp, #4]\n 204:\t4610      \tmov\tr0, r2\n 206:\tf7ff fefb \tbl\t0 <shape>\n 20a:\t6823      \tldr\tr3, [r4, #0]\n 20c:\t9901      \tldr\tr1, [sp, #4]\n 20e:\te7f1      \tb.n\t1f4 <process+0x3c>\n 210:\t7f7fffff \t.word\t0x7f7fffff\n"
+    },
+    {
+      "cmd": "cmp /tmp/ap149.rroU5Xeq/a/gap.o /tmp/ap149.rroU5Xeq/b/gap.o",
+      "output": ""
+    },
+    {
+      "cmd": "cmp /tmp/ap149.rroU5Xeq/a/gap.su /tmp/ap149.rroU5Xeq/b/gap.su",
+      "output": ""
+    }
+  ],
+  "state_bytes": 4,
+  "stack_bytes": {
+    "process": 16,
+    "shape": 2584
+  },
+  "text": 532
+}

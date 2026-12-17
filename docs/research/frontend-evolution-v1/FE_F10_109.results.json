@@ -1,0 +1,6661 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_103_PLAN.zh-CN.md": "3f60708a3ffe51531568efd070e6d165e41f4d628a311a85c6a47c298d949f57",
+    "docs/research/frontend-evolution-v1/FE_F10_101.results.json": "24f8eb3af98e15844c1d068fd61073f8fea824ac025c37e14afdf8df9611c7ee",
+    "tests/research/f10_reference/interleave.c": "058c62d22255c4eef51c6e62b8d204b7eecaac33f754866fd5a356a8f914b357",
+    "tests/research/f10_reference/interleave.py": "9e248a6df45f733fca52a467b5ffc6ab4b47d2aad524a548f67b1007d6a45a4c",
+    "tests/research/f10_reference/history.py": "271888041d59724d983b365c297f937b79aee30a5321eef9ce2bf35997e9732d",
+    "src/aec/ap_aec.h": "407dfaa993f9644d6b38eaf99556413acd394097deec33bc3a4d9fae28dec555",
+    "src/arch/scalar/ap_kernels_scalar.c": "94ee574c5343d42591e71a56b568cfc860517497734046a94770ed87a40b3a72",
+    "docs/research/frontend-evolution-v1/FE_F10_103.results.json": "4c7bf1637da6d5b50134364a56d19947060d1bc885fe1c8d6ce50b4346ae18da",
+    "docs/research/frontend-evolution-v1/FE_F10_104_PLAN.zh-CN.md": "d34681c7727d2f68c4d9c39b71ecf2762072c4a86f57ca778af85ea7265ffa6c",
+    "tests/research/f10_reference/instance.cmake": "03640a2731dab0de5d14755ae54913f275b353fc59ac7ab3a2bd0745350e4658",
+    "tests/research/f10_reference/instance_reset.c": "81129d877b68262e82d760d8479fc51fc057429162787558c1fc40bedb8c147d",
+    "docs/research/frontend-evolution-v1/FE_F10_104.results.json": "7b6311dd02517ac4e2a7c3354ed8043a9753e2df2d084f05826bf40e7b33082b",
+    "docs/research/frontend-evolution-v1/FE_F10_105_PLAN.zh-CN.md": "ee3c91c8e974d8fabd6c306151bdcbbe40be97330c07d72f73d6c00b0788f7a2",
+    "tests/research/f10_reference/repeat_gap.c": "384990ec595621744cf30e59992f81e2918e2c88bc1d1f108a0178fc0e663034",
+    "tests/research/f10_reference/repeat_gap.py": "1ea331937b66a7a5f7d468c609ea88e7dc200e12b08d2695c0b8e2870384b510",
+    "tests/research/f10_reference/stress.py": "28ce32deadaa825ebc57f72191231a072034a66252a0e02ba8bba34073250509",
+    "docs/research/frontend-evolution-v1/FE_F10_08.results.json": "30a56ad8ad10821360919a410bc3ede9a908e1037227c462cbcaac509129060e",
+    "docs/research/frontend-evolution-v1/FE_F10_105.results.json": "6461deb63f3043ef761c76210485c7a9fc9c7dca261a77b51fd1c8d24b62353d",
+    "docs/research/frontend-evolution-v1/FE_F10_107_PLAN.zh-CN.md": "69a4cd17b7513ab465b0f1d1c893fbb90d0803bbf0ea0d7238b4f791cae80b28",
+    "tests/research/f10_reference/period_gap.c": "2a35ea765b62ee9ca525f775b596ffef57d0ffd8c6e6c5a1a7fd56c483c63265",
+    "tests/research/f10_reference/period_gap.py": "509be27846a3a642076335e266aef4261ce542d60d831ae7919503107bc6c058",
+    "docs/research/frontend-evolution-v1/FE_F10_107.results.json": "4c4a5337f5f872f9a35ab6799afa17f4b62b1a39904d301c10d2de3382f4e03f",
+    "docs/research/frontend-evolution-v1/FE_F10_109_PLAN.zh-CN.md": "9dacb19a016e5ae32b9c34ed5a56a91c65ae1118db110feb41f789e023ad3898",
+    "tests/research/f10_reference/period_freeze.c": "48a77fb3958f22e0c653b5de8952d645c955abc9a02aeea41b65d1cde3126dd7",
+    "tests/research/f10_reference/period_freeze.py": "04f10f9eb58f4c21f13edf73217ec7a4de9c74fa8faacdc28c6695aa039e0b00"
+  },
+  "builds": [
+    "cmake -DENERGY=/tmp/ap101.8xubX2VR/ap6-nlms15e/f10_energy.c -DOUT=/tmp/f104.ZfcoI3NC/instance -P tests/research/f10_reference/instance.cmake",
+    "cc -O3 -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/f104.ZfcoI3NC/instance -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc tests/research/f10_reference/period_freeze.c /tmp/f104.ZfcoI3NC/instance/instance.c src/arch/scalar/ap_kernels_scalar.c -lm -o /tmp/f104.ZfcoI3NC/freeze",
+    "cc -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie -std=c11 -Wall -Wextra -Werror -DAP_BUILD_AEC_NLMS=1 -I/tmp/f104.ZfcoI3NC/instance -I/tmp/ap101.8xubX2VR/ap6-nlms15e/pipeline/generated -Iinclude -Isrc tests/research/f10_reference/period_freeze.c /tmp/f104.ZfcoI3NC/instance/instance.c src/arch/scalar/ap_kernels_scalar.c -lm -o /tmp/f104.ZfcoI3NC/freezesan"
+  ],
+  "command": "python3 -B tests/research/f10_reference/period_freeze.py /tmp/f104.ZfcoI3NC/freeze /tmp/f104.ZfcoI3NC/freezesan",
+  "repeat_equal": true,
+  "development": {
+    "rows": [
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.00005263043468776815,
+          0.0000489588850695443
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000011702900411006108,
+            "period": 0.000008040355869628444
+          },
+          "late": {
+            "energy": 0.000002592480906330732,
+            "period": 0.0000020772270400355208
+          },
+          "total": {
+            "energy": 0.0000035035228567982696,
+            "period": 0.0000026735399229948128
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000031330257016474916,
+            "period": 0.000023673721559662367
+          },
+          "late": {
+            "energy": 0.00006917767851022968,
+            "period": 0.00006917767851022968
+          },
+          "total": {
+            "energy": 0.00006539293636085421,
+            "period": 0.00006462728281517295
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.000059302999871791295,
+          0.000060656822749115334
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00001500971999707851,
+            "period": 0.000015025091041736864
+          },
+          "late": {
+            "energy": 0.000004137867817092409,
+            "period": 0.000003556326427662842
+          },
+          "total": {
+            "energy": 0.000005225053035091019,
+            "period": 0.0000047032028890702435
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003371607070983389,
+            "period": 0.0000315756851007674
+          },
+          "late": {
+            "energy": 0.0001499378791721565,
+            "period": 0.0001415149427983041
+          },
+          "total": {
+            "energy": 0.0001383156983259242,
+            "period": 0.00013052101702855042
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.00003603262628501266,
+          0.00004678755139194289
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000005003953404663604,
+            "period": 0.000005236713274225448
+          },
+          "late": {
+            "energy": 0.000006384910734302738,
+            "period": 0.0000030450463496876865
+          },
+          "total": {
+            "energy": 0.000006246815001338824,
+            "period": 0.0000032642130421414627
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00001548907276967194,
+            "period": 0.000013689147013427559
+          },
+          "late": {
+            "energy": 0.00014712573028936388,
+            "period": 0.00014712573028936388
+          },
+          "total": {
+            "energy": 0.00013396206453739466,
+            "period": 0.00013378207196177024
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0000396943909521033,
+          0.000038403879840979897
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00000673820617943484,
+            "period": 0.000006268728925311645
+          },
+          "late": {
+            "energy": 0.000008346042210687539,
+            "period": 0.000008877012593805484
+          },
+          "total": {
+            "energy": 0.000008185258607562269,
+            "period": 0.000008616184226956102
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000017477994801906736,
+            "period": 0.000016545075574998687
+          },
+          "late": {
+            "energy": 0.0004143505958793173,
+            "period": 0.00039688824576050534
+          },
+          "total": {
+            "energy": 0.00037466333577157625,
+            "period": 0.00035885392874195467
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00004876195068956453,
+          0.00004436784766946762
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000004558952651687789,
+            "period": 0.0000028329829244475787
+          },
+          "late": {
+            "energy": 0.000011101211881818283,
+            "period": 0.0000069301068101687915
+          },
+          "total": {
+            "energy": 0.000010446985958805235,
+            "period": 0.0000065203944215966715
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000008544335538952005,
+            "period": 0.000007507301417191097
+          },
+          "late": {
+            "energy": 0.00016025758491907676,
+            "period": 0.00016025758491907676
+          },
+          "total": {
+            "energy": 0.0001450862599810643,
+            "period": 0.00014498255656888816
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00005236387536774171,
+          0.000050015649442397
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000005422512372401631,
+            "period": 0.000003756956031914373
+          },
+          "late": {
+            "energy": 0.000014791707266322578,
+            "period": 0.000008129140789876014
+          },
+          "total": {
+            "energy": 0.000013854787776930482,
+            "period": 0.00000769192231407985
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000012365469066962726,
+            "period": 0.00000879304058841506
+          },
+          "late": {
+            "energy": 0.00041396596826904906,
+            "period": 0.0004022418010794844
+          },
+          "total": {
+            "energy": 0.00037380591834884055,
+            "period": 0.0003628969250303774
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0004240930474144082,
+          0.0004240930474144082
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00016472207696256546,
+            "period": 0.00016472207696256546
+          },
+          "late": {
+            "energy": 0.000006190240557546309,
+            "period": 0.000006190240557546309
+          },
+          "total": {
+            "energy": 0.00002204342419804822,
+            "period": 0.00002204342419804822
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0007099949341117929,
+            "period": 0.0007099949341117929
+          },
+          "late": {
+            "energy": 0.00006385746693527127,
+            "period": 0.00006385746693527127
+          },
+          "total": {
+            "energy": 0.00012847121365292343,
+            "period": 0.00012847121365292343
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.0004193566280187579,
+          0.00042026390164041666
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00016545946553410114,
+            "period": 0.00016770869445873612
+          },
+          "late": {
+            "energy": 0.000007529091372293446,
+            "period": 0.000006981313408881932
+          },
+          "total": {
+            "energy": 0.000023322128788474214,
+            "period": 0.00002305405151386735
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.001805802939919765,
+            "period": 0.0018204289801264668
+          },
+          "late": {
+            "energy": 0.00018318600251075165,
+            "period": 0.0001638951008380007
+          },
+          "total": {
+            "energy": 0.00034544769625165293,
+            "period": 0.0003295484887668474
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.0002875196938171014,
+          0.0002875196938171014
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007352217172587036,
+            "period": 0.00007352217172587036
+          },
+          "late": {
+            "energy": 0.0000015192009351122836,
+            "period": 0.0000015192009351122836
+          },
+          "total": {
+            "energy": 0.000008719498014188093,
+            "period": 0.000008719498014188093
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00018426839380382247,
+            "period": 0.00018426839380382247
+          },
+          "late": {
+            "energy": 0.000009449289103572437,
+            "period": 0.000009449289103572437
+          },
+          "total": {
+            "energy": 0.00002693119957359744,
+            "period": 0.00002693119957359744
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 3,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0002925916478329977,
+          0.0002913682838853326
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00007590868654033206,
+            "period": 0.00007582837446397513
+          },
+          "late": {
+            "energy": 0.0000017511725067715812,
+            "period": 0.0000016606698977292553
+          },
+          "total": {
+            "energy": 0.00000916692391012763,
+            "period": 0.00000907744035435384
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00016655497318600546,
+            "period": 0.00018798476386726743
+          },
+          "late": {
+            "energy": 0.000013995950705916234,
+            "period": 0.000012323633018160778
+          },
+          "total": {
+            "energy": 0.00002925185295392516,
+            "period": 0.000029889746103071443
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0000621336441368009,
+          0.000056602072459173947
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00001359481595133898,
+            "period": 0.000009452140349294929
+          },
+          "late": {
+            "energy": 0.000002827734170053313,
+            "period": 0.0000022745435435739932
+          },
+          "total": {
+            "energy": 0.000003904442348181879,
+            "period": 0.000002992303224146087
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003749237483587708,
+            "period": 0.00002930062230657565
+          },
+          "late": {
+            "energy": 0.00008430718476421961,
+            "period": 0.00008430718476421961
+          },
+          "total": {
+            "energy": 0.00007962570377138534,
+            "period": 0.00007880652851845521
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.00007478738376406638,
+          0.0000745895484239734
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000017248954506117437,
+            "period": 0.000017362916693411213
+          },
+          "late": {
+            "energy": 0.000004417811545740152,
+            "period": 0.0000037662327314696475
+          },
+          "total": {
+            "energy": 0.000005700925841777882,
+            "period": 0.0000051259011276638035
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003930763638343502,
+            "period": 0.000037207434990418825
+          },
+          "late": {
+            "energy": 0.00018226030375758273,
+            "period": 0.00017307105048221114
+          },
+          "total": {
+            "energy": 0.00016796503702016797,
+            "period": 0.00015948468893303195
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.000026322773098500283,
+          0.00003732781935586551
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0000058189424124970444,
+            "period": 0.000006285266137409306
+          },
+          "late": {
+            "energy": 0.000006614597290659667,
+            "period": 0.0000032217425622785117
+          },
+          "total": {
+            "energy": 0.000006535031802843405,
+            "period": 0.000003528094919791591
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000017458106485074804,
+            "period": 0.000016610839249858135
+          },
+          "late": {
+            "energy": 0.00016458363613873676,
+            "period": 0.00016458363613873676
+          },
+          "total": {
+            "energy": 0.00014987108317337052,
+            "period": 0.00014978635644984886
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.00002930173402812085,
+          0.000028726246682089437
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00000776612347419119,
+            "period": 0.000007361451631110752
+          },
+          "late": {
+            "energy": 0.000008688963762493059,
+            "period": 0.00000947781728842418
+          },
+          "total": {
+            "energy": 0.000008596679733662869,
+            "period": 0.000009266180722692839
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000019779396746813586,
+            "period": 0.000018611315101187098
+          },
+          "late": {
+            "energy": 0.00047821149051301826,
+            "period": 0.00045865230537832054
+          },
+          "total": {
+            "energy": 0.0004323682811363979,
+            "period": 0.00041464820635060717
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.000054444852981720625,
+          0.000049466941813751984
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000004863927543363431,
+            "period": 0.0000029642977560796084
+          },
+          "late": {
+            "energy": 0.000011501060622956728,
+            "period": 0.000007099297674081864
+          },
+          "total": {
+            "energy": 0.000010837347314997396,
+            "period": 0.000006685797682281638
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000010049938886420263,
+            "period": 0.000008291441082575826
+          },
+          "late": {
+            "energy": 0.00017946415951569989,
+            "period": 0.00017946415951569989
+          },
+          "total": {
+            "energy": 0.0001625227374527719,
+            "period": 0.00016234688767238748
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00005776325299288244,
+          0.00005585846413360457
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.0000058019880287933775,
+            "period": 0.000004254210229912228
+          },
+          "late": {
+            "energy": 0.00001558144945359573,
+            "period": 0.000008464491703326652
+          },
+          "total": {
+            "energy": 0.000014603503311115496,
+            "period": 0.00000804346355598521
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000013542146669119375,
+            "period": 0.000009715329094866436
+          },
+          "late": {
+            "energy": 0.0004875450705588684,
+            "period": 0.00047390795211235453
+          },
+          "total": {
+            "energy": 0.00044014477816989344,
+            "period": 0.0004274886898106057
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0004852211804916788,
+          0.0004852211804916788
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00021249337867153406,
+            "period": 0.00021249337867153406
+          },
+          "late": {
+            "energy": 0.00000791201437595125,
+            "period": 0.00000791201437595125
+          },
+          "total": {
+            "energy": 0.000028370150805509527,
+            "period": 0.000028370150805509527
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0008950358786225738,
+            "period": 0.0008950358786225738
+          },
+          "late": {
+            "energy": 0.0000667713279075024,
+            "period": 0.0000667713279075024
+          },
+          "total": {
+            "energy": 0.00014959778297900952,
+            "period": 0.00014959778297900952
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.0004780303788348935,
+          0.0004794492283045071
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0002124994772432396,
+            "period": 0.0002165897782062367
+          },
+          "late": {
+            "energy": 0.000009229187116121838,
+            "period": 0.000008717467432476556
+          },
+          "total": {
+            "energy": 0.00002955621612883361,
+            "period": 0.00002950469850985257
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0022238393879610774,
+            "period": 0.002257786887935971
+          },
+          "late": {
+            "energy": 0.00020044522805585114,
+            "period": 0.0001794912299303248
+          },
+          "total": {
+            "energy": 0.0004027846440463738,
+            "period": 0.00038732079573088935
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00023283252662607503,
+          0.00023283252662607503
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007084631960683276,
+            "period": 0.00007084631960683276
+          },
+          "late": {
+            "energy": 0.0000014765741786791228,
+            "period": 0.0000014765741786791228
+          },
+          "total": {
+            "energy": 0.000008413548721494483,
+            "period": 0.000008413548721494483
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00025007513555020647,
+            "period": 0.00025007513555020647
+          },
+          "late": {
+            "energy": 0.000012061436845332979,
+            "period": 0.000012061436845332979
+          },
+          "total": {
+            "energy": 0.00003586280671582033,
+            "period": 0.00003586280671582033
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 3,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.00023938169099844208,
+          0.000238031237284497
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00007367476457950947,
+            "period": 0.00007375197426368831
+          },
+          "late": {
+            "energy": 0.0000016964759492139062,
+            "period": 0.0000016384238605744395
+          },
+          "total": {
+            "energy": 0.000008894304812243464,
+            "period": 0.000008849778900885828
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00023061556720284444,
+            "period": 0.00026122693077991
+          },
+          "late": {
+            "energy": 0.000017088324954551243,
+            "period": 0.00001557424982024922
+          },
+          "total": {
+            "energy": 0.000038441049179380566,
+            "period": 0.000040139517916215296
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0003167364551686323,
+          0.00027327421249917375
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000032192686690035346,
+            "period": 0.000013585425262339196
+          },
+          "late": {
+            "energy": 0.00003030904936967341,
+            "period": 0.000007854502251255383
+          },
+          "total": {
+            "energy": 0.0000304974131017096,
+            "period": 0.000008427594552363764
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001174501964380688,
+            "period": 0.00005729083901492988
+          },
+          "late": {
+            "energy": 0.00008993182127420251,
+            "period": 0.00008993182127420251
+          },
+          "total": {
+            "energy": 0.00009268365879058915,
+            "period": 0.00008666772304827525
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.00034379759434198417,
+          0.00033671090960103126
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.0000465158314206844,
+            "period": 0.00004095658562644556
+          },
+          "late": {
+            "energy": 0.000047166753849279755,
+            "period": 0.00003471555438126259
+          },
+          "total": {
+            "energy": 0.000047101661606420225,
+            "period": 0.000035339657505780895
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00025011219716779693,
+            "period": 0.00016798328858706705
+          },
+          "late": {
+            "energy": 0.00020562242417069992,
+            "period": 0.0001611481113668173
+          },
+          "total": {
+            "energy": 0.00021007140147040959,
+            "period": 0.0001618316290888423
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.00022626299751109862,
+          0.00023588164870275673
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00003147930061307531,
+            "period": 0.000009543564961651719
+          },
+          "late": {
+            "energy": 0.00018652654222739906,
+            "period": 0.000028470505882887505
+          },
+          "total": {
+            "energy": 0.0001710218180659667,
+            "period": 0.000026577811790763923
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00017770167311388413,
+            "period": 0.00005517673483370067
+          },
+          "late": {
+            "energy": 0.000185665940982602,
+            "period": 0.000185665940982602
+          },
+          "total": {
+            "energy": 0.0001848695141957302,
+            "period": 0.00017261702036771185
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.00021810878574272176,
+          0.00022099110547001347
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00002315231341776187,
+            "period": 0.00002352440144023165
+          },
+          "late": {
+            "energy": 0.0001474484225105067,
+            "period": 0.00016738575319583788
+          },
+          "total": {
+            "energy": 0.0001350188116012322,
+            "period": 0.00015299961802027722
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00011336540877753036,
+            "period": 0.00012027835176022723
+          },
+          "late": {
+            "energy": 0.0005279325915007213,
+            "period": 0.0004563432138238615
+          },
+          "total": {
+            "energy": 0.0004864758732284021,
+            "period": 0.00042273672761749804
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00016185419467323273,
+          0.00013817056463805798
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00004821707426805797,
+            "period": 0.000021321633872296186
+          },
+          "late": {
+            "energy": 0.00013536367312148607,
+            "period": 0.00012710418450789346
+          },
+          "total": {
+            "energy": 0.00012664901323614325,
+            "period": 0.00011652592944433373
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001922876627153666,
+            "period": 0.00014279864104439836
+          },
+          "late": {
+            "energy": 0.0003139342140646073,
+            "period": 0.0003139342140646073
+          },
+          "total": {
+            "energy": 0.0003017695589296832,
+            "period": 0.00029682065676258637
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00015200162822152016,
+          0.00013910584037292995
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000041058157143258915,
+            "period": 0.000020442091038827774
+          },
+          "late": {
+            "energy": 0.00014495807137306974,
+            "period": 0.00009548690832433655
+          },
+          "total": {
+            "energy": 0.00013456807995008868,
+            "period": 0.00008798242659578566
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001786481883508893,
+            "period": 0.00012118422192655534
+          },
+          "late": {
+            "energy": 0.0006652545249130923,
+            "period": 0.0005883006117990356
+          },
+          "total": {
+            "energy": 0.0006165938912568721,
+            "period": 0.0005415889728117876
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0003623321591917617,
+          0.0003623321591917617
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00031242007049103255,
+            "period": 0.00031242007049103255
+          },
+          "late": {
+            "energy": 0.000038107022513759946,
+            "period": 0.000038107022513759946
+          },
+          "total": {
+            "energy": 0.00006553832731148721,
+            "period": 0.00006553832731148721
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0011822428620853,
+            "period": 0.0011822428620853
+          },
+          "late": {
+            "energy": 0.00034590113726347486,
+            "period": 0.00034590113726347486
+          },
+          "total": {
+            "energy": 0.0004295353097456574,
+            "period": 0.0004295353097456574
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00035489158451842295,
+          0.00035482797120930514
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00040649296565876237,
+            "period": 0.000375348782234145
+          },
+          "late": {
+            "energy": 0.000048183696708214886,
+            "period": 0.00004473033657198802
+          },
+          "total": {
+            "energy": 0.00008401462360326963,
+            "period": 0.00007779218113820372
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.002651255494736427,
+            "period": 0.0024748214886365087
+          },
+          "late": {
+            "energy": 0.0005642534263178623,
+            "period": 0.0005004592819576076
+          },
+          "total": {
+            "energy": 0.0007729536331597187,
+            "period": 0.0006978955026254978
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00023712668745064724,
+          0.00023712668745064724
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0000946163461582971,
+            "period": 0.0000946163461582971
+          },
+          "late": {
+            "energy": 0.000005666738220045912,
+            "period": 0.000005666738220045912
+          },
+          "total": {
+            "energy": 0.000014561699013871032,
+            "period": 0.000014561699013871032
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00020477014337458445,
+            "period": 0.00020477014337458445
+          },
+          "late": {
+            "energy": 0.00003843537076106493,
+            "period": 0.00003843537076106493
+          },
+          "total": {
+            "energy": 0.00005506884802241689,
+            "period": 0.00005506884802241689
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 4,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0002307189054916942,
+          0.00023334525311969847
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0000809219641382036,
+            "period": 0.0000864367878950915
+          },
+          "late": {
+            "energy": 0.000004411644920499176,
+            "period": 0.000004968128499549801
+          },
+          "total": {
+            "energy": 0.000012062676842269617,
+            "period": 0.000013114994439103971
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001612581118615433,
+            "period": 0.0001838652192747516
+          },
+          "late": {
+            "energy": 0.000034040718384304307,
+            "period": 0.000036809660053782165
+          },
+          "total": {
+            "energy": 0.0000467624577320282,
+            "period": 0.000051515215975879105
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0003800018903952587,
+          0.00033220237706105466
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00003413296750765156,
+            "period": 0.00001527531824492434
+          },
+          "late": {
+            "energy": 0.000029441274953345805,
+            "period": 0.000007343073967852002
+          },
+          "total": {
+            "energy": 0.000029910444208776377,
+            "period": 0.000008136298395559235
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00011705288604199915,
+            "period": 0.00006212414651494833
+          },
+          "late": {
+            "energy": 0.00010455825600032685,
+            "period": 0.00010455825600032685
+          },
+          "total": {
+            "energy": 0.00010580771900449408,
+            "period": 0.00010031484505178899
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0004233660557987592,
+          0.00041286239132583036
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000049263092017690186,
+            "period": 0.000043959792262437435
+          },
+          "late": {
+            "energy": 0.000049026482280276805,
+            "period": 0.00003570345871112902
+          },
+          "total": {
+            "energy": 0.000049050143254018145,
+            "period": 0.00003652909206625986
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00025632311743853484,
+            "period": 0.00017465933291345141
+          },
+          "late": {
+            "energy": 0.00021966756922262067,
+            "period": 0.00018229673479239802
+          },
+          "total": {
+            "energy": 0.0002233331240442121,
+            "period": 0.00018153299460450334
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.00025813651765306577,
+          0.0002725155630086567
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0000308614472875376,
+            "period": 0.000010568249598717216
+          },
+          "late": {
+            "energy": 0.00016401417977648068,
+            "period": 0.000025606035280760662
+          },
+          "total": {
+            "energy": 0.00015069890652758642,
+            "period": 0.000024102256712556317
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00015879475628313274,
+            "period": 0.00005537570147806482
+          },
+          "late": {
+            "energy": 0.00017273584327392728,
+            "period": 0.00017273584327392728
+          },
+          "total": {
+            "energy": 0.00017134173457484782,
+            "period": 0.00016099982909434105
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0002504872102626751,
+          0.00025236794439231736
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000023857100032370444,
+            "period": 0.000024149310127266622
+          },
+          "late": {
+            "energy": 0.00013258904423915096,
+            "period": 0.00014875067489342246
+          },
+          "total": {
+            "energy": 0.00012171584981847287,
+            "period": 0.0001362905384168069
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00009940600689778431,
+            "period": 0.00010687814740790998
+          },
+          "late": {
+            "energy": 0.0005229304273663045,
+            "period": 0.0004609323845131027
+          },
+          "total": {
+            "energy": 0.0004805779853194523,
+            "period": 0.00042552696080258335
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00017190540207837624,
+          0.00015626576769698345
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00004850111622681474,
+            "period": 0.00002214893473701386
+          },
+          "late": {
+            "energy": 0.0001314866192864842,
+            "period": 0.00010782267845590255
+          },
+          "total": {
+            "energy": 0.00012318806898051722,
+            "period": 0.00009925530408401369
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001834978205792637,
+            "period": 0.00013309117423653227
+          },
+          "late": {
+            "energy": 0.00026481033290337715,
+            "period": 0.00026481033290337715
+          },
+          "total": {
+            "energy": 0.0002566790816709658,
+            "period": 0.00025163841703669266
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00015990006910665048,
+          0.00015162930178515922
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00004110025785529346,
+            "period": 0.000021131967538256017
+          },
+          "late": {
+            "energy": 0.00014222702035884962,
+            "period": 0.00007904038989496399
+          },
+          "total": {
+            "energy": 0.000132114344108494,
+            "period": 0.00007324954765929319
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00016756372246386965,
+            "period": 0.00010887473463718515
+          },
+          "late": {
+            "energy": 0.0006263303312381837,
+            "period": 0.0005598448214762386
+          },
+          "total": {
+            "energy": 0.0005804536703607522,
+            "period": 0.0005147478127923333
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.00041486461615994845,
+          0.00041486461615994845
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0003373055256999443,
+            "period": 0.0003373055256999443
+          },
+          "late": {
+            "energy": 0.00003225952413772271,
+            "period": 0.00003225952413772271
+          },
+          "total": {
+            "energy": 0.00006276412429394487,
+            "period": 0.00006276412429394487
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0012860737435699376,
+            "period": 0.0012860737435699376
+          },
+          "late": {
+            "energy": 0.0002922644637574862,
+            "period": 0.0002922644637574862
+          },
+          "total": {
+            "energy": 0.00039164539173873133,
+            "period": 0.00039164539173873133
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00040038380446689515,
+          0.0004040856259005042
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00041372554945547877,
+            "period": 0.0003909879066145412
+          },
+          "late": {
+            "energy": 0.00004178173111880667,
+            "period": 0.0000384809143439737
+          },
+          "total": {
+            "energy": 0.00007897611295247387,
+            "period": 0.00007373161357103045
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.002890555843118659,
+            "period": 0.002755773602694392
+          },
+          "late": {
+            "energy": 0.0005047404595722106,
+            "period": 0.00044807713840866865
+          },
+          "total": {
+            "energy": 0.0007433219979268555,
+            "period": 0.000678846784837241
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.0002488912318910332,
+          0.0002488912318910332
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00010359897497289694,
+            "period": 0.00010359897497289694
+          },
+          "late": {
+            "energy": 0.00000619338159351173,
+            "period": 0.00000619338159351173
+          },
+          "total": {
+            "energy": 0.00001593394093145025,
+            "period": 0.00001593394093145025
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00027254848701166776,
+            "period": 0.00027254848701166776
+          },
+          "late": {
+            "energy": 0.00004485488000858686,
+            "period": 0.00004485488000858686
+          },
+          "total": {
+            "energy": 0.00006762424070889494,
+            "period": 0.00006762424070889494
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 4,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.00024171501203886409,
+          0.00024508298243365297
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00008905747645178518,
+            "period": 0.00009504386309886925
+          },
+          "late": {
+            "energy": 0.000004733509018619965,
+            "period": 0.000005387024982063659
+          },
+          "total": {
+            "energy": 0.000013165905761936486,
+            "period": 0.000014352708793744217
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002214573534344849,
+            "period": 0.00025405416345820756
+          },
+          "late": {
+            "energy": 0.00004130360115560539,
+            "period": 0.000044459373299125134
+          },
+          "total": {
+            "energy": 0.00005931897638349336,
+            "period": 0.00006541885231503337
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0002807114610224571,
+          0.000310221043477678
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005378881128873492,
+            "period": 0.00004712506277527628
+          },
+          "late": {
+            "energy": 2.2940003884436051e-7,
+            "period": 7.172071377543664e-8
+          },
+          "total": {
+            "energy": 0.000005585341163833416,
+            "period": 0.000004777054919925523
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00018804507010197806,
+            "period": 0.00029567244893282177
+          },
+          "late": {
+            "energy": 0.000002181150755313777,
+            "period": 0.000002181150755313777
+          },
+          "total": {
+            "energy": 0.000020767542689980207,
+            "period": 0.000031530280573064576
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.00023636021681424797,
+          0.0002981198074181993
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005740997556868582,
+            "period": 0.00004632909276296449
+          },
+          "late": {
+            "energy": 5.592598288121612e-7,
+            "period": 2.061862850021159e-7
+          },
+          "total": {
+            "energy": 0.000006244331402799527,
+            "period": 0.000004818476932798352
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00017066625006298533,
+            "period": 0.0002435694564515802
+          },
+          "late": {
+            "energy": 0.0000048866192193064365,
+            "period": 0.0000034505622738308655
+          },
+          "total": {
+            "energy": 0.000021464582303674324,
+            "period": 0.0000274624516916058
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.0002084733845725912,
+          0.0002084733845725912
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005244896068400905,
+            "period": 0.00005244896068400905
+          },
+          "late": {
+            "energy": 2.4900636046161634e-7,
+            "period": 2.4900636046161634e-7
+          },
+          "total": {
+            "energy": 0.0000054690017928163596,
+            "period": 0.0000054690017928163596
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00015603735584251996,
+            "period": 0.00015603735584251996
+          },
+          "late": {
+            "energy": 0.0000016677366884805165,
+            "period": 0.0000016677366884805165
+          },
+          "total": {
+            "energy": 0.00001710469860388446,
+            "period": 0.00001710469860388446
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.00019526382915170616,
+          0.0002135511066253754
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000056663884892917455,
+            "period": 0.00005574311462887444
+          },
+          "late": {
+            "energy": 5.096727575510502e-7,
+            "period": 4.108801794935194e-7
+          },
+          "total": {
+            "energy": 0.000006125093971087689,
+            "period": 0.0000059441036244316116
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00018241995747486994,
+            "period": 0.00015798488746197783
+          },
+          "late": {
+            "energy": 0.000004897472690561476,
+            "period": 0.0000027141110658043334
+          },
+          "total": {
+            "energy": 0.00002264972116899232,
+            "period": 0.000018241188705421684
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00023288069433209543,
+          0.00023288069433209543
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005402058436251354,
+            "period": 0.00005402058436251354
+          },
+          "late": {
+            "energy": 3.5478251807897013e-7,
+            "period": 3.5478251807897013e-7
+          },
+          "total": {
+            "energy": 0.000005721362702522428,
+            "period": 0.000005721362702522428
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00012747104203920048,
+            "period": 0.00012747104203920048
+          },
+          "late": {
+            "energy": 9.31896251133377e-7,
+            "period": 9.31896251133377e-7
+          },
+          "total": {
+            "energy": 0.000013585810829940089,
+            "period": 0.000013585810829940089
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00025366651707072277,
+          0.00023111688698418165
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00006379100306447349,
+            "period": 0.000053393544883885355
+          },
+          "late": {
+            "energy": 4.6728360659647715e-7,
+            "period": 4.443639584404742e-7
+          },
+          "total": {
+            "energy": 0.000006799655552384179,
+            "period": 0.000005739282050984963
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001684057259986129,
+            "period": 0.00013236640520861796
+          },
+          "late": {
+            "energy": 0.000002591693281384706,
+            "period": 0.0000011181039051897447
+          },
+          "total": {
+            "energy": 0.000019173096553107524,
+            "period": 0.000014242934035532566
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.00009484446472734806,
+          0.00009484446472734806
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00001901674916889538,
+            "period": 0.00001901674916889538
+          },
+          "late": {
+            "energy": 3.7426141412507475e-7,
+            "period": 3.7426141412507475e-7
+          },
+          "total": {
+            "energy": 0.0000022385101896021056,
+            "period": 0.0000022385101896021056
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00001346463793621967,
+            "period": 0.00001346463793621967
+          },
+          "late": {
+            "energy": 0.0000028360218025350404,
+            "period": 0.0000028360218025350404
+          },
+          "total": {
+            "energy": 0.000003898883415903503,
+            "period": 0.000003898883415903503
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00009580880147932293,
+          0.00009554998800658017
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000018581393497394442,
+            "period": 0.000018730008353634745
+          },
+          "late": {
+            "energy": 3.6663044993348535e-7,
+            "period": 3.6840413080270225e-7
+          },
+          "total": {
+            "energy": 0.000002188106754679581,
+            "period": 0.0000022045645530859066
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000013300387167401642,
+            "period": 0.000013502285621773414
+          },
+          "late": {
+            "energy": 0.0000025831843768439283,
+            "period": 0.0000026127925770615546
+          },
+          "total": {
+            "energy": 0.0000036549046558996998,
+            "period": 0.000003701741881532741
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00027200598071978443,
+          0.00027200598071978443
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007408606005022079,
+            "period": 0.00007408606005022079
+          },
+          "late": {
+            "energy": 0.00004799461201250459,
+            "period": 0.00004799461201250459
+          },
+          "total": {
+            "energy": 0.0000506037568162762,
+            "period": 0.0000506037568162762
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00007788254870101813,
+            "period": 0.00007788254870101813
+          },
+          "late": {
+            "energy": 0.0001373620277361349,
+            "period": 0.0001373620277361349
+          },
+          "total": {
+            "energy": 0.00013141407983262323,
+            "period": 0.00013141407983262323
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0002727248050798754,
+          0.0002724616363356821
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.0000746769803504935,
+            "period": 0.00007410897068814076
+          },
+          "late": {
+            "energy": 0.00004863859519737713,
+            "period": 0.00004834830725832118
+          },
+          "total": {
+            "energy": 0.000051242433712688764,
+            "period": 0.00005092437360130313
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00007813363143957603,
+            "period": 0.00007790366014591523
+          },
+          "late": {
+            "energy": 0.00013800045810126034,
+            "period": 0.00013802570428563072
+          },
+          "total": {
+            "energy": 0.0001320137754350919,
+            "period": 0.00013201349987165917
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.00029874325316097837,
+          0.0003290391773848874
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005646790424078705,
+            "period": 0.00004691192035601643
+          },
+          "late": {
+            "energy": 2.463128235071601e-7,
+            "period": 7.778538533396949e-8
+          },
+          "total": {
+            "energy": 0.0000058684719652351495,
+            "period": 0.000004761198882402214
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001950015561678393,
+            "period": 0.000298436932081471
+          },
+          "late": {
+            "energy": 0.000002272057359667288,
+            "period": 0.000002272057359667288
+          },
+          "total": {
+            "energy": 0.000021545007240484492,
+            "period": 0.000031888544831847664
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0002519511408327631,
+          0.00032718974471813685
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000058196263676050534,
+            "period": 0.00004771222965345979
+          },
+          "late": {
+            "energy": 5.7801102811621e-7,
+            "period": 2.1512815910126283e-7
+          },
+          "total": {
+            "energy": 0.000006339836292909643,
+            "period": 0.0000049648383085371145
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00018082415899659885,
+            "period": 0.00025390893051456764
+          },
+          "late": {
+            "energy": 0.000005288636472736284,
+            "period": 0.0000036471651912367153
+          },
+          "total": {
+            "energy": 0.00002284218872512254,
+            "period": 0.000028673341723569805
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.00022653665550108858,
+          0.00022653665550108858
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00004867713991149634,
+            "period": 0.00004867713991149634
+          },
+          "late": {
+            "energy": 3.0472543228129795e-7,
+            "period": 3.0472543228129795e-7
+          },
+          "total": {
+            "energy": 0.000005141966880202802,
+            "period": 0.000005141966880202802
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00015199633045688836,
+            "period": 0.00015199633045688836
+          },
+          "late": {
+            "energy": 0.0000017257353948656189,
+            "period": 0.0000017257353948656189
+          },
+          "total": {
+            "energy": 0.000016752794901067893,
+            "period": 0.000016752794901067893
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.00020989363614750292,
+          0.00023160888572863292
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005279577475102574,
+            "period": 0.00005315600897732936
+          },
+          "late": {
+            "energy": 5.658827071812382e-7,
+            "period": 4.864539201571646e-7
+          },
+          "total": {
+            "energy": 0.000005788871911565689,
+            "period": 0.000005753409425874384
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000184914413058715,
+            "period": 0.00015793592000361514
+          },
+          "late": {
+            "energy": 0.0000049505696387302354,
+            "period": 0.0000028054074376100658
+          },
+          "total": {
+            "energy": 0.000022946953980728713,
+            "period": 0.000018318458694210574
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.0002597766282109801,
+          0.0002597766282109801
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00004347985203224095,
+            "period": 0.00004347985203224095
+          },
+          "late": {
+            "energy": 3.518777053103702e-7,
+            "period": 3.518777053103702e-7
+          },
+          "total": {
+            "energy": 0.000004664675138003429,
+            "period": 0.000004664675138003429
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000110632971254446,
+            "period": 0.000110632971254446
+          },
+          "late": {
+            "energy": 0.0000012205058212800448,
+            "period": 0.0000012205058212800448
+          },
+          "total": {
+            "energy": 0.000012161752364596638,
+            "period": 0.000012161752364596638
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00027362782087549456,
+          0.00025507791176628523
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.0000532230713032287,
+            "period": 0.000043949609847444654
+          },
+          "late": {
+            "energy": 5.708472165585539e-7,
+            "period": 4.904671179176581e-7
+          },
+          "total": {
+            "energy": 0.000005836069625225568,
+            "period": 0.000004836381390870357
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001504790932392542,
+            "period": 0.00011849084343027469
+          },
+          "late": {
+            "energy": 0.000003154900240492196,
+            "period": 0.0000014703767519210266
+          },
+          "total": {
+            "energy": 0.0000178873195403684,
+            "period": 0.00001317242341975639
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.00007614394522707899,
+          0.00007614394522707899
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000021443121632536502,
+            "period": 0.000021443121632536502
+          },
+          "late": {
+            "energy": 3.3021247135674074e-7,
+            "period": 3.3021247135674074e-7
+          },
+          "total": {
+            "energy": 0.0000024415033874747174,
+            "period": 0.0000024415033874747174
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000020248880284430225,
+            "period": 0.000020248880284430225
+          },
+          "late": {
+            "energy": 0.000003501023852777086,
+            "period": 0.000003501023852777086
+          },
+          "total": {
+            "energy": 0.0000051758094959424,
+            "period": 0.0000051758094959424
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00007685607177785774,
+          0.0000766320817519716
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000020971278230381896,
+            "period": 0.000021120205332909686
+          },
+          "late": {
+            "energy": 3.243865889878545e-7,
+            "period": 3.237251775972415e-7
+          },
+          "total": {
+            "energy": 0.0000023890757531272584,
+            "period": 0.0000024033731931284862
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00002005791762793085,
+            "period": 0.000020281901480319898
+          },
+          "late": {
+            "energy": 0.0000032742532989970966,
+            "period": 0.0000032827601126016614
+          },
+          "total": {
+            "energy": 0.000004952619731890472,
+            "period": 0.0000049826742493734854
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.0003074081036970903,
+          0.0003074081036970903
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00011124360530552831,
+            "period": 0.00011124360530552831
+          },
+          "late": {
+            "energy": 0.00010613347122949376,
+            "period": 0.00010613347122949376
+          },
+          "total": {
+            "energy": 0.00010664448463709722,
+            "period": 0.00010664448463709722
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00014769694172269774,
+            "period": 0.00014769694172269774
+          },
+          "late": {
+            "energy": 0.00013819817842013256,
+            "period": 0.00013819817842013256
+          },
+          "total": {
+            "energy": 0.00013914805475038908,
+            "period": 0.00013914805475038908
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 7,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.00030880949265729116,
+          0.00030825695743678906
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00011150008814255687,
+            "period": 0.00011134573816331876
+          },
+          "late": {
+            "energy": 0.00010673443638012148,
+            "period": 0.00010670063131475979
+          },
+          "total": {
+            "energy": 0.00010721100155636501,
+            "period": 0.0001071651419996157
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00014949817801573377,
+            "period": 0.00014926300246199733
+          },
+          "late": {
+            "energy": 0.0001383808758824092,
+            "period": 0.00013846395136974906
+          },
+          "total": {
+            "energy": 0.00013949260609574167,
+            "period": 0.00013954385647897387
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0003881665522463121,
+          0.00045086417294011485
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000056258081235364493,
+            "period": 0.000054143918863622634
+          },
+          "late": {
+            "energy": 1.0778323590821211e-7,
+            "period": 5.713449743892645e-8
+          },
+          "total": {
+            "energy": 0.000005722813035853841,
+            "period": 0.0000054658129340572975
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002339459260862293,
+            "period": 0.00031849674240715624
+          },
+          "late": {
+            "energy": 8.569730990327023e-7,
+            "period": 8.569730990327023e-7
+          },
+          "total": {
+            "energy": 0.000024165868397752365,
+            "period": 0.00003262095002984505
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0002827254015723616,
+          0.00040786462975971787
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000059543266625718136,
+            "period": 0.00005343402041566152
+          },
+          "late": {
+            "energy": 4.17320952841539e-7,
+            "period": 1.5717305934000308e-7
+          },
+          "total": {
+            "energy": 0.000006329915520129201,
+            "period": 0.000005484857794972156
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00019847044342600866,
+            "period": 0.00029932283843244763
+          },
+          "late": {
+            "energy": 0.000006106006652417612,
+            "period": 0.0000023401837931053044
+          },
+          "total": {
+            "energy": 0.00002534245032977672,
+            "period": 0.00003203844925703954
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.0005271571394506201,
+          0.0005271571394506201
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007338825478670524,
+            "period": 0.00007338825478670524
+          },
+          "late": {
+            "energy": 2.5480743835271914e-7,
+            "period": 2.5480743835271914e-7
+          },
+          "total": {
+            "energy": 0.0000075681521731879726,
+            "period": 0.0000075681521731879726
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001990196064348518,
+            "period": 0.0001990196064348518
+          },
+          "late": {
+            "energy": 0.000001043374609034788,
+            "period": 0.000001043374609034788
+          },
+          "total": {
+            "energy": 0.000020840997791616492,
+            "period": 0.000020840997791616492
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0004492559937140126,
+          0.00048626564903285556
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007993159511165388,
+            "period": 0.00007186626473704844
+          },
+          "late": {
+            "energy": 7.757002778459896e-7,
+            "period": 3.672961774685225e-7
+          },
+          "total": {
+            "energy": 0.000008691289761226778,
+            "period": 0.000007517193033426514
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0003140832031630697,
+            "period": 0.00021815082133714369
+          },
+          "late": {
+            "energy": 0.000010208711717286275,
+            "period": 0.00000361079690453654
+          },
+          "total": {
+            "energy": 0.0000405961608618646,
+            "period": 0.000025064799347797252
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00048121823527924064,
+          0.00048121823527924064
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007080642567510515,
+            "period": 0.00007080642567510515
+          },
+          "late": {
+            "energy": 2.425471977769463e-7,
+            "period": 2.425471977769463e-7
+          },
+          "total": {
+            "energy": 0.000007298935045509765,
+            "period": 0.000007298935045509765
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001814570704446395,
+            "period": 0.0001814570704446395
+          },
+          "late": {
+            "energy": 6.778142559045302e-7,
+            "period": 6.778142559045302e-7
+          },
+          "total": {
+            "energy": 0.000018755739874778027,
+            "period": 0.000018755739874778027
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.0004702457986329201,
+          0.0004659520466810227
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.0000845889633313485,
+            "period": 0.00007552189425540085
+          },
+          "late": {
+            "energy": 4.6850572121063533e-7,
+            "period": 3.092515674983748e-7
+          },
+          "total": {
+            "energy": 0.000008880551482224422,
+            "period": 0.00000783051583628862
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00030273260658114713,
+            "period": 0.00021501423065551823
+          },
+          "late": {
+            "energy": 0.0000056589163002949,
+            "period": 0.0000018212818329817766
+          },
+          "total": {
+            "energy": 0.000035366285328380124,
+            "period": 0.000023140576715235425
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.00014696593195813213,
+          0.00014696593195813213
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000021487381662645637,
+            "period": 0.000021487381662645637
+          },
+          "late": {
+            "energy": 0.0000040952936318776336,
+            "period": 0.0000040952936318776336
+          },
+          "total": {
+            "energy": 0.000005834502434954433,
+            "period": 0.000005834502434954433
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000047311679177337446,
+            "period": 0.000047311679177337446
+          },
+          "late": {
+            "energy": 0.00004545510832629184,
+            "period": 0.00004545510832629184
+          },
+          "total": {
+            "energy": 0.000045640765411396404,
+            "period": 0.000045640765411396404
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00014744470067489746,
+          0.00014713703032682906
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000021574809978666143,
+            "period": 0.00002146134972198304
+          },
+          "late": {
+            "energy": 0.000004088019572510484,
+            "period": 0.000004023842422288693
+          },
+          "total": {
+            "energy": 0.0000058366986131260515,
+            "period": 0.0000057675931522581276
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000047482202612738785,
+            "period": 0.000047255724663857927
+          },
+          "late": {
+            "energy": 0.00004356157993688326,
+            "period": 0.00004447440274130212
+          },
+          "total": {
+            "energy": 0.000043953642204468814,
+            "period": 0.000044752534933557704
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.0002831277749582124,
+          0.0002831277749582124
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00008611604798112804,
+            "period": 0.00008611604798112804
+          },
+          "late": {
+            "energy": 0.00005536227913939731,
+            "period": 0.00005536227913939731
+          },
+          "total": {
+            "energy": 0.00005843765602357038,
+            "period": 0.00005843765602357038
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00010576768365816086,
+            "period": 0.00010576768365816086
+          },
+          "late": {
+            "energy": 0.0001466333933951969,
+            "period": 0.0001466333933951969
+          },
+          "total": {
+            "energy": 0.0001425468224214933,
+            "period": 0.0001425468224214933
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.00028281139078019434,
+          0.0002823877167006727
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00008640760253892446,
+            "period": 0.00008611773663110358
+          },
+          "late": {
+            "energy": 0.00006444457215884643,
+            "period": 0.00005938937218867492
+          },
+          "total": {
+            "energy": 0.00006664087519685424,
+            "period": 0.00006206220863291779
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00010461150609660415,
+            "period": 0.0001042024545639057
+          },
+          "late": {
+            "energy": 0.00015912120528009652,
+            "period": 0.00014934759992045032
+          },
+          "total": {
+            "energy": 0.00015367023536174727,
+            "period": 0.00014483308538479583
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0004253147704800326,
+          0.00047327368254405846
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005810120848565324,
+            "period": 0.00005583577589107466
+          },
+          "late": {
+            "energy": 1.150751720970474e-7,
+            "period": 5.99875676825711e-8
+          },
+          "total": {
+            "energy": 0.000005913688503452666,
+            "period": 0.000005637566400021781
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00023711708727971935,
+            "period": 0.00032036946951008915
+          },
+          "late": {
+            "energy": 8.618030012561296e-7,
+            "period": 8.618030012561296e-7
+          },
+          "total": {
+            "energy": 0.000024487331429102453,
+            "period": 0.000032812569652139435
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0003092598652068003,
+          0.0004246742791662103
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00006042505967884095,
+            "period": 0.000055390216264275046
+          },
+          "late": {
+            "energy": 4.223250174810646e-7,
+            "period": 1.706074969135003e-7
+          },
+          "total": {
+            "energy": 0.000006422598483617052,
+            "period": 0.000005692568373649655
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002038218069801371,
+            "period": 0.0003008545154887597
+          },
+          "late": {
+            "energy": 0.000006803316888922982,
+            "period": 0.0000024520467272210487
+          },
+          "total": {
+            "energy": 0.000026505165898044394,
+            "period": 0.00003229229360337491
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.0004728483495822666,
+          0.0004728483495822666
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0000700337908194035,
+            "period": 0.0000700337908194035
+          },
+          "late": {
+            "energy": 2.3255424014758446e-7,
+            "period": 2.3255424014758446e-7
+          },
+          "total": {
+            "energy": 0.0000072126778980731765,
+            "period": 0.0000072126778980731765
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001759496180570809,
+            "period": 0.0001759496180570809
+          },
+          "late": {
+            "energy": 0.0000010541332961924347,
+            "period": 0.0000010541332961924347
+          },
+          "total": {
+            "energy": 0.000018543681772281285,
+            "period": 0.000018543681772281285
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0004002947244346718,
+          0.0004279943621729239
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007700429125761542,
+            "period": 0.00006785438913924606
+          },
+          "late": {
+            "energy": 7.611760536305932e-7,
+            "period": 3.474104909413905e-7
+          },
+          "total": {
+            "energy": 0.000008385487574029072,
+            "period": 0.000007098108355771858
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0003075094113616858,
+            "period": 0.000196832992424193
+          },
+          "late": {
+            "energy": 0.000010374521454544996,
+            "period": 0.0000036615871368953335
+          },
+          "total": {
+            "energy": 0.00004008801044525907,
+            "period": 0.0000229787276656251
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00039317085287462507,
+          0.00039317085287462507
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00006795507775816412,
+            "period": 0.00006795507775816412
+          },
+          "late": {
+            "energy": 2.216394327313305e-7,
+            "period": 2.216394327313305e-7
+          },
+          "total": {
+            "energy": 0.00000699498326527461,
+            "period": 0.00000699498326527461
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00016331691711187998,
+            "period": 0.00016331691711187998
+          },
+          "late": {
+            "energy": 6.237705959678377e-7,
+            "period": 6.237705959678377e-7
+          },
+          "total": {
+            "energy": 0.000016893085247559048,
+            "period": 0.000016893085247559048
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.0003938248806029444,
+          0.00037758659079199065
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00008149842529209342,
+            "period": 0.00007280883752347935
+          },
+          "late": {
+            "energy": 4.3762145239981887e-7,
+            "period": 2.781855767147481e-7
+          },
+          "total": {
+            "energy": 0.000008543701836369179,
+            "period": 0.000007531250771391206
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002845286907541343,
+            "period": 0.00019466787916181796
+          },
+          "late": {
+            "energy": 0.000005330358459758378,
+            "period": 0.0000017757616632037438
+          },
+          "total": {
+            "energy": 0.00003325019168919598,
+            "period": 0.000021064973413065163
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0001730755061343205,
+          0.0001730755061343205
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000023140557480907437,
+            "period": 0.000023140557480907437
+          },
+          "late": {
+            "energy": 0.000003848231022400326,
+            "period": 0.000003848231022400326
+          },
+          "total": {
+            "energy": 0.000005777463668251038,
+            "period": 0.000005777463668251038
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00005575323187690124,
+            "period": 0.00005575323187690124
+          },
+          "late": {
+            "energy": 0.000052202040174650586,
+            "period": 0.000052202040174650586
+          },
+          "total": {
+            "energy": 0.00005255715934487566,
+            "period": 0.00005255715934487566
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00017406807032539523,
+          0.00017357572561946022
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000023185603964402324,
+            "period": 0.00002307614544880619
+          },
+          "late": {
+            "energy": 0.000003852781089654733,
+            "period": 0.0000037638346816455604
+          },
+          "total": {
+            "energy": 0.00000578606337712949,
+            "period": 0.0000056950657583616225
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00005674475101741294,
+            "period": 0.00005631121153006791
+          },
+          "late": {
+            "energy": 0.0000506568332784682,
+            "period": 0.000051584210916539604
+          },
+          "total": {
+            "energy": 0.000051265625052362677,
+            "period": 0.00005205691097789243
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.000475153455349949,
+          0.000475153455349949
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00013046443302400465,
+            "period": 0.00013046443302400465
+          },
+          "late": {
+            "energy": 0.00005663220371427279,
+            "period": 0.00005663220371427279
+          },
+          "total": {
+            "energy": 0.00006401542664524598,
+            "period": 0.00006401542664524598
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00014783947390917162,
+            "period": 0.00014783947390917162
+          },
+          "late": {
+            "energy": 0.0001416451082287374,
+            "period": 0.0001416451082287374
+          },
+          "total": {
+            "energy": 0.00014226454479678084,
+            "period": 0.00014226454479678084
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 8,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0004751074693374509,
+          0.00047481238911156395
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.0001306385518219774,
+            "period": 0.00013056029204059824
+          },
+          "late": {
+            "energy": 0.00006610159249719467,
+            "period": 0.000060736429410173336
+          },
+          "total": {
+            "energy": 0.00007255528842967294,
+            "period": 0.00006771881567321584
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00014585188392925966,
+            "period": 0.00014550917718602534
+          },
+          "late": {
+            "energy": 0.00015468507393114837,
+            "period": 0.00014443327345571707
+          },
+          "total": {
+            "energy": 0.0001538017549309595,
+            "period": 0.0001445408638287479
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.00006250036605280103,
+          0.00007179317460859345
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000015834053918096345,
+            "period": 0.000009320806466807852
+          },
+          "late": {
+            "energy": 0.000002109259639795124,
+            "period": 0.0000017832721953178711
+          },
+          "total": {
+            "energy": 0.0000034817390676252463,
+            "period": 0.000002537025622466869
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000042428120507085696,
+            "period": 0.00003197128632329026
+          },
+          "late": {
+            "energy": 0.00007308984519370779,
+            "period": 0.00007308984519370779
+          },
+          "total": {
+            "energy": 0.00007002367272504557,
+            "period": 0.00006897798930666603
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.000058386950468822564,
+          0.00006363901325430737
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000018116089521620708,
+            "period": 0.00001083126623303459
+          },
+          "late": {
+            "energy": 0.000002995698721685609,
+            "period": 0.000001972948248796641
+          },
+          "total": {
+            "energy": 0.000004507737801679119,
+            "period": 0.000002858780047220436
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00005524786026661445,
+            "period": 0.0000433174486560784
+          },
+          "late": {
+            "energy": 0.0001519300355489235,
+            "period": 0.00012385202062946437
+          },
+          "total": {
+            "energy": 0.0001422618180206926,
+            "period": 0.00011579856343212578
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.00004399955236000253,
+          0.00008660694538696532
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000006322017910814806,
+            "period": 0.000011384577240195142
+          },
+          "late": {
+            "energy": 0.000011161112200989756,
+            "period": 0.000002783387188139321
+          },
+          "total": {
+            "energy": 0.000010677202771972261,
+            "period": 0.0000036435061933449028
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0000259526817196293,
+            "period": 0.00003586679254747576
+          },
+          "late": {
+            "energy": 0.00013715836748853054,
+            "period": 0.00013715836748853054
+          },
+          "total": {
+            "energy": 0.00012603779891164041,
+            "period": 0.00012702920999442505
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.000053404733933678174,
+          0.00007917699842765113
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000006516035690950382,
+            "period": 0.00001074255029805463
+          },
+          "late": {
+            "energy": 0.000012151194060852385,
+            "period": 0.000004230273303676509
+          },
+          "total": {
+            "energy": 0.000011587678223862184,
+            "period": 0.000004881501003114322
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000024161231096473346,
+            "period": 0.000028046476393862336
+          },
+          "late": {
+            "energy": 0.00035644666293504,
+            "period": 0.0002928823966629957
+          },
+          "total": {
+            "energy": 0.00032321811975118337,
+            "period": 0.0002663988046360824
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00006410097276465018,
+          0.00006126964215135622
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000013191070791229017,
+            "period": 0.000005375086755339869
+          },
+          "late": {
+            "energy": 0.000022440861324082013,
+            "period": 0.00000443150387654502
+          },
+          "total": {
+            "energy": 0.000021515882270796714,
+            "period": 0.000004525862164424504
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00004624464621516103,
+            "period": 0.00003437522747784745
+          },
+          "late": {
+            "energy": 0.00020215838895778896,
+            "period": 0.00020215838895778896
+          },
+          "total": {
+            "energy": 0.00018656701468352618,
+            "period": 0.00018538007280979483
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00006847310938813067,
+          0.000060363017540428126
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000015836520267100217,
+            "period": 0.000005621055524955342
+          },
+          "late": {
+            "energy": 0.00002585084951789221,
+            "period": 0.0000061158345949778935
+          },
+          "total": {
+            "energy": 0.000024849416592813013,
+            "period": 0.000006066356687975638
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00005052538873292345,
+            "period": 0.00003758795744560996
+          },
+          "late": {
+            "energy": 0.00046656692608518967,
+            "period": 0.0003890848449335156
+          },
+          "total": {
+            "energy": 0.0004249627723499631,
+            "period": 0.000353935156184725
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0017439521754420313,
+          0.0017439521754420313
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0012329112618721862,
+            "period": 0.0012329112618721862
+          },
+          "late": {
+            "energy": 0.00011809614701997058,
+            "period": 0.00011809614701997058
+          },
+          "total": {
+            "energy": 0.00022957765850519218,
+            "period": 0.00022957765850519218
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0010675373764664666,
+            "period": 0.0010675373764664666
+          },
+          "late": {
+            "energy": 0.0003894131155939563,
+            "period": 0.0003894131155939563
+          },
+          "total": {
+            "energy": 0.0004572255416812073,
+            "period": 0.0004572255416812073
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.0017330262787375581,
+          0.001738722748127569
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0012067818856582864,
+            "period": 0.001223140881254452
+          },
+          "late": {
+            "energy": 0.00011482200971630066,
+            "period": 0.00011710583845675467
+          },
+          "total": {
+            "energy": 0.0002240179973104992,
+            "period": 0.0002277093427365244
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0020337209629969553,
+            "period": 0.0018473558652692896
+          },
+          "late": {
+            "energy": 0.00047026619218681513,
+            "period": 0.00045952829314144635
+          },
+          "total": {
+            "energy": 0.0006266116692678292,
+            "period": 0.0005983110503542306
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.0005795400348699084,
+          0.0005795400348699084
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00017892669397104308,
+            "period": 0.00017892669397104308
+          },
+          "late": {
+            "energy": 0.0000045696699870633734,
+            "period": 0.0000045696699870633734
+          },
+          "total": {
+            "energy": 0.000022005372385461344,
+            "period": 0.000022005372385461344
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00021524738566337041,
+            "period": 0.00021524738566337041
+          },
+          "late": {
+            "energy": 0.000020460367189606887,
+            "period": 0.000020460367189606887
+          },
+          "total": {
+            "energy": 0.00003993906903698324,
+            "period": 0.00003993906903698324
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 11,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0005828239899841837,
+          0.0005822096312776274
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00017465317757750073,
+            "period": 0.00017704467209079245
+          },
+          "late": {
+            "energy": 0.0000042055556943886505,
+            "period": 0.0000044303562249742814
+          },
+          "total": {
+            "energy": 0.00002125031788269986,
+            "period": 0.0000216917878115561
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00019239864523921854,
+            "period": 0.0002041913160827283
+          },
+          "late": {
+            "energy": 0.000012876710613686016,
+            "period": 0.000016795574827622223
+          },
+          "total": {
+            "energy": 0.000030828904076239264,
+            "period": 0.00003553514895313283
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.00007265154964954088,
+          0.00008189860321849049
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000020289507124220636,
+            "period": 0.000011327701866448729
+          },
+          "late": {
+            "energy": 0.00000223991490223503,
+            "period": 0.0000019031099620366102
+          },
+          "total": {
+            "energy": 0.000004044874124433591,
+            "period": 0.000002845569152477822
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0000561776468248861,
+            "period": 0.00004155557950707505
+          },
+          "late": {
+            "energy": 0.00008586982963344257,
+            "period": 0.00008586982963344257
+          },
+          "total": {
+            "energy": 0.00008290061135258693,
+            "period": 0.00008143840462080583
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.00006999695672666356,
+          0.00007326898149358446
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000023466711163756666,
+            "period": 0.000013137637584045003
+          },
+          "late": {
+            "energy": 0.000003344976266483766,
+            "period": 0.000002181837566154196
+          },
+          "total": {
+            "energy": 0.000005357149756211056,
+            "period": 0.0000032774175679432775
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00006969055099965352,
+            "period": 0.00005379714804051499
+          },
+          "late": {
+            "energy": 0.00017249800365020098,
+            "period": 0.00014237178303241503
+          },
+          "total": {
+            "energy": 0.00016221725838514624,
+            "period": 0.00013351431953322502
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.00005341189495623509,
+          0.00010574629490948727
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000007127592387718661,
+            "period": 0.000013275133783773841
+          },
+          "late": {
+            "energy": 0.000012287490254491713,
+            "period": 0.000002828271697557784
+          },
+          "total": {
+            "energy": 0.000011771500467814407,
+            "period": 0.000003872957906179391
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003106971627880016,
+            "period": 0.00004162561750838038
+          },
+          "late": {
+            "energy": 0.00016754927962823798,
+            "period": 0.00016754927962823798
+          },
+          "total": {
+            "energy": 0.00015390132329329417,
+            "period": 0.0001549569134162522
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.000060018630919123,
+          0.00009491753431245046
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000007053331666771762,
+            "period": 0.000012583171654986635
+          },
+          "late": {
+            "energy": 0.000013503324174202142,
+            "period": 0.000004389277533261782
+          },
+          "total": {
+            "energy": 0.000012858324923459105,
+            "period": 0.000005208666945434267
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.000028817651322446733,
+            "period": 0.0000336437628511834
+          },
+          "late": {
+            "energy": 0.00042563190148036875,
+            "period": 0.00035145098009012516
+          },
+          "total": {
+            "energy": 0.00038595047646457654,
+            "period": 0.000319670258366231
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00007028281703338092,
+          0.00006271730427694804
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000016460548580026804,
+            "period": 0.000006004059159941675
+          },
+          "late": {
+            "energy": 0.000026224229821607242,
+            "period": 0.00000504015127456045
+          },
+          "total": {
+            "energy": 0.000025247861697449198,
+            "period": 0.000005136542063098572
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00005613650306231907,
+            "period": 0.00004025129872795472
+          },
+          "late": {
+            "energy": 0.00023094498517031072,
+            "period": 0.00023094498517031072
+          },
+          "total": {
+            "energy": 0.0002134641369595115,
+            "period": 0.00021187561652607505
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00007486903375652262,
+          0.00006132496994076251
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000019071704538293795,
+            "period": 0.000005946168512849584
+          },
+          "late": {
+            "energy": 0.000029336392051997856,
+            "period": 0.000006712298616499237
+          },
+          "total": {
+            "energy": 0.000028309923300627454,
+            "period": 0.000006635685606134272
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00005870809645939341,
+            "period": 0.00004366526055039007
+          },
+          "late": {
+            "energy": 0.0005288957752914583,
+            "period": 0.0004405683911128457
+          },
+          "total": {
+            "energy": 0.0004818770074082517,
+            "period": 0.00040087807805660016
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0016770576035519916,
+          0.0016770576035519916
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0012658743293561619,
+            "period": 0.0012658743293561619
+          },
+          "late": {
+            "energy": 0.00011523729262988169,
+            "period": 0.00011523729262988169
+          },
+          "total": {
+            "energy": 0.0002303009963025097,
+            "period": 0.0002303009963025097
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0012366371006766804,
+            "period": 0.0012366371006766804
+          },
+          "late": {
+            "energy": 0.0004548708947715539,
+            "period": 0.0004548708947715539
+          },
+          "total": {
+            "energy": 0.0005330475153620665,
+            "period": 0.0005330475153620665
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.0016648543635732177,
+          0.0016716779445660492
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0012395747812768637,
+            "period": 0.0012590594392157199
+          },
+          "late": {
+            "energy": 0.00011091803389557416,
+            "period": 0.0001136403875517796
+          },
+          "total": {
+            "energy": 0.00022378370863370312,
+            "period": 0.0002281822927181736
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.002287106676752948,
+            "period": 0.0020934770833188165
+          },
+          "late": {
+            "energy": 0.0005438347432827748,
+            "period": 0.0005314599137447852
+          },
+          "total": {
+            "energy": 0.0007181619366297922,
+            "period": 0.0006876616307021884
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.0005672811517870139,
+          0.0005672811517870139
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0001855561176938811,
+            "period": 0.0001855561176938811
+          },
+          "late": {
+            "energy": 0.0000053447067437557705,
+            "period": 0.0000053447067437557705
+          },
+          "total": {
+            "energy": 0.000023365847838768302,
+            "period": 0.000023365847838768302
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002826598819467806,
+            "period": 0.0002826598819467806
+          },
+          "late": {
+            "energy": 0.00002101186053824812,
+            "period": 0.00002101186053824812
+          },
+          "total": {
+            "energy": 0.00004717666267910138,
+            "period": 0.00004717666267910138
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 11,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0005712279808128913,
+          0.0005703646419654157
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.0001813095418141916,
+            "period": 0.00018394123208753974
+          },
+          "late": {
+            "energy": 0.0000048582341620826615,
+            "period": 0.0000051355881024842604
+          },
+          "total": {
+            "energy": 0.00002250336492729355,
+            "period": 0.00002301615250098981
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00026206352504372946,
+            "period": 0.0002781798403575172
+          },
+          "late": {
+            "energy": 0.00001383040229183641,
+            "period": 0.00001746196154250619
+          },
+          "total": {
+            "energy": 0.00003865371456702571,
+            "period": 0.0000435337494240073
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0005356357059863187,
+          0.0005566075454059149
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00004688755060039435,
+            "period": 0.000030070098046204143
+          },
+          "late": {
+            "energy": 0.00002378679831639956,
+            "period": 0.000013420234040181739
+          },
+          "total": {
+            "energy": 0.00002609687354479904,
+            "period": 0.00001508522044078398
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00009977700207457223,
+            "period": 0.00006427504243889553
+          },
+          "late": {
+            "energy": 0.000011538488697184039,
+            "period": 0.000011538488697184039
+          },
+          "total": {
+            "energy": 0.00002036234003492286,
+            "period": 0.000016812144071355185
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0007304316306134798,
+          0.0007064631682270079
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00007698723307945865,
+            "period": 0.00003138901877728703
+          },
+          "late": {
+            "energy": 0.0000795653406722745,
+            "period": 0.000039257367687934604
+          },
+          "total": {
+            "energy": 0.00007930752991299291,
+            "period": 0.000038470532796869845
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001556240599097685,
+            "period": 0.00007552573991249383
+          },
+          "late": {
+            "energy": 0.000021381398413396998,
+            "period": 0.00001798696200832078
+          },
+          "total": {
+            "energy": 0.00003480566456303415,
+            "period": 0.000023740839798738085
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.0007067926251844301,
+          0.000709070621147098
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007152501494679152,
+            "period": 0.00007069596168356355
+          },
+          "late": {
+            "energy": 0.00010805877039252233,
+            "period": 0.00010647177450684029
+          },
+          "total": {
+            "energy": 0.00010440539484794926,
+            "period": 0.00010289419322451261
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00021172332558068923,
+            "period": 0.00020889138467447923
+          },
+          "late": {
+            "energy": 0.0002636558008458732,
+            "period": 0.0002636558008458732
+          },
+          "total": {
+            "energy": 0.0002584625533193548,
+            "period": 0.0002581793592287338
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0006492408737371164,
+          0.0006474746367427588
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00009843057982724685,
+            "period": 0.00007203310080672434
+          },
+          "late": {
+            "energy": 0.00017225236080209273,
+            "period": 0.00013948397040639145
+          },
+          "total": {
+            "energy": 0.00016487018270460816,
+            "period": 0.00013273888344642471
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00026202297608905766,
+            "period": 0.00020590862836756128
+          },
+          "late": {
+            "energy": 0.0003366948472446033,
+            "period": 0.0003145917216945055
+          },
+          "total": {
+            "energy": 0.0003292276601290487,
+            "period": 0.00030372341236181103
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00038508457290812724,
+          0.00038508457290812724
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007433976604771976,
+            "period": 0.00007433976604771976
+          },
+          "late": {
+            "energy": 0.00012527623808101604,
+            "period": 0.00012527623808101604
+          },
+          "total": {
+            "energy": 0.00012018259087768643,
+            "period": 0.00012018259087768643
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0005018782939910276,
+            "period": 0.0005018782939910276
+          },
+          "late": {
+            "energy": 0.0008254544303111827,
+            "period": 0.0008254544303111827
+          },
+          "total": {
+            "energy": 0.0007930968166791672,
+            "period": 0.0007930968166791672
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.0003972904140338945,
+          0.00041180933208488646
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007875271883840835,
+            "period": 0.00006890979603109025
+          },
+          "late": {
+            "energy": 0.0001408044273225878,
+            "period": 0.00014333236609101243
+          },
+          "total": {
+            "energy": 0.00013459925647416987,
+            "period": 0.00013589010908502023
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0005053285647493933,
+            "period": 0.000455238586730341
+          },
+          "late": {
+            "energy": 0.0009483633314876255,
+            "period": 0.0009436444296929886
+          },
+          "total": {
+            "energy": 0.0009040598548138023,
+            "period": 0.0008948038453967241
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0015904028800385575,
+          0.0015904028800385575
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0007339571890304817,
+            "period": 0.0007339571890304817
+          },
+          "late": {
+            "energy": 0.00004821928178143534,
+            "period": 0.00004821928178143534
+          },
+          "total": {
+            "energy": 0.00011679307250633997,
+            "period": 0.00011679307250633997
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0008890018810913749,
+            "period": 0.0008890018810913749
+          },
+          "late": {
+            "energy": 0.0002968568583757705,
+            "period": 0.0002968568583757705
+          },
+          "total": {
+            "energy": 0.00035607136064733097,
+            "period": 0.00035607136064733097
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.0015856366628198633,
+          0.0015874118747614915
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000692350267218321,
+            "period": 0.0007012775843131105
+          },
+          "late": {
+            "energy": 0.00004774664208303191,
+            "period": 0.000047031510537238784
+          },
+          "total": {
+            "energy": 0.00011220700459656081,
+            "period": 0.00011245611791482597
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0008927298459656028,
+            "period": 0.0009507354904482557
+          },
+          "late": {
+            "energy": 0.00023016373709086282,
+            "period": 0.00023365114899761945
+          },
+          "total": {
+            "energy": 0.00029642034797833683,
+            "period": 0.00030535958314268307
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00026788410801602237,
+          0.00026788410801602237
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0000996893767090375,
+            "period": 0.0000996893767090375
+          },
+          "late": {
+            "energy": 0.000008594366266013633,
+            "period": 0.000008594366266013633
+          },
+          "total": {
+            "energy": 0.000017703867310316017,
+            "period": 0.000017703867310316017
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00018503612453848016,
+            "period": 0.00018503612453848016
+          },
+          "late": {
+            "energy": 0.0000555614788940646,
+            "period": 0.0000555614788940646
+          },
+          "total": {
+            "energy": 0.00006850894345850615,
+            "period": 0.00006850894345850615
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 12,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0002668602496131734,
+          0.0002664906207917639
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00009954278977793893,
+            "period": 0.00009979987887711144
+          },
+          "late": {
+            "energy": 0.000007833082555656943,
+            "period": 0.000007937645260884577
+          },
+          "total": {
+            "energy": 0.000017004053277885144,
+            "period": 0.000017123868622507264
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00019825336767807282,
+            "period": 0.00020408186921948583
+          },
+          "late": {
+            "energy": 0.00005195237126531998,
+            "period": 0.00005248427116497185
+          },
+          "total": {
+            "energy": 0.00006658247090659526,
+            "period": 0.00006764403097042325
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0005700551236666395,
+          0.0005925096899638251
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00005376872063637874,
+            "period": 0.00003419877343091519
+          },
+          "late": {
+            "energy": 0.000029662650723058376,
+            "period": 0.00001712932549113362
+          },
+          "total": {
+            "energy": 0.000032073257714390406,
+            "period": 0.000018836270285111777
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00010435345666599462,
+            "period": 0.00006874041305717865
+          },
+          "late": {
+            "energy": 0.000012757957863204286,
+            "period": 0.000012757957863204286
+          },
+          "total": {
+            "energy": 0.00002191750774348332,
+            "period": 0.000018356203382601723
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0007542540358182108,
+          0.0007239912516586868
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00008608002315087053,
+            "period": 0.00003286245240604463
+          },
+          "late": {
+            "energy": 0.00009366168263998539,
+            "period": 0.00004421274382814134
+          },
+          "total": {
+            "energy": 0.0000929035166910739,
+            "period": 0.000043077714685931666
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00015083511803893324,
+            "period": 0.00007382367429616026
+          },
+          "late": {
+            "energy": 0.000023776968204129637,
+            "period": 0.00002007539665865053
+          },
+          "total": {
+            "energy": 0.000036482783187609994,
+            "period": 0.000025450224422401502
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.0008474965624855609,
+          0.0008498958036017624
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007680596117050149,
+            "period": 0.00007585605242504635
+          },
+          "late": {
+            "energy": 0.00011604116554561741,
+            "period": 0.000114239553410694
+          },
+          "total": {
+            "energy": 0.00011211764510810583,
+            "period": 0.00011040120331212923
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00020945052456791436,
+            "period": 0.00020664614729294084
+          },
+          "late": {
+            "energy": 0.0002330682814079188,
+            "period": 0.0002330682814079188
+          },
+          "total": {
+            "energy": 0.0002307065057239184,
+            "period": 0.00023042606799642104
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0007656856969729395,
+          0.0007620003274879018
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00010862702633187539,
+            "period": 0.0000759046769816055
+          },
+          "late": {
+            "energy": 0.00018884777548283795,
+            "period": 0.00015467418006970374
+          },
+          "total": {
+            "energy": 0.00018082570056774172,
+            "period": 0.00014679722976089387
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002525360363765732,
+            "period": 0.0001988634506691383
+          },
+          "late": {
+            "energy": 0.0002948505045535798,
+            "period": 0.00027790671457176257
+          },
+          "total": {
+            "energy": 0.00029061905773587916,
+            "period": 0.0002700023881815001
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.0004979093632859813,
+          0.0004979093632859813
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0000917872672018641,
+            "period": 0.0000917872672018641
+          },
+          "late": {
+            "energy": 0.00011203502569884597,
+            "period": 0.00011203502569884597
+          },
+          "total": {
+            "energy": 0.00011001024984914781,
+            "period": 0.00011001024984914781
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0005872691719486063,
+            "period": 0.0005872691719486063
+          },
+          "late": {
+            "energy": 0.0009044940391148123,
+            "period": 0.0009044940391148123
+          },
+          "total": {
+            "energy": 0.0008727715523981917,
+            "period": 0.0008727715523981917
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.0005043335438625455,
+          0.0005211889748869683
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00009811100201036054,
+            "period": 0.00008553681927067713
+          },
+          "late": {
+            "energy": 0.00012998642967533685,
+            "period": 0.00013507668526105898
+          },
+          "total": {
+            "energy": 0.0001267988869088392,
+            "period": 0.0001301226986620208
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0005962865253341381,
+            "period": 0.0005469959217296843
+          },
+          "late": {
+            "energy": 0.0010355566762969245,
+            "period": 0.0010349277511959615
+          },
+          "total": {
+            "energy": 0.0009916296612006456,
+            "period": 0.0009861345682493337
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0016365255555132018,
+          0.0016365255555132018
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0006542262602482266,
+            "period": 0.0006542262602482266
+          },
+          "late": {
+            "energy": 0.000039320454313029684,
+            "period": 0.000039320454313029684
+          },
+          "total": {
+            "energy": 0.00010081103490654938,
+            "period": 0.00010081103490654938
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0009828070741819078,
+            "period": 0.0009828070741819078
+          },
+          "late": {
+            "energy": 0.0003769828311721044,
+            "period": 0.0003769828311721044
+          },
+          "total": {
+            "energy": 0.0004375652554730847,
+            "period": 0.0004375652554730847
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.001633074246389302,
+          0.0016348936500499944
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0006671552123092546,
+            "period": 0.0006721535441398898
+          },
+          "late": {
+            "energy": 0.0000422055815450971,
+            "period": 0.000041212127997658274
+          },
+          "total": {
+            "energy": 0.00010470054462151284,
+            "period": 0.00010430626961188145
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0011209032741321453,
+            "period": 0.0011761879501978275
+          },
+          "late": {
+            "energy": 0.00033238701266272906,
+            "period": 0.00033415145103658566
+          },
+          "total": {
+            "energy": 0.0004112386388096707,
+            "period": 0.00041835510095270987
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.0002602598257018443,
+          0.0002602598257018443
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00012032125125817802,
+            "period": 0.00012032125125817802
+          },
+          "late": {
+            "energy": 0.000009752095222839624,
+            "period": 0.000009752095222839624
+          },
+          "total": {
+            "energy": 0.000020809010826373466,
+            "period": 0.000020809010826373466
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002500973093739034,
+            "period": 0.0002500973093739034
+          },
+          "late": {
+            "energy": 0.00006292658581740474,
+            "period": 0.00006292658581740474
+          },
+          "total": {
+            "energy": 0.00008164365817305461,
+            "period": 0.00008164365817305461
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 12,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0002589603964220177,
+          0.00025866734292634636
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00012031784881563501,
+            "period": 0.00012065530812993939
+          },
+          "late": {
+            "energy": 0.000008769616701504142,
+            "period": 0.000008900297890893335
+          },
+          "total": {
+            "energy": 0.000019924439912917235,
+            "period": 0.00002007579891479794
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00027124585157456963,
+            "period": 0.00027803170101279727
+          },
+          "late": {
+            "energy": 0.000059391693742468136,
+            "period": 0.000059760309863221653
+          },
+          "total": {
+            "energy": 0.00008057710952567829,
+            "period": 0.00008158744897817921
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0003956240259996675,
+          0.0003586016600271732
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00010742796426188331,
+            "period": 0.00006323457807783525
+          },
+          "late": {
+            "energy": 1.5089881275119338e-7,
+            "period": 6.071024997797259e-8
+          },
+          "total": {
+            "energy": 0.000010878605357664407,
+            "period": 0.0000063780970327637
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00026140297757242274,
+            "period": 0.0003124089188940544
+          },
+          "late": {
+            "energy": 0.000002015076685782274,
+            "period": 0.000002015076685782274
+          },
+          "total": {
+            "energy": 0.000027953866774446324,
+            "period": 0.000033054460906609474
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.00044637696353835377,
+          0.00027063532110783994
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00011281855446901656,
+            "period": 0.00005848871763219386
+          },
+          "late": {
+            "energy": 3.684151611989227e-7,
+            "period": 1.7235713334855199e-7
+          },
+          "total": {
+            "energy": 0.000011613429091980687,
+            "period": 0.000006003993183233084
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00024936928119150887,
+            "period": 0.0002477312507361757
+          },
+          "late": {
+            "energy": 0.000005574977890465864,
+            "period": 0.000003141950488621121
+          },
+          "total": {
+            "energy": 0.00002995440822057017,
+            "period": 0.00002760088051337658
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.00024773478336288747,
+          0.00024773478336288747
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007200401850523997,
+            "period": 0.00007200401850523997
+          },
+          "late": {
+            "energy": 2.9871804174049246e-7,
+            "period": 2.9871804174049246e-7
+          },
+          "total": {
+            "energy": 0.000007469248088090441,
+            "period": 0.000007469248088090441
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001775217034226194,
+            "period": 0.0001775217034226194
+          },
+          "late": {
+            "energy": 0.0000015248575665317976,
+            "period": 0.0000015248575665317976
+          },
+          "total": {
+            "energy": 0.00001912454215214056,
+            "period": 0.00001912454215214056
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.00025616472019315774,
+          0.00021247625584784423
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00007244777387643881,
+            "period": 0.00006756515460738178
+          },
+          "late": {
+            "energy": 7.080624467432775e-7,
+            "period": 5.011368533408398e-7
+          },
+          "total": {
+            "energy": 0.00000788203358971283,
+            "period": 0.000007207538628744935
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00024143877363401038,
+            "period": 0.00016769003661237967
+          },
+          "late": {
+            "energy": 0.000006413139784090678,
+            "period": 0.0000027249687011368242
+          },
+          "total": {
+            "energy": 0.000029915703169082657,
+            "period": 0.000019221475492261112
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.00043048031747495356,
+          0.00043048031747495356
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00009288921964349046,
+            "period": 0.00009288921964349046
+          },
+          "late": {
+            "energy": 2.502772695637314e-7,
+            "period": 2.502772695637314e-7
+          },
+          "total": {
+            "energy": 0.000009514171506956404,
+            "period": 0.000009514171506956404
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00017698528620169342,
+            "period": 0.00017698528620169342
+          },
+          "late": {
+            "energy": 7.428332732641559e-7,
+            "period": 7.428332732641559e-7
+          },
+          "total": {
+            "energy": 0.000018367078566107076,
+            "period": 0.000018367078566107076
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.000417798310286323,
+          0.0004500701181477917
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00009693559655649018,
+            "period": 0.00009867165656943285
+          },
+          "late": {
+            "energy": 5.351944916811378e-7,
+            "period": 3.7220615780005116e-7
+          },
+          "total": {
+            "energy": 0.000010175234698162043,
+            "period": 0.000010202151198963331
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00024449544741091865,
+            "period": 0.00018833901730139476
+          },
+          "late": {
+            "energy": 0.0000028941776057238554,
+            "period": 0.0000011823746652070138
+          },
+          "total": {
+            "energy": 0.000027054304586243335,
+            "period": 0.000019898038928825788
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.00026928939733473817,
+          0.00026928939733473817
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00006856489324531969,
+            "period": 0.00006856489324531969
+          },
+          "late": {
+            "energy": 0.0000010726313927473919,
+            "period": 0.0000010726313927473919
+          },
+          "total": {
+            "energy": 0.000007821857578004622,
+            "period": 0.000007821857578004622
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003379151088099973,
+            "period": 0.00003379151088099973
+          },
+          "late": {
+            "energy": 0.000004494220714570424,
+            "period": 0.000004494220714570424
+          },
+          "total": {
+            "energy": 0.000007423949731213354,
+            "period": 0.000007423949731213354
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00026993246780358934,
+          0.0002693806718024489
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00006805820346018273,
+            "period": 0.00006883353821728432
+          },
+          "late": {
+            "energy": 0.0000010961663664051242,
+            "period": 0.0000010895816392664189
+          },
+          "total": {
+            "energy": 0.000007792370075782886,
+            "period": 0.000007863977297068209
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003360462198678682,
+            "period": 0.00003422858032298075
+          },
+          "late": {
+            "energy": 0.00000483700152944003,
+            "period": 0.000004923579624774104
+          },
+          "total": {
+            "energy": 0.000007713763575174708,
+            "period": 0.000007854079694594766
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00022173948506050363,
+          0.00022173948506050363
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00015292783145360046,
+            "period": 0.00015292783145360046
+          },
+          "late": {
+            "energy": 0.000063735065422907,
+            "period": 0.000063735065422907
+          },
+          "total": {
+            "energy": 0.00007265434202597635,
+            "period": 0.00007265434202597635
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001644731725476932,
+            "period": 0.0001644731725476932
+          },
+          "late": {
+            "energy": 0.000132727450563659,
+            "period": 0.000132727450563659
+          },
+          "total": {
+            "energy": 0.0001359020227620624,
+            "period": 0.0001359020227620624
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0002217821859664169,
+          0.00022149093608688563
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00015020093181526025,
+            "period": 0.00015425972973739788
+          },
+          "late": {
+            "energy": 0.00006526991733717322,
+            "period": 0.00006485064106755183
+          },
+          "total": {
+            "energy": 0.00007376301878498193,
+            "period": 0.00007379154993453644
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001614789243163567,
+            "period": 0.00016482457727518755
+          },
+          "late": {
+            "energy": 0.00013385398030994064,
+            "period": 0.00013283911906172805
+          },
+          "total": {
+            "energy": 0.00013661647471058225,
+            "period": 0.000136037664883074
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.00037868223024365897,
+          0.00036378511788933977
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00011969160588727918,
+            "period": 0.00006727541317648991
+          },
+          "late": {
+            "energy": 2.5519748850554484e-7,
+            "period": 7.290518045936572e-8
+          },
+          "total": {
+            "energy": 0.000012198838328382908,
+            "period": 0.00000679315598006242
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00028576270010368423,
+            "period": 0.00033544348212707616
+          },
+          "late": {
+            "energy": 0.0000020333949738814023,
+            "period": 0.0000020333949738814023
+          },
+          "total": {
+            "energy": 0.000030406325486861693,
+            "period": 0.00003537440368920087
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0004581850177084734,
+          0.0002777862733260866
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00012410525329403153,
+            "period": 0.00006637128818757824
+          },
+          "late": {
+            "energy": 5.339880064698789e-7,
+            "period": 2.0660478563030414e-7
+          },
+          "total": {
+            "energy": 0.000012891114535226046,
+            "period": 0.000006823073125825097
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00027841362600237096,
+            "period": 0.00027730845827427295
+          },
+          "late": {
+            "energy": 0.000005604853218654721,
+            "period": 0.0000031843344395496666
+          },
+          "total": {
+            "energy": 0.00003288573049702635,
+            "period": 0.000030596746823022
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.0002214835795197806,
+          0.0002214835795197806
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007206398368614521,
+            "period": 0.00007206398368614521
+          },
+          "late": {
+            "energy": 3.9003787852271684e-7,
+            "period": 3.9003787852271684e-7
+          },
+          "total": {
+            "energy": 0.000007557432459284967,
+            "period": 0.000007557432459284967
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001860326037258914,
+            "period": 0.0001860326037258914
+          },
+          "late": {
+            "energy": 0.0000014812439340883477,
+            "period": 0.0000014812439340883477
+          },
+          "total": {
+            "energy": 0.000019936379913268657,
+            "period": 0.000019936379913268657
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0002583017679495682,
+          0.00019378468075578214
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00007590449146979467,
+            "period": 0.00006884593485485123
+          },
+          "late": {
+            "energy": 8.024139768461508e-7,
+            "period": 5.636696227302611e-7
+          },
+          "total": {
+            "energy": 0.000008312621726141003,
+            "period": 0.0000073918961459423566
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00026075430036236224,
+            "period": 0.00018306600156301912
+          },
+          "late": {
+            "energy": 0.0000061002888517521375,
+            "period": 0.0000027058437796145932
+          },
+          "total": {
+            "energy": 0.00003156569000281315,
+            "period": 0.00002074185955795505
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.0005582564004179017,
+          0.0005582564004179017
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00010449237702715312,
+            "period": 0.00010449237702715312
+          },
+          "late": {
+            "energy": 3.0946816898080645e-7,
+            "period": 3.0946816898080645e-7
+          },
+          "total": {
+            "energy": 0.000010727759054798038,
+            "period": 0.000010727759054798038
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001816699867864608,
+            "period": 0.0001816699867864608
+          },
+          "late": {
+            "energy": 7.588239586766714e-7,
+            "period": 7.588239586766714e-7
+          },
+          "total": {
+            "energy": 0.000018849940241455087,
+            "period": 0.000018849940241455087
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.0005583399212445478,
+          0.0005745161239119965
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.0001100839266817235,
+            "period": 0.00011268126356660483
+          },
+          "late": {
+            "energy": 6.372319105315037e-7,
+            "period": 4.349086515441035e-7
+          },
+          "total": {
+            "energy": 0.000011581901387650704,
+            "period": 0.000011659544143050176
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002567072171672988,
+            "period": 0.00019619650502432956
+          },
+          "late": {
+            "energy": 0.0000031966949906651378,
+            "period": 0.0000012587026062330362
+          },
+          "total": {
+            "energy": 0.00002854774720832851,
+            "period": 0.00002075248284804269
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.0003130479796456875,
+          0.0003130479796456875
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007305532477329879,
+            "period": 0.00007305532477329879
+          },
+          "late": {
+            "energy": 0.0000012548092215596198,
+            "period": 0.0000012548092215596198
+          },
+          "total": {
+            "energy": 0.000008434860776733538,
+            "period": 0.000008434860776733538
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003488641473749993,
+            "period": 0.00003488641473749993
+          },
+          "late": {
+            "energy": 0.000007404106974959482,
+            "period": 0.000007404106974959482
+          },
+          "total": {
+            "energy": 0.000010152337751213526,
+            "period": 0.000010152337751213526
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00031371154916294796,
+          0.0003129311353999466
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00007242071166037275,
+            "period": 0.00007330688925867957
+          },
+          "late": {
+            "energy": 0.0000012816895115484758,
+            "period": 0.00000126972778057383
+          },
+          "total": {
+            "energy": 0.000008395591726430902,
+            "period": 0.000008473443928384402
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00003448872672196063,
+            "period": 0.000035251594796705634
+          },
+          "late": {
+            "energy": 0.000007857299851789023,
+            "period": 0.000007602198579119055
+          },
+          "total": {
+            "energy": 0.000010520442538806182,
+            "period": 0.000010367138200877714
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00030024931931660884,
+          0.00030024931931660884
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00018677271332445555,
+            "period": 0.00018677271332445555
+          },
+          "late": {
+            "energy": 0.00006046324289750193,
+            "period": 0.00006046324289750193
+          },
+          "total": {
+            "energy": 0.00007309418994019731,
+            "period": 0.00007309418994019731
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00019891192007004784,
+            "period": 0.00019891192007004784
+          },
+          "late": {
+            "energy": 0.0001501276071090541,
+            "period": 0.0001501276071090541
+          },
+          "total": {
+            "energy": 0.00015500603840515347,
+            "period": 0.00015500603840515347
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 15,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0003008111799207348,
+          0.000300447231455369
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.000184087380879273,
+            "period": 0.00018789526728473047
+          },
+          "late": {
+            "energy": 0.00006152384265644293,
+            "period": 0.000060995671975012595
+          },
+          "total": {
+            "energy": 0.00007378019647872594,
+            "period": 0.0000736856315059844
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00019564430012673323,
+            "period": 0.0001989643496107571
+          },
+          "late": {
+            "energy": 0.00014964840511591767,
+            "period": 0.00014882379811905516
+          },
+          "total": {
+            "energy": 0.0001542479946169992,
+            "period": 0.00015383785326822537
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.00039362686199378804,
+          0.00035889795403743066
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00006886008881976689,
+            "period": 0.000042984663212056305
+          },
+          "late": {
+            "energy": 1.2457569384712569e-7,
+            "period": 3.9623872305484745e-8
+          },
+          "total": {
+            "energy": 0.0000069981270064391035,
+            "period": 0.000004334127806280567
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00019302340361732008,
+            "period": 0.0002489102477919577
+          },
+          "late": {
+            "energy": 0.0000018008093044699953,
+            "period": 0.0000018008093044699953
+          },
+          "total": {
+            "energy": 0.000020923068735755002,
+            "period": 0.000026511753153218764
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.0002998012133359054,
+          0.0003242202680873641
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00008351745063405163,
+            "period": 0.00005093298612372902
+          },
+          "late": {
+            "energy": 5.840252713009347e-7,
+            "period": 1.768089261151599e-7
+          },
+          "total": {
+            "energy": 0.000008877367807576008,
+            "period": 0.000005252426645876547
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00021487419863804478,
+            "period": 0.00030098575930164535
+          },
+          "late": {
+            "energy": 0.00000729063266254787,
+            "period": 0.000004420057923862645
+          },
+          "total": {
+            "energy": 0.00002804898926009756,
+            "period": 0.00003407662806164093
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.002378534397552684,
+          0.002567325690782799
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007056693816003746,
+            "period": 0.00007850593462788947
+          },
+          "late": {
+            "energy": 3.000331448865911e-7,
+            "period": 1.2484400734209956e-7
+          },
+          "total": {
+            "energy": 0.000007326723646401678,
+            "period": 0.00000796295306939684
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00018373491361124795,
+            "period": 0.00028655512041862534
+          },
+          "late": {
+            "energy": 0.000002362584879751488,
+            "period": 0.000002362584879751488
+          },
+          "total": {
+            "energy": 0.000020499817752901135,
+            "period": 0.00003078183843363888
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.0023325322597851214,
+          0.002554702379701601
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007541179257147847,
+            "period": 0.00008104154754595504
+          },
+          "late": {
+            "energy": 7.743919097254885e-7,
+            "period": 2.2262386768526664e-7
+          },
+          "total": {
+            "energy": 0.000008238131975900785,
+            "period": 0.000008304516235512244
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00022778380214494133,
+            "period": 0.0003107520360870467
+          },
+          "late": {
+            "energy": 0.000011919742060190885,
+            "period": 0.000005444991041023572
+          },
+          "total": {
+            "energy": 0.000033506148068665924,
+            "period": 0.000035975695545625876
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.0006506265274093426,
+          0.0006506265274093426
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00009190347942414535,
+            "period": 0.00009190347942414535
+          },
+          "late": {
+            "energy": 5.199773146855433e-7,
+            "period": 5.199773146855433e-7
+          },
+          "total": {
+            "energy": 0.000009658327525631526,
+            "period": 0.000009658327525631526
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00012579799884990738,
+            "period": 0.00012579799884990738
+          },
+          "late": {
+            "energy": 0.000002746113413716721,
+            "period": 0.000002746113413716721
+          },
+          "total": {
+            "energy": 0.00001505130195733579,
+            "period": 0.00001505130195733579
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.0005931123031633706,
+          0.0006422142931066543
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00009006769860543482,
+            "period": 0.00009253472148587947
+          },
+          "late": {
+            "energy": 7.965997300127205e-7,
+            "period": 5.150359451917294e-7
+          },
+          "total": {
+            "energy": 0.000009723709617554931,
+            "period": 0.000009717004499260502
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0001867079843350082,
+            "period": 0.00014755287439499292
+          },
+          "late": {
+            "energy": 0.000011298466180805055,
+            "period": 0.000004207587070583881
+          },
+          "total": {
+            "energy": 0.000028839417996225373,
+            "period": 0.000018542115803024782
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.00010209456617579962,
+          0.00010209456617579962
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.000060947370738821056,
+            "period": 0.000060947370738821056
+          },
+          "late": {
+            "energy": 7.037323874600215e-7,
+            "period": 7.037323874600215e-7
+          },
+          "total": {
+            "energy": 0.000006728096222596124,
+            "period": 0.000006728096222596124
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00006395176663876153,
+            "period": 0.00006395176663876153
+          },
+          "late": {
+            "energy": 0.000009105978919894066,
+            "period": 0.000009105978919894066
+          },
+          "total": {
+            "energy": 0.000014590557691780812,
+            "period": 0.000014590557691780812
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.0001024078040115151,
+          0.00010241669694577016
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00006220437027503468,
+            "period": 0.00006143617645756671
+          },
+          "late": {
+            "energy": 7.518312669503865e-7,
+            "period": 7.13994395718655e-7
+          },
+          "total": {
+            "energy": 0.000006897085167758816,
+            "period": 0.000006786212601903462
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00007250753056544216,
+            "period": 0.00006627615435232144
+          },
+          "late": {
+            "energy": 0.000007666660302054744,
+            "period": 0.000008165153276834764
+          },
+          "total": {
+            "energy": 0.000014150747328393485,
+            "period": 0.00001397625338438343
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00018712476324741768,
+          0.00018712476324741768
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00013662888769151464,
+            "period": 0.00013662888769151464
+          },
+          "late": {
+            "energy": 0.0000543126855769357,
+            "period": 0.0000543126855769357
+          },
+          "total": {
+            "energy": 0.00006254430578839359,
+            "period": 0.00006254430578839359
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00036733216503889217,
+            "period": 0.00036733216503889217
+          },
+          "late": {
+            "energy": 0.0002639246031938857,
+            "period": 0.0002639246031938857
+          },
+          "total": {
+            "energy": 0.00027426535937838636,
+            "period": 0.00027426535937838636
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 16,
+        "channel": 0,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.0001882342806024405,
+          0.000188475925174546
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00013523156356425134,
+            "period": 0.00013637896067970908
+          },
+          "late": {
+            "energy": 0.00005637882914929769,
+            "period": 0.000055128746689097215
+          },
+          "total": {
+            "energy": 0.00006426410259079306,
+            "period": 0.00006325376808815841
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00036403290550834856,
+            "period": 0.00036746218676160806
+          },
+          "late": {
+            "energy": 0.000265824312013873,
+            "period": 0.000267236205106566
+          },
+          "total": {
+            "energy": 0.00027564517136332054,
+            "period": 0.0002772588032720703
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "single",
+        "first_power": [
+          0.0004811112331346183,
+          0.00044048100039825706
+        ],
+        "predict": true,
+        "normal": {
+          "early": {
+            "energy": 0.00008833096047781236,
+            "period": 0.00004703288467634195
+          },
+          "late": {
+            "energy": 1.338726845359136e-7,
+            "period": 4.1369446239253854e-8
+          },
+          "total": {
+            "energy": 0.00000895358146386356,
+            "period": 0.000004740520969249523
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00026088996493406195,
+            "period": 0.0002919438847040459
+          },
+          "late": {
+            "energy": 0.000002022574250356831,
+            "period": 0.000002022574250356831
+          },
+          "total": {
+            "energy": 0.00002790931331872734,
+            "period": 0.00003101470529572574
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 1,
+        "schedule": "double",
+        "first_power": [
+          0.00039177514800364723,
+          0.00040758651563000976
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00010890013786796172,
+            "period": 0.00005751287129008882
+          },
+          "late": {
+            "energy": 6.887086169616593e-7,
+            "period": 1.9961382160613446e-7
+          },
+          "total": {
+            "energy": 0.000011509851542061664,
+            "period": 0.000005930939568454401
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00029865522244874036,
+            "period": 0.0003579448702707852
+          },
+          "late": {
+            "energy": 0.00000819954194512208,
+            "period": 0.000005013836224503129
+          },
+          "total": {
+            "energy": 0.00003724510999548391,
+            "period": 0.000040306939629131335
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "single",
+        "first_power": [
+          0.002370169256131133,
+          0.002574272025409413
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00007386085883526618,
+            "period": 0.00008011376353137194
+          },
+          "late": {
+            "energy": 3.4114364894864307e-7,
+            "period": 1.4068327458228619e-7
+          },
+          "total": {
+            "energy": 0.000007693115167580399,
+            "period": 0.000008137991300261253
+          },
+          "direction": 1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0002090971286257405,
+            "period": 0.00032950994586816647
+          },
+          "late": {
+            "energy": 0.0000024983788329539246,
+            "period": 0.0000024983788329539246
+          },
+          "total": {
+            "energy": 0.000023158253812232585,
+            "period": 0.00003519953553647518
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 2,
+        "schedule": "double",
+        "first_power": [
+          0.002335770319529355,
+          0.002553784878443258
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00008365604522209494,
+            "period": 0.0000819120536415713
+          },
+          "late": {
+            "energy": 9.934732429911442e-7,
+            "period": 2.578175193615085e-7
+          },
+          "total": {
+            "energy": 0.000009259730440901524,
+            "period": 0.000008423241131582487
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00026996044646021843,
+            "period": 0.00035645107805877524
+          },
+          "late": {
+            "energy": 0.000011486397579680793,
+            "period": 0.000005612517913967238
+          },
+          "total": {
+            "energy": 0.000037333802467734545,
+            "period": 0.000040696373928448045
+          },
+          "direction": 1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "single",
+        "first_power": [
+          0.0006038557983933001,
+          0.0006038557983933001
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00009263883289347851,
+            "period": 0.00009263883289347851
+          },
+          "late": {
+            "energy": 6.331317675345355e-7,
+            "period": 6.331317675345355e-7
+          },
+          "total": {
+            "energy": 0.000009833701880128935,
+            "period": 0.000009833701880128935
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00013235774292331992,
+            "period": 0.00013235774292331992
+          },
+          "late": {
+            "energy": 0.000002708251584033251,
+            "period": 0.000002708251584033251
+          },
+          "total": {
+            "energy": 0.000015673200717961915,
+            "period": 0.000015673200717961915
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 3,
+        "schedule": "double",
+        "first_power": [
+          0.00054917434971897,
+          0.0005872868836655343
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00009411297422807625,
+            "period": 0.00009238790917626132
+          },
+          "late": {
+            "energy": 9.670364146850758e-7,
+            "period": 6.38109306461491e-7
+          },
+          "total": {
+            "energy": 0.000010281630196024192,
+            "period": 0.000009813089293441472
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00020532049575878203,
+            "period": 0.00015552089659180539
+          },
+          "late": {
+            "energy": 0.000011758533629908887,
+            "period": 0.000004336926928430457
+          },
+          "total": {
+            "energy": 0.0000311147298427962,
+            "period": 0.000019455323894767953
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "single",
+        "first_power": [
+          0.00013101205609661386,
+          0.00013101205609661386
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00006447907323128694,
+            "period": 0.00006447907323128694
+          },
+          "late": {
+            "energy": 7.58539892700483e-7,
+            "period": 7.58539892700483e-7
+          },
+          "total": {
+            "energy": 0.000007130593226559127,
+            "period": 0.000007130593226559127
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00006511017830170446,
+            "period": 0.00006511017830170446
+          },
+          "late": {
+            "energy": 0.00000658739366107513,
+            "period": 0.00000658739366107513
+          },
+          "total": {
+            "energy": 0.000012439672125138061,
+            "period": 0.000012439672125138061
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 10,
+        "schedule": "double",
+        "first_power": [
+          0.00013136849212871818,
+          0.00013163559116560064
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00006561143757891138,
+            "period": 0.00006497648879175196
+          },
+          "late": {
+            "energy": 8.19047829353657e-7,
+            "period": 7.687991133358288e-7
+          },
+          "total": {
+            "energy": 0.0000072982868043094305,
+            "period": 0.000007189568081177441
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0000733352415340235,
+            "period": 0.00006756027645046918
+          },
+          "late": {
+            "energy": 0.000005749944878623697,
+            "period": 0.000005925089954098618
+          },
+          "total": {
+            "energy": 0.000012508474544163679,
+            "period": 0.00001208860860373568
+          },
+          "direction": -1
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "single",
+        "first_power": [
+          0.00021304409046654267,
+          0.00021304409046654267
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00015527715643394213,
+            "period": 0.00015527715643394213
+          },
+          "late": {
+            "energy": 0.0000820261767970535,
+            "period": 0.0000820261767970535
+          },
+          "total": {
+            "energy": 0.00008935127476074235,
+            "period": 0.00008935127476074235
+          },
+          "direction": 0
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.00045298663734024634,
+            "period": 0.00045298663734024634
+          },
+          "late": {
+            "energy": 0.000252656374125981,
+            "period": 0.000252656374125981
+          },
+          "total": {
+            "energy": 0.00027268940044740755,
+            "period": 0.00027268940044740755
+          },
+          "direction": 0
+        }
+      },
+      {
+        "case": 16,
+        "channel": 1,
+        "frames": 100,
+        "schedule": "double",
+        "first_power": [
+          0.00021474368513524057,
+          0.00021500473765241295
+        ],
+        "predict": false,
+        "normal": {
+          "early": {
+            "energy": 0.00015467449406448465,
+            "period": 0.00015569398535927325
+          },
+          "late": {
+            "energy": 0.00008253782291980767,
+            "period": 0.00008234701315712891
+          },
+          "total": {
+            "energy": 0.00008975149003427537,
+            "period": 0.00008968171037734335
+          },
+          "direction": -1
+        },
+        "frozen": {
+          "early": {
+            "energy": 0.0004474289861623398,
+            "period": 0.000452522483334446
+          },
+          "late": {
+            "energy": 0.00025066798927463513,
+            "period": 0.00025439155083289435
+          },
+          "total": {
+            "energy": 0.00027034408896340565,
+            "period": 0.0002742046440830495
+          },
+          "direction": 1
+        }
+      }
+    ]
+  },
+  "summary": {
+    "single": {
+      "normal_to_frozen": [
+        [
+          20,
+          0,
+          10
+        ],
+        [
+          0,
+          48,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "predicted_by_outcome": [
+        14,
+        0,
+        0
+      ],
+      "missed": 16,
+      "frozen_late_diff": 0
+    },
+    "double": {
+      "normal_to_frozen": [
+        [
+          42,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          11
+        ]
+      ],
+      "predicted_by_outcome": [
+        31,
+        0,
+        11
+      ],
+      "missed": 26,
+      "frozen_late_diff": 80
+    }
+  },
+  "host_tests": [
+    66,
+    66,
+    61,
+    61
+  ]
+}

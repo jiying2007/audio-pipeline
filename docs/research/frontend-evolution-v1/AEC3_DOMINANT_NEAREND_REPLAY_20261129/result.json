@@ -1,0 +1,64 @@
+{
+  "archive_sha256": "7069cabd592baefe6df7ff06b7499124afbb4390e7598a2eea917386d0fda0f9",
+  "baseline_all": {
+    "active": 790,
+    "blocks": 4000,
+    "exit_condition": 2336,
+    "max_trigger": 12,
+    "onset_condition": 726
+  },
+  "baseline_mismatch_indices": [],
+  "baseline_primary": {
+    "active": 0,
+    "blocks": 451,
+    "exit_condition": 236,
+    "max_trigger": 7,
+    "onset_condition": 11
+  },
+  "candidate": {
+    "all": {
+      "active": 790,
+      "blocks": 4000,
+      "exit_condition": 2336,
+      "max_trigger": 12,
+      "onset_condition": 726
+    },
+    "changed_indices": [],
+    "echo_field": "residual_power",
+    "lost_active_indices": [],
+    "new_active_indices": [],
+    "primary": {
+      "active": 0,
+      "blocks": 451,
+      "exit_condition": 236,
+      "max_trigger": 7,
+      "onset_condition": 11
+    },
+    "primary_changed_indices": []
+  },
+  "data_role": "DISCLOSED_DEVELOPMENT_TRACE_ONLY_NOT_INDEPENDENT",
+  "decision": "NO_PRIMARY_STATE_CHANGE_ON_FROZEN_INPUT_NO_PROMOTION",
+  "experiment_id": "F07-LT3-DOMINANT-NEAREND-RESIDUAL-SOURCE-REPLAY-V1",
+  "feedback_recomputed": false,
+  "full_dsp_counterfactual": false,
+  "native_calls": 0,
+  "primary_support": [
+    1525,
+    1976
+  ],
+  "promotion_allowed": false,
+  "reader_sha256": "e504534cc25386c2b5294335e9fe858499b76ad6dfa47198f307b3b06b510d59",
+  "source_hashes": {
+    "pristine/source/webrtc/api/audio/echo_canceller3_config.h": "6b94c6061644f3d55365dd79e6c26534296efd66b11b25f6d291338364429e75",
+    "pristine/source/webrtc/modules/audio_processing/aec3/dominant_nearend_detector.cc": "ef170b20dac78f5349bf3fd0f3bd447c9e3df6c36125cabc2e763db105558b42",
+    "pristine/source/webrtc/modules/audio_processing/aec3/dominant_nearend_detector.h": "698bda11b9565fec27791819db67f4905721d19de0b3b6d1ca2dbe1f293b3ca6",
+    "pristine/source/webrtc/modules/audio_processing/aec3/echo_canceller3.cc": "233174aa7938030c84746ca4644f4b4d47007e7d51f27da79413513ed4824502",
+    "pristine/source/webrtc/modules/audio_processing/aec3/echo_remover.cc": "c17b624242ab5f2bfce16a0324fae81d22e175f2e7761b150b5ed665974bb4da",
+    "pristine/source/webrtc/modules/audio_processing/aec3/suppression_gain.cc": "bba99e9b032da1d63f2691d56ce3666656bc37baabef30a08406f25ea99b627c",
+    "pristine/source/webrtc/system_wrappers/source/field_trial.cc": "2e88d245fe184be0531a4c7b111d67707e51a66ea9f12945cf64e48b9cc5d992",
+    "source-change/modified/tests/validation/frontend_evolution/webrtc_aec3_runner.cc": "06e2d365c725a55bab9d50036a3ae1420a16921356addac834ce81735d08fe32"
+  },
+  "speech_calls": 0,
+  "threshold_searches": 0,
+  "trace_sha256": "108028c34a74f8980978e1564104daed63f95f829b8c1c50e68e04a8effe8f33"
+}

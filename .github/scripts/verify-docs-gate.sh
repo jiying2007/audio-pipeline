@@ -6,6 +6,8 @@ set -eu
 python3 tests/validation/frontend_evolution/test_contracts.py
 python3 -B tests/validation/frontend_evolution/test_dechorate_rir_gap.py
 python3 scripts/ci_impact.py --self-test
+python3 -B tools/codex_assets/acoustic_lab/check_registry.py
+python3 -B tools/codex_assets/acoustic_lab/test_registry.py
 python3 tests/validation/test_aec_source_paths.py
 python3 tests/validation/test_aec_optimizer_source_roles.py
 python3 tests/test_research_ci_boundary.py
@@ -87,7 +89,11 @@ python3 tests/validation/frontend_evolution/test_fe09_b3_f0_deadline_r1.py
 python3 tests/validation/frontend_evolution/fe09_b3_f0_r2_source_admission.py --self-test
 # R11 preserves old source gates and their rejection of newer versions. Its
 # source-only registration never turns historical results into current results.
-python3 tests/validation/frontend_evolution/fe09_b3_f0_r11_source_admission.py --check-current
+if grep -qxF 'project(audio_pipeline VERSION 2.3.67 LANGUAGES C)' CMakeLists.txt; then
+  python3 tests/validation/frontend_evolution/fe09_b3_f0_r12_source_admission.py --check-current
+else
+  python3 tests/validation/frontend_evolution/fe09_b3_f0_r11_source_admission.py --check-current
+fi
 # R2 T2 executor source audit only: both derivations retain byte-exact R1
 # scientific functions and immutable resource/error budgets; NO DSP is run.
 # Source-only T3 verifier: runs original immutable T2 on frozen R2 and
@@ -156,7 +162,23 @@ python3 tests/validation/frontend_evolution/fe09_b3_f0_deadline_r11_qualificatio
 python3 tests/validation/frontend_evolution/fe09_t3s3_f0_call_resource_r11_qualification.py --self-test
 python3 tests/validation/frontend_evolution/test_fe09_validation_2366_routes.py
 python3 tests/validation/frontend_evolution/test_fe09_r11_source_entries.py --self-test
+# R12 adds exact F10 identities; all R11 checks stay intact.
+python3 tests/validation/frontend_evolution/fe09_b3_f0_r12_source_admission.py --self-test
+python3 tests/validation/frontend_evolution/fe09_dualmic_r12_derivation_contract.py --self-test
+python3 tests/validation/frontend_evolution/fe09_dualmic_r12_derivation_contract.py --method-self-test
+python3 tests/validation/frontend_evolution/fe09_b3_f0_deadline_r12_qualification.py --self-test
+python3 tests/validation/frontend_evolution/fe09_t3s3_f0_call_resource_r12_qualification.py --self-test
+python3 tests/validation/frontend_evolution/test_fe09_f10_2367_routes.py
+python3 tests/validation/frontend_evolution/test_fe09_r12_source_entries.py --self-test
 source_version=$(sed -n 's/^project(audio_pipeline VERSION \([^ ]*\) LANGUAGES C)$/\1/p' CMakeLists.txt)
+# R12_SELECTION_F1_A3_BEGIN
+if [ "$source_version" = 2.3.67 ]; then
+  f1_source=tests/validation/frontend_evolution/fe09_f1_r9_source_bridge.py
+  f1_build=tests/validation/frontend_evolution/fe09_f1_r9_build.py
+  a3_static=tests/validation/frontend_evolution/fe09_a3_r8_static_build.py
+  f1_output=f1-r9-t1
+  a3_output=a3-r8-t1
+else
 # R11_SELECTION_F1_A3_BEGIN
 if [ "$source_version" = 2.3.66 ]; then
   f1_source=tests/validation/frontend_evolution/fe09_f1_r8_source_bridge.py
@@ -214,8 +236,12 @@ fi
 # R10_SELECTION_F1_A3_END
 fi
 # R11_SELECTION_F1_A3_END
+fi
+# R12_SELECTION_F1_A3_END
 # Real committed source-only entry checks; no collector or compiler execution.
-if [ "$source_version" = 2.3.65 ] || [ "$source_version" = 2.3.66 ]; then
+if [ "$source_version" = 2.3.67 ]; then
+  python3 tests/validation/frontend_evolution/test_fe09_r12_source_entries.py --check-integration --execution-source "$(git -c "safe.directory=$PWD" rev-parse HEAD)"
+elif [ "$source_version" = 2.3.65 ] || [ "$source_version" = 2.3.66 ]; then
   execution_source=$(git -c "safe.directory=$PWD" rev-parse HEAD)
   if [ "$source_version" = 2.3.66 ]; then
     python3 tests/validation/frontend_evolution/test_fe09_r11_source_entries.py \

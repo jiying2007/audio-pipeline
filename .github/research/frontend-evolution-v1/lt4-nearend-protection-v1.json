@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LT4-CAUSAL-DUAL-REFERENCE-NLMS-POSTFILTER-V1",
+  "issue": 987,
+  "parent": 657,
+  "source_issue": 986,
+  "source_commit": "3c173ae1e39df26c46650312d0964db9544d2769",
+  "implementation_base": "c080dc8485925bf30221745b7111f046afa465d2",
+  "source_archive_sha256": "2cb08ccd9a3144b268e3a0bf301e5890143b070074420bbd254ba10b5e0428ea",
+  "speaker_pairs": [
+    [
+      1673,
+      1919
+    ],
+    [
+      1988,
+      1993
+    ]
+  ],
+  "data_role": "speaker-disjoint-from-F07-but-already-spatial-development-not-blind",
+  "capture_rate_hz": 16000,
+  "case_seconds": 16,
+  "target_mismatch_samples": [
+    0,
+    2
+  ],
+  "segments_seconds": [
+    [
+      0,
+      4,
+      "far"
+    ],
+    [
+      4,
+      8,
+      "near"
+    ],
+    [
+      8,
+      12,
+      "double"
+    ],
+    [
+      12,
+      16,
+      "far"
+    ]
+  ],
+  "baseline": "fixed broadside two-mic average then exact AEC3 observe/export",
+  "candidate": "causal independent postfilter: aligned L-B, 32 spaced render and 16 differential mic taps, NLMS error feedback, prior power-weighted innovation restore max 0.5",
+  "predictor": {
+    "render_spacing_samples": 16,
+    "mu": 0.25,
+    "epsilon": 0.000001,
+    "power_smoothing": 0.99,
+    "reference_delay_samples": 128,
+    "linear_alignment_samples": 64
+  },
+  "metrics": {
+    "primary": "double-talk uncentered SI-SDR",
+    "alignment_samples": 128,
+    "edge_exclusion_samples": 1600,
+    "far_spans_seconds": [
+      [
+        1,
+        4
+      ],
+      [
+        13,
+        15
+      ]
+    ],
+    "required_per_case": {
+      "changed_samples_min": 1,
+      "double_si_sdr_delta_db_min": 0.5,
+      "double_nmse_delta_max": 0,
+      "near_si_sdr_delta_db_min": -0.1,
+      "far_attenuation_delta_db_min": -0.5,
+      "endpoint_delta_max": 0,
+      "candidate_clips_max": 0
+    }
+  },
+  "budget": {
+    "aec3_speech_calls": 4,
+    "postfilter_streams": 4,
+    "capture_seconds": 64,
+    "wall_seconds": 120,
+    "retries": 0,
+    "parameter_searches": 0
+  },
+  "decisions": [
+    "DEVELOPMENT_DIRECTION_ONLY_NO_PROMOTION",
+    "CANDIDATE_REJECTED_BY_FIXED_GUARDS_NO_PROMOTION",
+    "FAILED_CLOSED"
+  ],
+  "authority": {
+    "upstream_aec3_feedback_changed": false,
+    "production_defaults_changed": false,
+    "independent_blind": false,
+    "confirmation_audio_allowed": false,
+    "F05_allowed": false,
+    "promotion_allowed": false,
+    "physical_target_measurement": false
+  },
+  "sha256": {
+    "c": "d021e08bc990e2b9d1d956bbb0689567b55ed89b75b75792e26d4ab6e7952467",
+    "harness": "ae681e001b0294235f72530f8881de9d67feecd1dec0fe0abf45a8b8ce6169de",
+    "protector_binary": "52492cb7ebd80b9cad964e1a5d2ca77efc72679ba21c995583d12b229236be5f",
+    "aec3_runner": "da0b8d18cbb52fe569e077b2c096918fd10c68a2d67d71e626309ccf0ea7b8b2",
+    "aec3_library": "34ec6f84a33e7e6f315a262246c11163dd659946868a14428f9440d14b3d040f",
+    "compiler": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+  },
+  "compiler_flags": [
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared"
+  ],
+  "engineering_preflight": {
+    "state_bytes": 12520,
+    "synthetic_only": true,
+    "chunk_exact": true,
+    "future_prefix_exact": true,
+    "zero_render_exact": true
+  }
+}

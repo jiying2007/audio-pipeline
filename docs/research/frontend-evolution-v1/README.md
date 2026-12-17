@@ -421,3 +421,17 @@ real-robot qualification or the frozen NS research program.
 ## 固定 oracle 输入的 NS/RES 条件诊断归档
 
 [历史原件与负向边界](evidence/oracle-ns-dt-isolation-v2/RESULT.md)保留两profile输出及629帧四项公开字段逐字节复现后，仅替换DT序列的四次隔离模块执行。固定oracle residual/echo下，恢复原DT使增益敏感误差下降、投影SI-SDR变差；不是端到端音质改善或DT总效果的可加分解，不推广。原V1链接失败不重判，单次CPU观察不代表稳健性能变化。[公开范围与可复现边界](evidence/oracle-ns-dt-isolation-v2/ARCHIVE.md)明确原件恢复、缺失的独立V1失败包和不公开音频/运行库的限制。
+
+## F07 AEC3 线性输出观测
+
+[冻结合同](WEBRTC_AEC3_LINEAR_TAP_V1.zh-CN.md)在[#975](https://github.com/jiying2007/audio-pipeline/issues/975)追踪，
+固定线性与最终输出的单位、64/128点时序、三路工程等价和六例披露开发输入。
+主条件只有一个独特窗口；全部次要观察和不可识别值均保留，不产生晋级。
+登记、实际结果与保护主线验收分别留存，状态以任务及对应结果回执为准。
+
+## F07 AEC3 合成入口受控选择
+
+[冻结合同](WEBRTC_AEC3_SYNTHESIS_SELECTION_V1.zh-CN.md)在[#977](https://github.com/jiying2007/audio-pipeline/issues/977)追踪。
+复用已披露 p1-none 输入，先记录一次16秒中性状态；主窗451个合成支持块全部选E时停止，
+仅在存在Y暴露时运行一次局部force-E。G位模式及GetGain后nearend状态只读保留，
+不改变主窗、门槛或分支；旧F07方法及结果保持原样，不产生晋级或实机资格。

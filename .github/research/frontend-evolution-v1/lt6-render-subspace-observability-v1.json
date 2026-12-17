@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LT6-CAUSAL-RENDER-SUBSPACE-OBSERVABILITY-V1",
+  "issue": 992,
+  "parent": 657,
+  "base_main": "7ea6faeaab09dad733677e532c72062b2bb0ea59",
+  "previous_delivery": 991,
+  "method": "previous-completed-frame Gram projection; current completed-frame residual observation only",
+  "rate_hz": 16000,
+  "frame_samples": 160,
+  "render_lags": [
+    0,
+    32,
+    64,
+    96,
+    128,
+    160,
+    192,
+    224
+  ],
+  "render_ring_samples": 256,
+  "pivot_relative": 1e-12,
+  "input_format": "S16 integer, interleaved render/mic0/mic1",
+  "fixture_generator": {
+    "kind": "explicit xorshift32",
+    "render_seed": "0x6d2b79f5",
+    "near_seed": "0x9e3779b9",
+    "render_amplitude": 4096,
+    "near_amplitude": 1024,
+    "echo_mic0": "r[n-32]/2+r[n-96]/4",
+    "echo_mic1": "r[n-32]/4-r[n-128]/8",
+    "unmodelled": "r[n-47]/4",
+    "onset_frame": 4,
+    "frames_per_case": 8,
+    "cases": [
+      "modeled_far",
+      "common_near",
+      "unmodeled_far",
+      "coherent_near_alias",
+      "differential_near",
+      "silent_render",
+      "rank_deficient"
+    ],
+    "partitions": [
+      1280,
+      [
+        1,
+        159,
+        13,
+        211,
+        7,
+        319,
+        160,
+        410
+      ]
+    ],
+    "future_mutation": "negate inputs only after sample 800"
+  },
+  "sources": [
+    {
+      "path": "tests/validation/frontend_evolution/lt6_render_subspace_observer.py",
+      "git_blob": "70469ec2314fd1bd0e966f134027b3040dd914d0",
+      "sha256": "20b193c9e345b6d3f36350c3b2de481f5620c1f85d2690ec90293602cecf8534"
+    },
+    {
+      "path": "tests/validation/frontend_evolution/lt6_independent_readback.py",
+      "git_blob": "8648d727f2756bb463dc98b793d0aeaf146e5c66",
+      "sha256": "428e0523697d42bce2ebda971c59e4bd5b13259e4a62abd366a7c0365fe5a47a"
+    }
+  ],
+  "budget": {
+    "fixture_cases": 7,
+    "distinct_original_observable_streams": 6,
+    "synthetic_stream_replays": 21,
+    "independent_batch_passes": 7,
+    "parameter_searches": 0,
+    "retries": 0,
+    "real_audio_reads": 0,
+    "new_speech_calls": 0,
+    "new_native_dsp_calls": 0
+  },
+  "required": [
+    "prior-only fit identity, exact chunk and future-prefix parity, frame continuity",
+    "represented echo residual <=1e-12 S16-squared",
+    "recover known common/differential onset energy with 1e-12 relative/absolute numerical tolerance",
+    "unmodeled echo produces nonzero residual; byte-identical coherent-near alias has identical all receipts",
+    "silence/rank-deficient abstain; invalid S16 rejected before state mutation",
+    "independent raw-design-matrix least-squares readback; full input hashes, status, energy, rank and source-frame identity; scaled energy discrepancy <=1e-10"
+  ],
+  "independent_solver": "NumPy lstsq on raw design matrix, rcond=1e-6; fixed synthetic full-rank or exactly rank-deficient cases",
+  "decision": "OBSERVABILITY_LIMIT_WITNESS_ONLY_NO_RESTORATION_NO_PROMOTION",
+  "promotion_allowed": false,
+  "physical_target_measurement": false,
+  "restoration_implemented": false
+}

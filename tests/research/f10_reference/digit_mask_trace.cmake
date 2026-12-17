@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+include("${CMAKE_CURRENT_LIST_DIR}/attack_cross_wave.cmake")
+file(READ "${OUT}/follow_probe.c" original)
+string(REPLACE "out[160] = (float)vote;" "out[160] = (float)(vote | a.diagnostics);" traced "${original}")
+if(traced STREQUAL original)
+    message(FATAL_ERROR "Missing vote output")
+endif()
+file(WRITE "${OUT}/follow_probe.c" "${traced}")

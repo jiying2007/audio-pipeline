@@ -1,0 +1,1629 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "src/aec/ap_aec_mdf.c": "b98a9f9b1ff0bd5c2ddb87dde650a7c426a3331eb26c29c6e3057a067c887b48",
+    "src/aec/ap_aec_nlms.c": "fd9b3f84163481ef729a68ecd8e5b214a6de494f977350edf2e6d9d81cd9c87e",
+    "src/core/ap_pipeline.c": "b77a5330823c7f46f5ef4169d54ad8571a8cd5d753038992fef82dbbf52b7881",
+    "tests/research/f10_reference/CMakeLists.txt": "fbb88a55ef3c62e4a97042b43e35a80b530d2083e7d742ee270b39d81137799c",
+    "tests/research/f10_reference/adapt_hold.cmake": "fadc8c5d0d025c3736af1b01754a08411aebbfdaf686784abb084af5ef592528",
+    "tests/research/f10_reference/adapt_hold.py": "3e1296cedcc433434ca9f03b3fabb1435c7f859cea41193e698c1e91079d6fec",
+    "tests/research/f10_reference/fixed.c": "d63886c647ca1304306d26daecdaf4992c1fd19f9ac767dd6fdcf2c5a570b4c0",
+    "tests/research/f10_reference/activity_trace.c": "9c1990b5c106095f445ccd1fe1884ebb311cab3a0e060b8ecea03259715ae955",
+    "tests/research/f10_reference/adapt_trace.c": "5fa53fd1971865ec3733ccb7a08e5e6703c066dab2f7b3bcadf987094a046659",
+    "tests/research/f10_reference/freeze.py": "60e65e7bd110befe2044f0fa782d7e96b3d3e4e5a6c069198b10da3904e455fd",
+    "tests/research/f10_reference/isolate.py": "bb0d5dd56d962c113b6e557ac31f4651e5e1979227e8b783f63436a186ca4911",
+    "docs/research/frontend-evolution-v1/FE_F10_30.results.json": "ebcb2786227f806d3f702ff4350a6d45cb0c078db791f81caf369057075cf636",
+    "docs/research/frontend-evolution-v1/FE_F10_31_PLAN.zh-CN.md": "6eb71f087637cc70595c2a7066f9778f88d133ffcb28c91b6bcb7aa91d986ca7",
+    "src/enhance/ap_ns.c": "92e35db7f13269d52ae9b01b5b5b830813940e1397b40ca6fdf659fa9dc78e3b",
+    "tests/research/f10_reference/replay.c": "d6f71a6bb3e05b160ab1881c56af11f0409a478ed0092ff01c87fb006dd7c1e9",
+    "docs/research/frontend-evolution-v1/FE_F10_32.results.json": "d277670649f6e81b9ac9072dbd8a0e987aa548e2c83eee2e9c793592d2e1219b",
+    "docs/research/frontend-evolution-v1/FE_F10_33_PLAN.zh-CN.md": "1e0e19558106c7dcd18f2be9605640735fa6c91855a25f3782c677f992de106e",
+    "docs/research/frontend-evolution-v1/FE_F10_10_VALIDATION.zh-CN.md": "69f50407db5897497e0f2ed70d6de02b002a65167bfb42bd4e0d9bc773b505f0",
+    "src/enhance/ap_noise_tracker.c": "bbf619e1c6ec1ac31237eda3a8806034f9a07188e0dfc76cae661c9b1c109fd5",
+    "tests/research/f10_reference/peak/CMakeLists.txt": "c58520d487d5f444e24f21022bce7a950462efcbda50afb53b864918e459ef07",
+    "tests/research/f10_reference/peak/peak.inc": "2d4f02bda9aff273dfcd239321a32872ef98de7c6c16630e783e5281e63a4335",
+    "tests/research/f10_reference/peak_analysis.py": "bd609c7af05b0ebf0d59d4d8542b19717722ef794ea808f6081067b586ab3bf7",
+    "tests/research/f10_reference/injection.py": "4804438c0f536f5eba03d9dac6dd14fc7c13c33d1c2a7ce30cf320b24a54ba99",
+    "validation/hosted_real.datasets.lock.json": "90845d8c39e71c8af7dd99d96739670f9a5985b8ebe03fe4a7938f3cc39e8def",
+    "validation/tools/build_hosted_real_corpus.py": "b263ac9412c66d07250bba052865f915f6d08cd5ab5681ed695c6b5d0a10030c",
+    "docs/research/frontend-evolution-v1/FE_F10_33.results.json": "2bf53dd62a7d6cc228dd4f5ac6f5eea5c1c1dc5111c3c2c1cef24d02034c3817",
+    "docs/research/frontend-evolution-v1/FE_F10_33N.results.json": "6063be66cecb1428c7eb4bdaf2f88005d8b6db67632c9c9fd49f0ffc47ee3303",
+    "docs/research/frontend-evolution-v1/FE_F10_34_PLAN.zh-CN.md": "f04280262d81982075ec9be25bee48c43a9974818ad114d76ce38dbc69e8d86f",
+    "docs/research/frontend-evolution-v1/FE_F10_34_ARM.zh-CN.md": "f00789b11554690a5baa7f2f5c465bb07e8e45b1a90c72e2ed42a34376374fd2",
+    "tests/research/f10_reference/phase/CMakeLists.txt": "f660f9b0d2d3b7ebb95537a941c41909839131bcbb5e8e38843327958c9f1f6d",
+    "tests/research/f10_reference/phase/phase.inc": "188f9ded38752f99dfa29cd0ca47134a6366cd60a42a87fab94b32d154b01123",
+    "tests/research/f10_reference/phase_analysis.py": "915b640d709273a4dc2eeb20f65077da1b784c9d239822b0fe18560dfd10cd48"
+  },
+  "development": {
+    "rows": [
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "echo",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 1.5119774713059335e-7
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00000309828457431849
+          },
+          "late": {
+            "power": 1.5119774713059335e-7
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "jump",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000510609275633913
+          },
+          "late": {
+            "power": 0.0000795244939766083
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000510609275633913
+          },
+          "late": {
+            "power": 0.0000795244939766083
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "tone",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0010676219882491205
+          },
+          "late": {
+            "power": 0.0008359154684895639
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0010676219882491205
+          },
+          "late": {
+            "power": 0.0008359154684895639
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "double",
+        "delay": 0,
+        "capped": 374,
+        "normal": {
+          "onset": {
+            "power": 0.0011512186381720702,
+            "projection": 0.4889922783159975,
+            "relative_error": 0.29610584186526084
+          },
+          "late": {
+            "power": 0.0010831480668680876,
+            "projection": 0.4674530073040692,
+            "relative_error": 0.3234905730158405
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011512186381720702,
+            "projection": 0.4889922783159975,
+            "relative_error": 0.29610584186526084
+          },
+          "late": {
+            "power": 0.0020287391200216323,
+            "projection": 0.6561348460346429,
+            "relative_error": 0.17170778232037834
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "weak",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "weak",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "weak",
+        "delay": 0,
+        "capped": 317,
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.0001059935848970639,
+            "projection": 0.5991525940892224,
+            "relative_error": 0.20627117877738665
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "weak",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "weak",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00006969297598390214,
+            "projection": 0.4674523598985848,
+            "relative_error": 0.33058337804053145
+          },
+          "late": {
+            "power": 0.00004680573833954799,
+            "projection": 0.3824415660994347,
+            "relative_error": 0.41377386471740485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "interference",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "interference",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "interference",
+        "delay": 0,
+        "capped": 374,
+        "normal": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0020287391200216323
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "interference",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "call",
+        "scene": "interference",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011512186381720702
+          },
+          "late": {
+            "power": 0.0010831480668680876
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "echo",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 1.8439775693999494e-7
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0000040514735856274425
+          },
+          "late": {
+            "power": 1.8439775693999494e-7
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "jump",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00052789833062259
+          },
+          "late": {
+            "power": 0.00008447764747964234
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00052789833062259
+          },
+          "late": {
+            "power": 0.00008447764747964234
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "tone",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011425311844449938
+          },
+          "late": {
+            "power": 0.0006154266709841285
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011425311844449938
+          },
+          "late": {
+            "power": 0.0006154266709841285
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "double",
+        "delay": 0,
+        "capped": 362,
+        "normal": {
+          "onset": {
+            "power": 0.0011646647476293145,
+            "projection": 0.4925176510849998,
+            "relative_error": 0.2922564426025614
+          },
+          "late": {
+            "power": 0.0011069754815119222,
+            "projection": 0.48034881155036624,
+            "relative_error": 0.3033832498247669
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011646647476293145,
+            "projection": 0.4925176510849998,
+            "relative_error": 0.2922564426025614
+          },
+          "late": {
+            "power": 0.0022317062790984154,
+            "projection": 0.6950397585237199,
+            "relative_error": 0.14231794987087387
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": 0,
+        "capped": 356,
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.00012432720174120534,
+            "projection": 0.6559231395102377,
+            "relative_error": 0.1627093051037005
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00007151141973239603,
+            "projection": 0.4701835988333848,
+            "relative_error": 0.33204807130972763
+          },
+          "late": {
+            "power": 0.000059743662429129135,
+            "projection": 0.44561447004216465,
+            "relative_error": 0.3368119731245815
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": 0,
+        "capped": 362,
+        "normal": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0022317062790984154
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "MDF",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0011646647476293145
+          },
+          "late": {
+            "power": 0.0011069754815119222
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "echo",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 9.48826752843034e-10
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 1.7527761355946544e-8
+          },
+          "late": {
+            "power": 9.48826752843034e-10
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "jump",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00037989758454474824
+          },
+          "late": {
+            "power": 0.000008664133550666518
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00037989758454474824
+          },
+          "late": {
+            "power": 0.000008664133550666518
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "tone",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0006433741863518413
+          },
+          "late": {
+            "power": 0.0004563616029157958
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0006433741863518413
+          },
+          "late": {
+            "power": 0.0004563616029157958
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "double",
+        "delay": 0,
+        "capped": 371,
+        "normal": {
+          "onset": {
+            "power": 0.000824978866233838,
+            "projection": 0.403989904488457,
+            "relative_error": 0.38843708239385394
+          },
+          "late": {
+            "power": 0.0009321839273811174,
+            "projection": 0.40340939339318466,
+            "relative_error": 0.41556368634094953
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000824978866233838,
+            "projection": 0.403989904488457,
+            "relative_error": 0.38843708239385394
+          },
+          "late": {
+            "power": 0.00207362472852686,
+            "projection": 0.6469062150312154,
+            "relative_error": 0.2008729876139835
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "weak",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "weak",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "weak",
+        "delay": 0,
+        "capped": 361,
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00011151678655792508,
+            "projection": 0.6002623395880782,
+            "relative_error": 0.2251336887713929
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "weak",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "weak",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00004763218068348701,
+            "projection": 0.387745664013952,
+            "relative_error": 0.4059584790292893
+          },
+          "late": {
+            "power": 0.00004901691452191839,
+            "projection": 0.37067876028045643,
+            "relative_error": 0.4457395119238485
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "interference",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "interference",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "interference",
+        "delay": 0,
+        "capped": 371,
+        "normal": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.00207362472852686
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "interference",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "call",
+        "scene": "interference",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000824978866233838
+          },
+          "late": {
+            "power": 0.0009321839273811174
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "echo",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 1.2746878633896452e-9
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 2.4472775020381996e-8
+          },
+          "late": {
+            "power": 1.2746878633896452e-9
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "jump",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.00037949534098690796
+          },
+          "late": {
+            "power": 0.000009580156013517812
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.00037949534098690796
+          },
+          "late": {
+            "power": 0.000009580156013517812
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "tone",
+        "delay": 0,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000666328636710956
+          },
+          "late": {
+            "power": 0.0004486790848155427
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000666328636710956
+          },
+          "late": {
+            "power": 0.0004486790848155427
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "double",
+        "delay": 0,
+        "capped": 366,
+        "normal": {
+          "onset": {
+            "power": 0.0008095177144592666,
+            "projection": 0.4005477713445574,
+            "relative_error": 0.3916402466645355
+          },
+          "late": {
+            "power": 0.0009707791003437437,
+            "projection": 0.4354745439584772,
+            "relative_error": 0.36064067763635416
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0008095177144592666,
+            "projection": 0.4005477713445574,
+            "relative_error": 0.3916402466645355
+          },
+          "late": {
+            "power": 0.0021601278521551784,
+            "projection": 0.6737917862239616,
+            "relative_error": 0.16773809307686088
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": 0,
+        "capped": 346,
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00011524808405858722,
+            "projection": 0.6229074972629491,
+            "relative_error": 0.1940856956179925
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "weak",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.000046962645107660245,
+            "projection": 0.38523590018673937,
+            "relative_error": 0.4084274809822152
+          },
+          "late": {
+            "power": 0.00005079514592131952,
+            "projection": 0.39927470363667594,
+            "relative_error": 0.3953351152267267
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": -2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": -1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": 0,
+        "capped": 366,
+        "normal": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0021601278521551784
+          }
+        },
+        "met": false
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": 1,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "met": true
+      },
+      {
+        "backend": "NLMS",
+        "profile": "assistant",
+        "scene": "interference",
+        "delay": 2,
+        "capped": 0,
+        "normal": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "candidate": {
+          "onset": {
+            "power": 0.0008095177144592666
+          },
+          "late": {
+            "power": 0.0009707791003437437
+          }
+        },
+        "met": true
+      }
+    ],
+    "met": false
+  },
+  "release_repeat_equal": true,
+  "sanitizer_equal": true,
+  "host_tests": [
+    65,
+    65,
+    61,
+    61
+  ],
+  "arm": {
+    "flags": "-DCMAKE_C_COMPILER=/opt/gcc-linaro-6.3.1-2017.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=arm '-DCMAKE_C_FLAGS=-mcpu=cortex-a7 -mfpu=neon-vfpv4 -fstack-usage'",
+    "mdf": {
+      "phase": {
+        "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5597\t      0\t   4328\t   9925\t   26c5\treplay.c.o\n",
+        "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:20:6:replay_ns_init\t24\tstatic\nap_ns.c:34:6:replay_ns_process\t4912\tstatic\nreplay.c:150:5:main\t15296\tstatic\n",
+        "deps": "         U ap_clampf\n         U ap_fft\n         U ap_noise_tracker_init\n         U ap_noise_tracker_next_frame\n         U ap_noise_tracker_update\n         U ap_window_half\n         U atan2\n         U cos\n         U exit\n         U ferror\n         U fflush\n         U fgetc\n         U fputc\n         U fread\n         U fwrite\n         U log\n         U log10f\n         U memcpy\n         U memmove\n         U memset\n         U puts\n         U sqrt\n         U sqrtf\n         U stderr\n         U stdin\n         U stdout\n         U strcmp\n",
+        "identity": "26f3c3227391f52b6d41f24ce4e516529316190b748da6f5c1a251ca35394f57  replay.c.o\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+      },
+      "replay": {
+        "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4573\t      0\t   3600\t   8173\t   1fed\treplay.c.o\n",
+        "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:19:6:replay_ns_init\t24\tstatic\nap_ns.c:33:6:replay_ns_process\t168\tstatic\nreplay.c:150:5:main\t15304\tstatic\n",
+        "deps": "         U ap_clampf\n         U ap_fft\n         U ap_noise_tracker_init\n         U ap_noise_tracker_next_frame\n         U ap_noise_tracker_update\n         U ap_window_half\n         U cos\n         U ferror\n         U fflush\n         U fgetc\n         U fputc\n         U fread\n         U fwrite\n         U log\n         U log10f\n         U memcpy\n         U memmove\n         U memset\n         U puts\n         U sqrt\n         U sqrtf\n         U stderr\n         U stdin\n         U stdout\n         U strcmp\n",
+        "identity": "d22a3197554e5d0ae6db55a5bec84d4973cbed154e103536bc0be223fabbeff1  replay.c.o\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+      },
+      "peak": {
+        "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5033\t      0\t   3688\t   8721\t   2211\treplay.c.o\n",
+        "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:20:6:replay_ns_init\t24\tstatic\nap_ns.c:34:6:replay_ns_process\t168\tstatic\nreplay.c:150:5:main\t15304\tstatic\n",
+        "deps": "         U ap_clampf\n         U ap_fft\n         U ap_noise_tracker_init\n         U ap_noise_tracker_next_frame\n         U ap_noise_tracker_update\n         U ap_window_half\n         U cos\n         U exit\n         U ferror\n         U fflush\n         U fgetc\n         U fputc\n         U fread\n         U fwrite\n         U log\n         U log10f\n         U memcpy\n         U memmove\n         U memset\n         U puts\n         U sqrt\n         U sqrtf\n         U stderr\n         U stdin\n         U stdout\n         U strcmp\n",
+        "identity": "7072f29e631bd18b633ab2eaf5db52a679ec608968e3fac8a340945d2bb11be9  replay.c.o\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+      }
+    },
+    "nlms": {
+      "phase": {
+        "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5597\t      0\t   4328\t   9925\t   26c5\treplay.c.o\n",
+        "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:20:6:replay_ns_init\t24\tstatic\nap_ns.c:34:6:replay_ns_process\t4912\tstatic\nreplay.c:150:5:main\t15296\tstatic\n",
+        "deps": "         U ap_clampf\n         U ap_fft\n         U ap_noise_tracker_init\n         U ap_noise_tracker_next_frame\n         U ap_noise_tracker_update\n         U ap_window_half\n         U atan2\n         U cos\n         U exit\n         U ferror\n         U fflush\n         U fgetc\n         U fputc\n         U fread\n         U fwrite\n         U log\n         U log10f\n         U memcpy\n         U memmove\n         U memset\n         U puts\n         U sqrt\n         U sqrtf\n         U stderr\n         U stdin\n         U stdout\n         U strcmp\n",
+        "identity": "26f3c3227391f52b6d41f24ce4e516529316190b748da6f5c1a251ca35394f57  replay.c.o\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+      },
+      "replay": {
+        "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   4573\t      0\t   3600\t   8173\t   1fed\treplay.c.o\n",
+        "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:19:6:replay_ns_init\t24\tstatic\nap_ns.c:33:6:replay_ns_process\t168\tstatic\nreplay.c:150:5:main\t15304\tstatic\n",
+        "deps": "         U ap_clampf\n         U ap_fft\n         U ap_noise_tracker_init\n         U ap_noise_tracker_next_frame\n         U ap_noise_tracker_update\n         U ap_window_half\n         U cos\n         U ferror\n         U fflush\n         U fgetc\n         U fputc\n         U fread\n         U fwrite\n         U log\n         U log10f\n         U memcpy\n         U memmove\n         U memset\n         U puts\n         U sqrt\n         U sqrtf\n         U stderr\n         U stdin\n         U stdout\n         U strcmp\n",
+        "identity": "d22a3197554e5d0ae6db55a5bec84d4973cbed154e103536bc0be223fabbeff1  replay.c.o\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+      },
+      "peak": {
+        "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5033\t      0\t   3688\t   8721\t   2211\treplay.c.o\n",
+        "stack": "replay.c:16:12:changing_period\t56\tstatic\nap_ns.c:20:6:replay_ns_init\t24\tstatic\nap_ns.c:34:6:replay_ns_process\t168\tstatic\nreplay.c:150:5:main\t15304\tstatic\n",
+        "deps": "         U ap_clampf\n         U ap_fft\n         U ap_noise_tracker_init\n         U ap_noise_tracker_next_frame\n         U ap_noise_tracker_update\n         U ap_window_half\n         U cos\n         U exit\n         U ferror\n         U fflush\n         U fgetc\n         U fputc\n         U fread\n         U fwrite\n         U log\n         U log10f\n         U memcpy\n         U memmove\n         U memset\n         U puts\n         U sqrt\n         U sqrtf\n         U stderr\n         U stdin\n         U stdout\n         U strcmp\n",
+        "identity": "7072f29e631bd18b633ab2eaf5db52a679ec608968e3fac8a340945d2bb11be9  replay.c.o\n82d2f825fafec379ec73fcc5ba165dc8276b5bd2961ec789b1878e578ad67a4b  gcc\n"
+      }
+    }
+  }
+}

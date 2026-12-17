@@ -1,0 +1,15 @@
+# Offline single-stream intervention only. One fresh process per fixture.
+file(SHA256 "${BASE}/follow_stream.c" sha)
+if(NOT sha STREQUAL "786fb111e05ebc135e9f105c2bdc7a176036d969701ded5be177150c1875b6b7")
+    message(FATAL_ERROR "Expected FE-F10-120")
+endif()
+file(READ "${BASE}/follow_stream.c" src)
+string(REPLACE "    if (released(f, power, near || rise, hot))"
+    "    static unsigned index;\n    if (index++ == 159) rise = 1;\n    if (released(f, power, near || rise, hot))" src "${src}")
+if(NOT src MATCHES "159.*rise = 1")
+    message(FATAL_ERROR "Missing single-step intervention")
+endif()
+foreach(name spatial.c spatial.h recombine.inc follow_probe.c)
+    configure_file("${BASE}/${name}" "${OUT}/${name}" COPYONLY)
+endforeach()
+file(WRITE "${OUT}/follow_stream.c" "${src}")

@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #if defined(_MSC_VER)
 #define AP_ALIGN16 __declspec(align(16))
@@ -29,12 +30,36 @@ static int configure_pcm(snd_pcm_t *pcm, unsigned channels) {
     return rc;
 }
 
-static int pcm_write_all(snd_pcm_t *pcm, const int16_t *data, snd_pcm_uframes_t frames) {
+/* A successful resume preserves the partially transferred frame. A prepare
+ * starts a new queue, so neither direction can reuse its old offset. */
+static int recover_transfer(snd_pcm_t *pcm, int error, snd_pcm_uframes_t *done,
+                            ap_discontinuity_flags_t gap, ap_discontinuity_flags_t *flags) {
+    int rc;
+    if (error == -ESTRPIPE) {
+        while ((rc = snd_pcm_resume(pcm)) == -EAGAIN) {
+            const struct timespec pause = {1, 0};
+            (void)nanosleep(&pause, NULL);
+        }
+        if (rc >= 0) return 0;
+        rc = snd_pcm_prepare(pcm);
+    } else {
+        rc = snd_pcm_recover(pcm, error, 1);
+    }
+    if (rc < 0) return rc;
+    if (error == -EPIPE || error == -ESTRPIPE) {
+        *done = 0;
+        *flags |= AP_DISCONTINUITY_XRUN | gap;
+    }
+    return 0;
+}
+
+static int pcm_write_all(snd_pcm_t *pcm, const int16_t *data, snd_pcm_uframes_t frames,
+                         ap_discontinuity_flags_t *flags) {
     snd_pcm_uframes_t done = 0;
     while (done < frames) {
         snd_pcm_sframes_t n = snd_pcm_writei(pcm, data + done, frames - done);
         if (n < 0) {
-            n = snd_pcm_recover(pcm, (int)n, 1);
+            n = recover_transfer(pcm, (int)n, &done, AP_DISCONTINUITY_RENDER_GAP, flags);
             if (n < 0) {
                 fprintf(stderr, "playback recover failed: %s\n", snd_strerror((int)n));
                 return -1;
@@ -46,12 +71,13 @@ static int pcm_write_all(snd_pcm_t *pcm, const int16_t *data, snd_pcm_uframes_t 
     return 0;
 }
 
-static int pcm_read_all(snd_pcm_t *pcm, int16_t *data, snd_pcm_uframes_t frames, unsigned channels) {
+static int pcm_read_all(snd_pcm_t *pcm, int16_t *data, snd_pcm_uframes_t frames,
+                        unsigned channels, ap_discontinuity_flags_t *flags) {
     snd_pcm_uframes_t done = 0;
     while (done < frames) {
         snd_pcm_sframes_t n = snd_pcm_readi(pcm, data + (size_t)done * channels, frames - done);
         if (n < 0) {
-            n = snd_pcm_recover(pcm, (int)n, 1);
+            n = recover_transfer(pcm, (int)n, &done, AP_DISCONTINUITY_CAPTURE_GAP, flags);
             if (n < 0) {
                 fprintf(stderr, "capture recover failed: %s\n", snd_strerror((int)n));
                 return -1;
@@ -120,8 +146,12 @@ int main(int argc, char **argv) {
 
         /* In a real VoIP application this is the decoded/mixed signal sent to
          * the DAC. Feed the AEC exactly the same post-software-gain samples. */
-        if (pcm_write_all(playback, render, FRAME) != 0) goto done;
-        if (pcm_read_all(capture, mic, FRAME, MIC_CHANNELS) != 0) goto done;
+        ap_discontinuity_flags_t flags = 0u;
+        if (pcm_write_all(playback, render, FRAME, &flags) != 0) goto done;
+        if (pcm_read_all(capture, mic, FRAME, MIC_CHANNELS, &flags) != 0) goto done;
+        /* The number of samples lost at the device is unknown. */
+        if (flags && ap_pipeline_notify_stream_discontinuity(pipeline, flags, 0u) != AP_OK)
+            goto done;
         if (ap_pipeline_push_render(pipeline, render, FRAME) != AP_OK ||
             ap_pipeline_process_capture(pipeline, mic, FRAME, clean) != AP_OK) {
             fprintf(stderr, "audio-pipeline processing failed\n");

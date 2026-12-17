@@ -1,0 +1,4380 @@
+{
+  "base": "7992af30c8da8d1b2fe5a908d2c71b57daea9b6b",
+  "sha256": {
+    "docs/research/frontend-evolution-v1/FE_F10_84_PLAN.zh-CN.md": "e6b9ae0f54e7e102475970020484a40433980c9bf2f816af3f5418f1d2dd4bd1",
+    "docs/research/frontend-evolution-v1/FE_F10_84_REPLAN.zh-CN.md": "4d5e247b0b43c277aed1f22aa03b2acd378d950fa85a5aa81783108061ebe6d9",
+    "tests/research/f10_reference/power_history.cmake": "88d265eadf11dc750bcb2f158cb5495d9efe38c0abc96aa911c22dcb51f42372",
+    "tests/research/f10_reference/power_history.py": "23cfd1b9b8b6c2d50624736f9f8bb8f854be5ddc54f3b49780e7985b8bd877d1",
+    "docs/research/frontend-evolution-v1/FE_F10_83.results.json": "7efde3f44abb146f22c933a0b9d98fd62e37c26a2a8101581c167a690311f6b3",
+    "docs/research/frontend-evolution-v1/FE_F10_83_PLAN.zh-CN.md": "37776db6db2f969d2128958bca3b64d8c6e29d2ad20f4e1421acb6d43550f30f",
+    "docs/research/frontend-evolution-v1/FE_F10_82.results.json": "79480dda3ffc2e2b2f22970ebc919f61323b66907a7ce9a9becc5c32642872fb",
+    "docs/research/frontend-evolution-v1/FE_F10_81.results.json": "ba9ab64b2bd0540aa0a74de21e63f8fa8f959ab1c069eabfb35c453f9866bbce",
+    "tests/research/f10_reference/paired_training.py": "21b4f4123373061685839097586e76912b83f4073e10b1caf6a809b5a47651c9",
+    "tests/research/f10_reference/compact_fft/CMakeLists.txt": "59958a3297d32cf8cc0e055d4819f81b5a0394fdb719f121cdfb30f79c795df9",
+    "tests/research/f10_reference/compact_fft/recombine.inc": "f73d8fafc2f75478ba2b603743b9c10784874b7e3221b135f180ba8c93996aa6",
+    "tests/research/f10_reference/compact_fft/stress.py": "faf43944af8f13acbe19a136ff9629d6a19e74430488028ed04a46d7c8d2046d",
+    "tests/research/f10_reference/follow_stream.c": "191eaf0da6e4fadede592bdc98e0ddbf213f5adf990153c782df5dc68954bc75",
+    "tests/research/f10_reference/follow_probe.c": "48d69145c9fdb564713b8fe6e13b006a0492752219330f927dfe797b9638281f",
+    "tests/research/f10_reference/follow_verify.py": "dc4986a4950dd184fde288579616da349e349f9cfc5c495e6c8e4c1056460856",
+    "tests/research/f10_reference/spatial.h": "8879be4d01320dea236ab8fbefbc7508619f32772eeff889067392d992e07d5e",
+    "tests/research/f10_reference/spatial.c": "16f1f52e1b66483eaacc4eb0fd3c9d0587dd819587ba79c1d332e6edab47aef4",
+    "src/dsp/ap_dsp.h": "1be20dd26ee1a567e122cf642f69450c0b636ffe345533d6d6d650c7cb89cdad",
+    "src/dsp/ap_fft.c": "c87c2b8ecafa14f33eff09d48fbc42d98419a04f14844a6a2e837544a3ff7c73",
+    "docs/research/frontend-evolution-v1/FE_F10_75.results.json": "c14663ff96f97ec93469bf576fb1a9358b3b9020d820223dab84e1e35e00dfe3",
+    "docs/research/frontend-evolution-v1/FE_F10_76.results.json": "89a17f36ab31ee0e734c5df9916a2346eafa4678b6c5cff56822a21c40538d02",
+    "tests/research/f10_reference/continuous_motion.py": "b726614aa0a0271ee3be67afa19071f60b535fe598d8407fe868d9a8b17f61e6",
+    "tests/research/f10_reference/follow_motion.py": "3df145bd210973ddabdd60fe767d9e6801ed4c642de5c05a8cd7cc1c60e6b50c",
+    "docs/research/frontend-evolution-v1/FE_F10_69.results.json": "3041adf83e4c596a265dbd3198b6e58e759954a1a01dba1e1f3d63e216ea8924",
+    "tests/research/f10_reference/prior_motion.py": "47d8dd8f26461609fcac66002d9012dbb0b93e0ac5f2a638e12f8ae2b4f841ed",
+    "docs/research/frontend-evolution-v1/FE_F10_68.results.json": "14610e8e6334195eea0805bc2d03dec3ce8fe20986cc8776ef06ed777cca9676",
+    "docs/research/frontend-evolution-v1/FE_F10_46.results.json": "25a2fe4708255dc68145891b124e4e33e967e7560f633691f22590db6a75eeb9",
+    "tests/research/f10_reference/sync_guard.py": "66d4c35b33391fb4c06d16a4ac3b8995a43d9a8fa158f7a2894529e693c01d3a",
+    "tests/research/f10_reference/motion_loss.py": "e4cd6bda49e885d2497dced12436e99777cce521828a802500b93f56cf5ce22b",
+    "tests/research/f10_reference/channel_stress.py": "1b0940adf09295dadf4b68f3c1a7362ef1487b7afdb4276ba7ea31f4f134ede5",
+    "tests/research/f10_reference/motion_components.py": "b94357f7733d7a1b017c97cb035ebf95c6a72c94220765b7a6db118e700d9ddc",
+    "tests/research/f10_reference/array_motion.py": "be47050a5187a1624a21ae52bdece88cc8c71fcd208edef4ca6618e5cdd95acf",
+    "tests/research/f10_reference/array_transfer.py": "e57a52f902f72f80f5434ca497222e2788670775df65ee1397c65a958306bd16",
+    "tests/research/f10_reference/guard_direction.py": "ebd041738755b192abd34e6b932f85b72705f8386b5e9181c44b74be7f434737",
+    "tests/research/f10_reference/motion_guard.py": "550eca881100493b066872ba485f968afbbe37cf341e0417bf37f6455244f2be",
+    "tests/research/f10_reference/online.py": "49cee250618eb80fb81d3782763a4b8fdba2182ef66b783b6a31b1376eb7dddd",
+    "tests/research/f10_reference/rpm.py": "b0290ed417f038743e09d6c09ce204578addca122c6c05c02009a7fc2249187a",
+    "tests/research/f10_reference/motor.py": "b31377f22f4798fcf8e0eaaeb666d9203062c1b5a0967639e2378ae28916477b",
+    "tests/research/f10_reference/transfer.py": "04287baafca27047147c0efbaa8e8d467cb016f76ae04026416f0082980dc5b6",
+    "tests/research/f10_reference/motion_corr.py": "9f1bd0dd50b13a7a1695224d00ee1988478a41da823390414ac2c3dc9d0705d7"
+  },
+  "builds": [
+    "cmake -S tests/research/f10_reference/compact_fft -B /tmp/ap81",
+    "gcc -std=c11 -Wall -Wextra -Werror -ffp-contract=off -Isrc -DF10_PACKED_POWER -DF10_CENTER_POWER -DF10_WIDE_FORWARD -DF10_QUARTER_TABLE -O3 /tmp/ap81/follow_probe.c src/dsp/ap_fft.c -lm -o /tmp/f81",
+    "cmake -DBASE=/tmp/ap81 -DOUT=/tmp/ap84 -P tests/research/f10_reference/power_history.cmake",
+    "gcc -std=c11 -Wall -Wextra -Werror -ffp-contract=off -Isrc -DF10_PACKED_POWER -DF10_CENTER_POWER -DF10_WIDE_FORWARD -DF10_QUARTER_TABLE -O3 /tmp/ap84/follow_probe.c src/dsp/ap_fft.c -lm -o /tmp/f84",
+    "gcc -std=c11 -Wall -Wextra -Werror -ffp-contract=off -Isrc -DF10_PACKED_POWER -DF10_CENTER_POWER -DF10_WIDE_FORWARD -DF10_QUARTER_TABLE -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie -no-pie /tmp/ap84/follow_probe.c src/dsp/ap_fft.c -lm -o /tmp/f84san",
+    "/tmp/f84 check",
+    "/tmp/f84san check"
+  ],
+  "command": "python3 -B tests/research/f10_reference/power_history.py /tmp/f81 /tmp/f84 /tmp/f84san",
+  "repeat_equal": true,
+  "host_tests": [
+    66,
+    66,
+    61,
+    61
+  ],
+  "development": {
+    "rows": [
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "8e6e75d6189ef09865b57cc14bd691280c0b951f1220595b96c2c1af57e8226f",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": 0.002968081497000341,
+        "met": true,
+        "after": [
+          4.832725488437003,
+          2.9860917757952103
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "a3b0e7d8d4f2dbe19b52ee9e2fe1653fa46d3a60777aafe24d1ec41e682dbabf",
+        "kind": "original",
+        "scale": 1,
+        "mode": "half",
+        "delta": 0.0029164468475739724,
+        "met": true,
+        "after": [
+          4.816478827106068,
+          3.0082013437397364
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "27f32b36de2fc6039f5986ae5ad8432089f46617ea4acd9874faa91591b832bc",
+        "kind": "original",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": 0.002881001343613576,
+        "met": true,
+        "after": [
+          4.813035240707645,
+          3.031076713235513
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "a0bd8f97e96ab4bbfba4534694957a26452027733f664cc5ec49ce3c70e71544",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": 0.0027825665435834424,
+        "met": true,
+        "after": [
+          4.832135547193198,
+          3.1710649862740654
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "22cb7e10398baa3a27a944f68603d72623f8e4ba0f1c6b09189616f3fc13ad70",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": 0.0028735867337958965,
+        "met": true,
+        "after": [
+          4.833949327230341,
+          3.1368424920335434
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "c59de6e9f9c762721342f0748eada24090b536032470fb4b82ad95094bf1cf20",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": 0.0029218099214505244,
+        "met": true,
+        "after": [
+          4.8373674635733845,
+          3.068874973680763
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "411b56de90702b0edfb029de7c1037587f9a943550c086280abf7c7a5b3b2bd0",
+        "kind": "original",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": 0.0029740917717466786,
+        "met": true,
+        "after": [
+          4.843041453307906,
+          3.0003794528508894
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "42217f204c6904ce69c0a7495e442074c0f0c6d4415d43cbbeed8939fbccb962",
+        "kind": "original",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": 0.0027776884339738572,
+        "met": true,
+        "after": [
+          4.847275232562543,
+          3.224173727654374
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "d51096716e5ddbf51f210a3a62c5e3170e7a6ac10fc56ee7968ff694ed6dfdf5",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": -0.019432068959837068,
+        "met": true,
+        "after": [
+          4.791944267398205,
+          2.9860770175392344
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "e92dbaceafc71a564ca10f244b3465702bacbc9d64e3cc6a757d43aff7ae0ecb",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": -0.019481448668198453,
+        "met": true,
+        "after": [
+          4.785998139391536,
+          2.9881742896989745
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "f484f6f1f6f4415d60f1c1784ae92d3bb28e0df69e3d8b09933db53ee35c6f7f",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": -0.019534400800097274,
+        "met": true,
+        "after": [
+          4.785195774149472,
+          2.995735734221003
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "60f3192cb8bb784af8affa9e7b1de128d03b8fb2e70a88ddf83882ebadecd2ac",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": -0.019972407567717454,
+        "met": true,
+        "after": [
+          4.7907378795138635,
+          3.0523109505859782
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "d9b3a2346342a7a8fd5ebcb35a4595ab82be241b40fc83bdab51c8cf035036ef",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": -0.01972270265218512,
+        "met": true,
+        "after": [
+          4.79165452582608,
+          3.027889208284863
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "dbb22efd88c34313e1bbe4ca613b5792b0e17b52018b74a882c9a7f92ead78d2",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": -0.019631480146514946,
+        "met": true,
+        "after": [
+          4.796403509715892,
+          3.00755309968151
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "ac65406984dc031c8b78ab1fdc8e414fac193db510717a1ecaa9f2bc9fc3ca7a",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": -0.01945796476087125,
+        "met": true,
+        "after": [
+          4.7965039217246765,
+          2.988335242686944
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "f713ba60c21646a5dcb6522e4aa2a83c58d5f741572cf880c25920bb2c3bd4ab",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": -0.020096414542688734,
+        "met": true,
+        "after": [
+          4.805827876628239,
+          3.066187359081767
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            64,
+            0,
+            36
+          ],
+          [
+            91,
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "4d1a9b2226c02e39a1b4d0cd9135cbbb89e1c7ce075741da4af1aec5f02b6f31",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": -0.00805057293667133,
+        "met": true,
+        "after": [
+          2.5026002929395834,
+          2.9857635645973275
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            46,
+            54
+          ],
+          [
+            55,
+            45,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "49a54e426fa46cfd2040186f0f3f4d93ef863ef99fc7b087034ded664202fae5",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "half",
+        "delta": -0.008447711724802076,
+        "met": true,
+        "after": [
+          5.048324800268345,
+          2.988876005545667
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            4,
+            96
+          ],
+          [
+            82,
+            1,
+            17
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "37037184b41066fe63c44d37604258f94fdb9a5feac752b827fd0b84f9dbd451",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": -0.008698142487126859,
+        "met": true,
+        "after": [
+          5.0231153945628275,
+          2.9885980189881174
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            100
+          ],
+          [
+            82,
+            0,
+            18
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "3dd253fd8f67e668145fef92ec14bc6e594bd0d152f3c26867bd9aaf2b0d2ebe",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": -0.010230837637529078,
+        "met": true,
+        "after": [
+          2.8669912384373877,
+          3.007650407192302
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            46,
+            54
+          ],
+          [
+            58,
+            42,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "7a5d2d238722a72b61f38058516cd9aac6b556eed4f8ed7b2f37b73e5767f82d",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": -0.011662435734034915,
+        "met": true,
+        "after": [
+          3.6095559670384314,
+          3.0089170038109136
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            40,
+            60
+          ],
+          [
+            65,
+            35,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "74f853be83ec7a64588894b5f618bef62cd060698b76225fb1bd863f7910a130",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": -0.011035510054192343,
+        "met": true,
+        "after": [
+          5.161875547640302,
+          3.0051296452554945
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            10,
+            90
+          ],
+          [
+            82,
+            9,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "0b111f6a594a92b0ff72785cb7d1e129eb9165c497ffd5cfc686c6e3a3f7fa9e",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": -0.007949313684122217,
+        "met": true,
+        "after": [
+          3.8042424826860533,
+          2.9859854307373053
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            31,
+            69
+          ],
+          [
+            67,
+            33,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "ae43711e26014a3999b84edc789a276f2b479ffdcf0c901315b1b16b64d092f1",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": -0.011548085519361706,
+        "met": true,
+        "after": [
+          5.174018474441715,
+          3.0142908979454024
+        ],
+        "counts": [
+          [
+            89,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            100
+          ],
+          [
+            82,
+            0,
+            18
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "cdb6e4302b7b2cc9b58619737a6709526b1d185dc695230c3665da78a62b7c10",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": -0.6326878647753489,
+        "met": false,
+        "after": [
+          4.675579548963461,
+          2.9860916173745444
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            15,
+            19,
+            66
+          ],
+          [
+            72,
+            21,
+            7
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "85fccfb8bbee17ad85c01fd9030d8085a93ad69f236eb589973017b60d630756",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": -0.9211477270763844,
+        "met": false,
+        "after": [
+          4.9036166921960875,
+          2.9862483045680226
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            22,
+            0,
+            78
+          ],
+          [
+            88,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "6692503e9966a873635f592e3aa69f0d8ac1cce095d0d7110eab3ba572e44ac7",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": -0.9125597021352618,
+        "met": false,
+        "after": [
+          4.900267144414666,
+          2.9880466652785342
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            22,
+            0,
+            78
+          ],
+          [
+            88,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "5914dd045b36b4ee150ee0278e61e907b5d139d7e63e9764edd1e076773f3a49",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": -0.634251487641631,
+        "met": false,
+        "after": [
+          4.940234169160617,
+          2.9976479545516934
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            15,
+            12,
+            73
+          ],
+          [
+            82,
+            9,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "19ca4648c17f8e2d95d51a9ade2297b1f2ad881943a13936cad023a1279b349c",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": -0.6350702489207194,
+        "met": false,
+        "after": [
+          4.942802315396411,
+          2.997653700035877
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            15,
+            8,
+            77
+          ],
+          [
+            84,
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "97766f7db3c8c731b3306c8e930e856bd8546cdeb118a99d63d25cc8f676ae58",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": -0.9445198601331946,
+        "met": false,
+        "after": [
+          4.945805785531524,
+          2.994578766619668
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            22,
+            0,
+            78
+          ],
+          [
+            88,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "54c66857fc771e6564c76a03fcd21d8e0c9092187638a92af70eccf51b314351",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": -0.9459151438422317,
+        "met": false,
+        "after": [
+          4.949086709700216,
+          2.986301201998472
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            22,
+            1,
+            77
+          ],
+          [
+            88,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "de276a7d889b0804bedfc658a6c0f43d627b55dc79d85d1e59b449f1f6da13a4",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": -0.9427486319733589,
+        "met": false,
+        "after": [
+          4.950585481620066,
+          2.991174125236343
+        ],
+        "counts": [
+          [
+            90,
+            0,
+            10
+          ],
+          [
+            22,
+            0,
+            78
+          ],
+          [
+            88,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "8e6e75d6189ef09865b57cc14bd691280c0b951f1220595b96c2c1af57e8226f",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": 0.0051315516213330525,
+        "met": true,
+        "after": [
+          5.185842532124509,
+          2.9862081346616645
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "a3b0e7d8d4f2dbe19b52ee9e2fe1653fa46d3a60777aafe24d1ec41e682dbabf",
+        "kind": "original",
+        "scale": 1,
+        "mode": "half",
+        "delta": 0.005016288759414067,
+        "met": true,
+        "after": [
+          5.164038165834933,
+          3.0083214579493016
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "27f32b36de2fc6039f5986ae5ad8432089f46617ea4acd9874faa91591b832bc",
+        "kind": "original",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": 0.004967409024976277,
+        "met": true,
+        "after": [
+          5.159498018206348,
+          3.0311974050394115
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "a0bd8f97e96ab4bbfba4534694957a26452027733f664cc5ec49ce3c70e71544",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": 0.004951484754079694,
+        "met": true,
+        "after": [
+          5.185288506829826,
+          3.1711874042625343
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "22cb7e10398baa3a27a944f68603d72623f8e4ba0f1c6b09189616f3fc13ad70",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": 0.005053078691605428,
+        "met": true,
+        "after": [
+          5.187731987398479,
+          3.136964235824326
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "c59de6e9f9c762721342f0748eada24090b536032470fb4b82ad95094bf1cf20",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": 0.005113234694434254,
+        "met": true,
+        "after": [
+          5.192185143257522,
+          3.0689956605710527
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "411b56de90702b0edfb029de7c1037587f9a943550c086280abf7c7a5b3b2bd0",
+        "kind": "original",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": 0.0051666207175520285,
+        "met": true,
+        "after": [
+          5.198794397508648,
+          3.0004938665127128
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "42217f204c6904ce69c0a7495e442074c0f0c6d4415d43cbbeed8939fbccb962",
+        "kind": "original",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": 0.0049827042626313656,
+        "met": true,
+        "after": [
+          5.204902551582928,
+          3.224297020096652
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            84,
+            0,
+            16
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "d51096716e5ddbf51f210a3a62c5e3170e7a6ac10fc56ee7968ff694ed6dfdf5",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": -0.02071356434979421,
+        "met": true,
+        "after": [
+          5.133402012467007,
+          2.9861940607200506
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "e92dbaceafc71a564ca10f244b3465702bacbc9d64e3cc6a757d43aff7ae0ecb",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": -0.020771371215122514,
+        "met": true,
+        "after": [
+          5.126151830975099,
+          2.9882918876352047
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "f484f6f1f6f4415d60f1c1784ae92d3bb28e0df69e3d8b09933db53ee35c6f7f",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": -0.020825533111068495,
+        "met": true,
+        "after": [
+          5.125194939572895,
+          2.995854601790593
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "60f3192cb8bb784af8affa9e7b1de128d03b8fb2e70a88ddf83882ebadecd2ac",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": -0.02125242865172794,
+        "met": true,
+        "after": [
+          5.132185901757565,
+          3.0524317715189815
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "d9b3a2346342a7a8fd5ebcb35a4595ab82be241b40fc83bdab51c8cf035036ef",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": -0.02099921421248041,
+        "met": true,
+        "after": [
+          5.133448770596203,
+          3.0280099669092566
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "dbb22efd88c34313e1bbe4ca613b5792b0e17b52018b74a882c9a7f92ead78d2",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": -0.020903893986350397,
+        "met": true,
+        "after": [
+          5.138990229784798,
+          3.0076740242883613
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "ac65406984dc031c8b78ab1fdc8e414fac193db510717a1ecaa9f2bc9fc3ca7a",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": -0.02073437357289265,
+        "met": true,
+        "after": [
+          5.138796211020824,
+          2.9884528207427357
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "f713ba60c21646a5dcb6522e4aa2a83c58d5f741572cf880c25920bb2c3bd4ab",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": -0.021363703940568968,
+        "met": true,
+        "after": [
+          5.1501555169830695,
+          3.0663079956184247
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            82,
+            0,
+            18
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "4d1a9b2226c02e39a1b4d0cd9135cbbb89e1c7ce075741da4af1aec5f02b6f31",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": -0.019859967423368374,
+        "met": true,
+        "after": [
+          2.5026002929395834,
+          2.9857635645973275
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            46,
+            54
+          ],
+          [
+            55,
+            45,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "49a54e426fa46cfd2040186f0f3f4d93ef863ef99fc7b087034ded664202fae5",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "half",
+        "delta": -0.019366747261798878,
+        "met": true,
+        "after": [
+          5.495318922768667,
+          2.9889852520643774
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            96
+          ],
+          [
+            87,
+            1,
+            12
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "37037184b41066fe63c44d37604258f94fdb9a5feac752b827fd0b84f9dbd451",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": -0.019410107568262447,
+        "met": true,
+        "after": [
+          5.469223636981892,
+          2.988707341768979
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100
+          ],
+          [
+            87,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "3dd253fd8f67e668145fef92ec14bc6e594bd0d152f3c26867bd9aaf2b0d2ebe",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": -0.022132827329819804,
+        "met": true,
+        "after": [
+          2.8669912384373877,
+          3.007650407192302
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            46,
+            54
+          ],
+          [
+            58,
+            42,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "7a5d2d238722a72b61f38058516cd9aac6b556eed4f8ed7b2f37b73e5767f82d",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": -0.023561669439224886,
+        "met": true,
+        "after": [
+          3.6095559670384314,
+          3.0089170038109136
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            60
+          ],
+          [
+            65,
+            35,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "74f853be83ec7a64588894b5f618bef62cd060698b76225fb1bd863f7910a130",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": -0.022894226089647418,
+        "met": true,
+        "after": [
+          5.613292221742759,
+          3.0052259398015635
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            90
+          ],
+          [
+            87,
+            9,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "0b111f6a594a92b0ff72785cb7d1e129eb9165c497ffd5cfc686c6e3a3f7fa9e",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": -0.019981333747082886,
+        "met": true,
+        "after": [
+          3.8042424826860533,
+          2.9859854307373053
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            31,
+            69
+          ],
+          [
+            67,
+            33,
+            0
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "ae43711e26014a3999b84edc789a276f2b479ffdcf0c901315b1b16b64d092f1",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": -0.023193919005073838,
+        "met": true,
+        "after": [
+          5.625746811333173,
+          3.0143854301471515
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100
+          ],
+          [
+            87,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "cdb6e4302b7b2cc9b58619737a6709526b1d185dc695230c3665da78a62b7c10",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": -1.4044300335303959,
+        "met": false,
+        "after": [
+          4.851200345896885,
+          2.9862373448164274
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            33,
+            19,
+            48
+          ],
+          [
+            75,
+            21,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "85fccfb8bbee17ad85c01fd9030d8085a93ad69f236eb589973017b60d630756",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": -1.8998643901278989,
+        "met": false,
+        "after": [
+          5.296079302215348,
+          2.9863681543804694
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            42,
+            0,
+            58
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "6692503e9966a873635f592e3aa69f0d8ac1cce095d0d7110eab3ba572e44ac7",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": -1.8749098641407045,
+        "met": false,
+        "after": [
+          5.2862346118844865,
+          2.988162843106046
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            42,
+            0,
+            58
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "5914dd045b36b4ee150ee0278e61e907b5d139d7e63e9764edd1e076773f3a49",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": -1.4068454790666074,
+        "met": false,
+        "after": [
+          5.360993514631773,
+          2.997757037806006
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            33,
+            12,
+            55
+          ],
+          [
+            87,
+            9,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "19ca4648c17f8e2d95d51a9ade2297b1f2ad881943a13936cad023a1279b349c",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": -1.4612460290371452,
+        "met": false,
+        "after": [
+          5.364149385613908,
+          2.9977626458232187
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            34,
+            8,
+            58
+          ],
+          [
+            89,
+            7,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "97766f7db3c8c731b3306c8e930e856bd8546cdeb118a99d63d25cc8f676ae58",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": -1.98309474312277,
+        "met": false,
+        "after": [
+          5.368654218160881,
+          2.9946867481807438
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            42,
+            0,
+            58
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "54c66857fc771e6564c76a03fcd21d8e0c9092187638a92af70eccf51b314351",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": -1.8081110091805428,
+        "met": false,
+        "after": [
+          5.378580250799017,
+          2.9864125441141094
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            41,
+            1,
+            58
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "de276a7d889b0804bedfc658a6c0f43d627b55dc79d85d1e59b449f1f6da13a4",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": -1.987403350557205,
+        "met": false,
+        "after": [
+          5.379107065404439,
+          2.991283059493966
+        ],
+        "counts": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            42,
+            0,
+            58
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "459ae242fa22abafe75e54f74b4a3da555bd7744453b92de9f78ca2d61b5f52d",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": 0.018255377495969505,
+        "met": true,
+        "after": [
+          2.9387806164160253,
+          3.2103985069698515
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "4a1108bc2a907e95901697842d0b59a02253ea6e182c5d9d604cbdf5b368ad71",
+        "kind": "original",
+        "scale": 1,
+        "mode": "half",
+        "delta": 0.018220027945554662,
+        "met": true,
+        "after": [
+          2.9323109184862184,
+          3.2357635222648033
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "383e617248679af5b8c8ec0f99d8a27df2dd0abe716ebb199dc1085e297d7ec4",
+        "kind": "original",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": 0.018209046310962762,
+        "met": true,
+        "after": [
+          2.9312626317082535,
+          3.252783353595903
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "c343f8e5801860a4675f838b8c77bc7c741b54002d537eab36ebd4cc79b8a774",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": 0.018214317716203965,
+        "met": true,
+        "after": [
+          2.9377406905720376,
+          3.322298266446601
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "29145f3da25052d7684a90a554a3d88d8bb64dc2cc826947fde47eab67ce2628",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": 0.01822951036315068,
+        "met": true,
+        "after": [
+          2.938734109570879,
+          3.3443837878395715
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "880a4eee7509bcc7a1720537c38f7b1a69b11004d917f3920be7be43f0733c42",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": 0.018246519850355192,
+        "met": true,
+        "after": [
+          2.9408109779463265,
+          3.2788777753147187
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "38915ca65a0147ba0eb1d27e52c6784365020484308ed6b469ad9441182facc6",
+        "kind": "original",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": 0.0182578834101923,
+        "met": true,
+        "after": [
+          2.940711745184334,
+          3.215140263079303
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "d2669f78f65798bf0966777172c77730eafb30ad9ad981abdb1caee3f7c094ba",
+        "kind": "original",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": 0.018210873328516897,
+        "met": true,
+        "after": [
+          2.946696734666302,
+          3.379488777423725
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            93,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "f6225997652083c9ffa84b229c00a80881225023fd74e72bcf3e79e55335a33c",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": 0.0197856613767744,
+        "met": true,
+        "after": [
+          2.925199311394866,
+          3.2103908863386152
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "776babb62e66acc70690112848fb9b4da1b2edc0b1e40cc88c44d022de8de74a",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": 0.019776069136652197,
+        "met": true,
+        "after": [
+          2.9240626758028494,
+          3.2175149399152945
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "f30d645ec91240a6fd78f219cbf36b5f630edabffb0c8fc4b0ad40ac70a996d8",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": 0.019772307478385542,
+        "met": true,
+        "after": [
+          2.9240313450844586,
+          3.225167509103505
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "52d0a64b3635276f30fae2b8fd3e46594d33f252f59e1e6151599af4cffb7c9b",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": 0.019772066154269297,
+        "met": true,
+        "after": [
+          2.924670021922269,
+          3.2442898253572574
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "72f03acfaa4e9ac724d1cf6169bd4941b86213ad93e071a966853aa39da28eeb",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": 0.019780069393426913,
+        "met": true,
+        "after": [
+          2.925308093918178,
+          3.259061356698682
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "2859031f1630486e245ac7d8ed4c6216f4f252cabce723cce3069514894e99d8",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": 0.019777478780339308,
+        "met": true,
+        "after": [
+          2.9261983448690976,
+          3.239721903871624
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "d0862f59e7a83abd6263b07bda03852312c356d66edb74fc3fa8f01875c0a038",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": 0.019786045236768857,
+        "met": true,
+        "after": [
+          2.9254771702199345,
+          3.205626939517434
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "49f2e2430d3131b4cc9ab58a744c42456c71c0fee0ee32b70e7f3b86b5cb9ecd",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": 0.019770233182414998,
+        "met": true,
+        "after": [
+          2.929256218880829,
+          3.267829080460877
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            90,
+            0,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "a13be03dfc1ce42f5b19a0f643cfe6ab5ba6813e435dbf804b676f7d0b4cefef",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": -0.01245432764744514,
+        "met": true,
+        "after": [
+          0.08722185550201886,
+          3.2072447059004987
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            72,
+            28
+          ],
+          [
+            24,
+            70,
+            6
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "ac7e68b8b5d0b12c9531f593da2b1cfbdcb101392e34307870e044be38b441f9",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "half",
+        "delta": -0.013702527745506288,
+        "met": true,
+        "after": [
+          2.352451354552911,
+          3.224679251608764
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            36,
+            64
+          ],
+          [
+            54,
+            36,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "7cf1042b8f24d6fc469de217fae7ece900428dfa86e1effb4b114f158fdfe2d2",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": -0.014253882906192672,
+        "met": true,
+        "after": [
+          3.35107093530548,
+          3.2300318655203393
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            0,
+            100
+          ],
+          [
+            82,
+            0,
+            18
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "8644af11ae159c93e0dc18b557baf1222ef272c73ad8237ad5d8a8ff2d0bdac3",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": -0.015136986762975368,
+        "met": true,
+        "after": [
+          0.08910871493261133,
+          3.249229289074622
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            72,
+            28
+          ],
+          [
+            24,
+            69,
+            7
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "ecda48746c5d91d85de6de03d8a6eec827fbfdad34ad67d9a5154389d97771be",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": -0.016793165264076038,
+        "met": true,
+        "after": [
+          0.2077734932937894,
+          3.2562419674796272
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            69,
+            31
+          ],
+          [
+            25,
+            65,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "79a167c862bfee32d545784a848e7dd5964502e664472da5c3d9b2ac095702d6",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": -0.016793847112129612,
+        "met": true,
+        "after": [
+          3.2306708390121797,
+          3.2571676432351238
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            20,
+            80
+          ],
+          [
+            69,
+            21,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "6c38e8f43b3abefcd2fed7ba2f11f26ec69c425c4d20b33f68e397c82010a911",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": -0.012945448142565041,
+        "met": true,
+        "after": [
+          1.2540398405258244,
+          3.2124345892967225
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            61,
+            39
+          ],
+          [
+            36,
+            54,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "05fe03d9c5cf5d8726bcc1a0e98162dbbe2a7b0747a299e387cdde17e73c27a7",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": -0.01700709377133869,
+        "met": true,
+        "after": [
+          3.3615303766335165,
+          3.263012604795616
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            0,
+            0,
+            100
+          ],
+          [
+            82,
+            0,
+            18
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "033eaf924b7973bdcb5b4ceab61dbe2c6571ff094a2512e5569616c10242db7a",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": -0.11533352243447581,
+        "met": true,
+        "after": [
+          0.6004291885522316,
+          3.207127889529375
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            65,
+            32
+          ],
+          [
+            29,
+            61,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "c6f05914003cbf706a320cda65c3ea732cb7b9aaa7fecbf6250d97242420feff",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": -0.11522028671400086,
+        "met": true,
+        "after": [
+          3.2465816543327985,
+          3.2162725853633995
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            22,
+            75
+          ],
+          [
+            71,
+            19,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "6633cf3777a3fcc05d07a3c167953ba1e534f4f2f9e26b0435b644636ac19477",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": -0.11554137637277151,
+        "met": true,
+        "after": [
+          3.3325537450544704,
+          3.222524330313906
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            0,
+            97
+          ],
+          [
+            84,
+            0,
+            16
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "9e219cd201eec8977cef6231a45cc93bca03b1bd47d0e1e9968f96821de0c81a",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": -0.11702852935913732,
+        "met": true,
+        "after": [
+          0.8565052254592092,
+          3.2302109534569183
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            64,
+            33
+          ],
+          [
+            31,
+            59,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "cce32069857deb7f9bcd48e35bca5248f9407c570e0e2c1a039d12bb056cfebd",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": -0.11878757086063807,
+        "met": true,
+        "after": [
+          1.3660624392771505,
+          3.2334569543166802
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            52,
+            45
+          ],
+          [
+            39,
+            51,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "def0901028cd02a8cfd1f6ea9a78b7b4d7e00e64bc52178b1dcb9313427a1490",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": -0.11832556316643483,
+        "met": true,
+        "after": [
+          3.3323934581450625,
+          3.2397687855485695
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            17,
+            80
+          ],
+          [
+            73,
+            17,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "f5cedfb483c49e59352d2ef2f16b34a31a83766ad233f26b024630dfd013e305",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": -0.11601752049796765,
+        "met": true,
+        "after": [
+          1.4544823872454131,
+          3.210106339543942
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            52,
+            45
+          ],
+          [
+            42,
+            48,
+            10
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "b1d673b818eeb9d11a768425baf396c919929f3a1bbd55e152cbd9a9d36b8f5e",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": -0.11879613380893339,
+        "met": true,
+        "after": [
+          3.3463180049449326,
+          3.238871789328698
+        ],
+        "counts": [
+          [
+            85,
+            1,
+            14
+          ],
+          [
+            3,
+            0,
+            97
+          ],
+          [
+            84,
+            0,
+            16
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "459ae242fa22abafe75e54f74b4a3da555bd7744453b92de9f78ca2d61b5f52d",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": 0.019976696361990065,
+        "met": true,
+        "after": [
+          3.6560133185309764,
+          3.210382366239692
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "4a1108bc2a907e95901697842d0b59a02253ea6e182c5d9d604cbdf5b368ad71",
+        "kind": "original",
+        "scale": 1,
+        "mode": "half",
+        "delta": 0.019941386238915726,
+        "met": true,
+        "after": [
+          3.6468180875090184,
+          3.2357466398773607
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "383e617248679af5b8c8ec0f99d8a27df2dd0abe716ebb199dc1085e297d7ec4",
+        "kind": "original",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": 0.01993042150557045,
+        "met": true,
+        "after": [
+          3.645333725434521,
+          3.252765345569692
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "c343f8e5801860a4675f838b8c77bc7c741b54002d537eab36ebd4cc79b8a774",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": 0.01993568488198072,
+        "met": true,
+        "after": [
+          3.6544121721705265,
+          3.322280246741141
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "29145f3da25052d7684a90a554a3d88d8bb64dc2cc826947fde47eab67ce2628",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": 0.01995084328603358,
+        "met": true,
+        "after": [
+          3.6558843467777873,
+          3.3443649871404064
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "880a4eee7509bcc7a1720537c38f7b1a69b11004d917f3920be7be43f0733c42",
+        "kind": "original",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": 0.019967870390476428,
+        "met": true,
+        "after": [
+          3.658948032129631,
+          3.278859654396084
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "38915ca65a0147ba0eb1d27e52c6784365020484308ed6b469ad9441182facc6",
+        "kind": "original",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": 0.01997922343167957,
+        "met": true,
+        "after": [
+          3.6583947545848954,
+          3.2151235758971284
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "d2669f78f65798bf0966777172c77730eafb30ad9ad981abdb1caee3f7c094ba",
+        "kind": "original",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": 0.01993230639857302,
+        "met": true,
+        "after": [
+          3.6676413191739115,
+          3.379471532457976
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "f6225997652083c9ffa84b229c00a80881225023fd74e72bcf3e79e55335a33c",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": 0.021434858169497417,
+        "met": true,
+        "after": [
+          3.6367540664406963,
+          3.210375431526531
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "776babb62e66acc70690112848fb9b4da1b2edc0b1e40cc88c44d022de8de74a",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": 0.02142528245472164,
+        "met": true,
+        "after": [
+          3.6351679773423626,
+          3.2174994046337524
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "f30d645ec91240a6fd78f219cbf36b5f630edabffb0c8fc4b0ad40ac70a996d8",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": 0.021421525836986532,
+        "met": true,
+        "after": [
+          3.6351406311385825,
+          3.22515153173978
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "52d0a64b3635276f30fae2b8fd3e46594d33f252f59e1e6151599af4cffb7c9b",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": 0.021421296494281705,
+        "met": true,
+        "after": [
+          3.63594414776574,
+          3.2442722450220236
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "72f03acfaa4e9ac724d1cf6169bd4941b86213ad93e071a966853aa39da28eeb",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": 0.02142927267307293,
+        "met": true,
+        "after": [
+          3.6368476582876177,
+          3.259043193933861
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "2859031f1630486e245ac7d8ed4c6216f4f252cabce723cce3069514894e99d8",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": 0.021426653968935838,
+        "met": true,
+        "after": [
+          3.638202660504526,
+          3.2397049292765008
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "d0862f59e7a83abd6263b07bda03852312c356d66edb74fc3fa8f01875c0a038",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": 0.02143526854147204,
+        "met": true,
+        "after": [
+          3.636970148207763,
+          3.2056114384515286
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "49f2e2430d3131b4cc9ab58a744c42456c71c0fee0ee32b70e7f3b86b5cb9ecd",
+        "kind": "original",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": 0.021419471148222513,
+        "met": true,
+        "after": [
+          3.642677487022678,
+          3.267810545386366
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "a13be03dfc1ce42f5b19a0f643cfe6ab5ba6813e435dbf804b676f7d0b4cefef",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag0",
+        "delta": -0.025948333028640747,
+        "met": true,
+        "after": [
+          0.12341390619154088,
+          3.2074101826131356
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            72,
+            27
+          ],
+          [
+            27,
+            70,
+            3
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "ac7e68b8b5d0b12c9531f593da2b1cfbdcb101392e34307870e044be38b441f9",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "half",
+        "delta": -0.026806175944454225,
+        "met": true,
+        "after": [
+          3.533780029309697,
+          3.224693601405984
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            36,
+            63
+          ],
+          [
+            60,
+            36,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "7cf1042b8f24d6fc469de217fae7ece900428dfa86e1effb4b114f158fdfe2d2",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "quarter",
+        "delta": -0.02726310070889504,
+        "met": true,
+        "after": [
+          4.8119813938488,
+          3.2300277726677935
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            0,
+            99
+          ],
+          [
+            89,
+            0,
+            11
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "8644af11ae159c93e0dc18b557baf1222ef272c73ad8237ad5d8a8ff2d0bdac3",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag1",
+        "delta": -0.028616855063930302,
+        "met": true,
+        "after": [
+          0.12531560613516782,
+          3.2493876436851954
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            72,
+            27
+          ],
+          [
+            27,
+            69,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "ecda48746c5d91d85de6de03d8a6eec827fbfdad34ad67d9a5154389d97771be",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag2",
+        "delta": -0.030279559778598752,
+        "met": true,
+        "after": [
+          0.9916534170701405,
+          3.256303583593248
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            69,
+            30
+          ],
+          [
+            31,
+            65,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "79a167c862bfee32d545784a848e7dd5964502e664472da5c3d9b2ac095702d6",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "lag3",
+        "delta": -0.03030967821709929,
+        "met": true,
+        "after": [
+          4.977275801938511,
+          3.257221898657293
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            20,
+            79
+          ],
+          [
+            75,
+            21,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "6c38e8f43b3abefcd2fed7ba2f11f26ec69c425c4d20b33f68e397c82010a911",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "reflection",
+        "delta": -0.02654494487472192,
+        "met": true,
+        "after": [
+          2.2780991230547767,
+          3.2125049258748613
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            61,
+            38
+          ],
+          [
+            42,
+            54,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "05fe03d9c5cf5d8726bcc1a0e98162dbbe2a7b0747a299e387cdde17e73c27a7",
+        "kind": "mid",
+        "scale": 1,
+        "mode": "inverted",
+        "delta": -0.030552582623503355,
+        "met": true,
+        "after": [
+          5.174618551096963,
+          3.2630611019856
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            1,
+            0,
+            99
+          ],
+          [
+            89,
+            0,
+            11
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "033eaf924b7973bdcb5b4ceab61dbe2c6571ff094a2512e5569616c10242db7a",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag0",
+        "delta": -0.19485992316782763,
+        "met": true,
+        "after": [
+          1.1859454706781116,
+          3.207081557554506
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            65,
+            30
+          ],
+          [
+            35,
+            61,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "c6f05914003cbf706a320cda65c3ea732cb7b9aaa7fecbf6250d97242420feff",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "half",
+        "delta": -0.19240055302152115,
+        "met": true,
+        "after": [
+          4.283711317244179,
+          3.216210386177708
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            22,
+            73
+          ],
+          [
+            77,
+            19,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "6633cf3777a3fcc05d07a3c167953ba1e534f4f2f9e26b0435b644636ac19477",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "quarter",
+        "delta": -0.19210321412557185,
+        "met": true,
+        "after": [
+          4.353799002039823,
+          3.2224610007508425
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            0,
+            95
+          ],
+          [
+            93,
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "9e219cd201eec8977cef6231a45cc93bca03b1bd47d0e1e9968f96821de0c81a",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag1",
+        "delta": -0.1964577542421697,
+        "met": true,
+        "after": [
+          1.4793542009092904,
+          3.2301622866946875
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            64,
+            31
+          ],
+          [
+            37,
+            59,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "cce32069857deb7f9bcd48e35bca5248f9407c570e0e2c1a039d12bb056cfebd",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag2",
+        "delta": -0.19806615916817627,
+        "met": true,
+        "after": [
+          2.074485084127241,
+          3.2334146884739408
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            52,
+            43
+          ],
+          [
+            45,
+            51,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "def0901028cd02a8cfd1f6ea9a78b7b4d7e00e64bc52178b1dcb9313427a1490",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "lag3",
+        "delta": -0.19730980371772766,
+        "met": true,
+        "after": [
+          4.50928301717653,
+          3.2397152643236686
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            17,
+            78
+          ],
+          [
+            79,
+            17,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "f5cedfb483c49e59352d2ef2f16b34a31a83766ad233f26b024630dfd013e305",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "reflection",
+        "delta": -0.19632098221696204,
+        "met": true,
+        "after": [
+          2.191233528471445,
+          3.210056926271805
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            52,
+            43
+          ],
+          [
+            48,
+            48,
+            4
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "b1d673b818eeb9d11a768425baf396c919929f3a1bbd55e152cbd9a9d36b8f5e",
+        "kind": "mid",
+        "scale": 0.5,
+        "mode": "inverted",
+        "delta": -0.19779072872950643,
+        "met": true,
+        "after": [
+          4.5375978121414065,
+          3.2388144101458307
+        ],
+        "counts": [
+          [
+            91,
+            1,
+            8
+          ],
+          [
+            5,
+            0,
+            95
+          ],
+          [
+            93,
+            0,
+            7
+          ]
+        ]
+      }
+    ],
+    "pure": [
+      {
+        "case": 5,
+        "train": 3,
+        "sha256": "87bb2f634849687bd508367d183707475a75c5d21ab7a9405a4288abef95c79f",
+        "drop": [
+          [
+            2.079448179497025,
+            3.6473788622034053
+          ],
+          [
+            2.680980310071907,
+            3.6355357687128564
+          ],
+          [
+            4.783193531604113,
+            2.986072998751558
+          ]
+        ]
+      },
+      {
+        "case": 5,
+        "train": 4,
+        "sha256": "87bb2f634849687bd508367d183707475a75c5d21ab7a9405a4288abef95c79f",
+        "drop": [
+          [
+            3.027192242797705,
+            3.647821178347413
+          ],
+          [
+            2.968713838784096,
+            3.635810365240217
+          ],
+          [
+            5.12238868986556,
+            2.9861901657312
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 3,
+        "sha256": "28a7b382aa7a57ce680995c33571fcfe7689bf877b68a7a06015b74c3e98e60e",
+        "drop": [
+          [
+            5.143551440627876,
+            3.5062413880943124
+          ],
+          [
+            5.827584187364377,
+            3.5564916399882796
+          ],
+          [
+            2.9228336015479606,
+            3.2103893856176264
+          ]
+        ]
+      },
+      {
+        "case": 13,
+        "train": 4,
+        "sha256": "28a7b382aa7a57ce680995c33571fcfe7689bf877b68a7a06015b74c3e98e60e",
+        "drop": [
+          [
+            5.16436002592378,
+            3.5062303449248855
+          ],
+          [
+            5.927820407771347,
+            3.5565396406649836
+          ],
+          [
+            3.633569017585898,
+            3.210374075355701
+          ]
+        ]
+      }
+    ]
+  },
+  "control": [
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222222211111222222222222222222222222222222222222222222222222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222211111111111111111112222222222222222222222222222222222222222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222211111111111111111111111111111111111111112222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222222222221111111111111111111112222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222222222222222111111111111111222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222222222222222222222212222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222200222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222211111222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222211111111111111111112222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222211111111111111111111111111111111111111112222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222221111111111111111111112222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222111111111111111222222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222212222222222222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222200000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111222222222220000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111112212222222222222222222222222222222222222222222222222220000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111122222222222220000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222220000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111122222222222222222222222222222222222222222222222222222220000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222220000000000000000000000000000",
+    "000222222222221222222222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111122222222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222222222222222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222211111111111111111111111111111111111111112212222222222222222222222222222222222200000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222200000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222111111111111111111111111111111111122222222222222222222222222222222222222200000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222200000000000000000000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000"
+  ],
+  "candidate": [
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222200000000000000000000000000000000000000002222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000222222222200222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000022222222220222222222220000000000000000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222211111222222220000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222211111111111111111110000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222211111111111111111111111111111111111111112222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222222222222222000000022220000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222222222222222000000022220000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222222222221111111111111111111110000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222222222222222111111111111111000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222222222222222000000022220000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222222222222222000000012220000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000000000000000000222222222222222222222222222000000222222222022222222222220002222222222222222222222222222000000022220000000000000000222222222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000002222222000022222222220000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000002200000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222000000000000000000000000000000000000000000000022220000022222222200000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222211111222222220000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222211111111111111111110000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222211111111111111111111111111111111111111110200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222222222222220000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222222222222220000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222222222221111111111111111111110000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222222222222220111111111111111000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222222222222220000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222222222222220000000010000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222000000000000000022222200000000002222222222222222222222222220000000000000000000000000000000200222000000000000000000000000000000000000000000000000000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111102222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111111111110000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222200000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111110010000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111100000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000002222222222000000000000000000000000",
+    "000222222222221222000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000002222222222000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111111111110000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111110010000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222111111111111111111111111111111111100000000000000000000000000000000000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000002222000000000000000000000000000",
+    "000000022222221200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000000000002222000000000000000000000000000"
+  ]
+}

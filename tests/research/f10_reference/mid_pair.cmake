@@ -1,0 +1,10 @@
+# FE-F10-177. Apply the same concentration test to both analysis frames.
+include("${CMAKE_CURRENT_LIST_DIR}/mid_persistence.cmake")
+file(READ "${OUT}/spatial.c" body)
+string(REPLACE "prior = 0, dot = 0;" "prior = 0, dot = 0, last_total = 0;" body "${body}")
+string(REPLACE "prior += last*last;" "prior += last*last;\n            last_total += last;" body "${body}")
+string(REPLACE "prior > 0 && 2*dot" "prior > 0 && last_total*last_total <= 12*prior && 2*dot" body "${body}")
+if(NOT body MATCHES "12[*]prior" OR NOT body MATCHES "last_total [+]=")
+    message(FATAL_ERROR "Missing previous-frame concentration")
+endif()
+file(WRITE "${OUT}/spatial.c" "${body}")

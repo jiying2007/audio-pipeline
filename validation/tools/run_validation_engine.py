@@ -591,6 +591,25 @@ def threshold_violations(metrics: dict, expected: dict) -> list[dict]:
     return violations
 
 
+PASSTHROUGH_CAPTURE_PROFILES = frozenset({
+    "vad-isolated", "agc-isolated", "bf-isolated",
+})
+
+
+def expected_output_delay_samples(case: dict, declared_latency_ms: int,
+                                  sample_rate: int) -> int:
+    """Anchor bounded alignment to the profile's real DSP delay.
+
+    ``default`` and ``ns-isolated`` capture paths buffer NS frames and report
+    the declared algorithmic latency. Isolated VAD/AGC/BF paths do not buffer
+    audio, so anchoring them to the declared latency produces a false lag and
+    understates SI-SDR/STOI in profile-attribution experiments.
+    """
+    if case.get("processor_profile", "default") in PASSTHROUGH_CAPTURE_PROFILES:
+        return 0
+    return declared_latency_ms * sample_rate // 1000
+
+
 def evaluate_case_runtime(corpus_path: Path, case: dict,
                           output: Sequence[int], trace: list[dict],
                           inputs: dict,
@@ -637,7 +656,7 @@ def evaluate_case_runtime(corpus_path: Path, case: dict,
     if clean_path is not None:
         clean = read_audio_samples(clean_path, rate, 1)
         context["clean"] = clean
-        expected_output_delay = declared_latency_ms * rate // 1000
+        expected_output_delay = expected_output_delay_samples(case, declared_latency_ms, rate)
         input_ref_start, input_est_start, input_count, input_alignment = aligned_span(
             clean, mic0, rate, 0
         )
@@ -674,7 +693,7 @@ def evaluate_case_runtime(corpus_path: Path, case: dict,
         output_delay = int(
             metrics.get(
                 "output_alignment_samples",
-                declared_latency_ms * rate // 1000,
+                expected_output_delay_samples(case, declared_latency_ms, rate),
             ) or 0
         )
         attenuation, noise_frames = noise_only_attenuation_db(mic0, output, labels, rate, output_delay)

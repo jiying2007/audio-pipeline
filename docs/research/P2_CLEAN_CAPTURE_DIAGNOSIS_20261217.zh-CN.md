@@ -33,7 +33,14 @@
 |---|---|---|
 | E1 | AGC target/limiter 阈值扫描（当前 CALL 默认 −20 / −2 dBFS） | clean-capture PESQ ≥ 4.0、输出峰值不再贴 limiter |
 | E2 | `ns_floor` 扫描（当前 CALL 0.12 / ASSISTANT 0.18） | clean-capture PESQ ≥ 4.0 且噪声段抑制不劣化 |
-| E3 | profile-aware expected delay（或 PESQ 主指标）落到评测器 | 透传 profile 的 SI-SDR 回到 > 100 dB |
+| E3 | ~~profile-aware expected delay（或 PESQ 主指标）落到评测器~~ **已实现（见下）** | 透传 profile 的 SI-SDR 回到 > 100 dB |
+
+### E3 修复（本轮提交）
+
+- `validation/tools/run_validation_engine.py` 新增 `expected_output_delay_samples()`：`default` / `ns-isolated` 仍按声明的 10 ms 锚定；`vad-isolated` / `agc-isolated` / `bf-isolated` 这类不缓冲音频的透传 profile 按 **0** 锚定。
+- 同一函数同时用于 `output_alignment_samples` 与噪声/语音段衰减的 `output_delay`，避免透传路径被伪对齐污染。
+- 新增 `tests/test_validation_profile_delay.py`（4 个 unittest）：透传 profile 的逐样本透传输出 SI-SDR > 100 dB 且 lag=0；DSP profile 仍按声明时延锚定。
+- 影响范围：只改变隔离 profile 的归因读数；产品默认与三 seed smoke 基线的指标不变（仍是 `default` profile）。
 | E4 | 三 seed 回归 + 草稿门槛复测 | 草稿门槛违规数从 4/5/4 降到 0 |
 
 ## 5. E1/E2 调参实验（2026-12-17，远端 sweep）

@@ -44,7 +44,7 @@ C1 已触发的 `clean-capture`、`vad-nearend` 在 C2 保持 0 dB 改善 / lag 
 
 - 聚合 p10 的绑定例是 `stress-bf-offset-1/3/5` 与 `bf-offaxis`（−12.5~−26.2 dB），不是静音 render 的 −230 dB；删掉一个极端离群值不改变 p10。
 - 纯噪段负抑制仍只出现在 BF 用例；VAD FPR/F1 仍由噪声/双讲用例绑定。
-- 与 [P2_C4](P2_C4_RESIDUAL_ATTRIBUTION_20261217.zh-CN.md) 一致：**C2 只关闭 P2-C4 第 1 条线，BF 与 VAD 两条线仍未动**。
+- 与 [P2_C4](P2_C4_RESIDUAL_ATTRIBUTION_20261217.zh-CN.md) 一致：**C2 只关闭 P2-C4 第 1 条线，AGC/NS 与 VAD 两条线仍未动**。
 
 ## 4. 落地约束
 

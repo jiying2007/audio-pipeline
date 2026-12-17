@@ -26,10 +26,11 @@ def main():
     result = {
         'schema_version': 1,
         'corpus_id': corpus.get('corpus_id'),
-        'source_revision': 'clean-bypass-c1-stage-attribution',
+        'source_revision': 'clean-bypass-c1-stage-attribution-v2',
         'processor': str(processor),
         'processor_sha256': digest(processor),
         'profiles': list(PROFILES),
+        'note': 'processor CLI output is mono; do not decimate by mic_channels',
         'cases': [],
     }
     for case_id in case_ids:
@@ -54,8 +55,8 @@ def main():
                            '--capture-profile', profile,
                            '--capture-only', str(mic_path), str(out_path)]
                 subprocess.run(command, check=True)
-                out_interleaved = np.asarray(e.read_raw_array(out_path), dtype=np.int16)
-            out = np.asarray(e.mono(out_interleaved, channels), dtype=np.int16)
+                # CLI output is always mono, independent of mic_channels.
+                out = np.asarray(e.read_raw_array(out_path), dtype=np.int16)
             expected = e.expected_output_delay_samples(
                 dict(case, processor_profile=profile), 10, rate)
             sdr, lag = e.aligned_si_sdr(clean, out, rate, expected)

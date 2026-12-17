@@ -36,4 +36,25 @@
 | E3 | profile-aware expected delay（或 PESQ 主指标）落到评测器 | 透传 profile 的 SI-SDR 回到 > 100 dB |
 | E4 | 三 seed 回归 + 草稿门槛复测 | 草稿门槛违规数从 4/5/4 降到 0 |
 
-> 复现脚本（远端 aiot22 临时区，未入库）：`/work/aiot03/workbuddy/tmp/p1tools/{diag_clean,diag_profile,diag_stages,check_vad}.py`；基线证据见 `BASELINE_SMOKE_20261217.zh-CN.md` 第 4 节。
+## 5. E1/E2 调参实验（2026-12-17，远端 sweep）
+
+- 方法：直接用 `ap_process_pcm --agc-target-dbfs / --limiter-dbfs / --ns-floor` 在 `clean-capture` 与 `ns-stationary` 上跑 16 组（seed 1307）；PESQ/SI-SDR 口径同上。证据：`docs/research/baselines/20261217-smoke/p2-sweep-1307.json`。
+- 结果（节选）：
+
+| `agc_target` | `limiter` | `ns_floor` | clean PESQ | clean SI-SDR (dB) | clean 峰值 | ns-stationary 近端 SI-SDR 改善 |
+|---:|---:|---:|---:|---:|---:|---:|
+| −20 | −2 | 0.12 | 1.9085 | 4.3766 | −2.00 | +2.51 |
+| −20 | −6 | 0.12 | 1.9989 | 5.2293 | −6.00 | +2.90 |
+| −20 | −10 | 0.12 | **2.0550** | **6.1706** | −10.00 | **+3.29** |
+| −24 | −10 | 0.12 | 1.9639 | 4.8588 | −10.00 | +2.34 |
+| −28 | −6 | 0.12 | 1.5346 | 0.9464 | −6.00 | +1.08 |
+| −28 | −6 | 0.18 | 1.8983 | 0.9271 | −6.00 | +1.21 |
+| −28 | −6 | 0.02 | 1.3235 | 0.6698 | −6.00 | +0.82 |
+| −28 | −6 | 0.00 | 处理器拒绝（无效配置） | — | — | — |
+
+- **E1/E2 不达标**：
+  - 唯一单调改善方向是放宽 limiter（−2 → −10 dBFS）：clean PESQ 1.91 → 2.06、SI-SDR 4.38 → 6.17，但距透传基线 4.64 仍差约 2.6，未达判据 ≥ 4.0。
+  - 降低 AGC target（−20 → −28）让 clean 与 NS 两端同时变差；`ns_floor` 在 0.02–0.18 区间影响不到 0.6 PESQ，无法修复。
+  - 结论：**继续调参解决不了干净近端被损伤的问题，必须改算法/路径**（例如 clean near-end 检测后旁路 AGC/NS，或提供近端透明通路）。这正对应方案的 P2「算法代际」，而不是在 P1 门槛上继续调数字。
+
+> 复现脚本（远端 aiot22 临时区，未入库）：`/work/aiot03/workbuddy/tmp/p1tools/{diag_clean,diag_profile,diag_stages,check_vad,tune_sweep}.py`；基线证据见 `BASELINE_SMOKE_20261217.zh-CN.md` 第 4 节。

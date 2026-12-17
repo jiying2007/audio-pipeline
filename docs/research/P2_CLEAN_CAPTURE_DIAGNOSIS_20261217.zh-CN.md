@@ -41,6 +41,8 @@
 - 同一函数同时用于 `output_alignment_samples` 与噪声/语音段衰减的 `output_delay`，避免透传路径被伪对齐污染。
 - 新增 `tests/test_validation_profile_delay.py`（4 个 unittest）：透传 profile 的逐样本透传输出 SI-SDR > 100 dB 且 lag=0；DSP profile 仍按声明时延锚定。
 - 影响范围：只改变隔离 profile 的归因读数；产品默认与三 seed smoke 基线的指标不变（仍是 `default` profile）。
+- 真机验证（aiot22，同一 `clean-capture` + `build-p1/ap_process_pcm`）：`vad-isolated` 输出逐样本透传，修复前 lag=139 / SI-SDR 1.57 / STOI 0.796，修复后 **lag=0 / SI-SDR 235.28 / STOI 1.000**；`agc-isolated` 从 −0.27 / 0.587 修正为 7.96 / 0.641。`ns-isolated` 与 `default` 不变（8.79 / 4.38）。
+- 远端验证：`python3 -m unittest tests.test_validation_profile_delay` 4 tests OK；`run_validation.py --self-test` 三项 OK；`docs_consistency.py` PASS。
 | E4 | 三 seed 回归 + 草稿门槛复测 | 草稿门槛违规数从 4/5/4 降到 0 |
 
 ## 5. E1/E2 调参实验（2026-12-17，远端 sweep）

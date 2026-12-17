@@ -34,7 +34,7 @@
 | 对照 | 状态 | 阻塞 |
 |---|---|---|
 | WebRTC AEC3 | NOT_RUN | 依赖 Chromium/gn 构建栈，需专门环境 |
-| RNNoise | NOT_RUN | 未构建；可按同法做最小包装器 |
+| RNNoise | **DONE（离线最小对照，无 AEC）** | 见 `EXTERNAL_COMPARISON_RNNOISE_20261217.zh-CN.md` |
 | DeepFilterNet2 | NOT_RUN | Rust + 模型依赖重，需 GPU/CPU RTF 口径 |
 | AISpeech 实机 A/B | NOT_RUN | 无授权版本与设备路由 |
 

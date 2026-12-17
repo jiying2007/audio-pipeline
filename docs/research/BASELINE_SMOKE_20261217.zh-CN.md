@@ -92,7 +92,32 @@ python3 validation/tools/run_validation.py \
 - `validation-smoke` 策略只设 `min_pass_rate=1.0`、`minimum_cases=6`；`policy.schema.json` 已支持的 10 个 `aggregate` 门槛字段（`min_median_erle_db`、`min_p10_near_si_sdr_improvement_db` 等）**一个都没用**。
 - 结论：现有 smoke 门禁只能证明「程序不崩、有输出」。P1 必须新增带聚合门槛的 baseline policy，并同步收紧 `clean-capture` 这类逐例断言。
 
-## 4. P1 建议门槛草稿与现网差距
+## 4. 感知指标（PESQ / STOI / DNSMOS）
+
+- 工具链（远端 aiot22 用户级 pip 安装，已授权）：`numpy 2.2.6`、`scipy 1.15.3`、`pesq 0.0.4`（WB）、`pystoi 0.4.1`、`librosa 0.11.0`、`onnxruntime 1.23.2`；DNSMOS P.835（`sig_bak_ovr.onnx`）与 P.808（`model_v8.onnx`）取自 `microsoft/DNS-Challenge` 官方仓库。
+- 口径：输出按评测器同一 `aligned_span`（声明时延 ±3 ms）对齐到 `clean_near_audio`；PESQ 只用 16 kHz WB，STOI 非扩展；DNSMOS 按官方脚本对短音频循环填充、9.01 s 分段取均值。PESQ/STOI 仅在有近端参考的用例计算（`n=15/16`；12 个纯 AEC 用例无 `clean_near_audio`，silence 用例 STOI=0）。
+- 证据：`docs/research/baselines/20261217-smoke/ext-<seed>.json`。
+
+| 指标（中位，输出 / 输入） | 1307 | 2307 | 3307 |
+|---|---:|---:|---:|
+| PESQ-WB | **1.0405** / 1.1827 | **1.0380** / 1.1165 | **1.0463** / 1.1716 |
+| STOI | **0.5437** / 0.6107 | **0.5200** / 0.5939 | **0.5496** / 0.5994 |
+| DNSMOS SIG（输出 / 干净参考 / 输入） | 2.174 / 3.027 / 2.421 | 2.197 / 3.015 / 2.437 | 2.244 / 3.044 / 2.581 |
+| DNSMOS BAK | 2.665 / 3.406 / 2.355 | 2.823 / 3.425 / 2.248 | 2.919 / 3.331 / 2.417 |
+| DNSMOS OVR | **1.685** / 2.533 / 1.723 | **1.677** / 2.536 / 1.676 | **1.671** / 2.524 / 1.657 |
+| DNSMOS P808 | 2.231 / 2.204 / 2.339 | 2.281 / 2.206 / 2.300 | 2.211 / 2.201 / 2.278 |
+
+`clean-capture` 单列（输入 PESQ 4.6439 / STOI 1.0000）：
+
+| 指标 | 1307 | 2307 | 3307 |
+|---|---:|---:|---:|
+| PESQ 输出 | **1.9085** | **1.8462** | **1.8563** |
+| STOI 输出 | **0.6268** | **0.6091** | **0.6086** |
+| DNSMOS OVR 输出 / 干净参考 | 2.379 / 2.533 | 2.260 / 2.536 | 2.237 / 2.524 |
+
+结论：输出 PESQ/STOI 中位数均低于输入；干净近端语音经处理后 PESQ 从 4.64 掉到 1.85–1.91、STOI 从 1.00 掉到 0.61，与 SI-SDR 的 −230 dB 改善读数方向一致。归因见 `docs/research/P2_CLEAN_CAPTURE_DIAGNOSIS_20261217.zh-CN.md`。
+
+## 5. P1 建议门槛草稿与现网差距
 
 草稿策略 `validation-baseline-draft-v1`（仅存远端临时区，**未入库**，待评审后再决定是否落 `validation/policies/`）：
 
@@ -112,17 +137,17 @@ python3 validation/tools/run_validation.py \
 - 同一处理器、同一语料：`validation-smoke` 判 PASS、baseline 草稿判 FAIL ⇒ **差距在门槛，不在评测器**。
 - 门槛取值的依据：中位 ERLE ≥ 20 dB（当前 28–36 dB，留余量）；近端 SI-SDR 中位不劣化（≥ 0 dB）、p10 ≥ −6 dB；纯噪段 p10 至少不放大（≥ 0 dB）；VAD F1 ≥ 0.70、误报率 ≤ 0.25；削波 ≤ 0.1%、直流 ≤ −50 dBFS。**待评审**：是否按场景分档、是否加入 PESQ/STOI/DNSMOS。
 
-## 5. 未完成 / 阻塞（P1 剩余项）
+## 6. 未完成 / 阻塞（P1 剩余项）
 
 | 项 | 状态 | 阻塞原因 |
 |---|---|---|
-| PESQ / STOI / DNSMOS | NOT_RUN | aiot22 无 `numpy`/`scipy`/`pesq`/`pystoi`/`torch`/`onnxruntime`，且离线不可安装 |
+| 分频带背景抑制 | NOT_RUN | 评测器只给全带 `noise_only_attenuation_db`，需新增频带分解 |
 | AISpeech 同条件 A/B | NOT_RUN | 无授权版本与实机配置 |
 | WebRTC AEC3 / SpeexDSP / RNNoise / DeepFilterNet2 | NOT_RUN | 无源码/依赖，离线 |
 | 实机 CPU / P99 / RSS / 状态字节 / QIVW | NOT_RUN | 无设备路由 |
 | 独立 holdout 封存 | NOT_RUN | 仓库内仅 `regression` 级 smoke 语料；`split_holdout.py` 要求 `validation-grade` + sealed 语料；160 视图开发集哈希清单不在本机 |
 
-## 6. 复现绑定
+## 7. 复现绑定
 
 | 绑定 | 值（前 16 位） |
 |---|---|

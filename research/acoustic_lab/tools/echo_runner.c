@@ -26,7 +26,7 @@ int main(int argc, char **argv) {
     echo_stats stats;
     echo_get_stats(s,&stats);
     fprintf(stderr,"{\"bytes\":%zu,\"updates\":%" PRIu64 ",\"accepted\":%" PRIu64
-            ",\"rejected\":%" PRIu64 "}\n",echo_state_bytes(),stats.sparse_updates,
+            ",\"rejected\":%" PRIu64 "}\n",echo_mode_bytes(mode),stats.sparse_updates,
             stats.fir_accepted,stats.fir_rejected);
     echo_destroy(s);
     return rc ? rc : fflush(stdout)!=0;

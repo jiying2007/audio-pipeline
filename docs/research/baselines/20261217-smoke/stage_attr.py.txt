@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Profile-isolated attribution for residual P2-C1 gate violations."""
+import hashlib, json, math, subprocess, sys, tempfile
+from pathlib import Path
+
+import numpy as np
+from pesq import pesq
+from pystoi import stoi
+
+sys.path.insert(0, '/work/aiot03/workbuddy/workspaces/audio-pipeline/validation/tools')
+import run_validation_engine as e
+
+PROFILES = ('bf-isolated', 'vad-isolated', 'agc-isolated', 'ns-isolated', 'default')
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    corpus_path = Path(sys.argv[1])
+    processor = Path(sys.argv[2])
+    output = Path(sys.argv[3])
+    case_ids = sys.argv[4:]
+    corpus = json.loads(corpus_path.read_text())
+    result = {
+        'schema_version': 1,
+        'corpus_id': corpus.get('corpus_id'),
+        'source_revision': 'clean-bypass-c1-stage-attribution',
+        'processor': str(processor),
+        'processor_sha256': digest(processor),
+        'profiles': list(PROFILES),
+        'cases': [],
+    }
+    for case_id in case_ids:
+        case = next(c for c in corpus['cases'] if c['case_id'] == case_id)
+        rate = int(case['sample_rate_hz'])
+        channels = int(case.get('mic_channels', 1))
+        mic_path = e.resolve(corpus_path, case['mic_audio'])
+        clean = np.asarray(e.read_audio_samples(
+            e.resolve(corpus_path, case['clean_near_audio']), rate, 1), dtype=np.int16)
+        profiles = tuple(p for p in PROFILES if channels >= 2 or p != 'bf-isolated')
+        entry = {'case_id': case_id, 'scenario': case.get('scenario'),
+                 'mic_channels': channels, 'profiles': {},
+                 'skipped_profiles': [p for p in PROFILES if p not in profiles]}
+        for profile in profiles:
+            with tempfile.TemporaryDirectory(prefix='stage-attr-') as tmp:
+                work = Path(tmp)
+                out_path = work / 'out.pcm'
+                metrics = work / 'metrics.jsonl'
+                command = [str(processor), '--sample-rate', str(rate),
+                           '--mic-channels', str(channels),
+                           '--metrics-jsonl', str(metrics),
+                           '--capture-profile', profile,
+                           '--capture-only', str(mic_path), str(out_path)]
+                subprocess.run(command, check=True)
+                out_interleaved = np.asarray(e.read_raw_array(out_path), dtype=np.int16)
+            out = np.asarray(e.mono(out_interleaved, channels), dtype=np.int16)
+            expected = e.expected_output_delay_samples(
+                dict(case, processor_profile=profile), 10, rate)
+            sdr, lag = e.aligned_si_sdr(clean, out, rate, expected)
+            rs, es, count, _ = e.aligned_span(clean, out, rate, expected)
+            ref = np.asarray(clean[rs:rs + count], dtype=np.float64) / 32768.0
+            deg = np.asarray(out[es:es + count], dtype=np.float64) / 32768.0
+            peak = max((abs(int(x)) for x in out), default=0)
+            row = {'lag': lag,
+                   'si_sdr_db': round(float(sdr), 4) if sdr is not None else None,
+                   'peak_dbfs': round(20 * math.log10(max(peak, 1) / 32768.0), 4)}
+            try:
+                row['pesq'] = round(float(pesq(rate, ref, deg, 'wb')), 4)
+            except Exception:
+                row['pesq'] = None
+            try:
+                row['stoi'] = round(float(stoi(ref, deg, rate, extended=False)), 4)
+            except Exception:
+                row['stoi'] = None
+            entry['profiles'][profile] = row
+        result['cases'].append(entry)
+    output.write_text(json.dumps(result, indent=1, sort_keys=True) + '\n')
+    print(output, len(result['cases']), 'cases')
+
+
+if __name__ == '__main__':
+    main()

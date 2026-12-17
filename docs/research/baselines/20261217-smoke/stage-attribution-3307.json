@@ -1,0 +1,416 @@
+{
+ "cases": [
+  {
+   "case_id": "clean-capture",
+   "mic_channels": 1,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 0,
+     "peak_dbfs": -1.9998,
+     "pesq": 2.7894,
+     "si_sdr_db": 8.1206,
+     "stoi": 0.6296
+    },
+    "default": {
+     "lag": 158,
+     "peak_dbfs": -1.9998,
+     "pesq": 1.8563,
+     "si_sdr_db": 4.4331,
+     "stoi": 0.6086
+    },
+    "ns-isolated": {
+     "lag": 160,
+     "peak_dbfs": -11.3505,
+     "pesq": 3.1013,
+     "si_sdr_db": 8.6652,
+     "stoi": 0.7699
+    },
+    "vad-isolated": {
+     "lag": 0,
+     "peak_dbfs": -10.8391,
+     "pesq": 4.6439,
+     "si_sdr_db": 235.2771,
+     "stoi": 1.0
+    }
+   },
+   "scenario": "capture-clean",
+   "skipped_profiles": [
+    "bf-isolated"
+   ]
+  },
+  {
+   "case_id": "stress-nearend-silent-render",
+   "mic_channels": 1,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 0,
+     "peak_dbfs": -1.9998,
+     "pesq": 2.7894,
+     "si_sdr_db": 8.1206,
+     "stoi": 0.6296
+    },
+    "default": {
+     "lag": 158,
+     "peak_dbfs": -1.9998,
+     "pesq": 1.8563,
+     "si_sdr_db": 4.4331,
+     "stoi": 0.6086
+    },
+    "ns-isolated": {
+     "lag": 160,
+     "peak_dbfs": -11.3505,
+     "pesq": 3.1013,
+     "si_sdr_db": 8.6652,
+     "stoi": 0.7699
+    },
+    "vad-isolated": {
+     "lag": 0,
+     "peak_dbfs": -10.8391,
+     "pesq": 4.6439,
+     "si_sdr_db": 235.2771,
+     "stoi": 1.0
+    }
+   },
+   "scenario": "aec-nearend-only",
+   "skipped_profiles": [
+    "bf-isolated"
+   ]
+  },
+  {
+   "case_id": "stress-bf-offset-1",
+   "mic_channels": 2,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 23,
+     "peak_dbfs": -2.0176,
+     "pesq": 1.0145,
+     "si_sdr_db": -38.8464,
+     "stoi": 0.1624
+    },
+    "bf-isolated": {
+     "lag": 25,
+     "peak_dbfs": -10.8538,
+     "pesq": 1.0152,
+     "si_sdr_db": -48.3117,
+     "stoi": 0.1702
+    },
+    "default": {
+     "lag": 201,
+     "peak_dbfs": -2.0125,
+     "pesq": 1.0157,
+     "si_sdr_db": -39.5476,
+     "stoi": 0.2154
+    },
+    "ns-isolated": {
+     "lag": 203,
+     "peak_dbfs": -11.3642,
+     "pesq": 1.0499,
+     "si_sdr_db": -46.7635,
+     "stoi": 0.1889
+    },
+    "vad-isolated": {
+     "lag": 23,
+     "peak_dbfs": -10.8761,
+     "pesq": 1.0155,
+     "si_sdr_db": -48.243,
+     "stoi": 0.1715
+    }
+   },
+   "scenario": "bf-delay-noise-sweep",
+   "skipped_profiles": []
+  },
+  {
+   "case_id": "stress-bf-offset-3",
+   "mic_channels": 2,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 23,
+     "peak_dbfs": -1.9998,
+     "pesq": 1.0337,
+     "si_sdr_db": -39.1337,
+     "stoi": 0.132
+    },
+    "bf-isolated": {
+     "lag": 48,
+     "peak_dbfs": -10.8068,
+     "pesq": 1.0161,
+     "si_sdr_db": -47.9347,
+     "stoi": 0.1539
+    },
+    "default": {
+     "lag": 200,
+     "peak_dbfs": -2.042,
+     "pesq": 1.0157,
+     "si_sdr_db": -39.4913,
+     "stoi": 0.2063
+    },
+    "ns-isolated": {
+     "lag": 176,
+     "peak_dbfs": -11.3868,
+     "pesq": 1.0578,
+     "si_sdr_db": -45.28,
+     "stoi": 0.1578
+    },
+    "vad-isolated": {
+     "lag": -26,
+     "peak_dbfs": -10.793,
+     "pesq": 1.0151,
+     "si_sdr_db": -48.8868,
+     "stoi": 0.1654
+    }
+   },
+   "scenario": "bf-delay-noise-sweep",
+   "skipped_profiles": []
+  },
+  {
+   "case_id": "stress-bf-offset-5",
+   "mic_channels": 2,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 19,
+     "peak_dbfs": -1.9998,
+     "pesq": 1.0151,
+     "si_sdr_db": -38.8888,
+     "stoi": 0.1142
+    },
+    "bf-isolated": {
+     "lag": 46,
+     "peak_dbfs": -10.8354,
+     "pesq": 1.0156,
+     "si_sdr_db": -47.7872,
+     "stoi": 0.1344
+    },
+    "default": {
+     "lag": 201,
+     "peak_dbfs": -2.038,
+     "pesq": 1.0153,
+     "si_sdr_db": -40.3585,
+     "stoi": 0.1989
+    },
+    "ns-isolated": {
+     "lag": 176,
+     "peak_dbfs": -11.4134,
+     "pesq": 1.0162,
+     "si_sdr_db": -44.7299,
+     "stoi": 0.1291
+    },
+    "vad-isolated": {
+     "lag": -26,
+     "peak_dbfs": -10.7098,
+     "pesq": 1.0153,
+     "si_sdr_db": -47.3291,
+     "stoi": 0.1483
+    }
+   },
+   "scenario": "bf-delay-noise-sweep",
+   "skipped_profiles": []
+  },
+  {
+   "case_id": "bf-offaxis",
+   "mic_channels": 2,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 0,
+     "peak_dbfs": -1.9998,
+     "pesq": 1.0153,
+     "si_sdr_db": -36.0724,
+     "stoi": 0.122
+    },
+    "bf-isolated": {
+     "lag": 25,
+     "peak_dbfs": -10.7838,
+     "pesq": 1.0152,
+     "si_sdr_db": -44.9882,
+     "stoi": 0.1264
+    },
+    "default": {
+     "lag": 201,
+     "peak_dbfs": -2.0286,
+     "pesq": 1.0152,
+     "si_sdr_db": -36.7767,
+     "stoi": 0.1527
+    },
+    "ns-isolated": {
+     "lag": 204,
+     "peak_dbfs": -11.8317,
+     "pesq": 1.0151,
+     "si_sdr_db": -42.415,
+     "stoi": 0.1621
+    },
+    "vad-isolated": {
+     "lag": 2,
+     "peak_dbfs": -10.6744,
+     "pesq": 1.0676,
+     "si_sdr_db": -43.7958,
+     "stoi": 0.141
+    }
+   },
+   "scenario": "bf-offaxis",
+   "skipped_profiles": []
+  },
+  {
+   "case_id": "stress-ns-nonstationary",
+   "mic_channels": 1,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 0,
+     "peak_dbfs": -6.7335,
+     "pesq": 1.0316,
+     "si_sdr_db": 5.763,
+     "stoi": 0.4942
+    },
+    "default": {
+     "lag": 158,
+     "peak_dbfs": -4.455,
+     "pesq": 1.0504,
+     "si_sdr_db": 2.7178,
+     "stoi": 0.4676
+    },
+    "ns-isolated": {
+     "lag": 160,
+     "peak_dbfs": -11.1396,
+     "pesq": 1.0377,
+     "si_sdr_db": 6.2045,
+     "stoi": 0.5485
+    },
+    "vad-isolated": {
+     "lag": 0,
+     "peak_dbfs": -9.8103,
+     "pesq": 1.0286,
+     "si_sdr_db": 9.8773,
+     "stoi": 0.5543
+    }
+   },
+   "scenario": "ns-nonstationary",
+   "skipped_profiles": [
+    "bf-isolated"
+   ]
+  },
+  {
+   "case_id": "ns-stationary",
+   "mic_channels": 1,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 0,
+     "peak_dbfs": -4.3433,
+     "pesq": 1.0167,
+     "si_sdr_db": 5.5368,
+     "stoi": 0.4362
+    },
+    "default": {
+     "lag": 158,
+     "peak_dbfs": -1.9998,
+     "pesq": 1.0325,
+     "si_sdr_db": 2.4401,
+     "stoi": 0.3993
+    },
+    "ns-isolated": {
+     "lag": 160,
+     "peak_dbfs": -10.7518,
+     "pesq": 1.0166,
+     "si_sdr_db": 6.6545,
+     "stoi": 0.5219
+    },
+    "vad-isolated": {
+     "lag": 0,
+     "peak_dbfs": -9.1793,
+     "pesq": 1.0167,
+     "si_sdr_db": 9.6342,
+     "stoi": 0.5236
+    }
+   },
+   "scenario": "ns-stationary",
+   "skipped_profiles": [
+    "bf-isolated"
+   ]
+  },
+  {
+   "case_id": "stress-doubletalk-quiet",
+   "mic_channels": 1,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 0,
+     "peak_dbfs": -10.4147,
+     "pesq": 1.1386,
+     "si_sdr_db": -6.4137,
+     "stoi": 0.4195
+    },
+    "default": {
+     "lag": 158,
+     "peak_dbfs": -8.5569,
+     "pesq": 1.192,
+     "si_sdr_db": -2.1237,
+     "stoi": 0.4611
+    },
+    "ns-isolated": {
+     "lag": 160,
+     "peak_dbfs": -15.3779,
+     "pesq": 1.1858,
+     "si_sdr_db": -1.2155,
+     "stoi": 0.5182
+    },
+    "vad-isolated": {
+     "lag": 0,
+     "peak_dbfs": -11.917,
+     "pesq": 1.1539,
+     "si_sdr_db": -6.2434,
+     "stoi": 0.5202
+    }
+   },
+   "scenario": "aec-doubletalk-balance",
+   "skipped_profiles": [
+    "bf-isolated"
+   ]
+  },
+  {
+   "case_id": "stress-doubletalk-strong",
+   "mic_channels": 1,
+   "profiles": {
+    "agc-isolated": {
+     "lag": 0,
+     "peak_dbfs": -8.842,
+     "pesq": 1.0814,
+     "si_sdr_db": 0.8523,
+     "stoi": 0.5423
+    },
+    "default": {
+     "lag": 158,
+     "peak_dbfs": -1.9998,
+     "pesq": 1.3171,
+     "si_sdr_db": 1.4015,
+     "stoi": 0.5517
+    },
+    "ns-isolated": {
+     "lag": 160,
+     "peak_dbfs": -8.8574,
+     "pesq": 1.4278,
+     "si_sdr_db": 4.8978,
+     "stoi": 0.6144
+    },
+    "vad-isolated": {
+     "lag": 0,
+     "peak_dbfs": -6.4293,
+     "pesq": 1.2747,
+     "si_sdr_db": 2.647,
+     "stoi": 0.6947
+    }
+   },
+   "scenario": "aec-doubletalk-balance",
+   "skipped_profiles": [
+    "bf-isolated"
+   ]
+  }
+ ],
+ "corpus_id": "validation-smoke-seed-3307",
+ "processor": "/work/aiot03/workbuddy/workspaces/audio-pipeline/build-p1/ap_process_pcm",
+ "processor_sha256": "a54697b053fbcfa13b5c6d1475cd5bb34ef7776f98d2df4a2a5588d3f43b17c6",
+ "profiles": [
+  "bf-isolated",
+  "vad-isolated",
+  "agc-isolated",
+  "ns-isolated",
+  "default"
+ ],
+ "schema_version": 1,
+ "source_revision": "clean-bypass-c1-stage-attribution"
+}

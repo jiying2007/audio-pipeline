@@ -92,7 +92,27 @@ python3 validation/tools/run_validation.py \
 - `validation-smoke` 策略只设 `min_pass_rate=1.0`、`minimum_cases=6`；`policy.schema.json` 已支持的 10 个 `aggregate` 门槛字段（`min_median_erle_db`、`min_p10_near_si_sdr_improvement_db` 等）**一个都没用**。
 - 结论：现有 smoke 门禁只能证明「程序不崩、有输出」。P1 必须新增带聚合门槛的 baseline policy，并同步收紧 `clean-capture` 这类逐例断言。
 
-## 4. 未完成 / 阻塞（P1 剩余项）
+## 4. P1 建议门槛草稿与现网差距
+
+草稿策略 `validation-baseline-draft-v1`（仅存远端临时区，**未入库**，待评审后再决定是否落 `validation/policies/`）：
+
+| 聚合门槛 | 值 | 1307 | 2307 | 3307 | 判定 |
+|---|---:|---:|---:|---:|---|
+| `min_pass_rate` | 1.0 | 1.0 | 1.0 | 1.0 | 过 |
+| `min_median_erle_db` | 20.0 | 35.88 | 28.45 | 29.45 | 过 |
+| `min_median_near_si_sdr_improvement_db` | 0.0 | −3.31 | −3.48 | −3.63 | **✗** |
+| `min_p10_near_si_sdr_improvement_db` | −6.0 | −19.79 | −19.94 | −19.64 | **✗** |
+| `min_p10_noise_only_attenuation_db` | 0.0 | −0.73 | −1.11 | −1.10 | **✗** |
+| `min_vad_f1` | 0.70 | 0.788 | 0.646 | 0.764 | 2307 **✗** |
+| `max_vad_false_positive_rate` | 0.25 | 0.469 | 0.431 | 0.439 | **✗** |
+| `max_output_clip_fraction` | 0.001 | 0 | 0 | 0 | 过 |
+| `max_output_dc_offset_dbfs` | −50.0 | −67.79 | −67.75 | −61.11 | 过 |
+
+- 结果：三 seed 全部 **FAIL**（违规条数 1307: 4、2307: 5、3307: 4）。
+- 同一处理器、同一语料：`validation-smoke` 判 PASS、baseline 草稿判 FAIL ⇒ **差距在门槛，不在评测器**。
+- 门槛取值的依据：中位 ERLE ≥ 20 dB（当前 28–36 dB，留余量）；近端 SI-SDR 中位不劣化（≥ 0 dB）、p10 ≥ −6 dB；纯噪段 p10 至少不放大（≥ 0 dB）；VAD F1 ≥ 0.70、误报率 ≤ 0.25；削波 ≤ 0.1%、直流 ≤ −50 dBFS。**待评审**：是否按场景分档、是否加入 PESQ/STOI/DNSMOS。
+
+## 5. 未完成 / 阻塞（P1 剩余项）
 
 | 项 | 状态 | 阻塞原因 |
 |---|---|---|
@@ -102,7 +122,7 @@ python3 validation/tools/run_validation.py \
 | 实机 CPU / P99 / RSS / 状态字节 / QIVW | NOT_RUN | 无设备路由 |
 | 独立 holdout 封存 | NOT_RUN | 仓库内仅 `regression` 级 smoke 语料；`split_holdout.py` 要求 `validation-grade` + sealed 语料；160 视图开发集哈希清单不在本机 |
 
-## 5. 复现绑定
+## 6. 复现绑定
 
 | 绑定 | 值（前 16 位） |
 |---|---|

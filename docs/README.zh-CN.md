@@ -2,6 +2,56 @@
 
 ## 双麦语音增强实验
 
+[第 125 轮双讲分频恢复与 FFT 置换缓存](../research/experiments/end_to_end/CHAIN125.zh-CN.md)
+
+[第 124 轮弱声损伤定位与稳态统计更新](../research/experiments/end_to_end/CHAIN124.zh-CN.md)
+
+[第 123 轮噪声历史与时钟估计](../research/experiments/end_to_end/CHAIN123.zh-CN.md)
+
+[第 122 轮三跳语音检测、分区更新与参考时钟补偿](../research/experiments/end_to_end/CHAIN122.zh-CN.md)
+
+[第 121 轮播放参考按样点读取与弱声保真复测](../research/experiments/end_to_end/CHAIN121.zh-CN.md)
+
+[第 120 轮连续频带起声保护与延迟参考恢复](../research/experiments/end_to_end/CHAIN120.zh-CN.md)
+
+[第 119 轮已知丢帧恢复、调度诊断与第 118 轮计时勘误](../research/experiments/end_to_end/CHAIN119.zh-CN.md)
+
+[第 118 轮多延迟双讲保护与逐帧超期诊断](../research/experiments/end_to_end/CHAIN118.zh-CN.md)
+
+[第 117 轮双路混合、弱声释放与参考分帧](../research/experiments/end_to_end/CHAIN117.zh-CN.md)
+
+[第 116 轮分频更新、弱声释放与参考副本](../research/experiments/end_to_end/CHAIN116.zh-CN.md)
+
+[第 115 轮分区更新隔离与弱声保护](../research/experiments/end_to_end/CHAIN115.zh-CN.md)
+
+[第 114 轮运动双讲限幅和失败复测](../research/experiments/end_to_end/CHAIN114.zh-CN.md)
+
+[分区变换优化与运动双讲逐级诊断](../research/experiments/end_to_end/CHAIN113.zh-CN.md)
+
+[双麦整链计算优化与 ARM 实测](../research/experiments/end_to_end/CHAIN112.zh-CN.md)
+
+[弱起声频带恢复与输出能量约束](../research/experiments/end_to_end/CHAIN111.zh-CN.md)
+
+[持续运动回声与实机响应分类](../research/experiments/end_to_end/CHAIN110.zh-CN.md)
+
+[缺口内换向、弱起声与实机响应](../research/experiments/end_to_end/CHAIN109.zh-CN.md)
+
+[参考缺失时的晚起声与分数时差](../research/experiments/end_to_end/CHAIN108.zh-CN.md)
+
+[参考缺失时的偏轴近端保护](../research/experiments/end_to_end/CHAIN107.zh-CN.md)
+
+[参考缺失时的弱双讲与动态路径](../research/experiments/end_to_end/CHAIN106.zh-CN.md)
+
+[参考缺失保护与双麦分频估计](../research/experiments/end_to_end/CHAIN105.zh-CN.md)
+
+[弱声起始保护与配对诊断](../research/experiments/end_to_end/CHAIN104.zh-CN.md)
+
+[双麦路径切换、双讲保护与 ARM 响应时间](../research/experiments/end_to_end/CHAIN103.zh-CN.md)
+
+[双路径预测、语音活动与整链增益复验](../research/experiments/end_to_end/CHAIN102.zh-CN.md)
+
+[整链替代能力复核、双基线失败与资源实测](../research/experiments/end_to_end/README.zh-CN.md)
+
 [研究工程导航、实验索引与一键复验](../research/README.zh-CN.md)
 
 [整链百倍目标、性能实测与架构复审](../research/experiments/throughput/HUNDRED_RESULTS.zh-CN.md)

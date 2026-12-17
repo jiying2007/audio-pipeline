@@ -1,0 +1,3793 @@
+{
+  "id": "FE-CHAIN-112",
+  "base": "34dd988de403c7eab730a11ceef686c4499e460d + local L111a",
+  "plan": "FE-CHAIN-112 main 34dd988de403c7eab730a11ceef686c4499e460d + local L111a\nea6fd81d0373dc5eb2e192fe0bcfecd5ac94a9020a2f1b67d5a9a2e57edc78d8  research/acoustic_lab/src/speech/guard.c\nf468abf7558b5c8be06b4a4cdf448935e63416ec8a6a466e6bea305ced3a350e  research/acoustic_lab/src/echo/echo.c\nadaa12bf44d2236ed49fa45bf42514955efee56922e09f829dc090bd63f517d4  research/experiments/end_to_end/chain111.json\nSingle-variable performance tests: skip dry guard residual and unity ramp; existing rolling mean; NEON planar layout. Preserve arithmetic, all candidate checksums, 160 training onsets (4 speakers index 5), no new failures in 18/35, directions 9+8 and speech 40, 8 numeric and 4 tracking after selection. Require faster both modes than L111a, confirm combined on device. ARMv7 synthetic only alternating nice 19 160 hops, two runs/mode with two extra for ambiguous results, timeout 30s, 16ms and 100x unchanged. Host 300s per command. No product changes.",
+  "freeze": "All 3 CPU means lower in both modes after crossover, all 5 byte probes matched. Freeze combined. Repeat same-device control and candidate 2 rounds, stage and paced (no decision from stage profiling). -DACOUSTIC_BOUND=ON -DACOUSTIC_CONDITION=ON -DACOUSTIC_INNOVATION=ON -DACOUSTIC_SHADOW=ON -DACOUSTIC_RESERVE=ON -DACOUSTIC_IDLE=ON -DACOUSTIC_ACTIVITY=ON -DACOUSTIC_PROJECT=ON -DACOUSTIC_HOLD=ON -DACOUSTIC_RELOCK=ON -DACOUSTIC_ONSET=ON -DACOUSTIC_GAP_PAIR=ON -DACOUSTIC_BAND_TRACK=ON -DACOUSTIC_GAP_LEVEL=ON -DACOUSTIC_GAP_NEAR=ON -DACOUSTIC_RECENT=ON -DACOUSTIC_GAP_ANGLE=ON -DACOUSTIC_GAP_TRACK=ON -DACOUSTIC_GAP_REFRESH=ON -DACOUSTIC_EVIDENCE=ON -DACOUSTIC_FAST_TRACK=ON -DACOUSTIC_DETAIL=ON -DACOUSTIC_ROLLING=ON -DACOUSTIC_DRY_SKIP=ON -DACOUSTIC_HALF=ON -DACOUSTIC_PLANAR=ON",
+  "source_sha256": [
+    "fa470eff38d85b443debc91dfbe72a63ecdea350f6969ded1a2e0d7b76c23cc9  research/acoustic_lab/CMakeLists.txt",
+    "ed7cb7a78fef3b9e784cb67356eccccc225c3018dc0294a0b24d9a529362e1bb  research/acoustic_lab/src/speech/guard.c",
+    "5f5376e3f8191bbaa559bdf99d839f2b7144ef6209b70dad75c400c8298c9514  research/acoustic_lab/src/echo/echo.c",
+    "94fcacb4be432b6a54060b28fdea5ef25c60b6dfba845637d97accb4df7d1d66  research/acoustic_lab/benchmarks/timing.c",
+    "e5332b40ad2788ceb556b5d7a7cc7677aa7cb9d97506e267a6baa2c071203eae  tools/codex_assets/acoustic_lab/onset_trace.py",
+    "14a82daaa0f679b5efb2bce4fc062bfef468d488d32856ab31ade151922558ee  tools/codex_assets/acoustic_lab/chain_compare.py"
+  ],
+  "host_flags": "-DACOUSTIC_SCHEDULED=ON -DACOUSTIC_COMPACT=ON -DACOUSTIC_FINITE=ON -DACOUSTIC_PAIR=ON -DACOUSTIC_BALANCE=ON -DACOUSTIC_FREEZE=ON -DACOUSTIC_PATH_GUARD=ON -DACOUSTIC_TAIL_POWER=ON -DACOUSTIC_STEP_UP=ON -DACOUSTIC_DC_ONLY=ON -DACOUSTIC_BLOCK_CACHE=ON -DACOUSTIC_DIRECT=ON -DACOUSTIC_CONTINUITY=ON -DACOUSTIC_REPLAY=ON -DACOUSTIC_REPLAY_PERIOD=3 -DACOUSTIC_BOUND=ON -DACOUSTIC_CONDITION=ON -DACOUSTIC_INNOVATION=ON -DACOUSTIC_SHADOW=ON -DACOUSTIC_RESERVE=ON -DACOUSTIC_IDLE=ON -DACOUSTIC_ACTIVITY=ON -DACOUSTIC_PROJECT=ON -DACOUSTIC_HOLD=ON -DACOUSTIC_RELOCK=ON -DACOUSTIC_ONSET=ON -DACOUSTIC_GAP_PAIR=ON -DACOUSTIC_BAND_TRACK=ON -DACOUSTIC_GAP_LEVEL=ON -DACOUSTIC_GAP_NEAR=ON -DACOUSTIC_RECENT=ON -DACOUSTIC_GAP_ANGLE=ON -DACOUSTIC_GAP_TRACK=ON -DACOUSTIC_GAP_REFRESH=ON -DACOUSTIC_EVIDENCE=ON -DACOUSTIC_FAST_TRACK=ON -DACOUSTIC_DETAIL=ON -DACOUSTIC_ROLLING=ON -DACOUSTIC_DRY_SKIP=ON",
+  "arm_extra": "-DACOUSTIC_VECTOR=ON -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -static -DACOUSTIC_HALF=ON -DACOUSTIC_PLANAR=ON",
+  "diagnostics": {
+    "compare": "import numpy as np,sys,json,hashlib,subprocess\nfrom tools.codex_assets.acoustic_lab.echo_verify import packet\nfrom pathlib import Path\nemu=sys.argv[1]\nprefix=[] if emu==\"host\" else [emu]\ndef run(path,name,data):\n cmd=prefix+[str(Path(path)/name)]+([] if \"guard\" in name else [\"partitioned\"])\n return subprocess.run(cmd,input=data,capture_output=True,timeout=120,check=True).stdout\nrng=np.random.default_rng(80731)\nn=256*512\nr=rng.integers(-7000,7001,n,dtype=np.int16)\nfor a,b in [(0,70),(142,144),(216,280),(350,400)]:r[a*256:b*256]=0\npair=np.column_stack((np.roll(r,171),np.roll(r,175)))//2\npair+=rng.integers(-250,251,pair.shape,dtype=np.int16)\npair[90*256:110*256]+=rng.integers(-3000,3001,(20*256,1),dtype=np.int16)\ndata=packet(pair,r)\nx=np.rint(np.convolve(rng.normal(size=n),.9**np.arange(50))[:n]*80).astype(\"<i2\")\nx[256*36:256*44]=0\nx[256*240:256*260]=rng.integers(-32768,32768,20*256,dtype=np.int16)\ndef guards(spatial):\n fields=[x,r]+(list(pair.T) if spatial else [])\n return np.column_stack([z.reshape(-1,256) for z in fields]).astype(\"<i2\").tobytes()\nresults={}\nfor name,raw in [(\"echo_run\",data),(\"guard_run_baseline\",guards(False)),(\"guard_run_spatial\",guards(True)),(\"enhance_baseline\",data),(\"enhance_spatial\",data)]:\n base=run(sys.argv[2],name,raw)\n assert len(base)==n*(16 if name==\"echo_run\" else 2)\n rows=[]\n for path in sys.argv[3:]:\n  y=run(path,name,raw)\n  assert len(y)==len(base)\n  rows.append([Path(path).name,hashlib.sha256(y).hexdigest(),sum(i!=j for i,j in zip(base,y))])\n results[name]=[hashlib.sha256(base).hexdigest(),rows]\nprint(json.dumps(results))",
+    "single": {
+      "echo_run": [
+        "e4efcceac170f4491140d95e4e76d52502231fb4f9cecf81916d1b9b0989cd4a",
+        [
+          [
+            "DRY_SKIP",
+            "e4efcceac170f4491140d95e4e76d52502231fb4f9cecf81916d1b9b0989cd4a",
+            0
+          ],
+          [
+            "PLANAR",
+            "e4efcceac170f4491140d95e4e76d52502231fb4f9cecf81916d1b9b0989cd4a",
+            0
+          ],
+          [
+            "ROLLING",
+            "e4efcceac170f4491140d95e4e76d52502231fb4f9cecf81916d1b9b0989cd4a",
+            0
+          ]
+        ]
+      ],
+      "guard_run_baseline": [
+        "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+        [
+          [
+            "DRY_SKIP",
+            "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+            0
+          ],
+          [
+            "PLANAR",
+            "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+            0
+          ],
+          [
+            "ROLLING",
+            "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+            0
+          ]
+        ]
+      ],
+      "guard_run_spatial": [
+        "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+        [
+          [
+            "DRY_SKIP",
+            "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+            0
+          ],
+          [
+            "PLANAR",
+            "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+            0
+          ],
+          [
+            "ROLLING",
+            "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+            0
+          ]
+        ]
+      ],
+      "enhance_baseline": [
+        "39f20d76cc4407d2332ca6442af04406703637b2eeab40da3fc1ad9feff7eb79",
+        [
+          [
+            "DRY_SKIP",
+            "39f20d76cc4407d2332ca6442af04406703637b2eeab40da3fc1ad9feff7eb79",
+            0
+          ],
+          [
+            "PLANAR",
+            "39f20d76cc4407d2332ca6442af04406703637b2eeab40da3fc1ad9feff7eb79",
+            0
+          ],
+          [
+            "ROLLING",
+            "39f20d76cc4407d2332ca6442af04406703637b2eeab40da3fc1ad9feff7eb79",
+            0
+          ]
+        ]
+      ],
+      "enhance_spatial": [
+        "46a2a0c55d4ef3ae3cf63d5480a099e09773792cd985b2f8d438eb95d9334539",
+        [
+          [
+            "DRY_SKIP",
+            "46a2a0c55d4ef3ae3cf63d5480a099e09773792cd985b2f8d438eb95d9334539",
+            0
+          ],
+          [
+            "PLANAR",
+            "46a2a0c55d4ef3ae3cf63d5480a099e09773792cd985b2f8d438eb95d9334539",
+            0
+          ],
+          [
+            "ROLLING",
+            "46a2a0c55d4ef3ae3cf63d5480a099e09773792cd985b2f8d438eb95d9334539",
+            0
+          ]
+        ]
+      ]
+    },
+    "host": {
+      "echo_run": [
+        "67416754a87507bf35c4737773d663b21aee23b4427493d88c4ef37a1a424de3",
+        [
+          [
+            "Z112",
+            "67416754a87507bf35c4737773d663b21aee23b4427493d88c4ef37a1a424de3",
+            0
+          ]
+        ]
+      ],
+      "guard_run_baseline": [
+        "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+        [
+          [
+            "Z112",
+            "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+            0
+          ]
+        ]
+      ],
+      "guard_run_spatial": [
+        "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+        [
+          [
+            "Z112",
+            "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+            0
+          ]
+        ]
+      ],
+      "enhance_baseline": [
+        "857dd85e6e9e43dc864e268fb66ffc2702311b6f3a4548fca470c3989d08228f",
+        [
+          [
+            "Z112",
+            "857dd85e6e9e43dc864e268fb66ffc2702311b6f3a4548fca470c3989d08228f",
+            0
+          ]
+        ]
+      ],
+      "enhance_spatial": [
+        "184a163308885d8981456e3bf9783eedfe7fe9c86a2244e50dcc7884d3b8d56c",
+        [
+          [
+            "Z112",
+            "184a163308885d8981456e3bf9783eedfe7fe9c86a2244e50dcc7884d3b8d56c",
+            0
+          ]
+        ]
+      ]
+    },
+    "arm": {
+      "echo_run": [
+        "e4efcceac170f4491140d95e4e76d52502231fb4f9cecf81916d1b9b0989cd4a",
+        [
+          [
+            "A112arm",
+            "e4efcceac170f4491140d95e4e76d52502231fb4f9cecf81916d1b9b0989cd4a",
+            0
+          ]
+        ]
+      ],
+      "guard_run_baseline": [
+        "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+        [
+          [
+            "A112arm",
+            "d06d4e6abbfc1f3eeaac76c2b3ee89e261f3d7e39a7c20be20e86ce13f1049f0",
+            0
+          ]
+        ]
+      ],
+      "guard_run_spatial": [
+        "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+        [
+          [
+            "A112arm",
+            "33247a8d1e1014e7e34057d6499adabeca27cebb3d50ba4ae595715a8bf7c1cd",
+            0
+          ]
+        ]
+      ],
+      "enhance_baseline": [
+        "39f20d76cc4407d2332ca6442af04406703637b2eeab40da3fc1ad9feff7eb79",
+        [
+          [
+            "A112arm",
+            "39f20d76cc4407d2332ca6442af04406703637b2eeab40da3fc1ad9feff7eb79",
+            0
+          ]
+        ]
+      ],
+      "enhance_spatial": [
+        "46a2a0c55d4ef3ae3cf63d5480a099e09773792cd985b2f8d438eb95d9334539",
+        [
+          [
+            "A112arm",
+            "46a2a0c55d4ef3ae3cf63d5480a099e09773792cd985b2f8d438eb95d9334539",
+            0
+          ]
+        ]
+      ]
+    },
+    "speech_probe": "import sys\n\"\"\"Attribute onset loss on the four authorized development speakers only.\"\"\"\nimport argparse\nimport json\nfrom pathlib import Path\n\nimport numpy as np\n\nfrom tools.codex_assets.f10_band_guard import development\nfrom tools.codex_assets.f10_common_replay import FS, digest, pcm\nfrom tools.codex_assets.f10_onset_eval import failures, score, verify\nfrom tools.codex_assets.f10_stationary import extra\nfrom tools.codex_assets.acoustic_lab.echo_verify import execute, packet\n\nROOT = Path.cwd()\nHOP = 256\n\n\ndef trace(build, archive, mode, emulator=None):\n    folder = ROOT / \"docs/research/frontend-evolution-v1\"\n    source = folder / \"FE_F10_506.results.json\"\n    verify(source, \"e628eb2e53474ff7326f23143fc2a289b3f780a923b321ca90000d554a73ba82\")\n    previous = json.loads(source.read_bytes())[\"rows\"]\n    inputs = dict(development(archive, folder))\n    backgrounds = {seed: next(extra(seed))[1] for seed in (493, 494)}\n    if len(previous) != 160 or len(inputs) != 40:\n        raise ValueError(\"coverage\")\n    rows, hashes = [], []\n\n    def run(program, data, *args):\n        prefix = [emulator] if emulator else []\n        result = execute(prefix + [build / program, *args], data)[0]\n        return np.frombuffer(result.stdout, \"<i2\")\n\n    for i, old in enumerate(previous):\n        speech = inputs[old[\"clip\"]]\n        n = ((3*FS + len(speech) + HOP-1)//HOP + 2)*HOP\n        target = np.zeros(n)\n        target[3*FS:3*FS+len(speech)] = old[\"peak\"] * speech\n        active = np.flatnonzero(abs(target) >= 0.1*old[\"peak\"])\n        start, stop = int(active[0]), int(active[-1])+1\n        mic = pcm(backgrounds[old[\"seed\"]][:n] + target[:, None])\n        if digest(mic.tobytes()) != old[\"input\"]:\n            raise ValueError(\"development input changed\")\n        if i not in [26,46,106,125,136,156]: continue\n        render=np.zeros(n,dtype=\"<i2\")\n        data=packet(mic,render)\n        for m in [\"baseline\",\"spatial\"]:\n            out=[execute([sys.argv[2],str(Path(p)/(\"enhance_\"+m)),\"partitioned\"],data)[0].stdout for p in sys.argv[3:]]\n            assert all(len(y)==2*n for y in out)\n            rows.append([i,m,digest(out[0]),digest(out[1]),int(np.sum(np.frombuffer(out[0],\"<i2\")!=np.frombuffer(out[1],\"<i2\")))])\n    print(json.dumps(rows))\ntrace(None,Path(sys.argv[1]),\"baseline\")",
+    "arm_development": [
+      [
+        26,
+        "baseline",
+        "6b5ef38f818f69f392a2b8b1f0db6522154e459629cbf5d51fa225956ffaeb5c",
+        "6b5ef38f818f69f392a2b8b1f0db6522154e459629cbf5d51fa225956ffaeb5c",
+        0
+      ],
+      [
+        26,
+        "spatial",
+        "7c271a6a445a2c60f4b3e220299514854c49a62abe0efd2d30bdb9765286cffc",
+        "7c271a6a445a2c60f4b3e220299514854c49a62abe0efd2d30bdb9765286cffc",
+        0
+      ],
+      [
+        46,
+        "baseline",
+        "596973bf1147ba67892c80359d223e545a9ef7c67ba20899c75955682bb33931",
+        "596973bf1147ba67892c80359d223e545a9ef7c67ba20899c75955682bb33931",
+        0
+      ],
+      [
+        46,
+        "spatial",
+        "7f628e422b91de63e660bd9888a5237d4b6715b99a9d440b90da3c6de66fe5bc",
+        "7f628e422b91de63e660bd9888a5237d4b6715b99a9d440b90da3c6de66fe5bc",
+        0
+      ],
+      [
+        106,
+        "baseline",
+        "1d87f9f8fd22ade5c0275358bc3bac055496d73b2a7687f8b60ba41c9fb943dd",
+        "1d87f9f8fd22ade5c0275358bc3bac055496d73b2a7687f8b60ba41c9fb943dd",
+        0
+      ],
+      [
+        106,
+        "spatial",
+        "2bba9abf85cb425627fe54bd4257e37802f91a9705f92a0d3afaa03df299e623",
+        "2bba9abf85cb425627fe54bd4257e37802f91a9705f92a0d3afaa03df299e623",
+        0
+      ],
+      [
+        125,
+        "baseline",
+        "91c4c2545c2b16cb4e211e7585d0e725cde162bc50a3ccca719f53eba93204a7",
+        "91c4c2545c2b16cb4e211e7585d0e725cde162bc50a3ccca719f53eba93204a7",
+        0
+      ],
+      [
+        125,
+        "spatial",
+        "5c6a98f701dc494d904064ce3c0fd3044ab6df597f3b0ad84c20ff223fcd1d76",
+        "5c6a98f701dc494d904064ce3c0fd3044ab6df597f3b0ad84c20ff223fcd1d76",
+        0
+      ],
+      [
+        136,
+        "baseline",
+        "cc3d352e2d5a875941eeb43b8caea9e9bb2383b3c833c6a24a42fe93bb46e53f",
+        "cc3d352e2d5a875941eeb43b8caea9e9bb2383b3c833c6a24a42fe93bb46e53f",
+        0
+      ],
+      [
+        136,
+        "spatial",
+        "de33b3cca80a7d13d3e9515d2636d2d3bd9c2e552fdfdf9a8715a3133a82bdea",
+        "de33b3cca80a7d13d3e9515d2636d2d3bd9c2e552fdfdf9a8715a3133a82bdea",
+        0
+      ],
+      [
+        156,
+        "baseline",
+        "0453d536ac2c657bba306f0999aa166e710b209c7abfe6d119fb0ba87471918a",
+        "0453d536ac2c657bba306f0999aa166e710b209c7abfe6d119fb0ba87471918a",
+        0
+      ],
+      [
+        156,
+        "spatial",
+        "3161ecb48e021c838b7eac0a5998c91b9dd9265c92d4be6141a08694b917458b",
+        "3161ecb48e021c838b7eac0a5998c91b9dd9265c92d4be6141a08694b917458b",
+        0
+      ]
+    ],
+    "cap_probe": "from tools.codex_assets.acoustic_lab.echo_verify import execute\nimport numpy as np,sys,json\nrows=[]\nfor m in [\"baseline\",\"spatial\"]:\n for seed in range(3111,3117):\n  g=np.random.default_rng(seed)\n  x=g.normal(size=256*224)\n  y=np.convolve(x,.91**np.arange(48))[:len(x)]\n  y[256*160:256*180]+=g.normal(size=256*20)\n  u=np.rint(y*120).astype(\"<i2\").reshape(-1,256)\n  z=np.zeros_like(u)\n  data=np.column_stack([u,z] if m==\"baseline\" else [u,z,u,z]).tobytes()\n  a,b=[np.frombuffer(execute([p+\"/guard_run_\"+m],data)[0].stdout,\"<i2\").astype(np.int64).reshape(-1,256) for p in sys.argv[1:]]\n  delta=np.sum(b*b-a*a,axis=1)\n  assert len(delta)==224 and delta.max()<=0\n  rows.append([seed,m,int(np.sum(np.any(a!=b,axis=1))),int(delta.max()),int(delta.min())])\nprint(json.dumps(rows))",
+    "energy": [
+      [
+        3111,
+        "baseline",
+        9,
+        0,
+        -53367
+      ],
+      [
+        3112,
+        "baseline",
+        9,
+        0,
+        -38637
+      ],
+      [
+        3113,
+        "baseline",
+        9,
+        0,
+        -60998
+      ],
+      [
+        3114,
+        "baseline",
+        6,
+        0,
+        -50450
+      ],
+      [
+        3115,
+        "baseline",
+        5,
+        0,
+        -36439
+      ],
+      [
+        3116,
+        "baseline",
+        9,
+        0,
+        -54509
+      ],
+      [
+        3111,
+        "spatial",
+        9,
+        0,
+        -54031
+      ],
+      [
+        3112,
+        "spatial",
+        9,
+        0,
+        -34947
+      ],
+      [
+        3113,
+        "spatial",
+        9,
+        0,
+        -61791
+      ],
+      [
+        3114,
+        "spatial",
+        6,
+        0,
+        -53157
+      ],
+      [
+        3115,
+        "spatial",
+        5,
+        0,
+        -35421
+      ],
+      [
+        3116,
+        "spatial",
+        9,
+        0,
+        -55453
+      ]
+    ]
+  },
+  "external": {
+    "baseline": {
+      "Z112ext112": [],
+      "extZ112": [],
+      "san112": [],
+      "arm112": []
+    },
+    "spatial": {
+      "Z112ext112": [],
+      "extZ112": [],
+      "san112": [],
+      "arm112": []
+    }
+  },
+  "development": {
+    "baseline": {
+      "passed": 137,
+      "output_digest": "ebf7298ccbd1631fa66affa368afd02fd39be960779b2e80fad047da996afb74",
+      "control_digest": "ebf7298ccbd1631fa66affa368afd02fd39be960779b2e80fad047da996afb74",
+      "failures": [
+        [
+          26,
+          [
+            "onset"
+          ]
+        ],
+        [
+          40,
+          [
+            "onset"
+          ]
+        ],
+        [
+          41,
+          [
+            "onset"
+          ]
+        ],
+        [
+          44,
+          [
+            "onset"
+          ]
+        ],
+        [
+          45,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          46,
+          [
+            "onset"
+          ]
+        ],
+        [
+          50,
+          [
+            "gain"
+          ]
+        ],
+        [
+          54,
+          [
+            "onset"
+          ]
+        ],
+        [
+          66,
+          [
+            "onset"
+          ]
+        ],
+        [
+          77,
+          [
+            "sisdr",
+            "onset"
+          ]
+        ],
+        [
+          78,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          106,
+          [
+            "onset"
+          ]
+        ],
+        [
+          120,
+          [
+            "onset"
+          ]
+        ],
+        [
+          121,
+          [
+            "onset"
+          ]
+        ],
+        [
+          124,
+          [
+            "sisdr",
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          125,
+          [
+            "gain"
+          ]
+        ],
+        [
+          130,
+          [
+            "onset"
+          ]
+        ],
+        [
+          134,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          137,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          146,
+          [
+            "onset"
+          ]
+        ],
+        [
+          147,
+          [
+            "gain"
+          ]
+        ],
+        [
+          157,
+          [
+            "gain"
+          ]
+        ],
+        [
+          158,
+          [
+            "gain",
+            "onset"
+          ]
+        ]
+      ]
+    },
+    "spatial": {
+      "passed": 137,
+      "output_digest": "c9eb857e072470630de2429e9c101f430336bae8310354e9d935c12c7df3892c",
+      "control_digest": "c9eb857e072470630de2429e9c101f430336bae8310354e9d935c12c7df3892c",
+      "failures": [
+        [
+          26,
+          [
+            "onset"
+          ]
+        ],
+        [
+          40,
+          [
+            "onset"
+          ]
+        ],
+        [
+          41,
+          [
+            "onset"
+          ]
+        ],
+        [
+          44,
+          [
+            "onset"
+          ]
+        ],
+        [
+          45,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          46,
+          [
+            "onset"
+          ]
+        ],
+        [
+          50,
+          [
+            "gain"
+          ]
+        ],
+        [
+          54,
+          [
+            "onset"
+          ]
+        ],
+        [
+          66,
+          [
+            "onset"
+          ]
+        ],
+        [
+          77,
+          [
+            "sisdr",
+            "onset"
+          ]
+        ],
+        [
+          78,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          106,
+          [
+            "onset"
+          ]
+        ],
+        [
+          120,
+          [
+            "onset"
+          ]
+        ],
+        [
+          121,
+          [
+            "onset"
+          ]
+        ],
+        [
+          124,
+          [
+            "sisdr",
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          125,
+          [
+            "gain"
+          ]
+        ],
+        [
+          130,
+          [
+            "onset"
+          ]
+        ],
+        [
+          134,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          137,
+          [
+            "gain",
+            "onset"
+          ]
+        ],
+        [
+          146,
+          [
+            "onset"
+          ]
+        ],
+        [
+          147,
+          [
+            "gain"
+          ]
+        ],
+        [
+          157,
+          [
+            "gain"
+          ]
+        ],
+        [
+          158,
+          [
+            "gain",
+            "onset"
+          ]
+        ]
+      ]
+    }
+  },
+  "numeric": {
+    "rows": [
+      {
+        "case": "delay",
+        "mode": "corrected",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 72.40995737565379
+      },
+      {
+        "case": "delay",
+        "mode": "partitioned",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 72.41118745568835
+      },
+      {
+        "case": "dense",
+        "mode": "corrected",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 55.93423380787749
+      },
+      {
+        "case": "dense",
+        "mode": "partitioned",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 57.76391817027086
+      },
+      {
+        "case": "reference_gap",
+        "mode": "corrected",
+        "start": 10240,
+        "stop": 14080,
+        "attenuation_db": 0.1279590295919711
+      },
+      {
+        "case": "reference_gap",
+        "mode": "partitioned",
+        "start": 10240,
+        "stop": 14080,
+        "attenuation_db": 67.78331104315225
+      },
+      {
+        "case": "reference_gap",
+        "mode": "corrected",
+        "start": 14080,
+        "stop": 20480,
+        "attenuation_db": 18.078217442089482
+      },
+      {
+        "case": "reference_gap",
+        "mode": "partitioned",
+        "start": 14080,
+        "stop": 20480,
+        "attenuation_db": 28.81588287618491
+      },
+      {
+        "case": "path_change",
+        "mode": "corrected",
+        "start": 12800,
+        "stop": 20480,
+        "attenuation_db": -0.38493276520274167
+      },
+      {
+        "case": "path_change",
+        "mode": "partitioned",
+        "start": 12800,
+        "stop": 20480,
+        "attenuation_db": 4.577610271936587
+      },
+      {
+        "case": "double_talk",
+        "mode": "corrected",
+        "start": 12800,
+        "stop": 16640,
+        "near_projection": 0.9990454866887698,
+        "attenuation_db": 26.5532805725992
+      },
+      {
+        "case": "double_talk",
+        "mode": "partitioned",
+        "start": 12800,
+        "stop": 16640,
+        "near_projection": 0.9999524894214235,
+        "attenuation_db": 54.96332786073387
+      },
+      {
+        "case": "late",
+        "mode": "corrected",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 70.36270015235105
+      },
+      {
+        "case": "late",
+        "mode": "partitioned",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 70.36319193704574
+      }
+    ],
+    "arm_rows": [
+      {
+        "case": "delay",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 72.41118745568835
+      },
+      {
+        "case": "dense",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 57.76390836698509
+      },
+      {
+        "case": "double_talk",
+        "start": 12800,
+        "stop": 16640,
+        "near_projection": 0.9999524940492752,
+        "attenuation_db": 54.96330479098204
+      },
+      {
+        "case": "reference_gap",
+        "start": 10240,
+        "stop": 14080,
+        "attenuation_db": 67.78331104315225
+      },
+      {
+        "case": "reference_gap",
+        "start": 14080,
+        "stop": 20480,
+        "attenuation_db": 28.81588287618491
+      },
+      {
+        "case": "path_change",
+        "start": 12800,
+        "stop": 20480,
+        "attenuation_db": 4.577610193638905
+      },
+      {
+        "case": "late",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 70.36319193704574
+      }
+    ],
+    "arm_errors": {
+      "silence": 0,
+      "near": 0,
+      "delay": 0.0007914297843854001,
+      "dense": 0.0015399575208903116,
+      "double_talk": 0.0014649202039436204,
+      "reference_gap": 0.0007914297843854001,
+      "path_change": 0.0015625991359229374,
+      "late": 0.00038335226508934284
+    },
+    "pcm_errors": {
+      "silence": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "near": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "delay": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "dense": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "double_talk": {
+        "enhance_baseline": 1,
+        "enhance_spatial": 1
+      },
+      "reference_gap": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "path_change": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "late": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      }
+    },
+    "below_control": []
+  },
+  "stress": {
+    "A112arm": {
+      "static": {
+        "bytes": 578328,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "db_100_105": 71.60417917784099,
+        "db_160_320": 71.69046347110867
+      },
+      "step": {
+        "bytes": 578328,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "db_100_105": 0,
+        "db_160_320": 68.41243532255811
+      },
+      "moving": {
+        "bytes": 578328,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "db_100_105": 5.497318781983402,
+        "db_160_320": 9.621930103393158
+      },
+      "weak": {
+        "bytes": 578328,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "projection": 0.9946648179567805,
+        "db_100_105": 41.457297376034106,
+        "db_160_320": 41.23917092135937
+      }
+    }
+  },
+  "directions": {
+    "development": [
+      {
+        "seed": 16011,
+        "shift": 0,
+        "onset": 0,
+        "rms": 6.155814471830184,
+        "projection": 0.9686994263412132
+      },
+      {
+        "seed": 16012,
+        "shift": 0,
+        "onset": 0,
+        "rms": 8.319903618202545,
+        "projection": 0.9432538607964975
+      },
+      {
+        "seed": 16013,
+        "shift": 0,
+        "onset": 0,
+        "rms": 3.8736703365683574,
+        "projection": 0.9817933626200764
+      },
+      {
+        "seed": 16014,
+        "shift": 0,
+        "onset": 0,
+        "rms": 1.004645569667124,
+        "projection": 1.000130481627184
+      },
+      {
+        "seed": 16015,
+        "shift": 1,
+        "onset": 0,
+        "rms": 8.887664143329562,
+        "projection": 0.9356958304215616
+      }
+    ],
+    "supplemental": [
+      {
+        "seed": 16016,
+        "shift": -2,
+        "onset": 0,
+        "rms": 9.337254428244107,
+        "projection": 0.9292048898512628
+      },
+      {
+        "seed": 16017,
+        "shift": 3,
+        "onset": 0,
+        "rms": 9.324177511447223,
+        "projection": 0.9269753816788933
+      },
+      {
+        "seed": 16018,
+        "shift": 1,
+        "onset": 512,
+        "rms": 7.3622048710534775,
+        "projection": 0.9570012796960774
+      },
+      {
+        "seed": 16019,
+        "shift": 0.5,
+        "onset": 0,
+        "rms": 5.74542833130196,
+        "projection": 0.9313821097807525
+      },
+      {
+        "seed": 16020,
+        "shift": 0,
+        "onset": 0,
+        "rms": 1490.3855281228928,
+        "projection": 1.4032931998901736
+      }
+    ]
+  },
+  "arm_directions": {
+    "development": [
+      {
+        "seed": 16011,
+        "shift": 0,
+        "onset": 0,
+        "rms": 6.155814471830184,
+        "projection": 0.9686994263412132
+      },
+      {
+        "seed": 16012,
+        "shift": 0,
+        "onset": 0,
+        "rms": 8.319903618202545,
+        "projection": 0.9432538607964975
+      },
+      {
+        "seed": 16013,
+        "shift": 0,
+        "onset": 0,
+        "rms": 3.8736703365683574,
+        "projection": 0.9817933626200764
+      },
+      {
+        "seed": 16014,
+        "shift": 0,
+        "onset": 0,
+        "rms": 1.004645569667124,
+        "projection": 1.000130481627184
+      },
+      {
+        "seed": 16015,
+        "shift": 1,
+        "onset": 0,
+        "rms": 8.887664143329562,
+        "projection": 0.9356958304215616
+      }
+    ],
+    "supplemental": [
+      {
+        "seed": 16016,
+        "shift": -2,
+        "onset": 0,
+        "rms": 9.337254428244107,
+        "projection": 0.9292048898512628
+      },
+      {
+        "seed": 16017,
+        "shift": 3,
+        "onset": 0,
+        "rms": 9.324177511447223,
+        "projection": 0.9269753816788933
+      },
+      {
+        "seed": 16018,
+        "shift": 1,
+        "onset": 512,
+        "rms": 7.3622048710534775,
+        "projection": 0.9570012796960774
+      },
+      {
+        "seed": 16019,
+        "shift": 0.5,
+        "onset": 0,
+        "rms": 5.74542833130196,
+        "projection": 0.9313821097807525
+      },
+      {
+        "seed": 16020,
+        "shift": 0,
+        "onset": 0,
+        "rms": 1490.3855281228928,
+        "projection": 1.4032931998901736
+      }
+    ]
+  },
+  "angles": [
+    [
+      [
+        5.963339567844828,
+        0.922479849235023
+      ]
+    ],
+    [
+      [
+        6.5062301593929,
+        0.9102762579221276
+      ]
+    ],
+    [
+      [
+        6.11106133118254,
+        0.919948979899278
+      ]
+    ],
+    [
+      [
+        5.725954526299049,
+        0.9328296651118957
+      ]
+    ],
+    [
+      [
+        7.2712311465598125,
+        0.9388739793057127
+      ]
+    ],
+    [
+      [
+        8.502421058602437,
+        0.9261103670810514
+      ]
+    ],
+    [
+      [
+        5.418207492582792,
+        0.9295042336679554
+      ]
+    ],
+    [
+      [
+        8.185577529112523,
+        0.9356133370119761
+      ]
+    ]
+  ],
+  "speech": [
+    {
+      "clip": "6906c8b96e2e139e2408d524b22ac7b96fbc53b451cd4f7246e5f3ef410b3818",
+      "rms": 7.54879814008421,
+      "projection": 0.9605020086016305
+    },
+    {
+      "clip": "5b47a9df20e6fdd4ce8c0c93c8854e8911aff4448eac5bdb8d6d29e25d994915",
+      "rms": 5.287712079113061,
+      "projection": 0.943295516952487
+    },
+    {
+      "clip": "c9579fd2ac366b20b215c170cad9ec121617bf40cc186ef54bdc0bca86247721",
+      "rms": 5.8563608017828575,
+      "projection": 0.9570507279202939
+    },
+    {
+      "clip": "ac49cdc0674e77f0aae908ebffebb92c5d5568a59f19ec6b4e0ac53e9a778436",
+      "rms": 7.0938695037526065,
+      "projection": 0.9444241134917104
+    },
+    {
+      "clip": "884b4b7fb1262cde07606534548e6f3367131358ee277827563faab45006378d",
+      "rms": 2.787862646387591,
+      "projection": 0.9709567227318349
+    },
+    {
+      "clip": "4d07c2dc3cf4c601fe13e0d75f389543254fbbf1ac9ee0e66654c0c8088d9380",
+      "rms": 3.1589086018645114,
+      "projection": 0.9745021130605461
+    },
+    {
+      "clip": "775c58c39000dedfb88112d7d38b7ad59edccefd1e448c23a681ca3865fc25d2",
+      "rms": 1.8400197608715845,
+      "projection": 0.9821667486610557
+    },
+    {
+      "clip": "b40222f4de539a66f4e1c1e970214d9e0f5be2a27c4e0fa78868823d6ba29202",
+      "rms": 4.3390463124851175,
+      "projection": 0.9623121556670012
+    },
+    {
+      "clip": "cb3e726b6b4a9039f138c98a322c65ed73621cbe6e32cf84228088bca2c90f28",
+      "rms": 8.905909770466256,
+      "projection": 0.9532498574385113
+    },
+    {
+      "clip": "49df3b86061fc8bfa2e47866b186443a1b429820e3bf38f90cd2794e12be5cd9",
+      "rms": 5.663431413768441,
+      "projection": 0.9389219277260656
+    },
+    {
+      "clip": "206683caef2151020be6cbabfdff923c018fbe685dbbc96dc4bdaa415306fb55",
+      "rms": 8.05338030301473,
+      "projection": 0.8604352460480175
+    },
+    {
+      "clip": "cc455c96a7f239ac51bcb87b43e24911932234a76c39369f4c23c5a4ec85dffc",
+      "rms": 5.734262529103792,
+      "projection": 0.9493863792619339
+    },
+    {
+      "clip": "650bb00b7b9b9fe2bf5209369334589b087b86388d7d22a0e325f01c8f31fd2f",
+      "rms": 5.107728602111233,
+      "projection": 0.9614549152238796
+    },
+    {
+      "clip": "d42d9a428d72082d102197f8166ee641b4d2c099f7da85df428aeaa07bed0f13",
+      "rms": 6.530757326277691,
+      "projection": 0.9571050000447744
+    },
+    {
+      "clip": "16135d029829ba663e725e585ff2be0d2bf56662c879231df65b8ffb2f44015e",
+      "rms": 4.660838239492268,
+      "projection": 0.9402607918808639
+    },
+    {
+      "clip": "604984e5e8fc950437eafbb3e092c2818f47a0010536cd8def452ab547c08521",
+      "rms": 6.182873678478896,
+      "projection": 0.8201071509540924
+    },
+    {
+      "clip": "608ef3875f390799736ac0891a97737798178f8e01a8a08bf188ef690204f37a",
+      "rms": 6.5566626539335315,
+      "projection": 0.9604781990037209
+    },
+    {
+      "clip": "7d0641a2bbbf2ab6436f822d88dcb3d87c69f101e62b1ab5f623a3d64b8acb04",
+      "rms": 4.854093743981244,
+      "projection": 0.9636882472556415
+    },
+    {
+      "clip": "87896070374b8ac16f5f5f7f3eebd3c9b070a27a25adf397c380d7154c626b13",
+      "rms": 6.350469721685924,
+      "projection": 0.9524521253665847
+    },
+    {
+      "clip": "5a64d6f62aacf21653cdcebf7f0ec1327b44c53b5441cc1eaf063e054476ff1a",
+      "rms": 6.156552318226493,
+      "projection": 0.9265979938711965
+    },
+    {
+      "clip": "fcf6a40759cf6983dd5198195f4cef5778c819e46e08bc0604af63f5a28f675f",
+      "rms": 5.003025614912305,
+      "projection": 0.9561875152764373
+    },
+    {
+      "clip": "38927e6fbc6c173f6f5c9652a4d8770c6ada9a2173f3d920c487d881959ede37",
+      "rms": 4.167970960684143,
+      "projection": 0.9503678341278061
+    },
+    {
+      "clip": "397491e668f23c05a1684db74406c370f07380eee094e30dc23c7522cff04f89",
+      "rms": 3.52595454697701,
+      "projection": 0.9553531887330998
+    },
+    {
+      "clip": "2bf0cf1935e5c934706f3d91658e0e000586036fb9d95647ad2e90e5e153bcd4",
+      "rms": 2.991692730485328,
+      "projection": 0.9710699560702563
+    },
+    {
+      "clip": "303339bda1b823f69de99c51af7fb9668bf63180f83b026df7f32238328e943a",
+      "rms": 7.182087916727214,
+      "projection": 0.9537018656091159
+    },
+    {
+      "clip": "f3eff4138b56c1fa374a83fe3ca337cf863ad96c9dd299f8952389b6de0c58fb",
+      "rms": 3.632218215711831,
+      "projection": 0.9733404811677394
+    },
+    {
+      "clip": "1e8bc096e3b9c39a34b0c710f28dfa66d86af4056fa6c29dfdb061e7d3443bde",
+      "rms": 3.0919601614589918,
+      "projection": 0.9775297901530867
+    },
+    {
+      "clip": "17745cd180cb7728e90661c8fa56d85d6ea852c06995d7ab4bc79711a0ba6e7d",
+      "rms": 4.525206864959641,
+      "projection": 0.9694583660965451
+    },
+    {
+      "clip": "72db22c1e246c6f5dc85cca33956ccdd13203827df547439d8435731d6c65f2d",
+      "rms": 5.294339777157924,
+      "projection": 0.961762540421735
+    },
+    {
+      "clip": "1f67b679bcd596bb1c0aec3a00ea1f5466534fed27da8fd56b7a09b39a04ae40",
+      "rms": 3.7759704688854616,
+      "projection": 0.954971674397179
+    },
+    {
+      "clip": "8b38116a18776e8d40471829c5a914c0e61b337a9947529e3d8e7c46000a2e1b",
+      "rms": 4.33782460985349,
+      "projection": 0.9378374805778645
+    },
+    {
+      "clip": "5aeb58629aa736d5f065df5a4b2ec1fe615e8f6ebb15002d8373318a4b45a6f5",
+      "rms": 5.682708614202569,
+      "projection": 0.9200914670933427
+    },
+    {
+      "clip": "9d9dc88be157d4f2b9596121ff182bd7a502ff3adaa694cab69d5f8e8bad5bee",
+      "rms": 4.669308110895834,
+      "projection": 0.9541049006095714
+    },
+    {
+      "clip": "58cdf40d8d2cfb2bcf1e4053a31a3b52619a0555feecbddf39bffbc62f84cb50",
+      "rms": 4.160534141810929,
+      "projection": 0.9764628167287476
+    },
+    {
+      "clip": "a9d6f4ac7267cd3f496fa7a48cd61ab15b36b2aee69a51b95e6f616400c4331d",
+      "rms": 3.048039650575441,
+      "projection": 0.9664933883167649
+    },
+    {
+      "clip": "9f1b80d2d7790c290b84523d3ad9cc6c5dae90bbb9aa55bac848a8d033efc9a4",
+      "rms": 7.4707803550470935,
+      "projection": 0.9423163606618831
+    },
+    {
+      "clip": "35ca3cb0f9528ce9b2af566b97dfdc344428005038571ff0dec505726e9dccec",
+      "rms": 3.43568281707534,
+      "projection": 0.9720824640649365
+    },
+    {
+      "clip": "e95d78c078540eeb7f5aecc42673b80c069342137b5bf3ac67f00107d09e5056",
+      "rms": 4.858995081638075,
+      "projection": 0.9477965456372082
+    },
+    {
+      "clip": "1673ebfb2ef8bd9ec9e77bd9aeeea3b41c96b1a1a7a5fb4e15c16379a1a93856",
+      "rms": 3.9382660691755325,
+      "projection": 0.9517784433085303
+    },
+    {
+      "clip": "e196c574ea058a46f32ca3942c78de537e133d16f9025532840601aa4a4ce7d5",
+      "rms": 4.195550083715316,
+      "projection": 0.9544752672968855
+    }
+  ],
+  "transfer": {
+    "10501": {
+      "quiet_projection": 1,
+      "talk_projection": 0.9414616329718564,
+      "talk_rms": 8.320712622112731,
+      "moving_db": 7.2530626128212425
+    },
+    "10502": {
+      "quiet_projection": 1,
+      "talk_projection": 0.9631222489933224,
+      "talk_rms": 6.5153132154901146,
+      "moving_db": 10.903474844071825
+    }
+  },
+  "device": {
+    "arch": "armv7l",
+    "nice": 19,
+    "timeout_s": 30,
+    "screen": [
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 0,
+        "sha": "81d8a920ce067575b3c4c5b311d02bb1705d63eba012cf9cd6732c748799eb7b",
+        "result": {
+          "cpu_s": 0.48991316,
+          "core_fraction": 0.191372,
+          "phase_mean_ms": [
+            5.075732,
+            3.99192,
+            4.682022,
+            3.387833,
+            4.138174
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 4,
+              "p99_ns": 30104500,
+              "max_ns": 31206333,
+              "rtf": 0.302699
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 2,
+              "p99_ns": 16657166,
+              "max_ns": 17701500,
+              "rtf": 0.265946
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "baseline",
+        "i": 0,
+        "sha": "79f9fda4eb67053b848252808c4f92d6ab43ec81bef64a6603293150a9f552d7",
+        "result": {
+          "cpu_s": 0.472184183,
+          "core_fraction": 0.184447,
+          "phase_mean_ms": [
+            3.537145,
+            4.096217,
+            3.701594,
+            4.566848,
+            3.427261
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10010333,
+              "max_ns": 13553167,
+              "rtf": 0.243973
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 9915834,
+              "max_ns": 10010333,
+              "rtf": 0.241613
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "baseline",
+        "i": 0,
+        "sha": "588b296d38daae974d2c2c2255eb2d3572c6e087e2d0b516db83fec346013cc8",
+        "result": {
+          "cpu_s": 0.450665344,
+          "core_fraction": 0.176041,
+          "phase_mean_ms": [
+            4.278826,
+            3.690196,
+            3.963899,
+            4.077522,
+            3.487993
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 12503667,
+              "max_ns": 15078500,
+              "rtf": 0.242675
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 12503667,
+              "max_ns": 15078500,
+              "rtf": 0.24373
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "baseline",
+        "i": 0,
+        "sha": "bc9e851c4fef44f1c37d664436760e7eaa3f9e8a6b455bed0293317076213b32",
+        "result": {
+          "cpu_s": 0.48668783,
+          "core_fraction": 0.190112,
+          "phase_mean_ms": [
+            4.851348,
+            4.738993,
+            4.434942,
+            4.326536,
+            5.017188
+          ],
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 14769834,
+              "max_ns": 15061167,
+              "rtf": 0.292383
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 14429333,
+              "max_ns": 14527500,
+              "rtf": 0.292113
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 0,
+        "sha": "dd1f6020c9cad693fea2381329b4f4a12bdf56918b6f37e0a4ef4ddae9c624cb",
+        "result": {
+          "cpu_s": 0.481427672,
+          "core_fraction": 0.188058,
+          "phase_mean_ms": [
+            3.553674,
+            4.357572,
+            3.664725,
+            4.337109,
+            3.545377
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 12561500,
+              "max_ns": 14678167,
+              "rtf": 0.252548
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 8708667,
+              "max_ns": 12561500,
+              "rtf": 0.243231
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "spatial",
+        "i": 0,
+        "sha": "1abbb22c4958c5478719126a8c86614aa9102eb3642edae52191f29176742eca",
+        "result": {
+          "cpu_s": 0.470250828,
+          "core_fraction": 0.183692,
+          "phase_mean_ms": [
+            4.173703,
+            3.760406,
+            3.938044,
+            3.457058,
+            3.627667
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 12230167,
+              "max_ns": 15928167,
+              "rtf": 0.235945
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 12230167,
+              "max_ns": 15928167,
+              "rtf": 0.236961
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "spatial",
+        "i": 0,
+        "sha": "24576f88b4b19fc9c7e8548617462aa8ae5ef9c090ce47a0cb2a7d36aaa94a0e",
+        "result": {
+          "cpu_s": 0.440006508,
+          "core_fraction": 0.171878,
+          "phase_mean_ms": [
+            2.837848,
+            2.888761,
+            3.817703,
+            4.003739,
+            3.05142
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 9184166,
+              "max_ns": 11322667,
+              "rtf": 0.210322
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 7490500,
+              "max_ns": 7651333,
+              "rtf": 0.207493
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "spatial",
+        "i": 0,
+        "sha": "ac3cdb8cc05249a9c6eef4e8e8246272d9877f7e4894910d7bde48a735fe2c8c",
+        "result": {
+          "cpu_s": 0.474746312,
+          "core_fraction": 0.185448,
+          "phase_mean_ms": [
+            3.694355,
+            3.556435,
+            3.405174,
+            3.693833,
+            3.568659
+          ],
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 11875333,
+              "max_ns": 12135834,
+              "rtf": 0.245851
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 7513000,
+              "max_ns": 7513000,
+              "rtf": 0.223981
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "baseline",
+        "i": 1,
+        "sha": "bc9e851c4fef44f1c37d664436760e7eaa3f9e8a6b455bed0293317076213b32",
+        "result": {
+          "cpu_s": 0.455698336,
+          "core_fraction": 0.178007,
+          "phase_mean_ms": [
+            3.443036,
+            3.857406,
+            3.077587,
+            3.534203,
+            3.986804
+          ],
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10626000,
+              "max_ns": 11249500,
+              "rtf": 0.230514
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 10626000,
+              "max_ns": 11249500,
+              "rtf": 0.223738
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "baseline",
+        "i": 1,
+        "sha": "588b296d38daae974d2c2c2255eb2d3572c6e087e2d0b516db83fec346013cc8",
+        "result": {
+          "cpu_s": 0.432199334,
+          "core_fraction": 0.168828,
+          "phase_mean_ms": [
+            3.655899,
+            3.794391,
+            3.432036,
+            3.785935,
+            3.482457
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10952333,
+              "max_ns": 14690166,
+              "rtf": 0.2269
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 8829167,
+              "max_ns": 14690166,
+              "rtf": 0.226884
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "baseline",
+        "i": 1,
+        "sha": "79f9fda4eb67053b848252808c4f92d6ab43ec81bef64a6603293150a9f552d7",
+        "result": {
+          "cpu_s": 0.49343768,
+          "core_fraction": 0.192749,
+          "phase_mean_ms": [
+            4.31216,
+            4.650826,
+            4.17892,
+            4.01713,
+            3.934022
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 9713167,
+              "max_ns": 18404334,
+              "rtf": 0.268235
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 9340333,
+              "max_ns": 9520667,
+              "rtf": 0.263663
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 1,
+        "sha": "81d8a920ce067575b3c4c5b311d02bb1705d63eba012cf9cd6732c748799eb7b",
+        "result": {
+          "cpu_s": 0.482109139,
+          "core_fraction": 0.188324,
+          "phase_mean_ms": [
+            4.151638,
+            4.328283,
+            3.893152,
+            4.037449,
+            3.7155
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 12393500,
+              "max_ns": 12800834,
+              "rtf": 0.252137
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 12393500,
+              "max_ns": 12800834,
+              "rtf": 0.251575
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "spatial",
+        "i": 1,
+        "sha": "ac3cdb8cc05249a9c6eef4e8e8246272d9877f7e4894910d7bde48a735fe2c8c",
+        "result": {
+          "cpu_s": 0.475575162,
+          "core_fraction": 0.185772,
+          "phase_mean_ms": [
+            3.632043,
+            3.368957,
+            3.337261,
+            3.871123,
+            4.687362
+          ],
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10328167,
+              "max_ns": 11058334,
+              "rtf": 0.243615
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 10328167,
+              "max_ns": 11058334,
+              "rtf": 0.236209
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "spatial",
+        "i": 1,
+        "sha": "24576f88b4b19fc9c7e8548617462aa8ae5ef9c090ce47a0cb2a7d36aaa94a0e",
+        "result": {
+          "cpu_s": 0.458182831,
+          "core_fraction": 0.178978,
+          "phase_mean_ms": [
+            5.471188,
+            5.199283,
+            5.330515,
+            4.572159,
+            4.182688
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 3,
+              "p99_ns": 21813500,
+              "max_ns": 23140666,
+              "rtf": 0.295886
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 3,
+              "p99_ns": 21813500,
+              "max_ns": 23140666,
+              "rtf": 0.309448
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "spatial",
+        "i": 1,
+        "sha": "1abbb22c4958c5478719126a8c86614aa9102eb3642edae52191f29176742eca",
+        "result": {
+          "cpu_s": 0.463958502,
+          "core_fraction": 0.181234,
+          "phase_mean_ms": [
+            4.477957,
+            3.43537,
+            3.822913,
+            3.760833,
+            4.049899
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 12948333,
+              "max_ns": 17800333,
+              "rtf": 0.239443
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 12365834,
+              "max_ns": 12948333,
+              "rtf": 0.244337
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 1,
+        "sha": "dd1f6020c9cad693fea2381329b4f4a12bdf56918b6f37e0a4ef4ddae9c624cb",
+        "result": {
+          "cpu_s": 0.477887492,
+          "core_fraction": 0.186675,
+          "phase_mean_ms": [
+            4.167181,
+            4.275312,
+            3.925167,
+            3.665652,
+            4.08387
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 12009833,
+              "max_ns": 16257333,
+              "rtf": 0.256938
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 11109167,
+              "max_ns": 12009833,
+              "rtf": 0.251465
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 2,
+        "sha": "81d8a920ce067575b3c4c5b311d02bb1705d63eba012cf9cd6732c748799eb7b",
+        "result": {
+          "cpu_s": 0.474594167,
+          "core_fraction": 0.185388,
+          "phase_mean_ms": [
+            4.714449,
+            4.322051,
+            4.537804,
+            3.604819,
+            4.293232
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 13986000,
+              "max_ns": 15095167,
+              "rtf": 0.259654
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 13986000,
+              "max_ns": 15095167,
+              "rtf": 0.268404
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "baseline",
+        "i": 2,
+        "sha": "79f9fda4eb67053b848252808c4f92d6ab43ec81bef64a6603293150a9f552d7",
+        "result": {
+          "cpu_s": 0.464789181,
+          "core_fraction": 0.181558,
+          "phase_mean_ms": [
+            5.928514,
+            4.273819,
+            4.180261,
+            5.20992,
+            4.827688
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 6,
+              "p99_ns": 21591000,
+              "max_ns": 21814834,
+              "rtf": 0.286356
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 6,
+              "p99_ns": 21591000,
+              "max_ns": 21814834,
+              "rtf": 0.305253
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "baseline",
+        "i": 2,
+        "sha": "588b296d38daae974d2c2c2255eb2d3572c6e087e2d0b516db83fec346013cc8",
+        "result": {
+          "cpu_s": 0.4508045,
+          "core_fraction": 0.176096,
+          "phase_mean_ms": [
+            4.082188,
+            3.770377,
+            3.645681,
+            3.708275,
+            3.984457
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 12395167,
+              "max_ns": 20004000,
+              "rtf": 0.252673
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 8212667,
+              "max_ns": 9404166,
+              "rtf": 0.239887
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "baseline",
+        "i": 2,
+        "sha": "bc9e851c4fef44f1c37d664436760e7eaa3f9e8a6b455bed0293317076213b32",
+        "result": {
+          "cpu_s": 0.461847995,
+          "core_fraction": 0.180409,
+          "phase_mean_ms": [
+            4.154239,
+            4.546051,
+            3.596565,
+            3.285536,
+            3.805993
+          ],
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 10855000,
+              "max_ns": 25021833,
+              "rtf": 0.242909
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 1,
+              "p99_ns": 10855000,
+              "max_ns": 25021833,
+              "rtf": 0.242355
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 2,
+        "sha": "dd1f6020c9cad693fea2381329b4f4a12bdf56918b6f37e0a4ef4ddae9c624cb",
+        "result": {
+          "cpu_s": 0.48764199,
+          "core_fraction": 0.190485,
+          "phase_mean_ms": [
+            3.837558,
+            3.782232,
+            4.039341,
+            4.090312,
+            3.968804
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 8875334,
+              "max_ns": 9043666,
+              "rtf": 0.248425
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 8875334,
+              "max_ns": 9043666,
+              "rtf": 0.246478
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "spatial",
+        "i": 2,
+        "sha": "1abbb22c4958c5478719126a8c86614aa9102eb3642edae52191f29176742eca",
+        "result": {
+          "cpu_s": 0.478774836,
+          "core_fraction": 0.187021,
+          "phase_mean_ms": [
+            4.475753,
+            4.389638,
+            4.525826,
+            4.461428,
+            5.36187
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 4,
+              "p99_ns": 26754333,
+              "max_ns": 28514166,
+              "rtf": 0.3115
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 2,
+              "p99_ns": 20936000,
+              "max_ns": 28514166,
+              "rtf": 0.290181
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "spatial",
+        "i": 2,
+        "sha": "24576f88b4b19fc9c7e8548617462aa8ae5ef9c090ce47a0cb2a7d36aaa94a0e",
+        "result": {
+          "cpu_s": 0.451154502,
+          "core_fraction": 0.176232,
+          "phase_mean_ms": [
+            3.404949,
+            3.536297,
+            3.280841,
+            3.728681,
+            3.8485
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 11553500,
+              "max_ns": 12824666,
+              "rtf": 0.233086
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 10457500,
+              "max_ns": 11553500,
+              "rtf": 0.222491
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "spatial",
+        "i": 2,
+        "sha": "ac3cdb8cc05249a9c6eef4e8e8246272d9877f7e4894910d7bde48a735fe2c8c",
+        "result": {
+          "cpu_s": 0.467075009,
+          "core_fraction": 0.182451,
+          "phase_mean_ms": [
+            3.799406,
+            3.83758,
+            3.51492,
+            4.282869,
+            4.043928
+          ],
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10325166,
+              "max_ns": 10973167,
+              "rtf": 0.243102
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 10325166,
+              "max_ns": 10973167,
+              "rtf": 0.243484
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "baseline",
+        "i": 3,
+        "sha": "bc9e851c4fef44f1c37d664436760e7eaa3f9e8a6b455bed0293317076213b32",
+        "result": {
+          "cpu_s": 0.480214487,
+          "core_fraction": 0.187584,
+          "phase_mean_ms": [
+            5.219268,
+            6.018087,
+            3.790275,
+            5.086109,
+            4.538609
+          ],
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 5,
+              "p99_ns": 20436000,
+              "max_ns": 29733333,
+              "rtf": 0.28938
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 5,
+              "p99_ns": 20436000,
+              "max_ns": 29733333,
+              "rtf": 0.308154
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "baseline",
+        "i": 3,
+        "sha": "588b296d38daae974d2c2c2255eb2d3572c6e087e2d0b516db83fec346013cc8",
+        "result": {
+          "cpu_s": 0.448355991,
+          "core_fraction": 0.175139,
+          "phase_mean_ms": [
+            3.691478,
+            3.525094,
+            3.330181,
+            3.562138,
+            3.503652
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10407500,
+              "max_ns": 14605500,
+              "rtf": 0.221215
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 7579500,
+              "max_ns": 8075500,
+              "rtf": 0.220157
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "baseline",
+        "i": 3,
+        "sha": "79f9fda4eb67053b848252808c4f92d6ab43ec81bef64a6603293150a9f552d7",
+        "result": {
+          "cpu_s": 0.466876495,
+          "core_fraction": 0.182374,
+          "phase_mean_ms": [
+            3.856659,
+            3.412587,
+            4.398725,
+            4.584297,
+            3.485884
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 13455000,
+              "max_ns": 14211333,
+              "rtf": 0.236555
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 13455000,
+              "max_ns": 14211333,
+              "rtf": 0.246727
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 3,
+        "sha": "81d8a920ce067575b3c4c5b311d02bb1705d63eba012cf9cd6732c748799eb7b",
+        "result": {
+          "cpu_s": 0.475353662,
+          "core_fraction": 0.185685,
+          "phase_mean_ms": [
+            4.082283,
+            3.650406,
+            3.988181,
+            3.529276,
+            3.882601
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 9538500,
+              "max_ns": 16779333,
+              "rtf": 0.238994
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 1,
+              "p99_ns": 7846833,
+              "max_ns": 16779333,
+              "rtf": 0.239159
+            }
+          }
+        }
+      },
+      {
+        "k": "ROLLING",
+        "m": "spatial",
+        "i": 3,
+        "sha": "ac3cdb8cc05249a9c6eef4e8e8246272d9877f7e4894910d7bde48a735fe2c8c",
+        "result": {
+          "cpu_s": 0.479631324,
+          "core_fraction": 0.187356,
+          "phase_mean_ms": [
+            4.278275,
+            4.194384,
+            4.473152,
+            4.110123,
+            4.324406
+          ],
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 3,
+              "p99_ns": 18424334,
+              "max_ns": 21638333,
+              "rtf": 0.2852
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 11832833,
+              "max_ns": 14421500,
+              "rtf": 0.267254
+            }
+          }
+        }
+      },
+      {
+        "k": "PLANAR",
+        "m": "spatial",
+        "i": 3,
+        "sha": "24576f88b4b19fc9c7e8548617462aa8ae5ef9c090ce47a0cb2a7d36aaa94a0e",
+        "result": {
+          "cpu_s": 0.442596151,
+          "core_fraction": 0.172889,
+          "phase_mean_ms": [
+            3.645225,
+            3.438297,
+            4.297587,
+            3.45413,
+            3.397181
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 14472000,
+              "max_ns": 14778666,
+              "rtf": 0.232877
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 13029834,
+              "max_ns": 14472000,
+              "rtf": 0.227905
+            }
+          }
+        }
+      },
+      {
+        "k": "DRY_SKIP",
+        "m": "spatial",
+        "i": 3,
+        "sha": "1abbb22c4958c5478719126a8c86614aa9102eb3642edae52191f29176742eca",
+        "result": {
+          "cpu_s": 0.4715895,
+          "core_fraction": 0.184215,
+          "phase_mean_ms": [
+            3.347007,
+            3.362956,
+            4.03663,
+            3.874384,
+            3.390587
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 12366166,
+              "max_ns": 13174500,
+              "rtf": 0.226513
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 8905833,
+              "max_ns": 12366166,
+              "rtf": 0.225145
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 3,
+        "sha": "dd1f6020c9cad693fea2381329b4f4a12bdf56918b6f37e0a4ef4ddae9c624cb",
+        "result": {
+          "cpu_s": 0.491471694,
+          "core_fraction": 0.191981,
+          "phase_mean_ms": [
+            4.699507,
+            5.148428,
+            7.077333,
+            8.016746,
+            4.64892
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 8,
+              "p99_ns": 23580167,
+              "max_ns": 26446833,
+              "rtf": 0.343675
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 7,
+              "p99_ns": 23580167,
+              "max_ns": 26446833,
+              "rtf": 0.369887
+            }
+          }
+        }
+      }
+    ],
+    "invalid_attempt": "Wrong executable path after first control, incomplete pair discarded. Hash verified on corrected path before complete repeat.",
+    "partition": [
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 0,
+        "sha": "81d8a920ce067575b3c4c5b311d02bb1705d63eba012cf9cd6732c748799eb7b",
+        "result": {
+          "cpu_s": 0.505898829,
+          "core_fraction": 0.197617,
+          "phase_mean_ms": [
+            5.002913,
+            4.785536,
+            5.14342,
+            4.634015,
+            6.125341
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 2,
+              "p99_ns": 16897833,
+              "max_ns": 17109667,
+              "rtf": 0.303174
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 2,
+              "p99_ns": 16897833,
+              "max_ns": 17109667,
+              "rtf": 0.32114
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "baseline",
+        "i": 0,
+        "sha": "cf16de5e5eef8a1adcf16ab2cc245cf8f5ea5f970f6ffe7f589a5c204ed9ab48",
+        "result": {
+          "cpu_s": 0.423869,
+          "core_fraction": 0.165574,
+          "phase_mean_ms": [
+            3.788471,
+            3.619022,
+            3.197297,
+            3.093478,
+            3.393536
+          ],
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 8033000,
+              "max_ns": 16103167,
+              "rtf": 0.21057
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 1,
+              "p99_ns": 7596167,
+              "max_ns": 16103167,
+              "rtf": 0.213648
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 0,
+        "sha": "dd1f6020c9cad693fea2381329b4f4a12bdf56918b6f37e0a4ef4ddae9c624cb",
+        "result": {
+          "cpu_s": 0.481566491,
+          "core_fraction": 0.188112,
+          "phase_mean_ms": [
+            4.429152,
+            3.60342,
+            4.491312,
+            4.033399,
+            4.104232
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 15216667,
+              "max_ns": 21334167,
+              "rtf": 0.249892
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 1,
+              "p99_ns": 15216667,
+              "max_ns": 21334167,
+              "rtf": 0.258269
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "spatial",
+        "i": 0,
+        "sha": "bb59026c018fbd56237f5e463b32169f88140afbea858c210b18e1b17d56bed5",
+        "result": {
+          "cpu_s": 0.436361829,
+          "core_fraction": 0.170454,
+          "phase_mean_ms": [
+            4.800043,
+            4.418645,
+            6.328899,
+            4.1095,
+            3.993594
+          ],
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 3,
+              "p99_ns": 17866666,
+              "max_ns": 50169834,
+              "rtf": 0.300848
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 2,
+              "p99_ns": 17244667,
+              "max_ns": 50169834,
+              "rtf": 0.295634
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "baseline",
+        "i": 1,
+        "sha": "cf16de5e5eef8a1adcf16ab2cc245cf8f5ea5f970f6ffe7f589a5c204ed9ab48",
+        "result": {
+          "cpu_s": 0.424055664,
+          "core_fraction": 0.165647,
+          "phase_mean_ms": [
+            2.987101,
+            3.99163,
+            4.160435,
+            4.130435,
+            3.570543
+          ],
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 11068834,
+              "max_ns": 11936833,
+              "rtf": 0.233748
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 11068834,
+              "max_ns": 11936833,
+              "rtf": 0.235502
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 1,
+        "sha": "81d8a920ce067575b3c4c5b311d02bb1705d63eba012cf9cd6732c748799eb7b",
+        "result": {
+          "cpu_s": 0.491152984,
+          "core_fraction": 0.191857,
+          "phase_mean_ms": [
+            4.870862,
+            5.10929,
+            5.055188,
+            6.03058,
+            4.903225
+          ],
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 8,
+              "p99_ns": 25767333,
+              "max_ns": 34671500,
+              "rtf": 0.349723
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 4,
+              "p99_ns": 18701833,
+              "max_ns": 25767333,
+              "rtf": 0.324614
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "spatial",
+        "i": 1,
+        "sha": "bb59026c018fbd56237f5e463b32169f88140afbea858c210b18e1b17d56bed5",
+        "result": {
+          "cpu_s": 0.420740344,
+          "core_fraction": 0.164352,
+          "phase_mean_ms": [
+            3.595065,
+            2.898652,
+            3.152051,
+            3.637239,
+            4.443051
+          ],
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 9693834,
+              "max_ns": 25793833,
+              "rtf": 0.21485
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 1,
+              "p99_ns": 9693834,
+              "max_ns": 25793833,
+              "rtf": 0.221576
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 1,
+        "sha": "dd1f6020c9cad693fea2381329b4f4a12bdf56918b6f37e0a4ef4ddae9c624cb",
+        "result": {
+          "cpu_s": 0.477705995,
+          "core_fraction": 0.186604,
+          "phase_mean_ms": [
+            4.213601,
+            3.970724,
+            3.569891,
+            4.920442,
+            3.877833
+          ],
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 13112500,
+              "max_ns": 14503000,
+              "rtf": 0.257
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 13112500,
+              "max_ns": 14503000,
+              "rtf": 0.256906
+            }
+          }
+        }
+      }
+    ],
+    "stages": [
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 0,
+        "sha": "44b639823707fd9d902960c5170426301fe3f6c6bbd4b485efe17b06ac1e7f4e",
+        "result": {
+          "cpu_s": 0.506671985,
+          "core_fraction": 0.197919,
+          "phase_mean_ms": [
+            5.637297,
+            4.457551,
+            4.701029,
+            4.821935,
+            5.726906
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 347861330,
+            "max_ns": 3910666
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 57183999,
+            "max_ns": 524666
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 82614150,
+            "max_ns": 777166
+          },
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 5,
+              "p99_ns": 24633167,
+              "max_ns": 25503334,
+              "rtf": 0.315289
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 4,
+              "p99_ns": 21497167,
+              "max_ns": 24633167,
+              "rtf": 0.316809
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "baseline",
+        "i": 0,
+        "sha": "d2cd085b8b9355576ee1470bd0f9160b75b8fcf6a10435802314f958656aaad9",
+        "result": {
+          "cpu_s": 0.424727493,
+          "core_fraction": 0.165909,
+          "phase_mean_ms": [
+            3.66913,
+            4.205138,
+            3.190587,
+            3.123754,
+            3.06942
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 298461159,
+            "max_ns": 3316499
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 56083672,
+            "max_ns": 529500
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 52178496,
+            "max_ns": 564499
+          },
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 11366000,
+              "max_ns": 11501834,
+              "rtf": 0.220609
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 10556000,
+              "max_ns": 11501834,
+              "rtf": 0.215725
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 0,
+        "sha": "f0799532d95e3322ad227f4b834f0f0c9695d419f9bac492cb6ab63eabce19ee",
+        "result": {
+          "cpu_s": 0.481737836,
+          "core_fraction": 0.188179,
+          "phase_mean_ms": [
+            4.472036,
+            4.338775,
+            3.719225,
+            3.952804,
+            4.197391
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 328545496,
+            "max_ns": 3314834
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 54949835,
+            "max_ns": 477166
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 80448496,
+            "max_ns": 777502
+          },
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 14235667,
+              "max_ns": 14603500,
+              "rtf": 0.263693
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 10925000,
+              "max_ns": 14235667,
+              "rtf": 0.258503
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "spatial",
+        "i": 0,
+        "sha": "334078e3619dca3a509641ca0cdb73752c700daf5aa1385328303fd52e87c346",
+        "result": {
+          "cpu_s": 0.437574329,
+          "core_fraction": 0.170927,
+          "phase_mean_ms": [
+            5.049804,
+            3.859239,
+            3.497833,
+            4.228804,
+            3.644319
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 308936993,
+            "max_ns": 3437833
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 56061170,
+            "max_ns": 572167
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 54023324,
+            "max_ns": 682166
+          },
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 2,
+              "p99_ns": 17023667,
+              "max_ns": 17337000,
+              "rtf": 0.247485
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 1,
+              "p99_ns": 12392500,
+              "max_ns": 17337000,
+              "rtf": 0.2535
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "baseline",
+        "i": 1,
+        "sha": "d2cd085b8b9355576ee1470bd0f9160b75b8fcf6a10435802314f958656aaad9",
+        "result": {
+          "cpu_s": 0.419753171,
+          "core_fraction": 0.163966,
+          "phase_mean_ms": [
+            2.968587,
+            2.828319,
+            3.078167,
+            3.711985,
+            3.951746
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 295801346,
+            "max_ns": 2974335
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 55325991,
+            "max_ns": 459333
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 50596001,
+            "max_ns": 499500
+          },
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 9038833,
+              "max_ns": 10008000,
+              "rtf": 0.208394
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 9038833,
+              "max_ns": 10008000,
+              "rtf": 0.206735
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 1,
+        "sha": "44b639823707fd9d902960c5170426301fe3f6c6bbd4b485efe17b06ac1e7f4e",
+        "result": {
+          "cpu_s": 0.486205327,
+          "core_fraction": 0.189924,
+          "phase_mean_ms": [
+            4.05887,
+            3.83692,
+            3.827783,
+            4.105935,
+            4.028311
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 332890832,
+            "max_ns": 3404170
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 55666333,
+            "max_ns": 521167
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 79756003,
+            "max_ns": 802334
+          },
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 10380000,
+              "max_ns": 20606834,
+              "rtf": 0.250939
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 8903500,
+              "max_ns": 10380000,
+              "rtf": 0.248223
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "spatial",
+        "i": 1,
+        "sha": "334078e3619dca3a509641ca0cdb73752c700daf5aa1385328303fd52e87c346",
+        "result": {
+          "cpu_s": 0.414624507,
+          "core_fraction": 0.161963,
+          "phase_mean_ms": [
+            2.95292,
+            3.827261,
+            3.538935,
+            3.49116,
+            2.981862
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 291847170,
+            "max_ns": 3130999
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 53537666,
+            "max_ns": 464999
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 51447844,
+            "max_ns": 551000
+          },
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10873833,
+              "max_ns": 14080333,
+              "rtf": 0.214954
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 10873833,
+              "max_ns": 14080333,
+              "rtf": 0.209902
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 1,
+        "sha": "f0799532d95e3322ad227f4b834f0f0c9695d419f9bac492cb6ab63eabce19ee",
+        "result": {
+          "cpu_s": 0.500516836,
+          "core_fraction": 0.195514,
+          "phase_mean_ms": [
+            4.377442,
+            4.379036,
+            5.009898,
+            4.327174,
+            4.364659
+          ],
+          "echo": {
+            "calls": 160,
+            "cpu_ns": 341302494,
+            "max_ns": 4317500
+          },
+          "spectrum": {
+            "calls": 160,
+            "cpu_ns": 56930175,
+            "max_ns": 607667
+          },
+          "guard": {
+            "calls": 160,
+            "cpu_ns": 82920836,
+            "max_ns": 862833
+          },
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 3,
+              "p99_ns": 17706667,
+              "max_ns": 20160166,
+              "rtf": 0.288552
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 3,
+              "p99_ns": 17706667,
+              "max_ns": 20160166,
+              "rtf": 0.280728
+            }
+          }
+        }
+      }
+    ],
+    "paced": [
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 0,
+        "sha": "f0f4c9ad7551f01ed20845a2c85a2e411f6fa835fdbe01b8daa35f325df80ea7",
+        "result": {
+          "cpu_s": 0.498563652,
+          "core_fraction": 0.194751,
+          "phase_mean_ms": [
+            6.896594,
+            4.310312,
+            4.180406,
+            6.735145,
+            4.035696
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 4443001,
+            "max_ns": 4586335,
+            "rtf": 0.191793
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 3,
+            "p99_ns": 22486000,
+            "max_ns": 22711000,
+            "rtf": 0.369008
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 7862500,
+            "max_ns": 11548167,
+            "rtf": 0.042032
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 3,
+            "combined": 0
+          },
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 3,
+              "p99_ns": 22411500,
+              "max_ns": 22605500,
+              "rtf": 0.305484
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 3,
+              "p99_ns": 22411500,
+              "max_ns": 22605500,
+              "rtf": 0.326977
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "baseline",
+        "i": 0,
+        "sha": "4fcebb127a550acd0a1846b79fc82e03a8259825041e0a80f2c6f43aed7052d4",
+        "result": {
+          "cpu_s": 0.440121827,
+          "core_fraction": 0.171923,
+          "phase_mean_ms": [
+            3.616043,
+            6.517102,
+            3.586268,
+            3.819957,
+            4.052167
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 3991166,
+            "max_ns": 4071832,
+            "rtf": 0.167331
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 3,
+            "p99_ns": 25185000,
+            "max_ns": 28277000,
+            "rtf": 0.327194
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 9315000,
+            "max_ns": 12417000,
+            "rtf": 0.0573
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 2,
+            "combined": 1
+          },
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 2,
+              "p99_ns": 25017166,
+              "max_ns": 28167500,
+              "rtf": 0.257067
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 2,
+              "p99_ns": 25017166,
+              "max_ns": 28167500,
+              "rtf": 0.269894
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 0,
+        "sha": "a5b8c1b583ce7067b480a543b887c511285d817a177831fd03b6b194d56498d6",
+        "result": {
+          "cpu_s": 0.504709632,
+          "core_fraction": 0.197152,
+          "phase_mean_ms": [
+            6.611203,
+            4.4805,
+            7.60592,
+            4.876116,
+            4.513507
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 4634165,
+            "max_ns": 4736501,
+            "rtf": 0.195301
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 7,
+            "p99_ns": 20427334,
+            "max_ns": 21496834,
+            "rtf": 0.44161
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 11157667,
+            "max_ns": 11946000,
+            "rtf": 0.09052
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 3,
+            "combined": 4
+          },
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 3,
+              "p99_ns": 18668000,
+              "max_ns": 21413500,
+              "rtf": 0.327034
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 3,
+              "p99_ns": 18668000,
+              "max_ns": 21413500,
+              "rtf": 0.351091
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "spatial",
+        "i": 0,
+        "sha": "0d8bbb9c7dd03a9e3446939d210a7cf421d536ba19f0d425034a6194f0369664",
+        "result": {
+          "cpu_s": 0.441776496,
+          "core_fraction": 0.172569,
+          "phase_mean_ms": [
+            3.576065,
+            4.293725,
+            3.385435,
+            4.266014,
+            3.402471
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 3947834,
+            "max_ns": 4581832,
+            "rtf": 0.167243
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 11117167,
+            "max_ns": 11855834,
+            "rtf": 0.265594
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 7252334,
+            "max_ns": 7727834,
+            "rtf": 0.029048
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 0,
+            "combined": 0
+          },
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 0,
+              "p99_ns": 10555000,
+              "max_ns": 10912500,
+              "rtf": 0.234909
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 7358833,
+              "max_ns": 10912500,
+              "rtf": 0.236546
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "baseline",
+        "i": 1,
+        "sha": "4fcebb127a550acd0a1846b79fc82e03a8259825041e0a80f2c6f43aed7052d4",
+        "result": {
+          "cpu_s": 0.443131988,
+          "core_fraction": 0.173098,
+          "phase_mean_ms": [
+            3.911109,
+            4.501855,
+            3.632471,
+            3.539993,
+            3.31358
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 3935831,
+            "max_ns": 4092333,
+            "rtf": 0.165912
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 9554667,
+            "max_ns": 10577667,
+            "rtf": 0.263595
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 5486667,
+            "max_ns": 5730500,
+            "rtf": 0.027357
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 0,
+            "combined": 0
+          },
+          "run": {
+            "state_bytes": 656200,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 10500000,
+              "max_ns": 20580834,
+              "rtf": 0.239919
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 9481000,
+              "max_ns": 10500000,
+              "rtf": 0.236238
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "baseline",
+        "i": 1,
+        "sha": "f0f4c9ad7551f01ed20845a2c85a2e411f6fa835fdbe01b8daa35f325df80ea7",
+        "result": {
+          "cpu_s": 0.502706501,
+          "core_fraction": 0.19637,
+          "phase_mean_ms": [
+            7.006428,
+            3.845688,
+            4.788573,
+            5.084667,
+            4.291993
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 4454664,
+            "max_ns": 4541001,
+            "rtf": 0.193699
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 1,
+            "p99_ns": 15683667,
+            "max_ns": 17131333,
+            "rtf": 0.336332
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 5750500,
+            "max_ns": 9886667,
+            "rtf": 0.023615
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 0,
+            "combined": 1
+          },
+          "run": {
+            "state_bytes": 654144,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 1,
+              "p99_ns": 15596334,
+              "max_ns": 38933167,
+              "rtf": 0.322412
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 0,
+              "p99_ns": 12153500,
+              "max_ns": 15596334,
+              "rtf": 0.312717
+            }
+          }
+        }
+      },
+      {
+        "k": "A112arm",
+        "m": "spatial",
+        "i": 1,
+        "sha": "0d8bbb9c7dd03a9e3446939d210a7cf421d536ba19f0d425034a6194f0369664",
+        "result": {
+          "cpu_s": 0.450573311,
+          "core_fraction": 0.176005,
+          "phase_mean_ms": [
+            5.095906,
+            6.055326,
+            3.921819,
+            6.486435,
+            4.425131
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 3758165,
+            "max_ns": 4403666,
+            "rtf": 0.170897
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 7,
+            "p99_ns": 24231500,
+            "max_ns": 24477333,
+            "rtf": 0.375798
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 8608167,
+            "max_ns": 10050500,
+            "rtf": 0.050991
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 5,
+            "combined": 2
+          },
+          "run": {
+            "state_bytes": 656216,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 5,
+              "p99_ns": 21262333,
+              "max_ns": 24146000,
+              "rtf": 0.315789
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 5,
+              "p99_ns": 21262333,
+              "max_ns": 24146000,
+              "rtf": 0.324808
+            }
+          }
+        }
+      },
+      {
+        "k": "Larm",
+        "m": "spatial",
+        "i": 1,
+        "sha": "a5b8c1b583ce7067b480a543b887c511285d817a177831fd03b6b194d56498d6",
+        "result": {
+          "cpu_s": 0.510903657,
+          "core_fraction": 0.199572,
+          "phase_mean_ms": [
+            5.476181,
+            5.054681,
+            4.998543,
+            4.068014,
+            5.910652
+          ],
+          "thread_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 4678997,
+            "max_ns": 4712668,
+            "rtf": 0.196221
+          },
+          "response_steady": {
+            "hops": 115,
+            "over_16ms": 4,
+            "p99_ns": 18848000,
+            "max_ns": 20554334,
+            "rtf": 0.379481
+          },
+          "start_lag_steady": {
+            "hops": 115,
+            "over_16ms": 0,
+            "p99_ns": 7371500,
+            "max_ns": 9403167,
+            "rtf": 0.06063
+          },
+          "misses": {
+            "cpu": 0,
+            "late_start": 0,
+            "wall": 2,
+            "combined": 2
+          },
+          "run": {
+            "state_bytes": 654160,
+            "checksum": 3553831057,
+            "accepted": 160,
+            "rejected": 0,
+            "all": {
+              "hops": 160,
+              "over_16ms": 3,
+              "p99_ns": 19634334,
+              "max_ns": 23686666,
+              "rtf": 0.330762
+            },
+            "steady": {
+              "hops": 115,
+              "over_16ms": 2,
+              "p99_ns": 18382000,
+              "max_ns": 19634334,
+              "rtf": 0.318851
+            }
+          }
+        }
+      }
+    ]
+  },
+  "release": false
+}

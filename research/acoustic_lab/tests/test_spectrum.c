@@ -26,6 +26,59 @@ int main(void) {
         CHECK(!spectrum_process(other, pair, H, b));
         CHECK(!memcmp(a,b,sizeof(a)));
     }
+#ifdef TEST_BAND_TRACK
+    /* Coherent harmonics with an independent interference floor. */
+    CHECK(!spectrum_reset(s));
+    unsigned seed=219;
+    double cross=0, power=0;
+    for (int j=0; j<64; ++j) {
+        for (int i=0;i<H;++i) {
+            double phase=6.283185307179586*i/H;
+            double target=900*sin(5*phase)+800*sin(12*phase);
+            for (int ch=0;ch<2;++ch) {
+                seed=1664525u*seed+1013904223u;
+                pair[2*i+ch]=target+(int)(seed>>21)-1024;
+            }
+        }
+        CHECK(!spectrum_process(s,pair,H,a));
+        if (!j) CHECK(!memcmp(a,zero,sizeof(a)));
+        if (j>=32) for (int i=0;i<H;++i) {
+            double phase=6.283185307179586*i/H;
+            double target=900*sin(5*phase)+800*sin(12*phase);
+            cross+=a[i]*target;
+            power+=target*target;
+        }
+    }
+    CHECK(cross>0.8*power);
+#ifdef TEST_EARLY_BAND
+    /* Two weaker common peaks on a diffuse floor. Using whole cycles
+     * per hop aligns the target with the delayed output. */
+    CHECK(!spectrum_reset(s));
+    seed=1139;
+    cross=power=0.;
+    for (int j=0; j<96; ++j) {
+        double target[H];
+        for (int i=0; i<H; ++i) {
+            double phase=6.283185307179586*i/H;
+            target[i]=185*(sin(5*phase)+sin(12*phase));
+            for (int ch=0; ch<2; ++ch) {
+                seed=1664525u*seed+1013904223u;
+                pair[2*i+ch]=target[i]+(int)(seed>>21)-1024;
+            }
+        }
+        CHECK(!spectrum_process(s,pair,H,a));
+        if (j>=32) for (int i=0; i<H; ++i) {
+            cross+=a[i]*target[i];
+            power+=target[i]*target[i];
+        }
+    }
+    CHECK(cross>0.25*power);
+#ifdef TEST_BAND_LIMIT
+    /* Provisional peaks stay bounded, unlike the strict pair above. */
+    CHECK(cross<0.4*power);
+#endif
+#endif
+#endif
     spectrum_destroy(s);
     spectrum_destroy(other);
     return 0;

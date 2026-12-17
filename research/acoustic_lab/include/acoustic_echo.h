@@ -19,7 +19,9 @@ typedef struct {
 acoustic_echo *echo_create(echo_mode mode);
 void echo_destroy(acoustic_echo *s);
 int echo_reset(acoustic_echo *s);
+/* Worst-case allocation, or exact requested bytes for one mode (0 if invalid). */
 size_t echo_state_bytes(void);
+size_t echo_mode_bytes(echo_mode mode);
 int echo_get_stats(const acoustic_echo *s, echo_stats *stats);
 
 /* Planar signed PCM16 in, interleaved double L,R in PCM units out.

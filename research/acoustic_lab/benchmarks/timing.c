@@ -6,6 +6,9 @@
 #include <stdlib.h>
 #include <time.h>
 #include <errno.h>
+#ifdef COST_SWITCH_COUNTS
+#include <sys/resource.h>
+#endif
 
 enum { H=ECHO_HOP, COUNT=160, START=45 };
 #ifdef STAGE_REPORT
@@ -67,6 +70,9 @@ static void summarize(const uint64_t *t, int n) {
 int main(void) {
 #ifdef COST_PACED
     uint64_t thread[COUNT], response[COUNT], release=0;
+#ifdef COST_SWITCH_COUNTS
+    long voluntary[COUNT], involuntary[COUNT];
+#endif
 #endif
     static int16_t ref[COUNT*H], left[H], right[H], out[H];
     uint64_t elapsed[COUNT];
@@ -81,7 +87,11 @@ int main(void) {
 #else
     acoustic_enhancer *s=enhancer_create(ECHO_CORRECTED);
 #endif
+#ifdef COST_PARTITIONED
+    size_t bytes=enhancer_mode_bytes(ECHO_PARTITIONED);
+#else
     size_t bytes=enhancer_state_bytes();
+#endif
 #endif
     if (!s) return 1;
     uint32_t rng=731, hash=2166136261u;
@@ -93,9 +103,35 @@ int main(void) {
         rng=1664525u*rng+1013904223u;
         ref[i]=(int16_t)((int)(rng>>18)-8192);
     }
+#ifdef COST_COLORED
+    /* Reverse traversal keeps past samples intact for the causal FIR. */
+    for (int i=COUNT*H-1;i>=0;--i) {
+        int sum=0;
+        for (int j=0;j<10 && j<=i;++j) sum+=ref[i-j];
+        ref[i]=(int16_t)(sum/5);
+    }
+#endif
     for (int j=0;j<COUNT;++j) {
         for (int i=0;i<H;++i) {
             int t=j*H+i, a=0,b=0;
+#ifdef COST_MOTION
+            if (t>=72) a=3*ref[t-72]/4;
+            if (t>=87) b=23*ref[t-87]/50;
+            if (j>=82 && j<100) {
+                a+=ref[t]/320;
+                b+=(ref[t]+ref[t-1])/640;
+            }
+            left[i]=(int16_t)a;
+            right[i]=(int16_t)b;
+#elif defined(COST_SWITCH)
+            int lag=j<90 ? 173 : 266;
+            if (t>=lag) a=3*ref[t-lag];
+            if (t>lag) b=3*ref[t-lag-1];
+            if (t>=lag+329) a+=ref[t-lag-329];
+            if (t>lag+329) b+=ref[t-lag-330];
+            left[i]=(int16_t)(a/6);
+            right[i]=(int16_t)(b/6);
+#else
             for (int k=0;k<24;++k) {
                 int lag=64+17*k;
                 if (t>=lag) a+=ref[t-lag];
@@ -103,6 +139,7 @@ int main(void) {
             }
             left[i]=(int16_t)(a/10);
             right[i]=(int16_t)(b/12);
+#endif
         }
 #ifdef COST_PACED
         if (!j) release=now_ns();
@@ -112,12 +149,20 @@ int main(void) {
             rc=clock_nanosleep(CLOCK_MONOTONIC,TIMER_ABSTIME,&due,NULL);
         } while (rc==EINTR);
         if (rc) return 6;
+#ifdef COST_SWITCH_COUNTS
+        /* Exclude the deliberate sleep. These samples bracket the clock
+         * reads too, so switches cannot be assigned to a DSP stage. */
+        struct rusage before, after;
+        if (getrusage(RUSAGE_THREAD,&before)) return 6;
+#endif
         struct timespec begin,end;
         if (clock_gettime(CLOCK_THREAD_CPUTIME_ID,&begin)) return 6;
 #endif
         uint64_t start=now_ns();
 #ifdef COST_STREAM
         if (acoustic_stream_process(s,left,right,NULL,NULL,H,out)) return 3;
+#elif defined(COST_MOTION)
+        if (enhancer_process_valid(s,left,right,ref+j*H,j<80 || j>=100,H,out)) return 3;
 #else
         if (enhancer_process(s,left,right,ref+j*H,H,out)) return 3;
 #endif
@@ -126,6 +171,12 @@ int main(void) {
         response[j]=start+elapsed[j]-release;
         release+=16000000;
         if (clock_gettime(CLOCK_THREAD_CPUTIME_ID,&end)) return 6;
+#ifdef COST_SWITCH_COUNTS
+        if (getrusage(RUSAGE_THREAD,&after)) return 6;
+        voluntary[j]=after.ru_nvcsw-before.ru_nvcsw;
+        involuntary[j]=after.ru_nivcsw-before.ru_nivcsw;
+        if (voluntary[j]<0 || involuntary[j]<0) return 6;
+#endif
         thread[j]=(uint64_t)((int64_t)(end.tv_sec-begin.tv_sec)*1000000000+
                              end.tv_nsec-begin.tv_nsec);
 #endif
@@ -155,6 +206,61 @@ int main(void) {
     summarize(thread+START,COUNT-START);
     printf(",\"response_steady\":");
     summarize(response+START,COUNT-START);
+    /* Decompose misses after measurement. Start lag includes backlog from
+     * prior hops. Wall time includes any preemption during processing. */
+    uint64_t lag[COUNT];
+    int cpu_miss=0, late_start=0, wall_miss=0, combined=0;
+    for (int i=START; i<COUNT; ++i) {
+        if (response[i]<elapsed[i]) return 6;
+        lag[i]=response[i]-elapsed[i];
+        if (response[i]<=16000000) continue;
+        if (thread[i]>16000000) ++cpu_miss;
+        else if (lag[i]>=16000000) ++late_start;
+        else if (elapsed[i]>16000000) ++wall_miss;
+        else ++combined;
+    }
+    printf(",\"start_lag_steady\":");
+    summarize(lag+START,COUNT-START);
+    printf(",\"misses\":{\"cpu\":%d,\"late_start\":%d,\"wall\":%d,\"combined\":%d}",
+           cpu_miss,late_start,wall_miss,combined);
+    /* Compute only after the timed run. The previous completion can
+     * explain part of a late start. The rest includes preparation,
+     * timer wakeup and scheduling, without assigning a root cause. */
+    printf(",\"deadline_misses\":[");
+    int printed=0;
+    for (int i=START; i<COUNT; ++i) {
+        if (response[i]<=16000000) continue;
+        uint64_t carry=response[i-1]>16000000 ? response[i-1]-16000000 : 0;
+        if (carry>lag[i]) return 6;
+        printf("%s{\"hop\":%d,\"thread_ns\":%" PRIu64 ",\"wall_ns\":%" PRIu64
+               ",\"carry_ns\":%" PRIu64 ",\"other_start_ns\":%" PRIu64
+               ",\"response_ns\":%" PRIu64 "}",printed++ ? "," : "",i,
+               thread[i],elapsed[i],carry,lag[i]-carry,response[i]);
+    }
+    printf("]");
+    if (printed!=cpu_miss+late_start+wall_miss+combined) return 6;
+#ifdef COST_SWITCH_COUNTS
+    printf(",\"thread_switches\":[");
+    for (int i=START; i<COUNT; ++i) {
+        printf("%s{\"hop\":%d,\"voluntary\":%ld,\"involuntary\":%ld,"
+               "\"thread_ns\":%" PRIu64 ",\"wall_ns\":%" PRIu64
+               ",\"response_ns\":%" PRIu64 "}",i==START ? "" : ",",i,
+               voluntary[i],involuntary[i],thread[i],elapsed[i],response[i]);
+    }
+    printf("]");
+#endif
+#ifdef COST_MOTION
+    printf(",\"motion_thread\":");
+    summarize(thread+80,20);
+    printf(",\"motion_response\":");
+    summarize(response+80,20);
+#endif
+#ifdef COST_SWITCH
+    printf(",\"switch_thread\":");
+    summarize(thread+90,8);
+    printf(",\"switch_response\":");
+    summarize(response+90,8);
+#endif
 #endif
     printf(",\"run\":");
 #endif
@@ -178,6 +284,9 @@ int main(void) {
     enhancer_destroy(s);
 #ifdef COST_SPARSE
     return stats.sparse_updates==26 && !stats.fir_accepted && !stats.fir_rejected ? 0 : 5;
+#elif defined(COST_MOTION)
+    /* The gap and first recovery hop do not update the filter. */
+    return stats.fir_accepted==COUNT-21 && stats.fir_rejected==21 ? 0 : 5;
 #elif defined(COST_PARTITIONED)
 #ifdef ACOUSTIC_TRACK
     return stats.fir_accepted && stats.fir_rejected &&

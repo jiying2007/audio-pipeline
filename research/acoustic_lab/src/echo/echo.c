@@ -20,20 +20,54 @@ typedef struct {
     int active, lag;
     double cross, power;
 } direct_path;
+#ifdef ACOUSTIC_SHADOW
+typedef struct {
+    int lag, tail, wins;
+#ifdef ACOUSTIC_RELOCK
+    int pending;
+#endif
+    double xx, zz, xz, xy, zy, a, b, benefit;
+} shadow_path;
+#endif
 #endif
 typedef struct {
 #ifdef ACOUSTIC_DIRECT
     direct_path direct[2];
+#ifdef ACOUSTIC_GAP_PAIR
+    unsigned quiet_hops;
+#ifdef ACOUSTIC_GAP_LEVEL
+    double render_power;
+#ifdef ACOUSTIC_GAP_ANGLE
+    int near_shift, near_verified;
+#ifdef ACOUSTIC_GAP_TRACK
+    double near_fraction;
+#endif
+#endif
+#endif
+#ifdef ACOUSTIC_SHADOW
+    int gap_shift;
+    double gap_left, gap_right;
+#endif
+#endif
+#ifdef ACOUSTIC_SHADOW
+    shadow_path shadow[2];
+#endif
     int continuous;
 #endif
     int16_t render[CAP], mic[2][CAP];
     int valid, offset, count, use_fir;
+#ifdef ACOUSTIC_IDLE
+    int seen_render;
+#endif
 #ifdef ACOUSTIC_ROTATE
     unsigned projection;
 #endif
 #ifdef ACOUSTIC_REPLAY
     double past_energy[(TAPS+ECHO_HOP-1)/ECHO_HOP];
     int phase, streak;
+#ifdef ACOUSTIC_RECENT
+    unsigned mismatch_hops;
+#endif
 #endif
     tap taps[2*PICKS];
     double previous_error, error;
@@ -41,6 +75,13 @@ typedef struct {
     echo_stats stats;
 } history;
 
+enum {
+    BLOCK=2*ECHO_HOP, BANK=(TAPS+ECHO_HOP-1)/ECHO_HOP, RING=2*BANK,
+    PART_X=RING*BLOCK, PART_WORK=BANK*BLOCK,
+    PART_SCRATCH=2*BLOCK+2*TAPS,
+    PART_STORAGE=PART_X+PART_WORK+PART_SCRATCH
+};
+_Static_assert(PART_STORAGE<3*FIT, "partitioned storage must be smaller");
 struct acoustic_echo {
     echo_mode mode;
     history audio;
@@ -54,14 +95,15 @@ struct acoustic_echo {
 #ifdef ACOUSTIC_CACHE
     uint16_t reverse[SPARSE_N];
 #endif
-    cpx x[FIT], work[FIT], scratch[FIT];
+    cpx *x, *work, *scratch;
     double denom[FIT];
     cpx h[TAPS], gradient[TAPS], direction[TAPS];
 #ifdef ACOUSTIC_SCHEDULED
     cpx active[TAPS];
 #endif
+    cpx storage[];
 };
-_Static_assert(sizeof(acoustic_echo) <= 1536*1024, "echo memory");
+_Static_assert(sizeof(acoustic_echo)+3*FIT*sizeof(cpx) <= 1536*1024, "echo memory");
 _Static_assert(HISTORY+LAG-1 <= SPARSE_N && HISTORY+LAG <= PAST, "history");
 _Static_assert(PART == 2048 && SPARSE_N == 8192, "transform sizes");
 
@@ -83,33 +125,79 @@ static inline cpx root(const cpx *table, int k, int quarter) {
 #ifdef ACOUSTIC_VECTOR
 /* Convert only at FFT boundaries. First two stages have exact roots
  * 1 and -i and leave four adjacent bins for each NEON load. */
-static void vector_block(acoustic_echo *s, cpx *x, int n) {
+static inline void vector_block(acoustic_echo *s, cpx *x, int n,
+                                int zero_tail, int inverse_prefix) {
+#ifdef ACOUSTIC_FIXED_FFT
+    /* Every call operates on a partition. Expose its power-of-two
+     * length here even when the compiler does not inline vector_block. */
+    n=BLOCK;
+#endif
     float *v=s->bins;
+#ifdef ACOUSTIC_PLANAR
+    /* Each transform owns n real and n imaginary floats in the existing
+     * scratch. Keep the butterfly and twiddle arithmetic identical. */
+    float *imag=v+n;
+#endif
     for (int i=0; i<n; i+=4) {
-        cpx a=x[s->order[i]], b=x[s->order[i+1]];
-        cpx c=x[s->order[i+2]], d=x[s->order[i+3]];
+        /* Odd bit-reversed inputs belong to the discarded second half. */
+        cpx a=x[s->order[i]], b=zero_tail ? 0 : x[s->order[i+1]];
+        cpx c=x[s->order[i+2]], d=zero_tail ? 0 : x[s->order[i+3]];
+        if (inverse_prefix) {
+            a=conj(a); b=conj(b); c=conj(c); d=conj(d);
+        }
         cpx u=a+b, w=a-b, y=c+d, z=c-d;
+#ifdef ACOUSTIC_PLANAR
+        v[i]=creal(u)+creal(y);   imag[i]=cimag(u)+cimag(y);
+        v[i+1]=creal(w)+cimag(z); imag[i+1]=cimag(w)-creal(z);
+        v[i+2]=creal(u)-creal(y); imag[i+2]=cimag(u)-cimag(y);
+        v[i+3]=creal(w)-cimag(z); imag[i+3]=cimag(w)+creal(z);
+#else
         v[2*i]=creal(u)+creal(y);       v[2*i+1]=cimag(u)+cimag(y);
         v[2*i+2]=creal(w)+cimag(z);     v[2*i+3]=cimag(w)-creal(z);
         v[2*i+4]=creal(u)-creal(y);     v[2*i+5]=cimag(u)-cimag(y);
         v[2*i+6]=creal(w)-cimag(z);     v[2*i+7]=cimag(w)+creal(z);
+#endif
     }
     for (int h=4; h<n; h*=2)
         for (int i=0; i<n; i+=2*h)
             for (int j=0; j<h; j+=4) {
+#ifdef ACOUSTIC_PLANAR
+                float *p=v+i+j, *q=p+h;
+                float32x4x2_t a={{vld1q_f32(p),vld1q_f32(p+n)}};
+                float32x4x2_t b={{vld1q_f32(q),vld1q_f32(q+n)}};
+                float32x4x2_t t={{vld1q_f32(s->phase+h+j),vld1q_f32(s->phase+n+h+j)}};
+#else
                 float *p=v+2*(i+j), *q=p+2*h;
                 float32x4x2_t a=vld2q_f32(p), b=vld2q_f32(q);
                 float32x4x2_t t=vld2q_f32(s->phase+2*(h+j));
+#endif
                 float32x4_t re=vmlsq_f32(vmulq_f32(b.val[0],t.val[0]),b.val[1],t.val[1]);
                 float32x4_t im=vmlaq_f32(vmulq_f32(b.val[1],t.val[0]),b.val[0],t.val[1]);
                 b.val[0]=vsubq_f32(a.val[0],re);
                 b.val[1]=vsubq_f32(a.val[1],im);
                 a.val[0]=vaddq_f32(a.val[0],re);
                 a.val[1]=vaddq_f32(a.val[1],im);
+#ifdef ACOUSTIC_PLANAR
+                vst1q_f32(p,a.val[0]); vst1q_f32(p+n,a.val[1]);
+                vst1q_f32(q,b.val[0]); vst1q_f32(q+n,b.val[1]);
+#else
                 vst2q_f32(p,a);
                 vst2q_f32(q,b);
+#endif
             }
-    for (int i=0; i<n; ++i) x[i]=v[2*i]+I*v[2*i+1];
+#ifdef ACOUSTIC_PLANAR
+    if (inverse_prefix) {
+        for (int i=0; i<n/2; ++i) x[i]=conj(v[i]+I*imag[i])/n;
+    } else {
+        for (int i=0; i<n; ++i) x[i]=v[i]+I*imag[i];
+    }
+#else
+    if (inverse_prefix) {
+        for (int i=0; i<n/2; ++i) x[i]=conj(v[2*i]+I*v[2*i+1])/n;
+    } else {
+        for (int i=0; i<n; ++i) x[i]=v[2*i]+I*v[2*i+1];
+    }
+#endif
 }
 #endif
 
@@ -117,7 +205,7 @@ static void radix2(acoustic_echo *s, cpx *x, int n) {
 #ifdef ACOUSTIC_BLOCK_CACHE
     if (n==2*ECHO_HOP && s->mode==ECHO_PARTITIONED) {
 #ifdef ACOUSTIC_VECTOR
-        vector_block(s,x,n);
+        vector_block(s,x,n,0,0);
 #else
         for (int i=1; i<n; ++i) {
             int j=s->order[i];
@@ -424,10 +512,109 @@ static void validate_fit(acoustic_echo *s) {
 
 /* Overlap-save MDF. x holds a ring of render spectra, work the two
  * packed microphone filters. These buffers are exclusive to this mode. */
-enum { BLOCK=2*ECHO_HOP, BANK=(TAPS+ECHO_HOP-1)/ECHO_HOP };
 #ifdef ACOUSTIC_DIRECT
 _Static_assert(2*BLOCK+TAPS<=FIT, "partition time-domain taps");
 static cpx *partition_taps(acoustic_echo *s) { return s->scratch+2*BLOCK; }
+#ifdef ACOUSTIC_SHADOW
+/* Predict from preceding hops only. Evaluate both foregrounds before
+ * updating the fit; never feed the selected residual into MDF training. */
+static void shadow_step(acoustic_echo *s, int ch, const int16_t *mic, double *out, int train) {
+    history *h=&s->audio;
+    shadow_path *p=&h->shadow[ch];
+    train=train && h->continuous>=LAG;
+    int refresh=train && (h->stats.fir_accepted+h->stats.fir_rejected)%8==0;
+#ifdef ACOUSTIC_RELOCK
+    if (p->pending || (p->wins>0 && fabs(p->b)>0.2*fabs(p->a))) refresh=0;
+#endif
+    if (refresh) {
+        int lag=0, tail=0;
+        double main_peak=0, tail_peak=0, sum=0;
+        const cpx *t=partition_taps(s);
+        for (int j=0; j<TAPS; ++j) {
+            double x=fabs(ch ? cimag(t[j]) : creal(t[j]));
+            sum+=x*x;
+            if (x>main_peak) { main_peak=x; lag=j; }
+        }
+        for (int j=0; j<TAPS; ++j) {
+            double x=fabs(ch ? cimag(t[j]) : creal(t[j]));
+            if (abs(j-lag)>8 && x>tail_peak) { tail_peak=x; tail=j; }
+        }
+#ifdef ACOUSTIC_HOLD
+        if (p->wins==2 && p->lag==lag && fabs(p->b)>0.2*fabs(p->a))
+            tail=p->tail;
+#endif
+        if (tail_peak>0 && main_peak*main_peak>=0.05*sum &&
+            (p->lag!=lag || p->tail!=tail))
+            *p=(shadow_path){.lag=lag,.tail=tail};
+    }
+    if (p->lag==p->tail) return;
+    const int16_t *ref=h->render+ECHO_HOP+LAG;
+    double current=0, trial=0, raw=0;
+    for (int i=0; i<ECHO_HOP; ++i) {
+        double x=ref[i-p->lag], z=ref[i-p->tail], y=mic[i];
+        double r=y-p->a*x-p->b*z;
+        current+=out[2*i]*out[2*i];
+        trial+=r*r;
+        raw+=y*y;
+        if (train) {
+            p->xx+=x*x; p->zz+=z*z; p->xz+=x*z;
+            p->xy+=x*y; p->zy+=z*y;
+        }
+    }
+#ifdef ACOUSTIC_PROJECT
+    if (p->wins==2 && p->benefit>0 && trial<=2.*raw) {
+        double scale=trial>raw ? sqrt(raw/trial)*(1.-1e-12) : 1.;
+        for (int i=0; i<ECHO_HOP; ++i)
+            out[2*i]=scale*(mic[i]-p->a*ref[i-p->lag]-p->b*ref[i-p->tail]);
+    }
+#else
+    if (p->wins==2 && p->benefit>0 && trial<=raw)
+        for (int i=0; i<ECHO_HOP; ++i)
+            out[2*i]=mic[i]-p->a*ref[i-p->lag]-p->b*ref[i-p->tail];
+#endif
+    p->benefit=0.875*p->benefit+fmin(current,raw)-trial;
+#ifdef ACOUSTIC_RELOCK
+    /* Search once on loss of a validated pair. Curvature deemphasizes
+     * periodic speech. A proposal must earn fresh wins on later hops. */
+    if (p->benefit>0) p->pending=0;
+    else if (p->wins==2 && fabs(p->b)>0.2*fabs(p->a)) p->pending=1;
+    if (train && p->pending) {
+        p->pending=0;
+        double yy=0, best=0;
+        int lag=p->lag;
+        for (int i=2; i<ECHO_HOP; i+=4) {
+            double y=mic[i]-2*mic[i-1]+mic[i-2];
+            yy+=y*y;
+        }
+        for (int j=0; j<TAPS; ++j) {
+            const int16_t *src=ref-j;
+            double xx=0, xy=0;
+            for (int i=2; i<ECHO_HOP; i+=4) {
+                double x=src[i]-2*src[i-1]+src[i-2];
+                double y=mic[i]-2*mic[i-1]+mic[i-2];
+                xx+=x*x;
+                xy+=x*y;
+            }
+            if (xx>0 && xy*xy>best*xx) { best=xy*xy/xx; lag=j; }
+        }
+        int tail=lag+p->tail-p->lag;
+        if (best>0.5*yy && lag!=p->lag && tail>=0 && tail<TAPS) {
+            *p=(shadow_path){.lag=lag,.tail=tail};
+            return;
+        }
+    }
+#endif
+    if (p->benefit<=0) p->wins=0;
+    else if (p->wins<2) ++p->wins;
+    if (!train) return;
+    double det=p->xx*p->zz-p->xz*p->xz;
+    if (det>0.01*p->xx*p->zz) {
+        double a=(p->xy*p->zz-p->zy*p->xz)/det;
+        double b=(p->zy*p->xx-p->xy*p->xz)/det;
+        if (fabs(a)<=2 && fabs(b)<=2) { p->a=a; p->b=b; }
+    }
+}
+#endif
 /* Test the strongest time-domain tap on a completed block. Its scalar
  * least-squares fit can only affect subsequent output blocks. */
 static void direct_validate(acoustic_echo *s, int ch, const int16_t *mic) {
@@ -462,7 +649,6 @@ static void direct_validate(acoustic_echo *s, int ch, const int16_t *mic) {
 }
 #endif
 _Static_assert(BANK*BLOCK<=FIT && 2*BLOCK<=FIT && SPARSE_N%BLOCK==0, "MDF storage");
-enum { RING=2*BANK };
 _Static_assert(RING*BLOCK<=FIT && 2*BLOCK+2*TAPS<=FIT, "partition cache");
 static void estimate_block(acoustic_echo *s, int head, double energy, double *gain) {
     cpx *error=s->scratch;
@@ -502,7 +688,8 @@ static void estimate_block(acoustic_echo *s, int head, double energy, double *ga
 }
 
 static void train_block(acoustic_echo *s, int head, const double *gain,
-                        double energy, const double *losses) {
+                        double energy, const double *losses, int moving) {
+    (void)moving;
     cpx *error=s->scratch, *delta=error+BLOCK;
     (void)energy;
     (void)losses;
@@ -512,7 +699,9 @@ static void train_block(acoustic_echo *s, int head, const double *gain,
         threshold[ch]=3.*sqrt(losses[ch]/(energy*ECHO_HOP));
 #endif
     transform(s,error,BLOCK,0);
-#ifdef ACOUSTIC_STEP_HIGH
+#ifdef ACOUSTIC_FAST_TRACK
+    const double mu=moving ? 2.0 : 1.5;
+#elif defined(ACOUSTIC_STEP_HIGH)
     const double mu=1.75;
 #elif defined(ACOUSTIC_STEP_UP)
     const double mu=1.5;
@@ -525,6 +714,28 @@ static void train_block(acoustic_echo *s, int head, const double *gain,
     average/=BLOCK;
     for (int k=0; k<BLOCK; ++k) s->denom[k]=0.5*(average+s->denom[k]);
 #endif
+#ifdef ACOUSTIC_CONDITION
+    /* A colored render can carry almost no excitation in most bins.
+     * Bound the inverse gain before time-domain support projection. */
+    double peak_power=0.;
+    for (int k=0; k<BLOCK; ++k)
+        if (s->denom[k]>peak_power) peak_power=s->denom[k];
+#ifdef ACOUSTIC_INNOVATION
+    /* Mirror bins together: the complex error packs two real channels. */
+    for (int k=0; k<BLOCK; ++k) {
+        if (s->denom[k]>=peak_power/32.) continue;
+        for (int j=0; j<=BLOCK/2; ++j) {
+            int mirror=(BLOCK-j)%BLOCK;
+            double power=norm2(error[j])+norm2(error[mirror]);
+            if (s->denom[j]<power) s->denom[j]=power;
+            if (s->denom[mirror]<power) s->denom[mirror]=power;
+        }
+        break;
+    }
+#endif
+    for (int k=0; k<BLOCK; ++k)
+        if (s->denom[k]<peak_power/32.) s->denom[k]=peak_power/32.;
+#endif
     for (int k=0; k<BLOCK; ++k) error[k]*=mu/s->denom[k];
 #ifdef ACOUSTIC_ROTATE
     int selected=1+(int)(s->audio.projection++%(BANK-2));
@@ -532,12 +743,20 @@ static void train_block(acoustic_echo *s, int head, const double *gain,
     for (int p=0; p<BANK; ++p) {
         const cpx *x=s->x+((head+RING-p)%RING)*BLOCK;
         for (int k=0; k<BLOCK; ++k) delta[k]=conj(x[k])*error[k];
+#ifdef ACOUSTIC_UNIT_UPDATE
+        /* Without weighting or decay, estimate_block sets every gain
+         * to one. TAIL_POWER affects normalization only. */
+        (void)gain;
+        const double update_gain=1.;
+#else
+        const double update_gain=gain[p];
+#endif
 #if defined(ACOUSTIC_DC_ONLY) && !defined(ACOUSTIC_SUPPORT) && !defined(ACOUSTIC_MOMENTUM)
         if (p==BANK-1) {
             /* Only tap zero survives. Match the inverse FFT sum order. */
             for (int stride=BLOCK/2; stride; stride/=2)
                 for (int k=0; k<stride; ++k) delta[k]+=delta[k+stride];
-            cpx update=gain[p]*delta[0]/BLOCK;
+            cpx update=update_gain*delta[0]/BLOCK;
 #ifdef ACOUSTIC_DIRECT
             partition_taps(s)[LAG]+=update;
 #endif
@@ -549,7 +768,7 @@ static void train_block(acoustic_echo *s, int head, const double *gain,
         /* Constrain the accumulated filter, including all deferred
          * gradients. Projecting only the newest delta would leak wrap. */
         cpx *coeff=s->work+p*BLOCK;
-        for (int k=0; k<BLOCK; ++k) coeff[k]+=gain[p]*delta[k];
+        for (int k=0; k<BLOCK; ++k) coeff[k]+=update_gain*delta[k];
         if (p==0 || p==selected) {
             transform(s,coeff,BLOCK,1);
 #ifdef ACOUSTIC_DIRECT
@@ -560,7 +779,11 @@ static void train_block(acoustic_echo *s, int head, const double *gain,
         }
         continue;
 #endif
+#ifdef ACOUSTIC_HALF
+        vector_block(s,delta,BLOCK,0,1);
+#else
         transform(s,delta,BLOCK,1);
+#endif
         int keep=p==BANK-1 ? TAPS-p*ECHO_HOP : ECHO_HOP;
 #ifdef ACOUSTIC_SUPPORT
         for (int i=0; i<keep; ++i) {
@@ -574,7 +797,9 @@ static void train_block(acoustic_echo *s, int head, const double *gain,
             s->gradient[j]=pending-delta[i];
         }
 #endif
+#ifndef ACOUSTIC_HALF
         memset(delta+keep,0,(BLOCK-keep)*sizeof(cpx));
+#endif
 #ifdef ACOUSTIC_MOMENTUM
         for (int i=0; i<keep; ++i) {
             cpx *last=s->scratch+2*BLOCK+TAPS+p*ECHO_HOP+i;
@@ -583,17 +808,350 @@ static void train_block(acoustic_echo *s, int head, const double *gain,
         }
 #endif
 #ifdef ACOUSTIC_DIRECT
-        for (int i=0; i<keep; ++i) partition_taps(s)[p*ECHO_HOP+i]+=gain[p]*delta[i];
+        for (int i=0; i<keep; ++i) partition_taps(s)[p*ECHO_HOP+i]+=update_gain*delta[i];
 #endif
+#ifdef ACOUSTIC_HALF
+        vector_block(s,delta,BLOCK,1,0);
+#else
         transform(s,delta,BLOCK,0);
-        for (int k=0; k<BLOCK; ++k) s->work[p*BLOCK+k]+=gain[p]*delta[k];
+#endif
+        for (int k=0; k<BLOCK; ++k) s->work[p*BLOCK+k]+=update_gain*delta[k];
     }
 }
 
+#ifdef ACOUSTIC_GAP_PAIR
+#ifdef ACOUSTIC_GAP_ANGLE
+#ifdef ACOUSTIC_GAP_TRACK
+/* Fit a convex two-sample delay on the same predictable prefix. */
+static void gap_fraction(history *a, const double *out, int n) {
+    double best=0.04;
+    for (int d=-3; d<3; ++d) {
+        double total=0., xx=0., xy=0., yy=0.;
+        for (int i=4; i<n-3; ++i) {
+            double left=out[2*(i-d)], right=out[2*i+1];
+            double x=out[2*(i-d-1)]-left, y=right-left;
+            total+=right*right;
+            xx+=x*x;
+            xy+=x*y;
+            yy+=y*y;
+        }
+        if (total<16.*(n-7) || xx<4.*(n-7)) continue;
+        double f=xy/xx, error=(yy-f*xy)/total;
+        if (f>0.1 && f<0.9 && error<best) {
+            a->near_fraction=f;
+            a->near_shift=d;
+            a->near_verified=1;
+            best=error;
+        }
+    }
+}
+
+/* Each aligned pair gives one equation in three left-near samples.
+ * Store its RHS in the right lane, iterating only within this hop. */
+static void gap_fraction_solve(double *out, int shift, int d, double f,
+                               double x, double y, int start, int end) {
+    int diff=shift-d;
+    double p=x*(1.-f), q=x*f, norm=p*p+q*q+y*y;
+    for (int i=start; i<end; ++i)
+        out[2*(i+shift)+1]=x*out[2*(i+shift)+1]-y*out[2*i];
+    for (int i=0; i<ECHO_HOP; ++i) out[2*i]=0.;
+    if (start+diff<1) start=1-diff;
+    if (end+diff>ECHO_HOP) end=ECHO_HOP-diff;
+    for (int pass=0; pass<12; ++pass) {
+        for (int i=start; i<end; ++i) {
+            int j=i+diff;
+            double r=(out[2*(i+shift)+1]+y*out[2*i]-p*out[2*j]-q*out[2*j-2])/norm;
+            out[2*i]-=y*r;
+            out[2*j]+=p*r;
+            out[2*j-2]+=q*r;
+        }
+    }
+    for (int i=0; i<ECHO_HOP; ++i) {
+        int j=i-d;
+        out[2*i+1]=(j>=0 && j<ECHO_HOP ? (1.-f)*out[2*j] : 0.)+
+                   (j>=1 && j<=ECHO_HOP ? f*out[2*j-2] : 0.);
+    }
+}
+
+/* After the prefix, align the direct echoes and subtract. For a
+ * broadband near source the resulting two copies have opposite signs
+ * (equal polarity paths) and separation |echo delay - near delay|. */
+static void gap_late_direction(history *a, const double *out, int shift,
+                               double x, double y, int start, int end) {
+    if (abs(shift)<=3) return;
+    double best=0., second=0.;
+    int hint=0;
+#ifdef ACOUSTIC_GAP_REFRESH
+    double scores[7];
+#endif
+    for (int d=-3; d<=3; ++d) {
+        int lag=abs(shift-d);
+        double cross=0., power=0.;
+        for (int i=start+lag; i<end; ++i) {
+            int j=i-lag;
+            double u=y*out[2*i]-x*out[2*(i+shift)+1];
+            double v=y*out[2*j]-x*out[2*(j+shift)+1];
+            cross+=u*v;
+            power+=u*u+v*v;
+        }
+        double score=(x*y>0. ? -2. : 2.)*cross/(power+1.);
+#ifdef ACOUSTIC_GAP_REFRESH
+        scores[d+3]=score;
+#endif
+        if (score>best) {
+            second=best;
+            best=score;
+            hint=d;
+        } else if (score>second) second=score;
+    }
+#ifdef ACOUSTIC_GAP_REFRESH
+    /* Keep a reliable fractional fit when its dominant tap wins again. */
+    if (a->near_verified && a->near_fraction>0. &&
+        (hint==a->near_shift || hint==a->near_shift+1)) return;
+    if (!a->near_verified && abs(shift)>4) {
+        for (int i=0; i<6; ++i) {
+            double u=scores[i], v=scores[i+1];
+            double other=0.;
+            for (int k=0; k<7; ++k)
+                if (k!=i && k!=i+1 && scores[k]>other) other=scores[k];
+            if (u>other+0.08 && v>other+0.08 &&
+                u+v>0.52 && u>0.21 && v>0.21 && fabs(u-v)<0.15) {
+                a->near_shift=i-3;
+                a->near_fraction=0.5;
+                a->near_verified=1;
+                return;
+            }
+        }
+    }
+#endif
+    if (best>0.3 && best-second>0.15) {
+#ifdef ACOUSTIC_GAP_REFRESH
+        if (a->near_verified && (best<0.38 || best-second<0.25)) return;
+        a->near_fraction=0.;
+#endif
+        a->near_shift=hint;
+        a->near_verified=1;
+    }
+}
+#endif
+/* In the first missing hop both direct delays still point into known
+ * render history for a short prefix. Estimate near delay only there. */
+static void gap_direction(history *a, const double *out) {
+    const direct_path *l=&a->direct[0], *r=&a->direct[1];
+    a->near_shift=0;
+    a->near_verified=0;
+#ifdef ACOUSTIC_GAP_TRACK
+    a->near_fraction=0.;
+#endif
+    if (!l->active || !r->active || a->continuous<LAG) return;
+    int n=l->lag<r->lag ? l->lag : r->lag;
+    if (n>ECHO_HOP) n=ECHO_HOP;
+    if (n<32) return;
+    double best=0., second=0.;
+    for (int d=-3; d<=3; ++d) {
+        double power=0., cross=0.;
+        for (int i=4; i<n-3; ++i) {
+            double x=out[2*i]-out[2*i-2];
+            double y=out[2*(i+d)+1]-out[2*(i+d)-1];
+            power+=x*x+y*y;
+            cross+=x*y;
+        }
+        double score=power>32.*(n-7) ? 2.*cross/power : 0.;
+        if (score>best) {
+            second=best;
+            best=score;
+            a->near_shift=d;
+        } else if (score>second) second=score;
+    }
+    a->near_verified=best>0.90 && best-second>0.10;
+    if (!a->near_verified) a->near_shift=0;
+#ifdef ACOUSTIC_GAP_TRACK
+    if (!a->near_verified && abs(r->lag-l->lag)>4) gap_fraction(a,out,n);
+#endif
+}
+#endif
+/* A zero render can also mean real silence. Only remove a component
+ * matching both previously validated gains and their relative delay.
+ * Never feed these estimates back into adaptation. */
+static void gap_pair(history *a, double energy, const int16_t *left, const int16_t *right,
+                     double *out) {
+    if (energy != 0.) {
+#ifdef ACOUSTIC_GAP_LEVEL
+        if (energy>=1e6)
+            a->render_power+=0.125*(energy/ECHO_HOP-a->render_power);
+#endif
+        unsigned gap=a->quiet_hops;
+        a->quiet_hops=0;
+        if (!gap || gap>32) return;
+    } else {
+        if (a->quiet_hops>=32) {
+            a->quiet_hops=33;
+            return;
+        }
+        ++a->quiet_hops;
+#ifdef ACOUSTIC_GAP_ANGLE
+        if (a->quiet_hops==1) gap_direction(a,out);
+#endif
+    }
+    const direct_path *l=&a->direct[0], *r=&a->direct[1];
+    int shift=r->lag-l->lag;
+    int direct=l->active && r->active;
+    double x, y;
+    if (direct) {
+        x=l->cross/l->power;
+        y=r->cross/r->power;
+    } else {
+#ifdef ACOUSTIC_SHADOW
+        if (!a->quiet_hops || !a->gap_shift) return;
+        shift=a->gap_shift;
+        x=a->gap_left;
+        y=a->gap_right;
+#else
+        return;
+#endif
+    }
+#ifdef ACOUSTIC_GAP_ANGLE
+    if (!shift && (!direct || !a->quiet_hops || !a->near_verified)) return;
+#else
+    if (!shift) return;
+#endif
+    if (abs(shift)>ECHO_HOP/2 || fabs(x)<0.05 || fabs(y)<0.05) return;
+    int start=shift<0 ? -shift : 0, end=shift>0 ? ECHO_HOP-shift : ECHO_HOP;
+    double norm=x*x+y*y, mismatch=0., power=0., current=0.;
+    for (int i=start; i<end; ++i) {
+        double u=out[2*i], v=out[2*(i+shift)+1];
+        current+=u*u+v*v;
+        if (!direct) { u=left[i]; v=right[i+shift]; }
+        double d=y*u-x*v;
+        mismatch+=d*d;
+        power+=u*u+v*v;
+    }
+#ifdef ACOUSTIC_GAP_LEVEL
+    /* Spatial agreement alone does not distinguish a quieter source
+     * at the same direction from continuing playback. */
+    if (direct && power<0.02*norm*(end-start)*a->render_power) return;
+#endif
+    if (power<1e6 || mismatch>norm*current) return;
+#ifdef ACOUSTIC_GAP_NEAR
+    /* For two direct paths and a centered near signal, the weaker
+     * channel equals near + q*(strong - near) at the matching delay.
+     * Traverse within this hop in the direction of the stable inverse. */
+    int separate=mismatch>norm*(end-start);
+#ifdef ACOUSTIC_GAP_TRACK
+    /* Switching to pair projection at a quiet tail leaves the two
+     * unpaired edges exposed. Keep the conditioned inverse instead. */
+    if (shift && fmin(fabs(x),fabs(y))<=0.85*fmax(fabs(x),fabs(y))) separate=1;
+#endif
+    if (direct && a->quiet_hops && separate &&
+        mismatch<0.003*norm*power) {
+#ifdef ACOUSTIC_GAP_TRACK
+#ifdef ACOUSTIC_GAP_REFRESH
+        if (mismatch>norm*(end-start)*16.)
+#else
+        if (!a->near_verified && mismatch>norm*(end-start)*16.)
+#endif
+            gap_late_direction(a,out,shift,x,y,start,end);
+        if (a->near_fraction>0. && abs(shift)>4) {
+            gap_fraction_solve(out,shift,a->near_shift,a->near_fraction,x,y,start,end);
+            return;
+        }
+#endif
+        int strong=fabs(x)>fabs(y) ? 0 : 1;
+        double q=strong ? x/y : y/x;
+#ifdef ACOUSTIC_GAP_ANGLE
+        /* A distinct time shift gives a triangular finite-hop solve.
+         * Do not carry reconstruction error into the next hop. */
+        if (fabs(q)>0.85 && !a->near_verified) return;
+#else
+        if (fabs(q)>0.85) return;
+#endif
+        int delta=strong ? -shift : shift;
+        int offset=0;
+#ifdef ACOUSTIC_GAP_ANGLE
+        offset=strong ? -a->near_shift : a->near_shift;
+        if (delta==offset) {
+            /* Coincident delays require independent gain vectors. */
+            if (!delta && a->near_verified && fabs(1.-q)>=0.25) {
+                for (int i=0; i<ECHO_HOP; ++i) {
+                    double *p=out+2*i;
+                    double near=(p[1-strong]-q*p[strong])/(1.-q);
+                    p[0]=p[1]=near;
+                }
+            }
+            return;
+        }
+#endif
+        double *u=out+strong, *v=out+1-strong;
+        for (int j=0; j<ECHO_HOP; ++j) {
+            int i=delta>offset ? j : ECHO_HOP-1-j;
+            int prev=i-delta;
+            int known=prev+offset;
+            if (prev<0 || prev>=ECHO_HOP || known<0 || known>=ECHO_HOP) v[2*i]=0.;
+            else v[2*i]-=q*(u[2*prev]-v[2*known]);
+        }
+#ifdef ACOUSTIC_GAP_ANGLE
+        if (fabs(q)>0.85 && !offset) {
+            /* Each delayed chain has one unknown boundary value. Its
+             * contribution is proportional to 1,q,q²,... . Remove the
+             * projection onto that vector to minimize residual energy. */
+            for (int j=0; j<abs(delta); ++j) {
+                int start=delta>0 ? j : ECHO_HOP-1-j;
+                double cross=0., scale=0., weight=1.;
+                for (int i=start; i>=0 && i<ECHO_HOP; i+=delta) {
+                    cross+=weight*v[2*i];
+                    scale+=weight*weight;
+                    weight*=q;
+                }
+                weight=cross/scale;
+                for (int i=start; i>=0 && i<ECHO_HOP; i+=delta) {
+                    v[2*i]-=weight;
+                    weight*=q;
+                }
+            }
+        }
+#endif
+        for (int i=0; i<ECHO_HOP; ++i) {
+            int j=i+offset;
+            u[2*i]=j>=0 && j<ECHO_HOP ? v[2*j] : 0.;
+        }
+        return;
+    }
+#endif
+    if (!shift || mismatch>norm*(end-start)) return;
+    for (int i=start; i<end; ++i) {
+        double *u=out+2*i, *v=out+2*(i+shift)+1;
+        if (!direct) { *u=left[i]; *v=right[i+shift]; }
+        double common=(x*(*u)+y*(*v))/norm;
+        *u-=x*common;
+        *v-=y*common;
+    }
+}
+#endif
 static void partitioned(acoustic_echo *s, const int16_t *left, const int16_t *right,
                         const int16_t *render, double *residual) {
     history *a=&s->audio;
     int head=a->offset;
+#ifdef ACOUSTIC_IDLE
+    /* Only a pristine filter and all-zero ring are safe to bypass. Even
+     * one nonzero sample may have a delayed tail, regardless of power. */
+    if (!a->seen_render) {
+        for (int i=0; i<ECHO_HOP; ++i) {
+            if (render[i]) { a->seen_render=1; break; }
+        }
+        if (!a->seen_render) {
+            for (int i=0; i<ECHO_HOP; ++i) {
+                residual[2*i]=left[i];
+                residual[2*i+1]=right[i];
+            }
+            a->offset=(head+1)%RING;
+#ifdef ACOUSTIC_REPLAY
+            a->phase=(a->phase+1)%REPLAY_PERIOD;
+#endif
+            ++a->stats.fir_rejected;
+            return;
+        }
+    }
+#endif
     cpx *current=s->x+head*BLOCK, *error=s->scratch;
     double energy=0;
     for (int i=0; i<ECHO_HOP; ++i) {
@@ -633,6 +1191,41 @@ static void partitioned(acoustic_echo *s, const int16_t *left, const int16_t *ri
         error[i]=0;
         error[ECHO_HOP+i]=e;
     }
+#ifdef ACOUSTIC_SHADOW
+#ifdef ACOUSTIC_GAP_PAIR
+    /* Capture the last verified geometry before missing input can
+     * invalidate the shadow confidence. Require both paths to agree. */
+    if (energy==0. && !a->quiet_hops) {
+        const shadow_path *l=&a->shadow[0], *r=&a->shadow[1];
+        a->gap_shift=0;
+        if (l->wins==2 && r->wins==2 && r->lag-l->lag==r->tail-l->tail &&
+            fabs(l->a*r->b-r->a*l->b)<0.001) {
+            a->gap_shift=r->lag-l->lag;
+            a->gap_left=l->a;
+            a->gap_right=r->a;
+        }
+    }
+#endif
+    shadow_step(s,0,left,residual,energy>=1e6);
+    shadow_step(s,1,right,residual+1,energy>=1e6);
+#endif
+#ifdef ACOUSTIC_GAP_PAIR
+    gap_pair(a,energy,left,right,residual);
+#endif
+#ifdef ACOUSTIC_BOUND
+    /* Protect only the output. Keep the unmodified prediction error for
+     * adaptation so a stale filter can still converge after a path switch. */
+    for (int ch=0; ch<2; ++ch) {
+        const int16_t *in=ch ? right : left;
+        double excess=0;
+        for (int i=0; i<ECHO_HOP; ++i) {
+            double y=residual[2*i+ch];
+            excess+=y*y-(double)in[i]*in[i];
+        }
+        if (excess>0)
+            for (int i=0; i<ECHO_HOP; ++i) residual[2*i+ch]=in[i];
+    }
+#endif
     int freeze=energy<1e6;
 #ifdef ACOUSTIC_DIRECT
     if (!freeze) {
@@ -671,16 +1264,47 @@ static void partitioned(acoustic_echo *s, const int16_t *left, const int16_t *ri
     int slot=head%BANK;
     double past=a->past_energy[slot];
     a->past_energy[slot]=freeze ? 0 : energy;
+#ifdef ACOUSTIC_RECENT
+    if (freeze) a->mismatch_hops=0;
+    else if (err<=0.01*(mic+1.)) {
+        if (a->mismatch_hops) --a->mismatch_hops;
+    } else if (a->mismatch_hops<4*BANK) ++a->mismatch_hops;
+#endif
     if (freeze) a->streak=0;
     else if (a->streak<2*BANK) ++a->streak;
     a->phase=(a->phase+1)%REPLAY_PERIOD;
+#endif
+#ifdef ACOUSTIC_DIAGNOSTIC_STOP
+    /* Offline counterfactual only. Leave prediction and path checks running. */
+    if (a->stats.fir_accepted+a->stats.fir_rejected >= ACOUSTIC_DIAGNOSTIC_STOP)
+        freeze=1;
 #endif
     if (freeze) {
         ++a->stats.fir_rejected;
         return;
     }
     ++a->stats.fir_accepted;
-    train_block(s,head,gain,energy,losses);
+    int moving=0;
+#ifdef ACOUSTIC_RECENT
+    /* Older examples lag a changing path. Suppress delayed training
+     * only under persistent mismatch with broadband excitation. */
+#ifdef ACOUSTIC_FAST_TRACK
+    if (a->mismatch_hops==4*BANK) {
+#else
+    if (!a->phase && a->mismatch_hops==4*BANK) {
+#endif
+        double total=0., peak=0.;
+        for (int k=0; k<BLOCK; ++k) {
+            total+=s->denom[k];
+            if (s->denom[k]>peak) peak=s->denom[k];
+        }
+        if (peak*BLOCK<6.*total) {
+            past=0.;
+            moving=1;
+        }
+    }
+#endif
+    train_block(s,head,gain,energy,losses,moving);
 #ifdef ACOUSTIC_REPLAY
     int16_t *ml=a->mic[0]+slot*ECHO_HOP, *mr=a->mic[1]+slot*ECHO_HOP;
     if (!a->phase && a->streak>BANK && past>0) {
@@ -694,7 +1318,7 @@ static void partitioned(acoustic_echo *s, const int16_t *left, const int16_t *ri
             losses[0]+=creal(e)*creal(e);
             losses[1]+=cimag(e)*cimag(e);
         }
-        train_block(s,old,gain,past,losses);
+        train_block(s,old,gain,past,losses,0);
     }
     memcpy(ml,left,ECHO_HOP*sizeof(*left));
     memcpy(mr,right,ECHO_HOP*sizeof(*right));
@@ -703,9 +1327,12 @@ static void partitioned(acoustic_echo *s, const int16_t *left, const int16_t *ri
 
 acoustic_echo *echo_create(echo_mode mode) {
     if (mode!=ECHO_SPARSE && mode!=ECHO_CORRECTED && mode!=ECHO_PARTITIONED) return NULL;
-    acoustic_echo *s=calloc(1,sizeof(*s));
+    acoustic_echo *s=calloc(1,echo_mode_bytes(mode));
     if (!s) return NULL;
     s->mode=mode;
+    s->x=s->storage;
+    s->work=s->x+(mode==ECHO_PARTITIONED ? PART_X : FIT);
+    s->scratch=s->work+(mode==ECHO_PARTITIONED ? PART_WORK : FIT);
 #ifdef ACOUSTIC_CACHE
     for (int i=1; i<SPARSE_N; ++i)
         s->reverse[i]=(s->reverse[i/2]>>1) | ((i&1)*(SPARSE_N/2));
@@ -724,8 +1351,13 @@ acoustic_echo *echo_create(echo_mode mode) {
                 s->h[half+k]=root(s->radix,k*(SPARSE_N/(2*half)),SPARSE_N/4);
 #ifdef ACOUSTIC_VECTOR
         for (int i=1; i<BLOCK; ++i) {
+#ifdef ACOUSTIC_PLANAR
+            s->phase[i]=creal(s->h[i]);
+            s->phase[BLOCK+i]=cimag(s->h[i]);
+#else
             s->phase[2*i]=creal(s->h[i]);
             s->phase[2*i+1]=cimag(s->h[i]);
+#endif
         }
 #endif
     }
@@ -734,19 +1366,18 @@ acoustic_echo *echo_create(echo_mode mode) {
 }
 
 void echo_destroy(acoustic_echo *s) { free(s); }
-size_t echo_state_bytes(void) { return sizeof(acoustic_echo); }
+size_t echo_mode_bytes(echo_mode mode) {
+    if (mode!=ECHO_SPARSE && mode!=ECHO_CORRECTED && mode!=ECHO_PARTITIONED) return 0;
+    return sizeof(acoustic_echo)+(mode==ECHO_PARTITIONED ? PART_STORAGE : 3*FIT)*sizeof(cpx);
+}
+size_t echo_state_bytes(void) { return echo_mode_bytes(ECHO_CORRECTED); }
 int echo_reset(acoustic_echo *s) {
     if (!s) return -1;
     memset(&s->audio,0,sizeof(s->audio));
     if (s->mode==ECHO_PARTITIONED) {
-        memset(s->x,0,sizeof(s->x));
-        memset(s->work,0,sizeof(s->work));
+        memset(s->storage,0,PART_STORAGE*sizeof(cpx));
         memset(s->gradient,0,sizeof(s->gradient));
         memset(s->direction,0,sizeof(s->direction));
-        memset(s->scratch,0,sizeof(s->scratch));
-#ifdef ACOUSTIC_DIRECT
-        memset(partition_taps(s),0,TAPS*sizeof(cpx));
-#endif
     }
     return 0;
 }

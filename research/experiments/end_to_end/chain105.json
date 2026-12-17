@@ -1,0 +1,2392 @@
+{
+  "id": "FE-CHAIN-105",
+  "base": "34dd988de403c7eab730a11ceef686c4499e460d plus 104 R",
+  "preregistration": [
+    "FE-CHAIN-105 34dd988de403c7eab730a11ceef686c4499e460d plus 104 R. Independent experiments. G: validated single paths may survive a zero render gap. Remove only the matched dual-channel component on paired samples with different delays and ADC-scale mismatch, never train on synthesis. Reject any new loss on near/silence/double, check unrelated generated direct delays, true silence, gap with near, recovery and prefix. M: dual-mic time-varying diffuse noise and centered speech can benefit from subband mid-side statistics instead of a broadband flat gain. Freeze independent synthetic development seeds 10501/10502; compare noise-only attenuation and speech SI-SDR in moving noise, no new original gate failures. Up to 3 per direction. Original 18+35, 160 speech development, 8 numeric, 4 held tracking (no tuning), 300s/command, two ARM trials/mode 160 hops 30s nice 19 if connected, 16ms & 100x unchanged. No defaults.\na5e281fef5c88de43bad3883ba2f9e6bd93a21906d09e9264697dc5ec61d921e  research/acoustic_lab/src/echo/echo.c\n882e4d953b90ffe8f48b95addeaf5190001f9d59bd2484fc717a98625c8b535a  research/acoustic_lab/src/noise/spectrum.c\n7eac492cb31f890c1e3a6cb9609fa4ed6879909a2ea950417d90a6bc1fb2b700  research/experiments/end_to_end/chain104.json",
+    "M1 relative to R: 3-bin common/side exponential power ratio above 12 in flat attenuation, protect band and smooth gain. Retain if both synthetic SI-SDR improve and standalone noise attenuation losses <=0.3 dB, original gates unchanged. M2 if needed require stable broadband condition to avoid noise leakage. M3 if required test suppressing incoherent bins during hold. Separate combined verification.",
+    "M1 rejected: startup nonuniform gain leaked into first silent hop, motor phase lag falsely passed. M2 require previous initialized spectrum and two separated (>4 bins) strong common bands above 20:1; no output when no corroboration. Same gates.",
+    "M3 on M2: keep 2 separated 20:1 confirmation. Once confirmed, widen restoration to lower-contrast bins by changing gain ramp only, 4:1 to 12:1. No change to activation criteria, silence or history. Require higher development SI-SDR both views and original regressions.",
+    "G2 relative G1. At return the first samples still correspond to missing render. Permit one last paired projection on first nonzero hop after a short gap only, same strict mismatch. Require recovery gains and no other failures. M3 implementation use discarded negative-frequency scratch to avoid per-hop stack growth, check identical outputs.",
+    "G3 on G2 plus fixed M3. Dual reflections failed to benefit. Snapshot a winning two-reflection model only if both lags share a nonzero shift and proportional gains before zero render. Check aligned microphone ADC mismatch each zero hop, project paired samples only, never increase foreground energy. Retain only if original 18 gap benefits both seeds, no new failures, no change to G2 direct/weak stress. Same budgets."
+  ],
+  "source_sha256": "5b367fdb25a9790891960d93e3754bb3407751de8a56e484487f9cfcbc190fea  research/acoustic_lab/CMakeLists.txt\nb436d4828913a5d4d2f5c1d99de6d9ed0ec1248f7ea0efa63669e77fca1c4caa  research/acoustic_lab/src/echo/echo.c\nfbcf83b51ac9d0a2d6fd9bac2cd7f54b5985aa2ccd8c7f493e05a694961c456c  research/acoustic_lab/src/noise/spectrum.c\nc9fd75f448852b69106e24ec0e75d9c0c439a717b44ac2376c7b6052d1c18893  research/acoustic_lab/tests/test_partition.c\n51d1dc72b2d217c94d7d632e018b1ed679b9c9a33534c0172f5d668bd06bbb11  research/acoustic_lab/tests/test_spectrum.c\n07e0cb670dedd485507518a97f62adc25f6c9e7137f37c27777cecd28e2938bb  tools/codex_assets/acoustic_lab/gap_motion.py",
+  "host_flags": "-DACOUSTIC_SCHEDULED=ON -DACOUSTIC_COMPACT=ON -DACOUSTIC_FINITE=ON -DACOUSTIC_PAIR=ON -DACOUSTIC_BALANCE=ON -DACOUSTIC_FREEZE=ON -DACOUSTIC_PATH_GUARD=ON -DACOUSTIC_TAIL_POWER=ON -DACOUSTIC_STEP_UP=ON -DACOUSTIC_DC_ONLY=ON -DACOUSTIC_BLOCK_CACHE=ON -DACOUSTIC_DIRECT=ON -DACOUSTIC_CONTINUITY=ON -DACOUSTIC_REPLAY=ON -DACOUSTIC_REPLAY_PERIOD=3 -DACOUSTIC_BOUND=ON -DACOUSTIC_CONDITION=ON -DACOUSTIC_INNOVATION=ON -DACOUSTIC_SHADOW=ON -DACOUSTIC_RESERVE=ON -DACOUSTIC_IDLE=ON -DACOUSTIC_ACTIVITY=ON -DACOUSTIC_PROJECT=ON -DACOUSTIC_HOLD=ON -DACOUSTIC_RELOCK=ON -DACOUSTIC_ONSET=ON -DACOUSTIC_GAP_PAIR=ON -DACOUSTIC_BAND_TRACK=ON",
+  "arm_extra": "-DACOUSTIC_VECTOR=ON -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -static",
+  "device": {
+    "status": "BLOCKED",
+    "reason": "No route to host",
+    "attempts": 2
+  },
+  "screen": {
+    "R": {
+      "probes": {
+        "10501": {
+          "gap_db": 0.06181177437586893,
+          "return_db": 27.99086625167344,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.24495946861557819,
+          "sisdr": -4.427796909025916
+        },
+        "10502": {
+          "gap_db": 0.09267834494346393,
+          "return_db": 25.6207570015994,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.0846955386856625,
+          "sisdr": -9.107401301791732
+        }
+      }
+    },
+    "G1": {
+      "probes": {
+        "10501": {
+          "gap_db": 12.28262476312352,
+          "return_db": 27.99086625167344,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.24495946861557819,
+          "sisdr": -4.427796909025916
+        },
+        "10502": {
+          "gap_db": 15.275143559486581,
+          "return_db": 25.6207570015994,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.0846955386856625,
+          "sisdr": -9.107401301791732
+        }
+      },
+      "external_failures": [],
+      "external_gap_db": [
+        8.70100901590569,
+        8.660742369313425
+      ]
+    },
+    "G2": {
+      "probes": {
+        "10501": {
+          "gap_db": 12.28262476312352,
+          "return_db": 39.412993723453255,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.24495946861557819,
+          "sisdr": -4.427796909025916
+        },
+        "10502": {
+          "gap_db": 15.275143559486581,
+          "return_db": 38.17603692197527,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.0846955386856625,
+          "sisdr": -9.107401301791732
+        }
+      }
+    },
+    "M1": {
+      "probes": "rejected: spectrum delay or prefix",
+      "external_failures": [
+        [
+          484,
+          "motor",
+          "residual"
+        ],
+        [
+          485,
+          "motor",
+          "residual"
+        ]
+      ],
+      "external_gap_db": [
+        8.70100901590569,
+        8.660742369313425
+      ],
+      "motor_db": [
+        11.60586658988452,
+        12.319808720465538
+      ]
+    },
+    "M2": {
+      "probes": {
+        "10501": {
+          "gap_db": 0.06181177437586893,
+          "return_db": 27.99086625167344,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.42551299715055557,
+          "sisdr": -0.32763718639899053
+        },
+        "10502": {
+          "gap_db": 0.09267834494346393,
+          "return_db": 25.6207570015994,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.39097167328261945,
+          "sisdr": -1.1539430196517377
+        }
+      },
+      "external_failures": [],
+      "external_gap_db": [
+        8.70100901590569,
+        8.660742369313425
+      ]
+    },
+    "M3": {
+      "probes": {
+        "10501": {
+          "gap_db": 0.06181177437586893,
+          "return_db": 27.99086625167344,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.7252800724191196,
+          "sisdr": 3.555890535774458
+        },
+        "10502": {
+          "gap_db": 0.09267834494346393,
+          "return_db": 25.6207570015994,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.70664422689562,
+          "sisdr": 3.595973624816672
+        }
+      },
+      "external_failures": [],
+      "external_gap_db": [
+        8.70100901590569,
+        8.660742369313425
+      ]
+    },
+    "C": {
+      "probes": {
+        "10501": {
+          "gap_db": 12.28262476312352,
+          "return_db": 39.412993723453255,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.7252800724191196,
+          "sisdr": 3.555890535774458
+        },
+        "10502": {
+          "gap_db": 15.275143559486581,
+          "return_db": 38.17603692197527,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.70664422689562,
+          "sisdr": 3.595973624816672
+        }
+      },
+      "external_failures": [],
+      "external_gap_db": [
+        8.70100901590569,
+        8.660742369313425
+      ]
+    },
+    "G3": {
+      "probes": {
+        "10501": {
+          "gap_db": 12.28262476312352,
+          "return_db": 39.412993723453255,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.7252800724191196,
+          "sisdr": 3.555890535774458
+        },
+        "10502": {
+          "gap_db": 15.275143559486581,
+          "return_db": 38.17603692197527,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.70664422689562,
+          "sisdr": 3.595973624816672
+        }
+      },
+      "external_failures": [],
+      "external_gap_db": [
+        31.60956413714496,
+        31.76498568320243
+      ]
+    },
+    "sanF": {
+      "probes": {
+        "10501": {
+          "gap_db": 12.28262476312352,
+          "return_db": 39.412993723453255,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.7252800724191196,
+          "sisdr": 3.555890535774458
+        },
+        "10502": {
+          "gap_db": 15.275143559486581,
+          "return_db": 38.17603692197527,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.70664422689562,
+          "sisdr": 3.595973624816672
+        }
+      }
+    },
+    "uniform": {
+      "probes": {
+        "10501": {
+          "gap_db": 12.28262476312352,
+          "return_db": 39.412993723453255,
+          "talk_error_rms": 1523.6874906161709,
+          "noise_db": 32.036388018167735,
+          "gain": 0.7252800724191196,
+          "sisdr": 3.555890535774458
+        },
+        "10502": {
+          "gap_db": 15.275143559486581,
+          "return_db": 38.17603692197527,
+          "talk_error_rms": 1505.4122082929532,
+          "noise_db": 32.03470488352857,
+          "gain": 0.70664422689562,
+          "sisdr": 3.595973624816672
+        }
+      }
+    }
+  },
+  "modes": {
+    "baseline": {
+      "arm_state_bytes": 654096,
+      "host": {
+        "rows": {
+          "484": {
+            "clean": {
+              "clips": 0,
+              "sha256": "2f48fec19ce86c693d85a8c22d9607ac5b258f53be088a94baa9b36c1a77144a",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7781419337944,
+              "input": "d00e1dbf9e65e999f6464a02dafa91de12b7ab62ddd685f959a6de5998f467ea",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "09b82a870948319022159e82434c9dc9293264dee55417cad0756a04f8c6438c",
+              "silent": false,
+              "raw_db": 40.94952820647122,
+              "corrected_db": 40.94952820647122,
+              "input": "faa92e8b9276cb6afa791e1d364becfc3d79ccbd5dd7b7540f41c42a1244d263",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "baa25b1e1ab410ceb633ed4c62ca3e0badf79b7371055bf38d9e86d49873cb19",
+              "silent": false,
+              "raw_db": 32.50903051641595,
+              "corrected_db": 32.50903051641595,
+              "input": "25bfdb8537a21e84b8341fc7ff28c256e5161f2930865d97e7183772f8969f7d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "31fac0f37fb585ce622bf291e2de69ad1d4fe70643c974dadc8df320dbd0336a",
+              "silent": false,
+              "raw_db": 103.29220489634355,
+              "corrected_db": 103.29220489634355,
+              "input": "e9153fe74f94280144f3621889823c3dfb6f6b814d6ae904d947635688dbffab",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "060545b3b93a7b32292afac73e1d0f17040b3705d420862d274119b4a3184e90",
+              "silent": false,
+              "raw_db": 31.60956413714496,
+              "corrected_db": 31.60956413714496,
+              "input": "6b3ff8db85a87136a068a85c1ff85cdb6201ce6f5ad2df5dc1f2a637c8ba5df9",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "94adc0bb41817f73b8398fa98a34288ebea7bb4a5259ba41ab6220707fc99788",
+              "silent": false,
+              "raw_db": 15.106966475657664,
+              "corrected_db": 15.106966475657664,
+              "input": "ac1c991b078d7509acf9cf4f72042646970d431a63efbdde5cc49d1d942e84a4",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "241afba6c3789e22c5e37c4036259f5f0d781ade7da50dd0047c605f16f79ec7",
+              "silent": false,
+              "projection": 0.9994635514377922,
+              "relative_db": -0.004660783254875963,
+              "sisdr": 49.18490335338588,
+              "input": "6ba957425276ca7fce50f16ab6836494e5e032a6f36abe86aaf647602d4e0567",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "b36d05efac56d92660fca41a59be42089382c0947b8d607b777bdef4c197d2cb",
+              "silent": false,
+              "projection": 0.9997321069802299,
+              "relative_db": -0.0023272009388948336,
+              "sisdr": 49.73941849674247,
+              "input": "5cfd97648ad9b83d2de82ffd9af2dedcad562542f9bde8653e72666570cc5ffa",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "2992d8387a1d7a9d80d3b936b3ee092649adfabb0036e1e0fde98ea81582611f",
+              "silent": false,
+              "projection": 0.9673027891158931,
+              "relative_db": -0.28875119964742807,
+              "sisdr": 14.900383751010736,
+              "input": "0b5c938af68faa11845a94481914df3397fdd1f78f2e17f637d23db92dc23dfa",
+              "lag": 512
+            }
+          },
+          "485": {
+            "clean": {
+              "clips": 0,
+              "sha256": "27f8406e239bcf34a4c965ecee26bf4b45140f66857ed024607dba664a56b89b",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7746429862998,
+              "input": "2cb2a621f60942887a36c5d4046cf015b19117c24fe76c9f820d2d2061cfb201",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "74a997a0746a4351c24da9b922b16a210699193150b4726d3868aeb83e18c497",
+              "silent": false,
+              "raw_db": 39.419394760864165,
+              "corrected_db": 39.419394760864165,
+              "input": "bae7a06ffcec75bf62cbf866e5ce460fee2e117b12cd40b407bcbc55838de4cc",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "7ad5c7c47d90f3305290a68c9acf7c6bb9b22a17b30f49996bfd8f8469316974",
+              "silent": false,
+              "raw_db": 32.512468832819266,
+              "corrected_db": 32.512468832819266,
+              "input": "4baa5b1c4f9ae5fa8aaf8172f9604b2d10a73f26cd78b495f1c2d24aee44af1d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "14b3e39d8eeac24b1cac59369f210bf066352f25f55d067354c27d4e34560701",
+              "silent": false,
+              "raw_db": 109.32394277246411,
+              "corrected_db": 109.32394277246411,
+              "input": "7d00d6efab7a39b480cb8d800260fa0041b1e5ecb9907392f750e936dd7504fd",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "be10a3a862198adbe7fe89b8af6de5cdd4e5305c294d7bc51320610b895a93b8",
+              "silent": false,
+              "raw_db": 31.76498568320243,
+              "corrected_db": 31.76498568320243,
+              "input": "56cd68e27fcd21621f7d1fec732868523ed1f856956e4a460df3247ce0d1ab17",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "d56c9b54c65712ac31d8fa5f852bd3a60f56b8cb847f3bcbf70cb75087a1532b",
+              "silent": false,
+              "raw_db": 14.881223710276288,
+              "corrected_db": 14.881223710276288,
+              "input": "2a3120aa951abcff976aab955d8a457b190138d616a9139a4c5c987335cf643f",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "50168456550b328cb13499ad83b5f237934ae3925b75ddc84bbfb289bafdbe2c",
+              "silent": false,
+              "projection": 0.9994201222393435,
+              "relative_db": -0.005038215148309036,
+              "sisdr": 47.25466196972754,
+              "input": "c553e78302b0b2e9d89dca2c78d019b9db5c1b005f928846a5210170e92e6128",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "9939e04772df57c40626623c6d7c6270a1845b69463f5eb948afa8d4808c8005",
+              "silent": false,
+              "projection": 0.9997251565433158,
+              "relative_db": -0.00238758805401164,
+              "sisdr": 48.03975439755866,
+              "input": "6ca95430df1ae1ff222d18c529ab0cc0ef4a5975f14457a686a16a704daf8049",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "e6abc0cc8f8755831f0f033803f24cc25089aa55d1b4d636a9023a254d9e1da6",
+              "silent": false,
+              "projection": 0.9634006182077891,
+              "relative_db": -0.3238615867521161,
+              "sisdr": 14.853567191357271,
+              "input": "a4da41c1d056ecfaedbd16004dd6d10dd418369b56260b083f95bb052ff6f436",
+              "lag": 512
+            }
+          }
+        },
+        "failures": [],
+        "binary_sha256": "6b5bdb953c25dc9ea786ccd95b115fba72a8e51128329d08013f2bf3548c7604"
+      },
+      "sanitizer_failures": [],
+      "speech": {
+        "passed": 134,
+        "digest": "5a7a6a534047f4fb0e3b1c4a7781183320b708dc9271fbfd76ac8bf84c75cdf8",
+        "unchanged": true,
+        "failures": [
+          [
+            26,
+            [
+              "onset"
+            ]
+          ],
+          [
+            40,
+            [
+              "onset"
+            ]
+          ],
+          [
+            41,
+            [
+              "onset"
+            ]
+          ],
+          [
+            44,
+            [
+              "onset"
+            ]
+          ],
+          [
+            45,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            46,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            50,
+            [
+              "gain"
+            ]
+          ],
+          [
+            54,
+            [
+              "onset"
+            ]
+          ],
+          [
+            66,
+            [
+              "onset"
+            ]
+          ],
+          [
+            67,
+            [
+              "onset"
+            ]
+          ],
+          [
+            77,
+            [
+              "sisdr",
+              "onset"
+            ]
+          ],
+          [
+            78,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            106,
+            [
+              "onset"
+            ]
+          ],
+          [
+            120,
+            [
+              "onset"
+            ]
+          ],
+          [
+            121,
+            [
+              "onset"
+            ]
+          ],
+          [
+            124,
+            [
+              "sisdr",
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            125,
+            [
+              "gain"
+            ]
+          ],
+          [
+            130,
+            [
+              "onset"
+            ]
+          ],
+          [
+            134,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            136,
+            [
+              "gain"
+            ]
+          ],
+          [
+            137,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            146,
+            [
+              "onset"
+            ]
+          ],
+          [
+            147,
+            [
+              "gain"
+            ]
+          ],
+          [
+            156,
+            [
+              "onset"
+            ]
+          ],
+          [
+            157,
+            [
+              "gain"
+            ]
+          ],
+          [
+            158,
+            [
+              "gain",
+              "onset"
+            ]
+          ]
+        ]
+      },
+      "prior_extended_failures": [],
+      "extended": {
+        "rows": {
+          "484": {
+            "clean": {
+              "clips": 0,
+              "sha256": "2f48fec19ce86c693d85a8c22d9607ac5b258f53be088a94baa9b36c1a77144a",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7781419337944,
+              "input": "d00e1dbf9e65e999f6464a02dafa91de12b7ab62ddd685f959a6de5998f467ea",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "09b82a870948319022159e82434c9dc9293264dee55417cad0756a04f8c6438c",
+              "silent": false,
+              "raw_db": 40.94952820647122,
+              "corrected_db": 40.94952820647122,
+              "input": "faa92e8b9276cb6afa791e1d364becfc3d79ccbd5dd7b7540f41c42a1244d263",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "baa25b1e1ab410ceb633ed4c62ca3e0badf79b7371055bf38d9e86d49873cb19",
+              "silent": false,
+              "raw_db": 32.50903051641595,
+              "corrected_db": 32.50903051641595,
+              "input": "25bfdb8537a21e84b8341fc7ff28c256e5161f2930865d97e7183772f8969f7d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "31fac0f37fb585ce622bf291e2de69ad1d4fe70643c974dadc8df320dbd0336a",
+              "silent": false,
+              "raw_db": 103.29220489634355,
+              "corrected_db": 103.29220489634355,
+              "input": "e9153fe74f94280144f3621889823c3dfb6f6b814d6ae904d947635688dbffab",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "060545b3b93a7b32292afac73e1d0f17040b3705d420862d274119b4a3184e90",
+              "silent": false,
+              "raw_db": 31.60956413714496,
+              "corrected_db": 31.60956413714496,
+              "input": "6b3ff8db85a87136a068a85c1ff85cdb6201ce6f5ad2df5dc1f2a637c8ba5df9",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "94adc0bb41817f73b8398fa98a34288ebea7bb4a5259ba41ab6220707fc99788",
+              "silent": false,
+              "raw_db": 15.106966475657664,
+              "corrected_db": 15.106966475657664,
+              "input": "ac1c991b078d7509acf9cf4f72042646970d431a63efbdde5cc49d1d942e84a4",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "241afba6c3789e22c5e37c4036259f5f0d781ade7da50dd0047c605f16f79ec7",
+              "silent": false,
+              "projection": 0.9994635514377922,
+              "relative_db": -0.004660783254875963,
+              "sisdr": 49.18490335338588,
+              "input": "6ba957425276ca7fce50f16ab6836494e5e032a6f36abe86aaf647602d4e0567",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "b36d05efac56d92660fca41a59be42089382c0947b8d607b777bdef4c197d2cb",
+              "silent": false,
+              "projection": 0.9997321069802299,
+              "relative_db": -0.0023272009388948336,
+              "sisdr": 49.73941849674247,
+              "input": "5cfd97648ad9b83d2de82ffd9af2dedcad562542f9bde8653e72666570cc5ffa",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "2992d8387a1d7a9d80d3b936b3ee092649adfabb0036e1e0fde98ea81582611f",
+              "silent": false,
+              "projection": 0.9673027891158931,
+              "relative_db": -0.28875119964742807,
+              "sisdr": 14.900383751010736,
+              "input": "0b5c938af68faa11845a94481914df3397fdd1f78f2e17f637d23db92dc23dfa",
+              "lag": 512
+            }
+          },
+          "485": {
+            "clean": {
+              "clips": 0,
+              "sha256": "27f8406e239bcf34a4c965ecee26bf4b45140f66857ed024607dba664a56b89b",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7746429862998,
+              "input": "2cb2a621f60942887a36c5d4046cf015b19117c24fe76c9f820d2d2061cfb201",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "74a997a0746a4351c24da9b922b16a210699193150b4726d3868aeb83e18c497",
+              "silent": false,
+              "raw_db": 39.419394760864165,
+              "corrected_db": 39.419394760864165,
+              "input": "bae7a06ffcec75bf62cbf866e5ce460fee2e117b12cd40b407bcbc55838de4cc",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "7ad5c7c47d90f3305290a68c9acf7c6bb9b22a17b30f49996bfd8f8469316974",
+              "silent": false,
+              "raw_db": 32.512468832819266,
+              "corrected_db": 32.512468832819266,
+              "input": "4baa5b1c4f9ae5fa8aaf8172f9604b2d10a73f26cd78b495f1c2d24aee44af1d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "14b3e39d8eeac24b1cac59369f210bf066352f25f55d067354c27d4e34560701",
+              "silent": false,
+              "raw_db": 109.32394277246411,
+              "corrected_db": 109.32394277246411,
+              "input": "7d00d6efab7a39b480cb8d800260fa0041b1e5ecb9907392f750e936dd7504fd",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "be10a3a862198adbe7fe89b8af6de5cdd4e5305c294d7bc51320610b895a93b8",
+              "silent": false,
+              "raw_db": 31.76498568320243,
+              "corrected_db": 31.76498568320243,
+              "input": "56cd68e27fcd21621f7d1fec732868523ed1f856956e4a460df3247ce0d1ab17",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "d56c9b54c65712ac31d8fa5f852bd3a60f56b8cb847f3bcbf70cb75087a1532b",
+              "silent": false,
+              "raw_db": 14.881223710276288,
+              "corrected_db": 14.881223710276288,
+              "input": "2a3120aa951abcff976aab955d8a457b190138d616a9139a4c5c987335cf643f",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "50168456550b328cb13499ad83b5f237934ae3925b75ddc84bbfb289bafdbe2c",
+              "silent": false,
+              "projection": 0.9994201222393435,
+              "relative_db": -0.005038215148309036,
+              "sisdr": 47.25466196972754,
+              "input": "c553e78302b0b2e9d89dca2c78d019b9db5c1b005f928846a5210170e92e6128",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "9939e04772df57c40626623c6d7c6270a1845b69463f5eb948afa8d4808c8005",
+              "silent": false,
+              "projection": 0.9997251565433158,
+              "relative_db": -0.00238758805401164,
+              "sisdr": 48.03975439755866,
+              "input": "6ca95430df1ae1ff222d18c529ab0cc0ef4a5975f14457a686a16a704daf8049",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "e6abc0cc8f8755831f0f033803f24cc25089aa55d1b4d636a9023a254d9e1da6",
+              "silent": false,
+              "projection": 0.9634006182077891,
+              "relative_db": -0.3238615867521161,
+              "sisdr": 14.853567191357271,
+              "input": "a4da41c1d056ecfaedbd16004dd6d10dd418369b56260b083f95bb052ff6f436",
+              "lag": 512
+            }
+          },
+          "490": {
+            "echo": {
+              "clips": 0,
+              "sha256": "dc47218f9d28b35ffd994d576a19123b17bc01017ce67b27c80210a826cce52b",
+              "silent": false,
+              "raw_db": 21.355281818882986,
+              "corrected_db": 21.355281818882986,
+              "input": "dbc561eadd9c3372cca045738d68028672e02aa424af2ac2e316ffe568a6b85e",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "1460e06379a4c9659830bd29277e39a38f3f35b610731d3b68fe43f55c14cd9a",
+              "silent": false,
+              "projection": 0.9805863971118421,
+              "relative_db": -0.17028271333751704,
+              "sisdr": 7.219827866976587,
+              "input": "9d8a5084d5d99fd4e2a28fdde581940110939675859b7a3d1225c37072e5385a",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "da7d7da9079de205ff6c5f5b787505385e46cdbc3a7a431cca6278d2e3e60a9a",
+              "silent": false,
+              "projection": 0.9877849739033119,
+              "relative_db": -0.10675169146087411,
+              "sisdr": -4.3860713916111465,
+              "input": "83f84690b366d059c4c3e8da4e10eceb5b8ee15b2875e714886c2abedfd5c105",
+              "lag": 512
+            }
+          },
+          "491": {
+            "echo": {
+              "clips": 0,
+              "sha256": "e9f23de9bedf0d22c352d7dc01d9bd0c2e01b3ed4b029ae8e2b3664a99bbe70b",
+              "silent": false,
+              "raw_db": 21.647156030919646,
+              "corrected_db": 21.647156030919646,
+              "input": "ccbbb07146ac56b67eb355a31b630c01ac7b182f6dc0b9ca7fe778b8bc5bd3bc",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "cbe36c5ac4b43e12fd803e7c8e14dfee2ce4b35ab14e9c1d12a0fef48ee2e341",
+              "silent": false,
+              "projection": 0.9799145033736132,
+              "relative_db": -0.17623628886079798,
+              "sisdr": 5.256659687509114,
+              "input": "1328d4179b8b52637953904c51f9967a1c0cadb1c9df5fa321fe0637eb6b665e",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "5b696c66b31d7032e6ff068a83b57dc299e142bbbf7fe98302b4a0fef37085c0",
+              "silent": false,
+              "projection": 0.9988186818751734,
+              "relative_db": -0.010266864270781155,
+              "sisdr": -4.908099639368615,
+              "input": "cfaab9b6574b28020dae09676b7294205e02694c185002af924a81c4cfa86bb6",
+              "lag": 512
+            }
+          },
+          "493": {
+            "common": {
+              "clips": 0,
+              "sha256": "8f1f295ef337292f91b94704d7d823b08fd29d1cd2cc920c61b78663f7f6c88b",
+              "silent": false,
+              "raw_db": 3.0360098676359257,
+              "corrected_db": 3.0360098676359257,
+              "input": "6faa1e5df9938cec1395a3a8b35ed2f476e0a6a329ef304426827e2609f27dc3",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "5118beb52903f2a320c47159c515151cda09564eb156186c6342d1369e64e179",
+              "silent": false,
+              "projection": 1.012713178102561,
+              "relative_db": 0.10972922694039097,
+              "sisdr": 7.864558259776281,
+              "input": "ff235106314fcb4a2b0ab577a501ebf87837301b69660aa6c6e04cf7ef2161dc",
+              "lag": 512
+            },
+            "vowel": {
+              "clips": 0,
+              "sha256": "19d361ef10a659bfdc92ab8b65dd79a549988dcdd30c1aa153d162ba47adb48a",
+              "silent": false,
+              "projection": 0.9999993931950206,
+              "relative_db": -0.000005270642681594742,
+              "sisdr": 71.88213402054073,
+              "input": "b9772ebb77ffa1e159e654bccb4e4ccd9d3e9968ffaddd89608029b56416432b",
+              "lag": 512
+            }
+          },
+          "494": {
+            "common": {
+              "clips": 0,
+              "sha256": "3100d5d240ed159d053edec081d01d7988b5ee8cb3a81e84192ee3fb7da8e703",
+              "silent": false,
+              "raw_db": 4.055367285764284,
+              "corrected_db": 4.055367285764284,
+              "input": "06c9cb556c396a956e184b85d27e67c10ee9df34bff9e68626b055a6601c90ba",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "125fca8c1a56ad302754e1b5e07ee0692436e9f524656158c74db16de5d5df7f",
+              "silent": false,
+              "projection": 1.0112156467680964,
+              "relative_db": 0.09687561853816946,
+              "sisdr": 7.796622458535758,
+              "input": "1d909895966de2b4a7fd97616913ad9b733ef4d7294f2df108389d83c67cf7ce",
+              "lag": 512
+            },
+            "vowel": {
+              "clips": 0,
+              "sha256": "19d361ef10a659bfdc92ab8b65dd79a549988dcdd30c1aa153d162ba47adb48a",
+              "silent": false,
+              "projection": 0.9999993931950206,
+              "relative_db": -0.000005270642681594742,
+              "sisdr": 71.88213402054073,
+              "input": "b9772ebb77ffa1e159e654bccb4e4ccd9d3e9968ffaddd89608029b56416432b",
+              "lag": 512
+            }
+          }
+        },
+        "angle": {
+          "clips": 0,
+          "sha256": "fddb33a74bdffc25019c395ce5dcfbfbd6810663eab1988a474320139ff0d42b",
+          "silent": false,
+          "projection": 0.9307113200645063,
+          "relative_db": -0.6237000762791609,
+          "sisdr": 17.085797194771594
+        },
+        "controls": {
+          "498": [
+            {
+              "start": 2,
+              "old": {
+                "sisdr": 10.257372515921915,
+                "gain": 1.005616628025861,
+                "onset": 0.9813308674697079,
+                "noise": 53.905684281113004,
+                "clips": 0,
+                "sha256": "3f450a34d7d9e74b62a4f5d90d88d03e967737e18b54d3af27acfaf1dfd89233"
+              },
+              "new": {
+                "sisdr": 10.25727538046003,
+                "gain": 1.0056046866115627,
+                "onset": 0.9813504321279785,
+                "noise": 48.32250867532697,
+                "clips": 0,
+                "sha256": "85b7e73aa9b85d4687c4215452207bb498ff0b1e304f7bb06d49fd22ae8d94a6"
+              },
+              "failures": []
+            },
+            {
+              "start": 5,
+              "old": {
+                "sisdr": -2.3846977508975584,
+                "gain": 1.0202425605432481,
+                "onset": 0.9683143014318749,
+                "noise": 53.905684281113004,
+                "clips": 0,
+                "sha256": "3f450a34d7d9e74b62a4f5d90d88d03e967737e18b54d3af27acfaf1dfd89233"
+              },
+              "new": {
+                "sisdr": -2.3601501024216702,
+                "gain": 1.0201177759324873,
+                "onset": 0.9662461117462267,
+                "noise": 48.32250867532697,
+                "clips": 0,
+                "sha256": "85b7e73aa9b85d4687c4215452207bb498ff0b1e304f7bb06d49fd22ae8d94a6"
+              },
+              "failures": []
+            }
+          ],
+          "499": [
+            {
+              "start": 2,
+              "old": {
+                "sisdr": 9.955525057175905,
+                "gain": 0.9898113560232635,
+                "onset": 0.9923044940381481,
+                "noise": 54.06992852164679,
+                "clips": 0,
+                "sha256": "6978dae5471de08e49ab2f6a9e82192b4b36ab0a35efca058da0da1568f826c2"
+              },
+              "new": {
+                "sisdr": 9.955295845363523,
+                "gain": 0.9897926506187159,
+                "onset": 0.9923062584364164,
+                "noise": 49.0899299769114,
+                "clips": 0,
+                "sha256": "e0d720c041f77447da9d19a8aff5b97e3fd9f854f8e878219244ea593d713b52"
+              },
+              "failures": []
+            },
+            {
+              "start": 5,
+              "old": {
+                "sisdr": -2.109684111371976,
+                "gain": 1.054348739448572,
+                "onset": 1.1635248371602203,
+                "noise": 54.06992852164679,
+                "clips": 0,
+                "sha256": "6978dae5471de08e49ab2f6a9e82192b4b36ab0a35efca058da0da1568f826c2"
+              },
+              "new": {
+                "sisdr": -2.1098913295593533,
+                "gain": 1.0542900963386865,
+                "onset": 1.163445167221414,
+                "noise": 49.0899299769114,
+                "clips": 0,
+                "sha256": "e0d720c041f77447da9d19a8aff5b97e3fd9f854f8e878219244ea593d713b52"
+              },
+              "failures": []
+            }
+          ]
+        },
+        "failures": [],
+        "binary_sha256": "6b5bdb953c25dc9ea786ccd95b115fba72a8e51128329d08013f2bf3548c7604"
+      },
+      "arm": {
+        "rows": {
+          "484": {
+            "clean": {
+              "clips": 0,
+              "sha256": "2f48fec19ce86c693d85a8c22d9607ac5b258f53be088a94baa9b36c1a77144a",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7781419337944,
+              "input": "d00e1dbf9e65e999f6464a02dafa91de12b7ab62ddd685f959a6de5998f467ea",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "09b82a870948319022159e82434c9dc9293264dee55417cad0756a04f8c6438c",
+              "silent": false,
+              "raw_db": 40.94952820647122,
+              "corrected_db": 40.94952820647122,
+              "input": "faa92e8b9276cb6afa791e1d364becfc3d79ccbd5dd7b7540f41c42a1244d263",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "baa25b1e1ab410ceb633ed4c62ca3e0badf79b7371055bf38d9e86d49873cb19",
+              "silent": false,
+              "raw_db": 32.50903051641595,
+              "corrected_db": 32.50903051641595,
+              "input": "25bfdb8537a21e84b8341fc7ff28c256e5161f2930865d97e7183772f8969f7d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "266ff158ae360dab055537a7b9c85ad745121c9b9d34968851adb56e29e4c148",
+              "silent": false,
+              "raw_db": 103.29220489634355,
+              "corrected_db": 103.29220489634355,
+              "input": "e9153fe74f94280144f3621889823c3dfb6f6b814d6ae904d947635688dbffab",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "c4cacfa8207ae3c07aa0277f14537105a4ffaf8cadbab662905773a2d6bdfb19",
+              "silent": false,
+              "raw_db": 31.60956413714496,
+              "corrected_db": 31.60956413714496,
+              "input": "6b3ff8db85a87136a068a85c1ff85cdb6201ce6f5ad2df5dc1f2a637c8ba5df9",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "b6e5a36e3e08a3ef491e71986554b955c6e2524392b47923e3a7277f84e26b1b",
+              "silent": false,
+              "raw_db": 15.106991122637588,
+              "corrected_db": 15.106991122637588,
+              "input": "ac1c991b078d7509acf9cf4f72042646970d431a63efbdde5cc49d1d942e84a4",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "90af188976deab58992b93ed93a2c2c1dee1f3be359fef0f0f726e6d6974df59",
+              "silent": false,
+              "projection": 0.9994635514377922,
+              "relative_db": -0.004660783254875963,
+              "sisdr": 49.18490335338588,
+              "input": "6ba957425276ca7fce50f16ab6836494e5e032a6f36abe86aaf647602d4e0567",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "b36d05efac56d92660fca41a59be42089382c0947b8d607b777bdef4c197d2cb",
+              "silent": false,
+              "projection": 0.9997321069802299,
+              "relative_db": -0.0023272009388948336,
+              "sisdr": 49.73941849674247,
+              "input": "5cfd97648ad9b83d2de82ffd9af2dedcad562542f9bde8653e72666570cc5ffa",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "2992d8387a1d7a9d80d3b936b3ee092649adfabb0036e1e0fde98ea81582611f",
+              "silent": false,
+              "projection": 0.9673027891158931,
+              "relative_db": -0.28875119964742807,
+              "sisdr": 14.900383751010736,
+              "input": "0b5c938af68faa11845a94481914df3397fdd1f78f2e17f637d23db92dc23dfa",
+              "lag": 512
+            }
+          },
+          "485": {
+            "clean": {
+              "clips": 0,
+              "sha256": "27f8406e239bcf34a4c965ecee26bf4b45140f66857ed024607dba664a56b89b",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7746429862998,
+              "input": "2cb2a621f60942887a36c5d4046cf015b19117c24fe76c9f820d2d2061cfb201",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "74a997a0746a4351c24da9b922b16a210699193150b4726d3868aeb83e18c497",
+              "silent": false,
+              "raw_db": 39.419394760864165,
+              "corrected_db": 39.419394760864165,
+              "input": "bae7a06ffcec75bf62cbf866e5ce460fee2e117b12cd40b407bcbc55838de4cc",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "7ad5c7c47d90f3305290a68c9acf7c6bb9b22a17b30f49996bfd8f8469316974",
+              "silent": false,
+              "raw_db": 32.512468832819266,
+              "corrected_db": 32.512468832819266,
+              "input": "4baa5b1c4f9ae5fa8aaf8172f9604b2d10a73f26cd78b495f1c2d24aee44af1d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "9e09173b093728ceefc1093df531d27fa489f4c5a7b3d19df8e9213d1ef34059",
+              "silent": false,
+              "raw_db": 109.32394277246411,
+              "corrected_db": 109.32394277246411,
+              "input": "7d00d6efab7a39b480cb8d800260fa0041b1e5ecb9907392f750e936dd7504fd",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "83d409c2678b12bedf725287dff111fba26902cd6ccb669d3c0e1adca41e272c",
+              "silent": false,
+              "raw_db": 31.76498568320243,
+              "corrected_db": 31.76498568320243,
+              "input": "56cd68e27fcd21621f7d1fec732868523ed1f856956e4a460df3247ce0d1ab17",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "fad42317ae06824a9f50ede2b4c58c69ec8f8de53e5c1359278ea6ca87e3b30c",
+              "silent": false,
+              "raw_db": 14.88121773554397,
+              "corrected_db": 14.88121773554397,
+              "input": "2a3120aa951abcff976aab955d8a457b190138d616a9139a4c5c987335cf643f",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "1aa1d5810e3db4b059db6cc447876c0277b5fbe563e2baa728656d307e68d320",
+              "silent": false,
+              "projection": 0.9994201222393435,
+              "relative_db": -0.005038215148309036,
+              "sisdr": 47.25466196972754,
+              "input": "c553e78302b0b2e9d89dca2c78d019b9db5c1b005f928846a5210170e92e6128",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "cd7070e297b8f44f504f50596707ffcccfc4dcaf313e911df17407f95b94a51a",
+              "silent": false,
+              "projection": 0.9997251565433158,
+              "relative_db": -0.00238758805401164,
+              "sisdr": 48.03975439755866,
+              "input": "6ca95430df1ae1ff222d18c529ab0cc0ef4a5975f14457a686a16a704daf8049",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "e6abc0cc8f8755831f0f033803f24cc25089aa55d1b4d636a9023a254d9e1da6",
+              "silent": false,
+              "projection": 0.9634006182077891,
+              "relative_db": -0.3238615867521161,
+              "sisdr": 14.853567191357271,
+              "input": "a4da41c1d056ecfaedbd16004dd6d10dd418369b56260b083f95bb052ff6f436",
+              "lag": 512
+            }
+          }
+        },
+        "failures": [],
+        "binary_sha256": "e7f0838aad292549d23af96915d0e844b68830f6a73ebe72072500c1187dd7d0"
+      }
+    },
+    "spatial": {
+      "arm_state_bytes": 654112,
+      "host": {
+        "rows": {
+          "484": {
+            "clean": {
+              "clips": 0,
+              "sha256": "2f48fec19ce86c693d85a8c22d9607ac5b258f53be088a94baa9b36c1a77144a",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7781419337944,
+              "input": "d00e1dbf9e65e999f6464a02dafa91de12b7ab62ddd685f959a6de5998f467ea",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "f8cce1048cc44b323363765b7a98b2803cbf35c5c5d189f78d9885bf080d5ba6",
+              "silent": false,
+              "raw_db": 41.41153234958772,
+              "corrected_db": 41.41153234958772,
+              "input": "faa92e8b9276cb6afa791e1d364becfc3d79ccbd5dd7b7540f41c42a1244d263",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "f6637cef8cb9963c0f91f59d5ff28ca95d52d6025e07f6d0e357b60aeeaa137d",
+              "silent": false,
+              "raw_db": 32.50903051641595,
+              "corrected_db": 32.50903051641595,
+              "input": "25bfdb8537a21e84b8341fc7ff28c256e5161f2930865d97e7183772f8969f7d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "31fac0f37fb585ce622bf291e2de69ad1d4fe70643c974dadc8df320dbd0336a",
+              "silent": false,
+              "raw_db": 103.29220489634355,
+              "corrected_db": 103.29220489634355,
+              "input": "e9153fe74f94280144f3621889823c3dfb6f6b814d6ae904d947635688dbffab",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "060545b3b93a7b32292afac73e1d0f17040b3705d420862d274119b4a3184e90",
+              "silent": false,
+              "raw_db": 31.60956413714496,
+              "corrected_db": 31.60956413714496,
+              "input": "6b3ff8db85a87136a068a85c1ff85cdb6201ce6f5ad2df5dc1f2a637c8ba5df9",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "94adc0bb41817f73b8398fa98a34288ebea7bb4a5259ba41ab6220707fc99788",
+              "silent": false,
+              "raw_db": 15.106966475657664,
+              "corrected_db": 15.106966475657664,
+              "input": "ac1c991b078d7509acf9cf4f72042646970d431a63efbdde5cc49d1d942e84a4",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "241afba6c3789e22c5e37c4036259f5f0d781ade7da50dd0047c605f16f79ec7",
+              "silent": false,
+              "projection": 0.9994635514377922,
+              "relative_db": -0.004660783254875963,
+              "sisdr": 49.18490335338588,
+              "input": "6ba957425276ca7fce50f16ab6836494e5e032a6f36abe86aaf647602d4e0567",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "b36d05efac56d92660fca41a59be42089382c0947b8d607b777bdef4c197d2cb",
+              "silent": false,
+              "projection": 0.9997321069802299,
+              "relative_db": -0.0023272009388948336,
+              "sisdr": 49.73941849674247,
+              "input": "5cfd97648ad9b83d2de82ffd9af2dedcad562542f9bde8653e72666570cc5ffa",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "2992d8387a1d7a9d80d3b936b3ee092649adfabb0036e1e0fde98ea81582611f",
+              "silent": false,
+              "projection": 0.9673027891158931,
+              "relative_db": -0.28875119964742807,
+              "sisdr": 14.900383751010736,
+              "input": "0b5c938af68faa11845a94481914df3397fdd1f78f2e17f637d23db92dc23dfa",
+              "lag": 512
+            }
+          },
+          "485": {
+            "clean": {
+              "clips": 0,
+              "sha256": "27f8406e239bcf34a4c965ecee26bf4b45140f66857ed024607dba664a56b89b",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7746429862998,
+              "input": "2cb2a621f60942887a36c5d4046cf015b19117c24fe76c9f820d2d2061cfb201",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "9a0f8269c881fe1303deead11c8d7ba292acd3f77ccbc5eb6ead718fa962c577",
+              "silent": false,
+              "raw_db": 39.638827803394676,
+              "corrected_db": 39.638827803394676,
+              "input": "bae7a06ffcec75bf62cbf866e5ce460fee2e117b12cd40b407bcbc55838de4cc",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "1dfeec49687555ac5a57116da8fc47c32e8f5ccd8cf97e331a5feeb3ed5d89d2",
+              "silent": false,
+              "raw_db": 32.512468832819266,
+              "corrected_db": 32.512468832819266,
+              "input": "4baa5b1c4f9ae5fa8aaf8172f9604b2d10a73f26cd78b495f1c2d24aee44af1d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "14b3e39d8eeac24b1cac59369f210bf066352f25f55d067354c27d4e34560701",
+              "silent": false,
+              "raw_db": 109.32394277246411,
+              "corrected_db": 109.32394277246411,
+              "input": "7d00d6efab7a39b480cb8d800260fa0041b1e5ecb9907392f750e936dd7504fd",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "be10a3a862198adbe7fe89b8af6de5cdd4e5305c294d7bc51320610b895a93b8",
+              "silent": false,
+              "raw_db": 31.76498568320243,
+              "corrected_db": 31.76498568320243,
+              "input": "56cd68e27fcd21621f7d1fec732868523ed1f856956e4a460df3247ce0d1ab17",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "d56c9b54c65712ac31d8fa5f852bd3a60f56b8cb847f3bcbf70cb75087a1532b",
+              "silent": false,
+              "raw_db": 14.881223710276288,
+              "corrected_db": 14.881223710276288,
+              "input": "2a3120aa951abcff976aab955d8a457b190138d616a9139a4c5c987335cf643f",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "50168456550b328cb13499ad83b5f237934ae3925b75ddc84bbfb289bafdbe2c",
+              "silent": false,
+              "projection": 0.9994201222393435,
+              "relative_db": -0.005038215148309036,
+              "sisdr": 47.25466196972754,
+              "input": "c553e78302b0b2e9d89dca2c78d019b9db5c1b005f928846a5210170e92e6128",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "9939e04772df57c40626623c6d7c6270a1845b69463f5eb948afa8d4808c8005",
+              "silent": false,
+              "projection": 0.9997251565433158,
+              "relative_db": -0.00238758805401164,
+              "sisdr": 48.03975439755866,
+              "input": "6ca95430df1ae1ff222d18c529ab0cc0ef4a5975f14457a686a16a704daf8049",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "e6abc0cc8f8755831f0f033803f24cc25089aa55d1b4d636a9023a254d9e1da6",
+              "silent": false,
+              "projection": 0.9634006182077891,
+              "relative_db": -0.3238615867521161,
+              "sisdr": 14.853567191357271,
+              "input": "a4da41c1d056ecfaedbd16004dd6d10dd418369b56260b083f95bb052ff6f436",
+              "lag": 512
+            }
+          }
+        },
+        "failures": [],
+        "binary_sha256": "8977061d12f6aee887caab271d99e5340b8a053ad34150cc77dc77b208b2e6ab"
+      },
+      "sanitizer_failures": [],
+      "speech": {
+        "passed": 134,
+        "digest": "f2ab1c71ba957f7d59e6bad71068e1333f9de61112cbdf793482bbf16265368c",
+        "unchanged": true,
+        "failures": [
+          [
+            26,
+            [
+              "onset"
+            ]
+          ],
+          [
+            40,
+            [
+              "onset"
+            ]
+          ],
+          [
+            41,
+            [
+              "onset"
+            ]
+          ],
+          [
+            44,
+            [
+              "onset"
+            ]
+          ],
+          [
+            45,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            46,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            50,
+            [
+              "gain"
+            ]
+          ],
+          [
+            54,
+            [
+              "onset"
+            ]
+          ],
+          [
+            66,
+            [
+              "onset"
+            ]
+          ],
+          [
+            67,
+            [
+              "onset"
+            ]
+          ],
+          [
+            77,
+            [
+              "sisdr",
+              "onset"
+            ]
+          ],
+          [
+            78,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            106,
+            [
+              "onset"
+            ]
+          ],
+          [
+            120,
+            [
+              "onset"
+            ]
+          ],
+          [
+            121,
+            [
+              "onset"
+            ]
+          ],
+          [
+            124,
+            [
+              "sisdr",
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            125,
+            [
+              "gain"
+            ]
+          ],
+          [
+            130,
+            [
+              "onset"
+            ]
+          ],
+          [
+            134,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            136,
+            [
+              "gain"
+            ]
+          ],
+          [
+            137,
+            [
+              "gain",
+              "onset"
+            ]
+          ],
+          [
+            146,
+            [
+              "onset"
+            ]
+          ],
+          [
+            147,
+            [
+              "gain"
+            ]
+          ],
+          [
+            156,
+            [
+              "onset"
+            ]
+          ],
+          [
+            157,
+            [
+              "gain"
+            ]
+          ],
+          [
+            158,
+            [
+              "gain",
+              "onset"
+            ]
+          ]
+        ]
+      },
+      "prior_extended_failures": [],
+      "extended": {
+        "rows": {
+          "484": {
+            "clean": {
+              "clips": 0,
+              "sha256": "2f48fec19ce86c693d85a8c22d9607ac5b258f53be088a94baa9b36c1a77144a",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7781419337944,
+              "input": "d00e1dbf9e65e999f6464a02dafa91de12b7ab62ddd685f959a6de5998f467ea",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "f8cce1048cc44b323363765b7a98b2803cbf35c5c5d189f78d9885bf080d5ba6",
+              "silent": false,
+              "raw_db": 41.41153234958772,
+              "corrected_db": 41.41153234958772,
+              "input": "faa92e8b9276cb6afa791e1d364becfc3d79ccbd5dd7b7540f41c42a1244d263",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "f6637cef8cb9963c0f91f59d5ff28ca95d52d6025e07f6d0e357b60aeeaa137d",
+              "silent": false,
+              "raw_db": 32.50903051641595,
+              "corrected_db": 32.50903051641595,
+              "input": "25bfdb8537a21e84b8341fc7ff28c256e5161f2930865d97e7183772f8969f7d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "31fac0f37fb585ce622bf291e2de69ad1d4fe70643c974dadc8df320dbd0336a",
+              "silent": false,
+              "raw_db": 103.29220489634355,
+              "corrected_db": 103.29220489634355,
+              "input": "e9153fe74f94280144f3621889823c3dfb6f6b814d6ae904d947635688dbffab",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "060545b3b93a7b32292afac73e1d0f17040b3705d420862d274119b4a3184e90",
+              "silent": false,
+              "raw_db": 31.60956413714496,
+              "corrected_db": 31.60956413714496,
+              "input": "6b3ff8db85a87136a068a85c1ff85cdb6201ce6f5ad2df5dc1f2a637c8ba5df9",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "94adc0bb41817f73b8398fa98a34288ebea7bb4a5259ba41ab6220707fc99788",
+              "silent": false,
+              "raw_db": 15.106966475657664,
+              "corrected_db": 15.106966475657664,
+              "input": "ac1c991b078d7509acf9cf4f72042646970d431a63efbdde5cc49d1d942e84a4",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "241afba6c3789e22c5e37c4036259f5f0d781ade7da50dd0047c605f16f79ec7",
+              "silent": false,
+              "projection": 0.9994635514377922,
+              "relative_db": -0.004660783254875963,
+              "sisdr": 49.18490335338588,
+              "input": "6ba957425276ca7fce50f16ab6836494e5e032a6f36abe86aaf647602d4e0567",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "b36d05efac56d92660fca41a59be42089382c0947b8d607b777bdef4c197d2cb",
+              "silent": false,
+              "projection": 0.9997321069802299,
+              "relative_db": -0.0023272009388948336,
+              "sisdr": 49.73941849674247,
+              "input": "5cfd97648ad9b83d2de82ffd9af2dedcad562542f9bde8653e72666570cc5ffa",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "2992d8387a1d7a9d80d3b936b3ee092649adfabb0036e1e0fde98ea81582611f",
+              "silent": false,
+              "projection": 0.9673027891158931,
+              "relative_db": -0.28875119964742807,
+              "sisdr": 14.900383751010736,
+              "input": "0b5c938af68faa11845a94481914df3397fdd1f78f2e17f637d23db92dc23dfa",
+              "lag": 512
+            }
+          },
+          "485": {
+            "clean": {
+              "clips": 0,
+              "sha256": "27f8406e239bcf34a4c965ecee26bf4b45140f66857ed024607dba664a56b89b",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7746429862998,
+              "input": "2cb2a621f60942887a36c5d4046cf015b19117c24fe76c9f820d2d2061cfb201",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "9a0f8269c881fe1303deead11c8d7ba292acd3f77ccbc5eb6ead718fa962c577",
+              "silent": false,
+              "raw_db": 39.638827803394676,
+              "corrected_db": 39.638827803394676,
+              "input": "bae7a06ffcec75bf62cbf866e5ce460fee2e117b12cd40b407bcbc55838de4cc",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "1dfeec49687555ac5a57116da8fc47c32e8f5ccd8cf97e331a5feeb3ed5d89d2",
+              "silent": false,
+              "raw_db": 32.512468832819266,
+              "corrected_db": 32.512468832819266,
+              "input": "4baa5b1c4f9ae5fa8aaf8172f9604b2d10a73f26cd78b495f1c2d24aee44af1d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "14b3e39d8eeac24b1cac59369f210bf066352f25f55d067354c27d4e34560701",
+              "silent": false,
+              "raw_db": 109.32394277246411,
+              "corrected_db": 109.32394277246411,
+              "input": "7d00d6efab7a39b480cb8d800260fa0041b1e5ecb9907392f750e936dd7504fd",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "be10a3a862198adbe7fe89b8af6de5cdd4e5305c294d7bc51320610b895a93b8",
+              "silent": false,
+              "raw_db": 31.76498568320243,
+              "corrected_db": 31.76498568320243,
+              "input": "56cd68e27fcd21621f7d1fec732868523ed1f856956e4a460df3247ce0d1ab17",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "d56c9b54c65712ac31d8fa5f852bd3a60f56b8cb847f3bcbf70cb75087a1532b",
+              "silent": false,
+              "raw_db": 14.881223710276288,
+              "corrected_db": 14.881223710276288,
+              "input": "2a3120aa951abcff976aab955d8a457b190138d616a9139a4c5c987335cf643f",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "50168456550b328cb13499ad83b5f237934ae3925b75ddc84bbfb289bafdbe2c",
+              "silent": false,
+              "projection": 0.9994201222393435,
+              "relative_db": -0.005038215148309036,
+              "sisdr": 47.25466196972754,
+              "input": "c553e78302b0b2e9d89dca2c78d019b9db5c1b005f928846a5210170e92e6128",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "9939e04772df57c40626623c6d7c6270a1845b69463f5eb948afa8d4808c8005",
+              "silent": false,
+              "projection": 0.9997251565433158,
+              "relative_db": -0.00238758805401164,
+              "sisdr": 48.03975439755866,
+              "input": "6ca95430df1ae1ff222d18c529ab0cc0ef4a5975f14457a686a16a704daf8049",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "e6abc0cc8f8755831f0f033803f24cc25089aa55d1b4d636a9023a254d9e1da6",
+              "silent": false,
+              "projection": 0.9634006182077891,
+              "relative_db": -0.3238615867521161,
+              "sisdr": 14.853567191357271,
+              "input": "a4da41c1d056ecfaedbd16004dd6d10dd418369b56260b083f95bb052ff6f436",
+              "lag": 512
+            }
+          },
+          "490": {
+            "echo": {
+              "clips": 0,
+              "sha256": "dc47218f9d28b35ffd994d576a19123b17bc01017ce67b27c80210a826cce52b",
+              "silent": false,
+              "raw_db": 21.355281818882986,
+              "corrected_db": 21.355281818882986,
+              "input": "dbc561eadd9c3372cca045738d68028672e02aa424af2ac2e316ffe568a6b85e",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "1460e06379a4c9659830bd29277e39a38f3f35b610731d3b68fe43f55c14cd9a",
+              "silent": false,
+              "projection": 0.9805863971118421,
+              "relative_db": -0.17028271333751704,
+              "sisdr": 7.219827866976587,
+              "input": "9d8a5084d5d99fd4e2a28fdde581940110939675859b7a3d1225c37072e5385a",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "da7d7da9079de205ff6c5f5b787505385e46cdbc3a7a431cca6278d2e3e60a9a",
+              "silent": false,
+              "projection": 0.9877849739033119,
+              "relative_db": -0.10675169146087411,
+              "sisdr": -4.3860713916111465,
+              "input": "83f84690b366d059c4c3e8da4e10eceb5b8ee15b2875e714886c2abedfd5c105",
+              "lag": 512
+            }
+          },
+          "491": {
+            "echo": {
+              "clips": 0,
+              "sha256": "e9f23de9bedf0d22c352d7dc01d9bd0c2e01b3ed4b029ae8e2b3664a99bbe70b",
+              "silent": false,
+              "raw_db": 21.647156030919646,
+              "corrected_db": 21.647156030919646,
+              "input": "ccbbb07146ac56b67eb355a31b630c01ac7b182f6dc0b9ca7fe778b8bc5bd3bc",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "cbe36c5ac4b43e12fd803e7c8e14dfee2ce4b35ab14e9c1d12a0fef48ee2e341",
+              "silent": false,
+              "projection": 0.9799145033736132,
+              "relative_db": -0.17623628886079798,
+              "sisdr": 5.256659687509114,
+              "input": "1328d4179b8b52637953904c51f9967a1c0cadb1c9df5fa321fe0637eb6b665e",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "5b696c66b31d7032e6ff068a83b57dc299e142bbbf7fe98302b4a0fef37085c0",
+              "silent": false,
+              "projection": 0.9988186818751734,
+              "relative_db": -0.010266864270781155,
+              "sisdr": -4.908099639368615,
+              "input": "cfaab9b6574b28020dae09676b7294205e02694c185002af924a81c4cfa86bb6",
+              "lag": 512
+            }
+          },
+          "493": {
+            "common": {
+              "clips": 0,
+              "sha256": "3520586e52646cf4a6c2233722f17ed99288582c8f931e6429111655d09fd2ae",
+              "silent": false,
+              "raw_db": 3.0369961439331945,
+              "corrected_db": 3.0369961439331945,
+              "input": "6faa1e5df9938cec1395a3a8b35ed2f476e0a6a329ef304426827e2609f27dc3",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "5118beb52903f2a320c47159c515151cda09564eb156186c6342d1369e64e179",
+              "silent": false,
+              "projection": 1.012713178102561,
+              "relative_db": 0.10972922694039097,
+              "sisdr": 7.864558259776281,
+              "input": "ff235106314fcb4a2b0ab577a501ebf87837301b69660aa6c6e04cf7ef2161dc",
+              "lag": 512
+            },
+            "vowel": {
+              "clips": 0,
+              "sha256": "19d361ef10a659bfdc92ab8b65dd79a549988dcdd30c1aa153d162ba47adb48a",
+              "silent": false,
+              "projection": 0.9999993931950206,
+              "relative_db": -0.000005270642681594742,
+              "sisdr": 71.88213402054073,
+              "input": "b9772ebb77ffa1e159e654bccb4e4ccd9d3e9968ffaddd89608029b56416432b",
+              "lag": 512
+            }
+          },
+          "494": {
+            "common": {
+              "clips": 0,
+              "sha256": "c27edd53985e94092baf31dce4061515c9728da56d230bd82013c92a25f98040",
+              "silent": false,
+              "raw_db": 4.056859092117598,
+              "corrected_db": 4.056859092117598,
+              "input": "06c9cb556c396a956e184b85d27e67c10ee9df34bff9e68626b055a6601c90ba",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "125fca8c1a56ad302754e1b5e07ee0692436e9f524656158c74db16de5d5df7f",
+              "silent": false,
+              "projection": 1.0112156467680964,
+              "relative_db": 0.09687561853816946,
+              "sisdr": 7.796622458535758,
+              "input": "1d909895966de2b4a7fd97616913ad9b733ef4d7294f2df108389d83c67cf7ce",
+              "lag": 512
+            },
+            "vowel": {
+              "clips": 0,
+              "sha256": "19d361ef10a659bfdc92ab8b65dd79a549988dcdd30c1aa153d162ba47adb48a",
+              "silent": false,
+              "projection": 0.9999993931950206,
+              "relative_db": -0.000005270642681594742,
+              "sisdr": 71.88213402054073,
+              "input": "b9772ebb77ffa1e159e654bccb4e4ccd9d3e9968ffaddd89608029b56416432b",
+              "lag": 512
+            }
+          }
+        },
+        "angle": {
+          "clips": 0,
+          "sha256": "fddb33a74bdffc25019c395ce5dcfbfbd6810663eab1988a474320139ff0d42b",
+          "silent": false,
+          "projection": 0.9307113200645063,
+          "relative_db": -0.6237000762791609,
+          "sisdr": 17.085797194771594
+        },
+        "controls": {
+          "498": [
+            {
+              "start": 2,
+              "old": {
+                "sisdr": 10.257372515921915,
+                "gain": 1.005616628025861,
+                "onset": 0.9813308674697079,
+                "noise": 53.905684281113004,
+                "clips": 0,
+                "sha256": "3f450a34d7d9e74b62a4f5d90d88d03e967737e18b54d3af27acfaf1dfd89233"
+              },
+              "new": {
+                "sisdr": 10.25727538046003,
+                "gain": 1.0056046866115627,
+                "onset": 0.9813504321279785,
+                "noise": 48.319437135772965,
+                "clips": 0,
+                "sha256": "1d85cf477e2a7b00536f7a776264b5705337f509808ee6ddc9b4b117dd7dd7e5"
+              },
+              "failures": []
+            },
+            {
+              "start": 5,
+              "old": {
+                "sisdr": -2.3846977508975584,
+                "gain": 1.0202425605432481,
+                "onset": 0.9683143014318749,
+                "noise": 53.905684281113004,
+                "clips": 0,
+                "sha256": "3f450a34d7d9e74b62a4f5d90d88d03e967737e18b54d3af27acfaf1dfd89233"
+              },
+              "new": {
+                "sisdr": -2.3601393693748633,
+                "gain": 1.0201177024492303,
+                "onset": 0.9662448903945855,
+                "noise": 48.319437135772965,
+                "clips": 0,
+                "sha256": "1d85cf477e2a7b00536f7a776264b5705337f509808ee6ddc9b4b117dd7dd7e5"
+              },
+              "failures": []
+            }
+          ],
+          "499": [
+            {
+              "start": 2,
+              "old": {
+                "sisdr": 9.955525057175905,
+                "gain": 0.9898113560232635,
+                "onset": 0.9923044940381481,
+                "noise": 54.06992852164679,
+                "clips": 0,
+                "sha256": "6978dae5471de08e49ab2f6a9e82192b4b36ab0a35efca058da0da1568f826c2"
+              },
+              "new": {
+                "sisdr": 9.955295845363523,
+                "gain": 0.9897926506187159,
+                "onset": 0.9923062584364164,
+                "noise": 49.087454561388185,
+                "clips": 0,
+                "sha256": "5d8a30bd8e21809de31cafd83b8948ca3f4cfcd976118bddb6e4153cfe58b42a"
+              },
+              "failures": []
+            },
+            {
+              "start": 5,
+              "old": {
+                "sisdr": -2.109684111371976,
+                "gain": 1.054348739448572,
+                "onset": 1.1635248371602203,
+                "noise": 54.06992852164679,
+                "clips": 0,
+                "sha256": "6978dae5471de08e49ab2f6a9e82192b4b36ab0a35efca058da0da1568f826c2"
+              },
+              "new": {
+                "sisdr": -2.1098913295593533,
+                "gain": 1.0542900963386865,
+                "onset": 1.163445167221414,
+                "noise": 49.087454561388185,
+                "clips": 0,
+                "sha256": "5d8a30bd8e21809de31cafd83b8948ca3f4cfcd976118bddb6e4153cfe58b42a"
+              },
+              "failures": []
+            }
+          ]
+        },
+        "failures": [],
+        "binary_sha256": "8977061d12f6aee887caab271d99e5340b8a053ad34150cc77dc77b208b2e6ab"
+      },
+      "arm": {
+        "rows": {
+          "484": {
+            "clean": {
+              "clips": 0,
+              "sha256": "2f48fec19ce86c693d85a8c22d9607ac5b258f53be088a94baa9b36c1a77144a",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7781419337944,
+              "input": "d00e1dbf9e65e999f6464a02dafa91de12b7ab62ddd685f959a6de5998f467ea",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "f8cce1048cc44b323363765b7a98b2803cbf35c5c5d189f78d9885bf080d5ba6",
+              "silent": false,
+              "raw_db": 41.41153234958772,
+              "corrected_db": 41.41153234958772,
+              "input": "faa92e8b9276cb6afa791e1d364becfc3d79ccbd5dd7b7540f41c42a1244d263",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "f6637cef8cb9963c0f91f59d5ff28ca95d52d6025e07f6d0e357b60aeeaa137d",
+              "silent": false,
+              "raw_db": 32.50903051641595,
+              "corrected_db": 32.50903051641595,
+              "input": "25bfdb8537a21e84b8341fc7ff28c256e5161f2930865d97e7183772f8969f7d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "266ff158ae360dab055537a7b9c85ad745121c9b9d34968851adb56e29e4c148",
+              "silent": false,
+              "raw_db": 103.29220489634355,
+              "corrected_db": 103.29220489634355,
+              "input": "e9153fe74f94280144f3621889823c3dfb6f6b814d6ae904d947635688dbffab",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "c4cacfa8207ae3c07aa0277f14537105a4ffaf8cadbab662905773a2d6bdfb19",
+              "silent": false,
+              "raw_db": 31.60956413714496,
+              "corrected_db": 31.60956413714496,
+              "input": "6b3ff8db85a87136a068a85c1ff85cdb6201ce6f5ad2df5dc1f2a637c8ba5df9",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "b6e5a36e3e08a3ef491e71986554b955c6e2524392b47923e3a7277f84e26b1b",
+              "silent": false,
+              "raw_db": 15.106991122637588,
+              "corrected_db": 15.106991122637588,
+              "input": "ac1c991b078d7509acf9cf4f72042646970d431a63efbdde5cc49d1d942e84a4",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "90af188976deab58992b93ed93a2c2c1dee1f3be359fef0f0f726e6d6974df59",
+              "silent": false,
+              "projection": 0.9994635514377922,
+              "relative_db": -0.004660783254875963,
+              "sisdr": 49.18490335338588,
+              "input": "6ba957425276ca7fce50f16ab6836494e5e032a6f36abe86aaf647602d4e0567",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "b36d05efac56d92660fca41a59be42089382c0947b8d607b777bdef4c197d2cb",
+              "silent": false,
+              "projection": 0.9997321069802299,
+              "relative_db": -0.0023272009388948336,
+              "sisdr": 49.73941849674247,
+              "input": "5cfd97648ad9b83d2de82ffd9af2dedcad562542f9bde8653e72666570cc5ffa",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "2992d8387a1d7a9d80d3b936b3ee092649adfabb0036e1e0fde98ea81582611f",
+              "silent": false,
+              "projection": 0.9673027891158931,
+              "relative_db": -0.28875119964742807,
+              "sisdr": 14.900383751010736,
+              "input": "0b5c938af68faa11845a94481914df3397fdd1f78f2e17f637d23db92dc23dfa",
+              "lag": 512
+            }
+          },
+          "485": {
+            "clean": {
+              "clips": 0,
+              "sha256": "27f8406e239bcf34a4c965ecee26bf4b45140f66857ed024607dba664a56b89b",
+              "silent": false,
+              "projection": 1,
+              "relative_db": 0,
+              "sisdr": 261.7746429862998,
+              "input": "2cb2a621f60942887a36c5d4046cf015b19117c24fe76c9f820d2d2061cfb201",
+              "lag": 512
+            },
+            "noise": {
+              "clips": 0,
+              "sha256": "9a0f8269c881fe1303deead11c8d7ba292acd3f77ccbc5eb6ead718fa962c577",
+              "silent": false,
+              "raw_db": 39.638827803394676,
+              "corrected_db": 39.638827803394676,
+              "input": "bae7a06ffcec75bf62cbf866e5ce460fee2e117b12cd40b407bcbc55838de4cc",
+              "lag": 512
+            },
+            "motor": {
+              "clips": 0,
+              "sha256": "1dfeec49687555ac5a57116da8fc47c32e8f5ccd8cf97e331a5feeb3ed5d89d2",
+              "silent": false,
+              "raw_db": 32.512468832819266,
+              "corrected_db": 32.512468832819266,
+              "input": "4baa5b1c4f9ae5fa8aaf8172f9604b2d10a73f26cd78b495f1c2d24aee44af1d",
+              "lag": 512
+            },
+            "echo": {
+              "clips": 0,
+              "sha256": "9e09173b093728ceefc1093df531d27fa489f4c5a7b3d19df8e9213d1ef34059",
+              "silent": false,
+              "raw_db": 109.32394277246411,
+              "corrected_db": 109.32394277246411,
+              "input": "7d00d6efab7a39b480cb8d800260fa0041b1e5ecb9907392f750e936dd7504fd",
+              "lag": 512
+            },
+            "gap": {
+              "clips": 0,
+              "sha256": "83d409c2678b12bedf725287dff111fba26902cd6ccb669d3c0e1adca41e272c",
+              "silent": false,
+              "raw_db": 31.76498568320243,
+              "corrected_db": 31.76498568320243,
+              "input": "56cd68e27fcd21621f7d1fec732868523ed1f856956e4a460df3247ce0d1ab17",
+              "lag": 512
+            },
+            "change": {
+              "clips": 0,
+              "sha256": "fad42317ae06824a9f50ede2b4c58c69ec8f8de53e5c1359278ea6ca87e3b30c",
+              "silent": false,
+              "raw_db": 14.88121773554397,
+              "corrected_db": 14.88121773554397,
+              "input": "2a3120aa951abcff976aab955d8a457b190138d616a9139a4c5c987335cf643f",
+              "lag": 512
+            },
+            "double": {
+              "clips": 0,
+              "sha256": "1aa1d5810e3db4b059db6cc447876c0277b5fbe563e2baa728656d307e68d320",
+              "silent": false,
+              "projection": 0.9994201222393435,
+              "relative_db": -0.005038215148309036,
+              "sisdr": 47.25466196972754,
+              "input": "c553e78302b0b2e9d89dca2c78d019b9db5c1b005f928846a5210170e92e6128",
+              "lag": 512
+            },
+            "weak": {
+              "clips": 0,
+              "sha256": "cd7070e297b8f44f504f50596707ffcccfc4dcaf313e911df17407f95b94a51a",
+              "silent": false,
+              "projection": 0.9997251565433158,
+              "relative_db": -0.00238758805401164,
+              "sisdr": 48.03975439755866,
+              "input": "6ca95430df1ae1ff222d18c529ab0cc0ef4a5975f14457a686a16a704daf8049",
+              "lag": 512
+            },
+            "mixed": {
+              "clips": 0,
+              "sha256": "e6abc0cc8f8755831f0f033803f24cc25089aa55d1b4d636a9023a254d9e1da6",
+              "silent": false,
+              "projection": 0.9634006182077891,
+              "relative_db": -0.3238615867521161,
+              "sisdr": 14.853567191357271,
+              "input": "a4da41c1d056ecfaedbd16004dd6d10dd418369b56260b083f95bb052ff6f436",
+              "lag": 512
+            }
+          }
+        },
+        "failures": [],
+        "binary_sha256": "98e676bc57b2802495932be9b6a2f26c6781ea32e196e69c9278f121b8cc5e11"
+      }
+    }
+  },
+  "release": false,
+  "weak_gap": {
+    "method": "484/485, add same int16 U[-40,40] seed+11000 to both mics at [64000,71200); compare partitioned output of C vs G3. Prefix through 265 hops identical to stream prefix per binary.",
+    "columns": [
+      "max_abs_diff",
+      "gap_max_abs_diff",
+      "peak_hop"
+    ],
+    "values": {
+      "484": [
+        0.5050524705565067,
+        0,
+        135
+      ],
+      "485": [
+        0.5018851061487339,
+        0,
+        135
+      ]
+    }
+  },
+  "numeric": {
+    "rows": [
+      {
+        "case": "delay",
+        "mode": "corrected",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 72.40995737565379
+      },
+      {
+        "case": "delay",
+        "mode": "partitioned",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 72.41118745568835
+      },
+      {
+        "case": "dense",
+        "mode": "corrected",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 55.93423380787749
+      },
+      {
+        "case": "dense",
+        "mode": "partitioned",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 57.76391817027086
+      },
+      {
+        "case": "reference_gap",
+        "mode": "corrected",
+        "start": 10240,
+        "stop": 14080,
+        "attenuation_db": 0.1279590295919711
+      },
+      {
+        "case": "reference_gap",
+        "mode": "partitioned",
+        "start": 10240,
+        "stop": 14080,
+        "attenuation_db": 10.555605778036416
+      },
+      {
+        "case": "reference_gap",
+        "mode": "corrected",
+        "start": 14080,
+        "stop": 20480,
+        "attenuation_db": 18.078217442089482
+      },
+      {
+        "case": "reference_gap",
+        "mode": "partitioned",
+        "start": 14080,
+        "stop": 20480,
+        "attenuation_db": 28.81588287618491
+      },
+      {
+        "case": "path_change",
+        "mode": "corrected",
+        "start": 12800,
+        "stop": 20480,
+        "attenuation_db": -0.38493276520274167
+      },
+      {
+        "case": "path_change",
+        "mode": "partitioned",
+        "start": 12800,
+        "stop": 20480,
+        "attenuation_db": 4.577610271936587
+      },
+      {
+        "case": "double_talk",
+        "mode": "corrected",
+        "start": 12800,
+        "stop": 16640,
+        "near_projection": 0.9990454866887698,
+        "attenuation_db": 26.5532805725992
+      },
+      {
+        "case": "double_talk",
+        "mode": "partitioned",
+        "start": 12800,
+        "stop": 16640,
+        "near_projection": 0.9999524894214235,
+        "attenuation_db": 54.96332786073387
+      },
+      {
+        "case": "late",
+        "mode": "corrected",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 70.36270015235105
+      },
+      {
+        "case": "late",
+        "mode": "partitioned",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 70.36319193704574
+      }
+    ],
+    "arm_rows": [
+      {
+        "case": "delay",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 72.41118745568835
+      },
+      {
+        "case": "dense",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 57.76390836698509
+      },
+      {
+        "case": "double_talk",
+        "start": 12800,
+        "stop": 16640,
+        "near_projection": 0.9999524940492752,
+        "attenuation_db": 54.96330479098204
+      },
+      {
+        "case": "reference_gap",
+        "start": 10240,
+        "stop": 14080,
+        "attenuation_db": 10.555605778036416
+      },
+      {
+        "case": "reference_gap",
+        "start": 14080,
+        "stop": 20480,
+        "attenuation_db": 28.81588287618491
+      },
+      {
+        "case": "path_change",
+        "start": 12800,
+        "stop": 20480,
+        "attenuation_db": 4.577610193638905
+      },
+      {
+        "case": "late",
+        "start": 11520,
+        "stop": 20480,
+        "attenuation_db": 70.36319193704574
+      }
+    ],
+    "arm_errors": {
+      "silence": 0,
+      "near": 0,
+      "delay": 0.0007914297843854001,
+      "dense": 0.0015399575208903116,
+      "double_talk": 0.0014649202039436204,
+      "reference_gap": 0.0007914297843854001,
+      "path_change": 0.0015625991359229374,
+      "late": 0.00038335226508934284
+    },
+    "pcm_errors": {
+      "silence": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "near": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "delay": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "dense": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "double_talk": {
+        "enhance_baseline": 1,
+        "enhance_spatial": 1
+      },
+      "reference_gap": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "path_change": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      },
+      "late": {
+        "enhance_baseline": 0,
+        "enhance_spatial": 0
+      }
+    },
+    "below_control": []
+  },
+  "tracking": {
+    "G3arm": {
+      "static": {
+        "bytes": 578288,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "db_100_105": 71.60417917784099,
+        "db_160_320": 71.69046347110867
+      },
+      "step": {
+        "bytes": 578288,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "db_100_105": 0,
+        "db_160_320": 68.41243532255811
+      },
+      "moving": {
+        "bytes": 578288,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "db_100_105": 4.117564236970491,
+        "db_160_320": 8.193247264522437
+      },
+      "weak": {
+        "bytes": 578288,
+        "updates": 0,
+        "accepted": 320,
+        "rejected": 0,
+        "projection": 0.9946648179567805,
+        "db_100_105": 41.457297376034106,
+        "db_160_320": 41.23917092135937
+      }
+    }
+  },
+  "arm_probe": {
+    "10501": {
+      "gap_db": 12.28262476312352,
+      "return_db": 39.412993723453255,
+      "talk_error_rms": 1523.6874906161709,
+      "noise_db": 32.036388018167735,
+      "gain": 0.7252800724191196,
+      "sisdr": 3.555890535774458
+    },
+    "10502": {
+      "gap_db": 15.275143559486581,
+      "return_db": 38.17603692197527,
+      "talk_error_rms": 1505.4122082929532,
+      "noise_db": 32.03470488352857,
+      "gain": 0.70664422689562,
+      "sisdr": 3.595973624816672
+    }
+  }
+}

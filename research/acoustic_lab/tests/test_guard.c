@@ -34,6 +34,23 @@ int main(void) {
         CHECK(acoustic_process(second, x, zero, left, right, b, ACOUSTIC_HOP) == 0);
         CHECK(memcmp(a, b, sizeof(b)) == 0);
     }
+#ifdef TEST_DETAIL
+    /* Upper-band recovery must not reopen a broadband noise floor. */
+    CHECK(acoustic_reset(first) == 0);
+    uint32_t seed=417;
+    for (int i=0; i<ACOUSTIC_HOP; ++i) {
+        seed=1664525u*seed+1013904223u;
+        x[i]=(int16_t)((int)(seed>>20)-2048);
+    }
+    for (int j=0; j<96; ++j)
+        CHECK(!acoustic_process(first,x,zero,left,right,a,ACOUSTIC_HOP));
+    double input=0., cross=0.;
+    for (int i=0; i<ACOUSTIC_HOP; ++i) {
+        input+=(double)x[i]*x[i];
+        cross+=(double)x[i]*a[i];
+    }
+    CHECK(cross>0. && cross<0.5*input);
+#endif
     acoustic_destroy(first);
     acoustic_destroy(second);
     acoustic_destroy(NULL);

@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Build a small real-speech smoke corpus from the Open Speech Repository (OSR)."""
+import array, hashlib, json, math, struct, wave
+from pathlib import Path
+
+import numpy as np
+from scipy.signal import resample_poly, butter, lfilter
+
+OSR = Path('/work/aiot03/workbuddy/tmp/real-speech/osr')
+OUT = Path('/work/aiot03/workbuddy/tmp/real-speech/corpus')
+RATE = 16000
+SEG_START_S = 0.5
+SEG_SECONDS = 8.0
+SNR_DB = 10.0
+
+def read_osr(path):
+    with wave.open(str(path), 'rb') as w:
+        assert w.getnchannels() == 1 and w.getsampwidth() == 2
+        sr = w.getframerate()
+        raw = w.readframes(w.getnframes())
+    x = np.frombuffer(raw, dtype='<i2').astype(np.float64) / 32768.0
+    return sr, x
+
+def write_pcm16(path, samples):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    clipped = np.clip(np.round(samples * 32768.0), -32768, 32767).astype('<i2')
+    path.write_bytes(clipped.tobytes())
+
+def speech_shaped_noise(n, rng):
+    white = rng.standard_normal(n)
+    b, a = butter(2, [200.0 / (RATE / 2), 3400.0 / (RATE / 2)], btype='band')
+    return lfilter(b, a, white)
+
+def main():
+    clips = sorted(OSR.glob('OSR_us_000_*_8k.wav'))
+    assert clips, 'no OSR clips found'
+    OUT.mkdir(parents=True, exist_ok=True)
+    cases = []
+    sources = []
+    for idx, clip in enumerate(clips):
+        sr, x8 = read_osr(clip)
+        assert sr == 8000
+        start = int(SEG_START_S * sr)
+        count = int(SEG_SECONDS * sr)
+        seg8 = x8[start:start + count]
+        clean = resample_poly(seg8, 2, 1)
+        peak = float(np.max(np.abs(clean)))
+        if peak > 0.89:
+            clean = clean * (0.89 / peak)
+        clean_id = f'real-clean-{idx:02d}'
+        clean_pcm = OUT / 'cases' / clean_id / 'clean-near.pcm'
+        write_pcm16(clean_pcm, clean)
+        mic_clean = OUT / 'cases' / clean_id / 'mic.pcm'
+        mic_clean.parent.mkdir(parents=True, exist_ok=True)
+        mic_clean.write_bytes(clean_pcm.read_bytes())
+        cases.append({
+            'case_id': clean_id,
+            'scenario': 'real-speech-clean',
+            'sample_rate_hz': RATE,
+            'mic_channels': 1,
+            'processor_profile': 'default',
+            'mic_audio': f'cases/{clean_id}/mic.pcm',
+            'render_audio': None,
+            'clean_near_audio': f'cases/{clean_id}/clean-near.pcm',
+            'echo_audio': None,
+            'control': {},
+            'expected': {'min_output_rms_dbfs': -60.0, 'max_output_clip_fraction': 0.02},
+            'source': {'dataset_id': 'openslr-osr', 'source_id': clip.name},
+            'split': 'research-smoke',
+        })
+        rng = np.random.default_rng(1000 + idx)
+        noise = speech_shaped_noise(len(clean), rng)
+        speech_power = float(np.mean(clean ** 2)) + 1e-12
+        noise_power = float(np.mean(noise ** 2)) + 1e-12
+        scale = math.sqrt(speech_power / (noise_power * (10.0 ** (SNR_DB / 10.0))))
+        noisy = clean + noise * scale
+        peak_n = float(np.max(np.abs(noisy)))
+        if peak_n > 0.97:
+            noisy = noisy * (0.97 / peak_n)
+            clean_scaled = clean * (0.97 / peak_n)
+        else:
+            clean_scaled = clean
+        noisy_id = f'real-noisy10-{idx:02d}'
+        write_pcm16(OUT / 'cases' / noisy_id / 'clean-near.pcm', clean_scaled)
+        write_pcm16(OUT / 'cases' / noisy_id / 'mic.pcm', noisy)
+        cases.append({
+            'case_id': noisy_id,
+            'scenario': 'real-speech-noisy-10db',
+            'sample_rate_hz': RATE,
+            'mic_channels': 1,
+            'processor_profile': 'default',
+            'mic_audio': f'cases/{noisy_id}/mic.pcm',
+            'render_audio': None,
+            'clean_near_audio': f'cases/{noisy_id}/clean-near.pcm',
+            'echo_audio': None,
+            'control': {},
+            'expected': {'min_output_rms_dbfs': -60.0, 'max_output_clip_fraction': 0.02},
+            'source': {'dataset_id': 'openslr-osr', 'source_id': clip.name},
+            'split': 'research-smoke',
+        })
+        sources.append({
+            'file': clip.name,
+            'sha256': hashlib.sha256(clip.read_bytes()).hexdigest(),
+            'source_rate_hz': sr,
+            'segment_start_s': SEG_START_S,
+            'segment_seconds': SEG_SECONDS,
+        })
+    corpus = {
+        'schema_version': 1,
+        'corpus_id': 'real-speech-osr-smoke-v1',
+        'sealed_data': False,
+        'tier': 'research-smoke',
+        'sources': ['Open Speech Repository (OSR), American English, 8 kHz source upsampled to 16 kHz'],
+        'generator': {'name': 'build_real_corpus.py', 'version': 1},
+        'cases': cases,
+    }
+    (OUT / 'corpus.json').write_text(json.dumps(corpus, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    (OUT / 'sources.json').write_text(json.dumps(sources, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    print('cases', len(cases), 'clips', len(clips))
+
+if __name__ == '__main__':
+    main()

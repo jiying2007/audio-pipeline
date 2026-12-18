@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+# Pass-through wrapper that prepends tuning flags from AP_EXTRA to the baseline processor.
+import os, shlex, subprocess, sys
+from pathlib import Path
+
+BASELINE = '/work/aiot03/workbuddy/workspaces/audio-pipeline/build-p1/ap_process_pcm'
+extra = shlex.split(os.environ.get('AP_EXTRA', ''))
+proc = subprocess.run([BASELINE] + extra + sys.argv[1:])
+raise SystemExit(proc.returncode)

@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Real-speech combined NS floor + AGC tuning sweep on the default capture path."""
+import json, subprocess, sys, tempfile
+from pathlib import Path
+import numpy as np
+from pesq import pesq
+from pystoi import stoi
+
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+sys.path.insert(0, str(ROOT / 'validation' / 'tools'))
+import run_validation_engine as engine
+
+processor = ROOT / 'build-p1' / 'ap_process_pcm'
+corpus_path = Path('/work/aiot03/workbuddy/tmp/real-speech/corpus/corpus.json')
+corpus = json.loads(corpus_path.read_text())
+clean_cases = [c for c in corpus['cases'] if c['scenario'] == 'real-speech-clean']
+noisy_cases = [c for c in corpus['cases'] if c['scenario'] == 'real-speech-noisy-10db']
+
+
+def eval_cases(cases, extra):
+    rows = []
+    for case in cases:
+        clean = np.asarray(engine.read_audio_samples(engine.resolve(corpus_path, case['clean_near_audio']), 16000, 1), dtype=np.int16)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            mic, mic_raw = engine.stage_audio(engine.resolve(corpus_path, case['mic_audio']), 16000, 1, tmp, 'mic.pcm')
+            out_path = tmp / 'out.pcm'
+            metrics = tmp / 'm.jsonl'
+            cmd = [str(processor), '--sample-rate', '16000', '--mic-channels', '1', '--metrics-jsonl', str(metrics), '--capture-profile', 'default'] + extra + ['--capture-only', str(mic_raw), str(out_path)]
+            subprocess.run(cmd, check=True)
+            out = np.frombuffer(out_path.read_bytes(), dtype='<i2').astype(np.int16)
+            trace = [json.loads(x) for x in metrics.read_text().splitlines() if x.strip()]
+            latency = int(trace[0].get('algorithmic_latency_ms', 0)) if trace else 0
+            exp = engine.expected_output_delay_samples(case, latency, 16000)
+            rs, es, count, alignment = engine.aligned_span(clean, out, 16000, exp)
+            ref = clean[rs:rs+count].astype(np.float64) / 32768.0
+            deg = out[es:es+count].astype(np.float64) / 32768.0
+            p = float(pesq(16000, ref, deg, 'wb'))
+            s = float(stoi(ref, deg, 16000, extended=False))
+            alpha = float(np.dot(deg, ref) / (np.dot(ref, ref) + 1e-12))
+            err = deg - alpha * ref
+            sis = 10 * np.log10((np.sum((alpha * ref) ** 2) + 1e-12) / (np.sum(err ** 2) + 1e-12))
+            rows.append({'pesq': p, 'stoi': s, 'si_sdr': float(sis)})
+    return {
+        'pesq_median': float(np.median([r['pesq'] for r in rows])),
+        'stoi_median': float(np.median([r['stoi'] for r in rows])),
+        'si_sdr_median': float(np.median([r['si_sdr'] for r in rows])),
+    }
+
+configs = [
+    (0.12, -20, -2),
+    (0.4, -20, -2),
+    (0.4, -16, -2),
+    (0.4, -12, -2),
+    (0.5, -16, -2),
+    (0.5, -12, -2),
+    (0.6, -12, -2),
+    (0.8, -12, -2),
+    (1.0, -12, -2),
+]
+results = []
+for floor, target, limiter in configs:
+    extra = ['--ns-floor', str(floor), '--agc-target-dbfs', str(target), '--limiter-dbfs', str(limiter)]
+    clean = eval_cases(clean_cases, extra)
+    noisy = eval_cases(noisy_cases, extra)
+    results.append({'params': {'ns_floor': floor, 'agc_target_dbfs': target, 'limiter_dbfs': limiter}, 'clean': clean, 'noisy': noisy})
+    print('floor', floor, 'target', target, 'lim', limiter, 'clean', {k: round(v, 4) for k, v in clean.items()}, 'noisy', {k: round(v, 4) for k, v in noisy.items()}, flush=True)
+Path('/work/aiot03/workbuddy/tmp/real-combined-sweep.json').write_text(json.dumps({'results': results}, indent=1) + '\n')

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""VAD decision counterfactual over recorded trace probabilities (P2-C7)."""
+import json, sys, tempfile
+from pathlib import Path
+
+sys.path.insert(0, '/work/aiot03/workbuddy/workspaces/audio-pipeline/validation/tools')
+import run_validation_engine as e
+
+CORPORA = {
+    '1307': Path('/work/aiot03/workbuddy/tmp/corpus-1307/corpus.json'),
+    '2307': Path('/work/aiot03/workbuddy/tmp/corpus-2307/corpus.json'),
+    '3307': Path('/work/aiot03/workbuddy/tmp/corpus-3307/corpus.json'),
+}
+PROC = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline/build-p1/ap_process_pcm')
+CACHE = Path('/work/aiot03/workbuddy/tmp/vad_traces.json')
+
+
+def collect():
+    data = {}
+    for seed, corpus_path in CORPORA.items():
+        corpus = json.loads(corpus_path.read_text())
+        for case in corpus['cases']:
+            labels_path = e.resolve(corpus_path, case.get('vad_labels'))
+            if labels_path is None:
+                continue
+            with tempfile.TemporaryDirectory(prefix='vad-cf-') as tmp:
+                _, trace, _ = e.invoke(PROC, case, corpus_path, Path(tmp))
+            probs = [float(row.get('vad_probability', 0.0)) for row in trace]
+            active = [1 if int(row.get('vad_active', 0)) else 0 for row in trace]
+            labels = e.load_labels(labels_path)
+            data.setdefault(seed, {})[case['case_id']] = {
+                'labels': labels, 'probs': probs, 'active': active,
+            }
+    CACHE.write_text(json.dumps(data))
+    return data
+
+
+def decide(probs, thresh=0.35, strong=0.50, strong_hold=8, weak_hold=6, warmup=0):
+    hang = 0
+    out = []
+    for i, p in enumerate(probs):
+        if i < warmup:
+            p = 0.0
+        if p >= strong:
+            hang = strong_hold
+        elif p > thresh:
+            if hang < weak_hold:
+                hang = weak_hold
+        elif hang:
+            hang -= 1
+        out.append(1 if hang > 0 else 0)
+    return out
+
+
+def stats(labels, pred):
+    n = min(len(labels), len(pred))
+    tp = fp = fn = tn = 0
+    for i in range(n):
+        l, p = labels[i], pred[i]
+        if l and p: tp += 1
+        elif l and not p: fn += 1
+        elif not l and p: fp += 1
+        else: tn += 1
+    prec = tp / (tp + fp) if tp + fp else 1.0
+    rec = tp / (tp + fn) if tp + fn else 1.0
+    f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
+    fpr = fp / (fp + tn) if fp + tn else 0.0
+    return f1, fpr
+
+
+def evaluate(data, **kw):
+    res = {}
+    for seed, cases in data.items():
+        rows = []
+        for cid, rec in cases.items():
+            pred = decide(rec['probs'], **kw)
+            f1, fpr = stats(rec['labels'], pred)
+            rows.append((cid, f1, fpr))
+        res[seed] = rows
+    return res
+
+
+def summarize(tag, res):
+    worst_f1 = min(r[1] for rows in res.values() for r in rows)
+    worst_fpr = max(r[2] for rows in res.values() for r in rows)
+    wf1 = min((r for rows in res.values() for r in rows), key=lambda r: r[1])
+    wfpr = max((r for rows in res.values() for r in rows), key=lambda r: r[2])
+    ok = worst_f1 >= 0.70 and worst_fpr <= 0.25
+    print('%-34s minF1=%.3f (%s) maxFPR=%.3f (%s) %s' % (
+        tag, worst_f1, wf1[0], worst_fpr, wfpr[0], 'PASS' if ok else 'fail'))
+
+
+def main():
+    if CACHE.exists() and '--refresh' not in sys.argv:
+        data = json.loads(CACHE.read_text())
+    else:
+        data = collect()
+    # sanity: recorded active should match base decision
+    base = evaluate(data)
+    mismatch = 0
+    for seed, cases in data.items():
+        for cid, rec in cases.items():
+            pred = decide(rec['probs'])
+            n = min(len(pred), len(rec['active']))
+            mismatch += sum(1 for i in range(n) if pred[i] != rec['active'][i])
+    print('base decision mismatch frames', mismatch)
+    summarize('base t=.35 hold 8/6', base)
+    for warm in (5, 10, 20, 30, 45):
+        summarize('warmup=%d' % warm, evaluate(data, warmup=warm))
+    for t in (0.40, 0.45, 0.50, 0.55, 0.60, 0.65):
+        summarize('t=%.2f hold 8/6' % t, evaluate(data, thresh=t))
+    for t in (0.45, 0.50, 0.55):
+        for warm in (10, 20, 30):
+            summarize('t=%.2f warmup=%d' % (t, warm), evaluate(data, thresh=t, warmup=warm))
+    for sh, wh in ((6, 4), (4, 2), (2, 1), (0, 0)):
+        summarize('hold %d/%d' % (sh, wh), evaluate(data, strong_hold=sh, weak_hold=wh))
+        summarize('hold %d/%d warmup=20' % (sh, wh), evaluate(data, strong_hold=sh, weak_hold=wh, warmup=20))
+    # detail of base worst cases per seed
+    for seed, rows in base.items():
+        rows = sorted(rows, key=lambda r: r[2], reverse=True)
+        print('base', seed, 'worst fpr', [(r[0], round(r[2], 3), round(r[1], 3)) for r in rows[:3]])
+        rows = sorted(rows, key=lambda r: r[1])
+        print('base', seed, 'worst f1', [(r[0], round(r[1], 3), round(r[2], 3)) for r in rows[:3]])
+
+
+if __name__ == '__main__':
+    main()

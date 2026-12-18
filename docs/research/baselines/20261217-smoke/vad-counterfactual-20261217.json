@@ -1,0 +1,710 @@
+{
+ "base_cases": {
+  "1307": [
+   {
+    "case_id": "stress-ns-nonstationary",
+    "frames": 400,
+    "startup_fp": 42,
+    "vad_f1": 0.8029,
+    "vad_fpr": 0.4692
+   },
+   {
+    "case_id": "ns-stationary",
+    "frames": 400,
+    "startup_fp": 43,
+    "vad_f1": 0.8,
+    "vad_fpr": 0.3923
+   },
+   {
+    "case_id": "stress-bf-offset-5",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.8908,
+    "vad_fpr": 0.3462
+   },
+   {
+    "case_id": "stress-doubletalk-quiet",
+    "frames": 400,
+    "startup_fp": 20,
+    "vad_f1": 0.7992,
+    "vad_fpr": 0.3385
+   },
+   {
+    "case_id": "stress-doubletalk-strong",
+    "frames": 400,
+    "startup_fp": 20,
+    "vad_f1": 0.7985,
+    "vad_fpr": 0.3308
+   },
+   {
+    "case_id": "stress-bf-offset-3",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.8936,
+    "vad_fpr": 0.3231
+   },
+   {
+    "case_id": "bf-offaxis",
+    "frames": 400,
+    "startup_fp": 33,
+    "vad_f1": 0.8833,
+    "vad_fpr": 0.3154
+   },
+   {
+    "case_id": "stress-doubletalk-nominal",
+    "frames": 400,
+    "startup_fp": 20,
+    "vad_f1": 0.8,
+    "vad_fpr": 0.3
+   },
+   {
+    "case_id": "stress-bf-offset-1",
+    "frames": 400,
+    "startup_fp": 24,
+    "vad_f1": 0.9,
+    "vad_fpr": 0.2923
+   },
+   {
+    "case_id": "stress-ns-impulsive",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.788,
+    "vad_fpr": 0.2538
+   },
+   {
+    "case_id": "stress-ns-quiet-speech",
+    "frames": 400,
+    "startup_fp": 24,
+    "vad_f1": 0.8221,
+    "vad_fpr": 0.2154
+   },
+   {
+    "case_id": "aec-doubletalk",
+    "frames": 400,
+    "startup_fp": 19,
+    "vad_f1": 0.898,
+    "vad_fpr": 0.2077
+   },
+   {
+    "case_id": "clean-capture",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.943,
+    "vad_fpr": 0.0615
+   },
+   {
+    "case_id": "vad-nearend",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.943,
+    "vad_fpr": 0.0615
+   },
+   {
+    "case_id": "stress-nearend-silent-render",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.943,
+    "vad_fpr": 0.0615
+   }
+  ],
+  "2307": [
+   {
+    "case_id": "stress-ns-nonstationary",
+    "frames": 400,
+    "startup_fp": 44,
+    "vad_f1": 0.808,
+    "vad_fpr": 0.4308
+   },
+   {
+    "case_id": "ns-stationary",
+    "frames": 400,
+    "startup_fp": 44,
+    "vad_f1": 0.8333,
+    "vad_fpr": 0.4
+   },
+   {
+    "case_id": "stress-doubletalk-quiet",
+    "frames": 400,
+    "startup_fp": 29,
+    "vad_f1": 0.6462,
+    "vad_fpr": 0.2923
+   },
+   {
+    "case_id": "bf-offaxis",
+    "frames": 400,
+    "startup_fp": 29,
+    "vad_f1": 0.8651,
+    "vad_fpr": 0.2846
+   },
+   {
+    "case_id": "stress-ns-quiet-speech",
+    "frames": 400,
+    "startup_fp": 23,
+    "vad_f1": 0.814,
+    "vad_fpr": 0.2769
+   },
+   {
+    "case_id": "stress-doubletalk-strong",
+    "frames": 400,
+    "startup_fp": 29,
+    "vad_f1": 0.7784,
+    "vad_fpr": 0.2769
+   },
+   {
+    "case_id": "stress-ns-impulsive",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.788,
+    "vad_fpr": 0.2538
+   },
+   {
+    "case_id": "stress-bf-offset-3",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.8757,
+    "vad_fpr": 0.2538
+   },
+   {
+    "case_id": "stress-bf-offset-5",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.8694,
+    "vad_fpr": 0.2538
+   },
+   {
+    "case_id": "stress-doubletalk-nominal",
+    "frames": 400,
+    "startup_fp": 29,
+    "vad_f1": 0.6898,
+    "vad_fpr": 0.2462
+   },
+   {
+    "case_id": "stress-bf-offset-1",
+    "frames": 400,
+    "startup_fp": 24,
+    "vad_f1": 0.8815,
+    "vad_fpr": 0.2462
+   },
+   {
+    "case_id": "aec-doubletalk",
+    "frames": 400,
+    "startup_fp": 12,
+    "vad_f1": 0.8538,
+    "vad_fpr": 0.1538
+   },
+   {
+    "case_id": "clean-capture",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.9246,
+    "vad_fpr": 0.0615
+   },
+   {
+    "case_id": "vad-nearend",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.9246,
+    "vad_fpr": 0.0615
+   },
+   {
+    "case_id": "stress-nearend-silent-render",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.9246,
+    "vad_fpr": 0.0615
+   }
+  ],
+  "3307": [
+   {
+    "case_id": "stress-ns-nonstationary",
+    "frames": 400,
+    "startup_fp": 43,
+    "vad_f1": 0.7707,
+    "vad_fpr": 0.4385
+   },
+   {
+    "case_id": "ns-stationary",
+    "frames": 400,
+    "startup_fp": 44,
+    "vad_f1": 0.7636,
+    "vad_fpr": 0.3769
+   },
+   {
+    "case_id": "aec-doubletalk",
+    "frames": 400,
+    "startup_fp": 32,
+    "vad_f1": 0.815,
+    "vad_fpr": 0.3615
+   },
+   {
+    "case_id": "stress-doubletalk-strong",
+    "frames": 400,
+    "startup_fp": 27,
+    "vad_f1": 0.7732,
+    "vad_fpr": 0.3154
+   },
+   {
+    "case_id": "bf-offaxis",
+    "frames": 400,
+    "startup_fp": 30,
+    "vad_f1": 0.8399,
+    "vad_fpr": 0.2923
+   },
+   {
+    "case_id": "stress-ns-quiet-speech",
+    "frames": 400,
+    "startup_fp": 24,
+    "vad_f1": 0.826,
+    "vad_fpr": 0.2846
+   },
+   {
+    "case_id": "stress-doubletalk-quiet",
+    "frames": 400,
+    "startup_fp": 27,
+    "vad_f1": 0.7864,
+    "vad_fpr": 0.2615
+   },
+   {
+    "case_id": "stress-doubletalk-nominal",
+    "frames": 400,
+    "startup_fp": 27,
+    "vad_f1": 0.8078,
+    "vad_fpr": 0.2615
+   },
+   {
+    "case_id": "stress-bf-offset-1",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.8799,
+    "vad_fpr": 0.2538
+   },
+   {
+    "case_id": "stress-bf-offset-3",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.8715,
+    "vad_fpr": 0.2538
+   },
+   {
+    "case_id": "stress-bf-offset-5",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.8457,
+    "vad_fpr": 0.2538
+   },
+   {
+    "case_id": "stress-ns-impulsive",
+    "frames": 400,
+    "startup_fp": 25,
+    "vad_f1": 0.7911,
+    "vad_fpr": 0.2154
+   },
+   {
+    "case_id": "clean-capture",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.943,
+    "vad_fpr": 0.0615
+   },
+   {
+    "case_id": "vad-nearend",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.943,
+    "vad_fpr": 0.0615
+   },
+   {
+    "case_id": "stress-nearend-silent-render",
+    "frames": 400,
+    "startup_fp": 0,
+    "vad_f1": 0.943,
+    "vad_fpr": 0.0615
+   }
+  ]
+ },
+ "processor_sha256": "a54697b053fbcfa13b5c6d1475cd5bb34ef7776f98d2df4a2a5588d3f43b17c6",
+ "rules": {
+  "base_t0.35_hold8_6": {
+   "1307": {
+    "max_vad_fpr": 0.4692,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.788,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.4308,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.6462,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.4385,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7636,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "hold_2_1": {
+   "1307": {
+    "max_vad_fpr": 0.2692,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.6773,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3077,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.5464,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2615,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.6489,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "hold_2_1_warmup_20": {
+   "1307": {
+    "max_vad_fpr": 0.2308,
+    "max_vad_fpr_case": "stress-bf-offset-3",
+    "min_vad_f1": 0.6773,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.2077,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.5564,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2077,
+    "max_vad_fpr_case": "bf-offaxis",
+    "min_vad_f1": 0.6621,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "hold_4_2": {
+   "1307": {
+    "max_vad_fpr": 0.3154,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7257,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3385,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.5902,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3308,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.6977,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "hold_4_2_warmup_20": {
+   "1307": {
+    "max_vad_fpr": 0.2692,
+    "max_vad_fpr_case": "stress-bf-offset-5",
+    "min_vad_f1": 0.7257,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.2231,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.6035,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2231,
+    "max_vad_fpr_case": "bf-offaxis",
+    "min_vad_f1": 0.7158,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "hold_6_4": {
+   "1307": {
+    "max_vad_fpr": 0.4077,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7619,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3846,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.6236,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3923,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7313,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "hold_6_4_warmup_20": {
+   "1307": {
+    "max_vad_fpr": 0.3154,
+    "max_vad_fpr_case": "stress-bf-offset-5",
+    "min_vad_f1": 0.7619,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.2385,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.6398,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2462,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7557,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "t_0.40": {
+   "1307": {
+    "max_vad_fpr": 0.3923,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7536,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.4,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.6229,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3769,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.7059,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "t_0.45": {
+   "1307": {
+    "max_vad_fpr": 0.3538,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.7238,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3769,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.592,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3615,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.6667,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "t_0.45_warmup_20": {
+   "1307": {
+    "max_vad_fpr": 0.3154,
+    "max_vad_fpr_case": "stress-bf-offset-3",
+    "min_vad_f1": 0.7238,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.2538,
+    "max_vad_fpr_case": "bf-offaxis",
+    "min_vad_f1": 0.6118,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2538,
+    "max_vad_fpr_case": "bf-offaxis",
+    "min_vad_f1": 0.6842,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "t_0.50": {
+   "1307": {
+    "max_vad_fpr": 0.3154,
+    "max_vad_fpr_case": "stress-bf-offset-3",
+    "min_vad_f1": 0.6667,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3308,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.5312,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3077,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.5917,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "t_0.50_warmup_20": {
+   "1307": {
+    "max_vad_fpr": 0.3154,
+    "max_vad_fpr_case": "stress-bf-offset-3",
+    "min_vad_f1": 0.6667,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.2538,
+    "max_vad_fpr_case": "bf-offaxis",
+    "min_vad_f1": 0.5484,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2538,
+    "max_vad_fpr_case": "bf-offaxis",
+    "min_vad_f1": 0.6085,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "t_0.55": {
+   "1307": {
+    "max_vad_fpr": 0.3154,
+    "max_vad_fpr_case": "stress-bf-offset-3",
+    "min_vad_f1": 0.6667,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3308,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.5312,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3077,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.5917,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "t_0.60": {
+   "1307": {
+    "max_vad_fpr": 0.3154,
+    "max_vad_fpr_case": "stress-bf-offset-3",
+    "min_vad_f1": 0.6667,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3308,
+    "max_vad_fpr_case": "ns-stationary",
+    "min_vad_f1": 0.5312,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3077,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.5917,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "warmup_10": {
+   "1307": {
+    "max_vad_fpr": 0.3923,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.788,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.3615,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.6652,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.3538,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7833,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  },
+  "warmup_20": {
+   "1307": {
+    "max_vad_fpr": 0.3462,
+    "max_vad_fpr_case": "stress-bf-offset-5",
+    "min_vad_f1": 0.788,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.2846,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.6652,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2923,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7911,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   }
+  },
+  "warmup_30": {
+   "1307": {
+    "max_vad_fpr": 0.2692,
+    "max_vad_fpr_case": "stress-bf-offset-5",
+    "min_vad_f1": 0.8041,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.2077,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.6712,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.2154,
+    "max_vad_fpr_case": "aec-doubletalk",
+    "min_vad_f1": 0.8033,
+    "min_vad_f1_case": "stress-doubletalk-strong"
+   }
+  },
+  "warmup_45": {
+   "1307": {
+    "max_vad_fpr": 0.1846,
+    "max_vad_fpr_case": "stress-doubletalk-quiet",
+    "min_vad_f1": 0.8295,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.1,
+    "max_vad_fpr_case": "stress-ns-quiet-speech",
+    "min_vad_f1": 0.6901,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.1154,
+    "max_vad_fpr_case": "aec-doubletalk",
+    "min_vad_f1": 0.8167,
+    "min_vad_f1_case": "stress-doubletalk-strong"
+   }
+  },
+  "warmup_5": {
+   "1307": {
+    "max_vad_fpr": 0.4154,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.788,
+    "min_vad_f1_case": "stress-ns-impulsive"
+   },
+   "2307": {
+    "max_vad_fpr": 0.4,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.649,
+    "min_vad_f1_case": "stress-doubletalk-quiet"
+   },
+   "3307": {
+    "max_vad_fpr": 0.4,
+    "max_vad_fpr_case": "stress-ns-nonstationary",
+    "min_vad_f1": 0.7695,
+    "min_vad_f1_case": "ns-stationary"
+   }
+  }
+ },
+ "schema_version": 1,
+ "source_revision": "vad-decision-counterfactual"
+}

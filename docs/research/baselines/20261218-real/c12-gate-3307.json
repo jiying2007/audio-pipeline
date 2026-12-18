@@ -1,0 +1,1938 @@
+{
+  "bindings": {
+    "authority_sha256": "ec9181d66842a18f08521b57d9c75416a68439fbe6b79b91076c1148772e46b3",
+    "corpus_sha256": "74c939ced28579656bf8c24981fdaff1bb1cb5ecdf10483e4b5f9b58b0f615ab",
+    "dataset_lock_sha256": "46b854fc54be3a4c454c4fd17a1f0b582f37f62ca1cd7ae9bc2128d4c96e40dc",
+    "policy_sha256": "886b2eb720ed94e9fb4950718a2f97a2c8ce1d68d0ec3a36d112149165986295",
+    "processor_sha256": "149ca34c65696ce55afd4d4cef38f63f8c8b972a59b0ae6580d1b8238dcfc15f",
+    "render_corr_compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0",
+    "render_corr_helper_binary_sha256": "1519b7450bb960f9be5054f0f2ba0c168ba289ac84fdb95aa0c36a5450071c35",
+    "render_corr_helper_source_sha256": "19cbf9af3b3e36c5ca88546b4a6ab091af0292cbb2bffd69ac121eda70be90ac",
+    "render_corr_loader_sha256": "0a2f720e5b1eb29f7f4174bcadc8bca0d88bc5d0e34b9b19337c13d683127a81",
+    "render_corr_search": "exact-all-integer-lags-stride4-v1",
+    "validation_evaluator_sha256": "4f4d23f725f432d794a75a79d88e9ef9c38324cc56a6307e5af855981b728501"
+  },
+  "cases": [
+    {
+      "case_id": "clean-capture",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -84.71822627556405,
+        "input_near_reference_identical": true,
+        "input_near_si_sdr_db": 235.27713572640508,
+        "input_peak_dbfs": -10.839052524553093,
+        "input_rms_dbfs": -23.09366271262817,
+        "near_si_sdr_db": 6.795094272378906,
+        "near_si_sdr_improvement_db": -228.48204145402616,
+        "noise_only_attenuation_db": null,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 158,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -114.73693059894195,
+        "output_peak_dbfs": -10.489796705550374,
+        "output_rms_dbfs": -24.55977927929586,
+        "output_rms_delta_db": -1.46611656666769,
+        "speech_active_attenuation_db": 1.4508378907689763,
+        "speech_active_frames": 266,
+        "vad_f1": 0.9328214971209213,
+        "vad_false_negative_rate": 0.1,
+        "vad_false_positive_rate": 0.06153846153846154,
+        "vad_precision": 0.9681274900398407,
+        "vad_recall": 0.9
+      },
+      "passed": true,
+      "scenario": "capture-clean",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "clean-capture"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "ns-stationary",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -79.84342017767766,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 9.63423634611617,
+        "input_peak_dbfs": -9.179286840172047,
+        "input_rms_dbfs": -22.66763538120609,
+        "near_si_sdr_db": 6.654458875544265,
+        "near_si_sdr_improvement_db": -2.9797774705719053,
+        "noise_only_attenuation_db": 5.046425085297561,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 160,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -86.06857772894628,
+        "output_peak_dbfs": -10.751784113900413,
+        "output_rms_dbfs": -24.921419649498596,
+        "output_rms_delta_db": -2.253784268292506,
+        "speech_active_attenuation_db": 2.199774919320261,
+        "speech_active_frames": 266,
+        "vad_f1": 0.7635658914728682,
+        "vad_false_negative_rate": 0.27037037037037037,
+        "vad_false_positive_rate": 0.3769230769230769,
+        "vad_precision": 0.8008130081300813,
+        "vad_recall": 0.7296296296296296
+      },
+      "passed": true,
+      "scenario": "ns-stationary",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "ns-stationary"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "aec-farend",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 29.453483668912916,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -96.43226215217382,
+        "input_peak_dbfs": -16.14738248982973,
+        "input_render_max_abs_corr": 0.9555570976465171,
+        "input_rms_dbfs": -27.288720518828,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -105.75929891480855,
+        "output_peak_dbfs": -33.97092191168115,
+        "output_render_corr_ratio": 0.2299033607414744,
+        "output_render_corr_reduction": 0.7358713095172136,
+        "output_render_max_abs_corr": 0.2196857881293035,
+        "output_rms_dbfs": -55.800341875369995,
+        "output_rms_delta_db": -28.511621356541994
+      },
+      "passed": true,
+      "scenario": "aec-farend",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "aec-farend"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "aec-doubletalk",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -82.71359995438348,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 4.188721643539673,
+        "input_peak_dbfs": -8.901590891854298,
+        "input_render_max_abs_corr": 0.500741085509432,
+        "input_rms_dbfs": -21.697508409455615,
+        "near_si_sdr_db": 5.809596625551863,
+        "near_si_sdr_improvement_db": 1.6208749820121895,
+        "noise_only_attenuation_db": 25.757699721340433,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 158,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -103.08861531291706,
+        "output_peak_dbfs": -11.471816168686889,
+        "output_render_corr_ratio": 0.021386073686113494,
+        "output_render_corr_reduction": 0.4900321997570628,
+        "output_render_max_abs_corr": 0.01070888575236917,
+        "output_rms_dbfs": -26.646740942045234,
+        "output_rms_delta_db": -4.949232532589619,
+        "speech_active_attenuation_db": 4.471021719527489,
+        "speech_active_frames": 266,
+        "vad_f1": 0.8127340823970037,
+        "vad_false_negative_rate": 0.1962962962962963,
+        "vad_false_positive_rate": 0.36153846153846153,
+        "vad_precision": 0.821969696969697,
+        "vad_recall": 0.8037037037037037
+      },
+      "passed": true,
+      "scenario": "aec-doubletalk",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "aec-doubletalk"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "bf-offaxis",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -92.21384277230086,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 16.79577371044886,
+        "input_peak_dbfs": -10.674438191962034,
+        "input_rms_dbfs": -22.98859364274574,
+        "near_si_sdr_db": 5.436637747265722,
+        "near_si_sdr_improvement_db": -11.359135963183137,
+        "noise_only_attenuation_db": 5.904067042611163,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 160,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -93.5918197624597,
+        "output_peak_dbfs": -5.445260216564925,
+        "output_rms_dbfs": -24.19788401193356,
+        "output_rms_delta_db": -1.2092903691878192,
+        "speech_active_attenuation_db": 1.3333687435831587,
+        "speech_active_frames": 266,
+        "vad_f1": 0.8587570621468928,
+        "vad_false_negative_rate": 0.15555555555555556,
+        "vad_false_positive_rate": 0.25384615384615383,
+        "vad_precision": 0.8735632183908046,
+        "vad_recall": 0.8444444444444444
+      },
+      "passed": true,
+      "scenario": "bf-offaxis",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "bf-offaxis"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "vad-nearend",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -84.71822627556405,
+        "input_near_reference_identical": true,
+        "input_near_si_sdr_db": 235.27713572640508,
+        "input_peak_dbfs": -10.839052524553093,
+        "input_rms_dbfs": -23.09366271262817,
+        "near_si_sdr_db": 6.795094272378906,
+        "near_si_sdr_improvement_db": -228.48204145402616,
+        "noise_only_attenuation_db": null,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 158,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -114.73693059894195,
+        "output_peak_dbfs": -10.489796705550374,
+        "output_rms_dbfs": -24.55977927929586,
+        "output_rms_delta_db": -1.46611656666769,
+        "speech_active_attenuation_db": 1.4508378907689763,
+        "speech_active_frames": 266,
+        "vad_f1": 0.9328214971209213,
+        "vad_false_negative_rate": 0.1,
+        "vad_false_positive_rate": 0.06153846153846154,
+        "vad_precision": 0.9681274900398407,
+        "vad_recall": 0.9
+      },
+      "passed": true,
+      "scenario": "vad-nearend",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "vad-nearend"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "aec-path-change",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 15.915153559826127,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -106.72406869721208,
+        "input_peak_dbfs": -14.038713268356698,
+        "input_render_max_abs_corr": 0.7473198945916085,
+        "input_rms_dbfs": -24.006463834003895,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -109.93836930957741,
+        "output_peak_dbfs": -15.099041194663824,
+        "output_render_corr_ratio": 0.2085070234673117,
+        "output_render_corr_reduction": 0.5914984477924071,
+        "output_render_max_abs_corr": 0.15582144679920143,
+        "output_rms_dbfs": -41.05266154623002,
+        "output_rms_delta_db": -17.046197712226125
+      },
+      "passed": true,
+      "scenario": "aec-echo-path-change",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "aec-path-change"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "aec-render-gap",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 24.662420789875522,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -96.43226215217382,
+        "input_peak_dbfs": -16.14738248982973,
+        "input_render_max_abs_corr": 0.9458779885987213,
+        "input_rms_dbfs": -27.288720518828,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -102.7546798711599,
+        "output_peak_dbfs": -33.506876810059204,
+        "output_render_corr_ratio": 0.26130276617762455,
+        "output_render_corr_reduction": 0.6987174537113479,
+        "output_render_max_abs_corr": 0.2471605348873735,
+        "output_rms_dbfs": -53.30873600624624,
+        "output_rms_delta_db": -26.02001548741824
+      },
+      "passed": true,
+      "scenario": "aec-render-gap",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "aec-render-gap"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-ns-nonstationary",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -60.77947177019837,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 9.877310608028036,
+        "input_peak_dbfs": -9.810259338445489,
+        "input_rms_dbfs": -22.689158277171934,
+        "near_si_sdr_db": 6.204458409652268,
+        "near_si_sdr_improvement_db": -3.672852198375768,
+        "noise_only_attenuation_db": 2.752069295884689,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 160,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -61.10869829493352,
+        "output_peak_dbfs": -11.139632331855488,
+        "output_rms_dbfs": -24.964235450113286,
+        "output_rms_delta_db": -2.2750771729413515,
+        "speech_active_attenuation_db": 2.2582187889987178,
+        "speech_active_frames": 266,
+        "vad_f1": 0.7706766917293233,
+        "vad_false_negative_rate": 0.24074074074074073,
+        "vad_false_positive_rate": 0.43846153846153846,
+        "vad_precision": 0.7824427480916031,
+        "vad_recall": 0.7592592592592593
+      },
+      "passed": true,
+      "scenario": "ns-nonstationary",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-ns-nonstationary"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-ns-quiet-speech",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -106.1800711597911,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 9.628631521255848,
+        "input_peak_dbfs": -17.53123020509285,
+        "input_rms_dbfs": -30.5479872965776,
+        "near_si_sdr_db": 6.032754289935358,
+        "near_si_sdr_improvement_db": -3.5958772313204896,
+        "noise_only_attenuation_db": 2.86574217593571,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 160,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -94.00678708364552,
+        "output_peak_dbfs": -19.0251494866704,
+        "output_rms_dbfs": -32.886389904496596,
+        "output_rms_delta_db": -2.3384026079189972,
+        "speech_active_attenuation_db": 2.3276131109350575,
+        "speech_active_frames": 266,
+        "vad_f1": 0.8260038240917783,
+        "vad_false_negative_rate": 0.2,
+        "vad_false_positive_rate": 0.2846153846153846,
+        "vad_precision": 0.8537549407114624,
+        "vad_recall": 0.8
+      },
+      "passed": true,
+      "scenario": "ns-quiet-speech",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-ns-quiet-speech"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-ns-impulsive",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -76.18048431449449,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 12.095527339931625,
+        "input_peak_dbfs": -4.54714560835696,
+        "input_rms_dbfs": -22.811468266471614,
+        "near_si_sdr_db": 7.685364981059316,
+        "near_si_sdr_improvement_db": -4.4101623588723085,
+        "noise_only_attenuation_db": 2.765154236893225,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 160,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -75.93535865977364,
+        "output_peak_dbfs": -5.727654657777075,
+        "output_rms_dbfs": -24.784684034640133,
+        "output_rms_delta_db": -1.9732157681685187,
+        "speech_active_attenuation_db": 1.966602776236319,
+        "speech_active_frames": 266,
+        "vad_f1": 0.7910750507099392,
+        "vad_false_negative_rate": 0.2777777777777778,
+        "vad_false_positive_rate": 0.2153846153846154,
+        "vad_precision": 0.874439461883408,
+        "vad_recall": 0.7222222222222222
+      },
+      "passed": true,
+      "scenario": "ns-impulsive",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-ns-impulsive"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-aec-delay-10ms",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 38.95799572818041,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -93.40219221418769,
+        "input_peak_dbfs": -14.224846597553531,
+        "input_render_max_abs_corr": 0.9844457615435497,
+        "input_rms_dbfs": -23.61181246184814,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -114.97052251559228,
+        "output_peak_dbfs": -32.534179485536505,
+        "output_render_corr_ratio": 0.18807939369169566,
+        "output_render_corr_reduction": 0.7992917995900792,
+        "output_render_max_abs_corr": 0.18515396195347042,
+        "output_rms_dbfs": -56.49429040332058,
+        "output_rms_delta_db": -32.882477941472445
+      },
+      "passed": true,
+      "scenario": "aec-delay-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-aec-delay-10ms"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-aec-delay-30ms",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 38.78722928611631,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -116.92498631600488,
+        "input_peak_dbfs": -14.224846597553531,
+        "input_render_max_abs_corr": 0.9825045058704386,
+        "input_rms_dbfs": -23.62150426615038,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -112.62867657830184,
+        "output_peak_dbfs": -34.23985638622608,
+        "output_render_corr_ratio": 0.18109999568772703,
+        "output_render_corr_reduction": 0.8045729440941298,
+        "output_render_max_abs_corr": 0.1779315617763088,
+        "output_rms_dbfs": -57.55982330851311,
+        "output_rms_delta_db": -33.93831904236273
+      },
+      "passed": true,
+      "scenario": "aec-delay-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-aec-delay-30ms"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-aec-delay-60ms",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 38.66082879111134,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -101.19687644755702,
+        "input_peak_dbfs": -14.224846597553531,
+        "input_render_max_abs_corr": 0.9824891644823169,
+        "input_rms_dbfs": -23.63634193530256,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -108.12038092564276,
+        "output_peak_dbfs": -35.92237295951983,
+        "output_render_corr_ratio": 0.1687993765838598,
+        "output_render_corr_reduction": 0.8166456060173045,
+        "output_render_max_abs_corr": 0.1658435584650124,
+        "output_rms_dbfs": -59.106138673297565,
+        "output_rms_delta_db": -35.469796737995004
+      },
+      "passed": true,
+      "scenario": "aec-delay-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-aec-delay-60ms"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-aec-delay-90ms",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 55.91014543121997,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -96.89306886368156,
+        "input_peak_dbfs": -14.224846597553531,
+        "input_render_max_abs_corr": 0.9824765229457157,
+        "input_rms_dbfs": -23.652904560638376,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -137.96768070013596,
+        "output_peak_dbfs": -34.503295418529525,
+        "output_render_corr_ratio": 0.15166003561778216,
+        "output_render_corr_reduction": 0.8334740984821337,
+        "output_render_max_abs_corr": 0.14900242446358203,
+        "output_rms_dbfs": -61.294091189844224,
+        "output_rms_delta_db": -37.64118662920585
+      },
+      "passed": true,
+      "scenario": "aec-delay-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-aec-delay-90ms"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-doubletalk-quiet",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -87.01664465753896,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": -6.243388312832266,
+        "input_peak_dbfs": -11.916978223512139,
+        "input_render_max_abs_corr": 0.8803103168546037,
+        "input_rms_dbfs": -22.886259482998366,
+        "near_si_sdr_db": 5.507185717198917,
+        "near_si_sdr_improvement_db": 11.750574030031183,
+        "noise_only_attenuation_db": 32.668163133789136,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 158,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -105.472312360111,
+        "output_peak_dbfs": -19.048874957958482,
+        "output_render_corr_ratio": 0.01520258535599031,
+        "output_render_corr_reduction": 0.8669273241228627,
+        "output_render_max_abs_corr": 0.013382992731740987,
+        "output_rms_dbfs": -34.717861695287255,
+        "output_rms_delta_db": -11.831602212288889,
+        "speech_active_attenuation_db": 10.404999157156906,
+        "speech_active_frames": 266,
+        "vad_f1": 0.7864271457085827,
+        "vad_false_negative_rate": 0.27037037037037037,
+        "vad_false_positive_rate": 0.26153846153846155,
+        "vad_precision": 0.8528138528138528,
+        "vad_recall": 0.7296296296296296
+      },
+      "passed": true,
+      "scenario": "aec-doubletalk-balance",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-doubletalk-quiet"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-doubletalk-nominal",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -83.00591041663827,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": -0.20994848327817,
+        "input_peak_dbfs": -8.436363162615406,
+        "input_render_max_abs_corr": 0.6997232158914175,
+        "input_rms_dbfs": -20.90511261669556,
+        "near_si_sdr_db": 5.582583928996112,
+        "near_si_sdr_improvement_db": 5.792532412274282,
+        "noise_only_attenuation_db": 29.625565555376067,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 158,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -102.5857102779496,
+        "output_peak_dbfs": -12.339980315226864,
+        "output_render_corr_ratio": 0.013445800899196014,
+        "output_render_corr_reduction": 0.6903148768459964,
+        "output_render_max_abs_corr": 0.009408339045421148,
+        "output_rms_dbfs": -27.796746818608916,
+        "output_rms_delta_db": -6.891634201913355,
+        "speech_active_attenuation_db": 6.0224630044453855,
+        "speech_active_frames": 266,
+        "vad_f1": 0.807843137254902,
+        "vad_false_negative_rate": 0.23703703703703705,
+        "vad_false_positive_rate": 0.26153846153846155,
+        "vad_precision": 0.8583333333333333,
+        "vad_recall": 0.762962962962963
+      },
+      "passed": true,
+      "scenario": "aec-doubletalk-balance",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-doubletalk-nominal"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-doubletalk-strong",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -80.80974826678032,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 2.646999723705643,
+        "input_peak_dbfs": -6.429263437480462,
+        "input_render_max_abs_corr": 0.579705069653893,
+        "input_rms_dbfs": -19.27928698727969,
+        "near_si_sdr_db": 4.9111647221005805,
+        "near_si_sdr_improvement_db": 2.2641649983949375,
+        "noise_only_attenuation_db": 28.81856409314171,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 158,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -96.80546575728951,
+        "output_peak_dbfs": -11.123399696575582,
+        "output_render_corr_ratio": 0.04521216859867521,
+        "output_render_corr_reduction": 0.5534953463071944,
+        "output_render_max_abs_corr": 0.026209723346698566,
+        "output_rms_dbfs": -25.75600869819319,
+        "output_rms_delta_db": -6.476721710913502,
+        "speech_active_attenuation_db": 5.884449354750762,
+        "speech_active_frames": 266,
+        "vad_f1": 0.7624750499001995,
+        "vad_false_negative_rate": 0.29259259259259257,
+        "vad_false_positive_rate": 0.3076923076923077,
+        "vad_precision": 0.8268398268398268,
+        "vad_recall": 0.7074074074074074
+      },
+      "passed": true,
+      "scenario": "aec-doubletalk-balance",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-doubletalk-strong"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-bf-offset-1",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -95.10078465376208,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 30.414336866402344,
+        "input_peak_dbfs": -10.85753708066326,
+        "input_rms_dbfs": -23.089887638758633,
+        "near_si_sdr_db": 6.670469570042626,
+        "near_si_sdr_improvement_db": -23.743867296359717,
+        "noise_only_attenuation_db": 10.888472790249132,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 159,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -111.52954027733409,
+        "output_peak_dbfs": -10.871426358669043,
+        "output_rms_dbfs": -24.88743018722829,
+        "output_rms_delta_db": -1.7975425484696572,
+        "speech_active_attenuation_db": 1.7838180592285215,
+        "speech_active_frames": 266,
+        "vad_f1": 0.9119373776908024,
+        "vad_false_negative_rate": 0.13703703703703704,
+        "vad_false_positive_rate": 0.06153846153846154,
+        "vad_precision": 0.966804979253112,
+        "vad_recall": 0.8629629629629629
+      },
+      "passed": true,
+      "scenario": "bf-delay-noise-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-bf-offset-1"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-bf-offset-3",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -92.7895160734464,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 24.393531196713397,
+        "input_peak_dbfs": -10.79301250560621,
+        "input_rms_dbfs": -23.07823744004764,
+        "near_si_sdr_db": 5.433214885211761,
+        "near_si_sdr_improvement_db": -18.960316311501636,
+        "noise_only_attenuation_db": 6.1303410712928486,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 161,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -129.7824199247474,
+        "output_peak_dbfs": -5.454692498412211,
+        "output_rms_dbfs": -24.204338069665532,
+        "output_rms_delta_db": -1.1261006296178913,
+        "speech_active_attenuation_db": 1.2594476010414146,
+        "speech_active_frames": 266,
+        "vad_f1": 0.860377358490566,
+        "vad_false_negative_rate": 0.15555555555555556,
+        "vad_false_positive_rate": 0.24615384615384617,
+        "vad_precision": 0.8769230769230769,
+        "vad_recall": 0.8444444444444444
+      },
+      "passed": true,
+      "scenario": "bf-delay-noise-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-bf-offset-3"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-bf-offset-5",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -83.94871078363494,
+        "input_near_reference_identical": false,
+        "input_near_si_sdr_db": 20.871519757291537,
+        "input_peak_dbfs": -10.709840832381047,
+        "input_rms_dbfs": -23.058777093961773,
+        "near_si_sdr_db": 5.287823498050606,
+        "near_si_sdr_improvement_db": -15.58369625924093,
+        "noise_only_attenuation_db": 5.875513779030086,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 162,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -107.25272487826558,
+        "output_peak_dbfs": -5.975126715799272,
+        "output_rms_dbfs": -24.385387309626907,
+        "output_rms_delta_db": -1.3266102156651343,
+        "speech_active_attenuation_db": 1.4507568280554526,
+        "speech_active_frames": 266,
+        "vad_f1": 0.8479087452471483,
+        "vad_false_negative_rate": 0.17407407407407408,
+        "vad_false_positive_rate": 0.25384615384615383,
+        "vad_precision": 0.87109375,
+        "vad_recall": 0.825925925925926
+      },
+      "passed": true,
+      "scenario": "bf-delay-noise-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-bf-offset-5"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-render-gap-1",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 28.164115572483297,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -93.17442089153671,
+        "input_peak_dbfs": -13.906283661785757,
+        "input_render_max_abs_corr": 0.9568961935169841,
+        "input_rms_dbfs": -21.490240590141156,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -103.67792228379786,
+        "output_peak_dbfs": -30.466768943455364,
+        "output_render_corr_ratio": 0.287404228180456,
+        "output_render_corr_reduction": 0.681880181570419,
+        "output_render_max_abs_corr": 0.2750160119465651,
+        "output_rms_dbfs": -51.2507743534637,
+        "output_rms_delta_db": -29.76053376332254
+      },
+      "passed": true,
+      "scenario": "aec-render-gap-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-render-gap-1"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-render-gap-4",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 26.58826532798858,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -93.17442089153671,
+        "input_peak_dbfs": -13.906283661785757,
+        "input_render_max_abs_corr": 0.9524439844235046,
+        "input_rms_dbfs": -21.490240590141156,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -103.54921217803877,
+        "output_peak_dbfs": -29.993423571413537,
+        "output_render_corr_ratio": 0.28845815753564735,
+        "output_render_corr_reduction": 0.6777037475207897,
+        "output_render_max_abs_corr": 0.27474023690271493,
+        "output_rms_dbfs": -50.07986792326267,
+        "output_rms_delta_db": -28.589627333121513
+      },
+      "passed": true,
+      "scenario": "aec-render-gap-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-render-gap-4"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-render-gap-12",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 24.203778589418867,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -93.17442089153671,
+        "input_peak_dbfs": -13.906283661785757,
+        "input_render_max_abs_corr": 0.9438811812215502,
+        "input_rms_dbfs": -21.490240590141156,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -106.20118930692654,
+        "output_peak_dbfs": -29.584407817468467,
+        "output_render_corr_ratio": 0.25794592786422116,
+        "output_render_corr_reduction": 0.7004108741377804,
+        "output_render_max_abs_corr": 0.24347030708376982,
+        "output_rms_dbfs": -48.1259832131437,
+        "output_rms_delta_db": -26.635742623002542
+      },
+      "passed": true,
+      "scenario": "aec-render-gap-sweep",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-render-gap-12"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-nearend-silent-render",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 0,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -84.71822627556405,
+        "input_near_reference_identical": true,
+        "input_near_si_sdr_db": 235.27713572640508,
+        "input_peak_dbfs": -10.839052524553093,
+        "input_render_max_abs_corr": 0.0,
+        "input_rms_dbfs": -23.09366271262817,
+        "near_si_sdr_db": 6.795094272378906,
+        "near_si_sdr_improvement_db": -228.48204145402616,
+        "noise_only_attenuation_db": null,
+        "noise_only_frames": 124,
+        "output_alignment_samples": 158,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -114.73693059894195,
+        "output_peak_dbfs": -10.489796705550374,
+        "output_render_corr_ratio": 0.0,
+        "output_render_corr_reduction": 0.0,
+        "output_render_max_abs_corr": 0.0,
+        "output_rms_dbfs": -24.55977927929586,
+        "output_rms_delta_db": -1.46611656666769,
+        "speech_active_attenuation_db": 1.4508378907689763,
+        "speech_active_frames": 266,
+        "vad_f1": 0.9328214971209213,
+        "vad_false_negative_rate": 0.1,
+        "vad_false_positive_rate": 0.06153846153846154,
+        "vad_precision": 0.9681274900398407,
+        "vad_recall": 0.9
+      },
+      "passed": true,
+      "scenario": "aec-nearend-only",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-nearend-silent-render"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-aec-low-level",
+      "dimensions": {},
+      "metrics": {
+        "erle_db": 46.30057245124615,
+        "frames": 64000,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -106.9349987187335,
+        "input_peak_dbfs": -22.759231031671703,
+        "input_render_max_abs_corr": 0.9887858458112644,
+        "input_rms_dbfs": -31.32670816825574,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -156.60536430218664,
+        "output_peak_dbfs": -44.33193717100022,
+        "output_render_corr_ratio": 0.17091520966049248,
+        "output_render_corr_reduction": 0.8197873056651047,
+        "output_render_max_abs_corr": 0.16899854014615964,
+        "output_rms_dbfs": -69.8103579392148,
+        "output_rms_delta_db": -38.48364977095906
+      },
+      "passed": true,
+      "scenario": "aec-low-level-farend",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-aec-low-level"
+      },
+      "split": "validation",
+      "violations": []
+    },
+    {
+      "case_id": "stress-silence",
+      "dimensions": {},
+      "metrics": {
+        "declared_algorithmic_latency_ms": 10,
+        "frames": 64000,
+        "input_alignment_samples": 48,
+        "input_clip_fraction": 0.0,
+        "input_dc_offset_dbfs": -120.0,
+        "input_near_reference_identical": true,
+        "input_near_si_sdr_db": null,
+        "input_peak_dbfs": -120.0,
+        "input_rms_dbfs": -120.0,
+        "near_si_sdr_db": null,
+        "near_si_sdr_improvement_db": null,
+        "output_alignment_samples": 208,
+        "output_clip_fraction": 0.0,
+        "output_dc_offset_dbfs": -120.0,
+        "output_peak_dbfs": -120.0,
+        "output_rms_dbfs": -120.0,
+        "output_rms_delta_db": 0.0
+      },
+      "passed": true,
+      "scenario": "capture-silence",
+      "source": {
+        "dataset_id": "deterministic-generator",
+        "source_id": "stress-silence"
+      },
+      "split": "validation",
+      "violations": []
+    }
+  ],
+  "corpus_id": "validation-smoke-seed-3307",
+  "policy_id": "validation-baseline-draft-v1",
+  "schema_version": 1,
+  "source_revision": "43bd4c8e0812e641dca49b2430181836acbfd9a3",
+  "summary": {
+    "cases": 27,
+    "dimension_values": {},
+    "max_output_clip_fraction": 0.0,
+    "max_output_dc_offset_dbfs": -61.10869829493352,
+    "max_vad_false_positive_rate": 0.43846153846153846,
+    "median_erle_db": 29.453483668912916,
+    "median_near_si_sdr_improvement_db": -3.634364714848129,
+    "median_output_render_corr_reduction": 0.6995641639245641,
+    "min_vad_f1": 0.7624750499001995,
+    "min_vad_recall": 0.7074074074074074,
+    "near_si_sdr_improvement_applicable_cases": 12,
+    "p10_near_si_sdr_improvement_db": -18.622654306275564,
+    "p10_noise_only_attenuation_db": 2.775213030797474,
+    "p10_output_render_corr_reduction": 0.5217637730321286,
+    "pass_rate": 1.0,
+    "passed_cases": 27,
+    "scenario_metrics": {
+      "aec-delay-sweep": {
+        "cases": 4,
+        "metrics": {
+          "erle_db": {
+            "count": 4,
+            "max": 55.91014543121997,
+            "median": 38.87261250714836,
+            "min": 38.66082879111134,
+            "p10": 38.69874893961283
+          },
+          "output_clip_fraction": {
+            "count": 4,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 4,
+            "max": -108.12038092564276,
+            "median": -113.79959954694706,
+            "min": -137.96768070013596,
+            "p10": -131.06853324477285
+          },
+          "output_render_corr_reduction": {
+            "count": 4,
+            "max": 0.8334740984821337,
+            "median": 0.8106092750557172,
+            "min": 0.7992917995900792,
+            "p10": 0.8008761429412944
+          }
+        },
+        "passed_cases": 4
+      },
+      "aec-doubletalk": {
+        "cases": 1,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 1,
+            "max": 1.6208749820121895,
+            "median": 1.6208749820121895,
+            "min": 1.6208749820121895,
+            "p10": 1.6208749820121895
+          },
+          "noise_only_attenuation_db": {
+            "count": 1,
+            "max": 25.757699721340433,
+            "median": 25.757699721340433,
+            "min": 25.757699721340433,
+            "p10": 25.757699721340433
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -103.08861531291706,
+            "median": -103.08861531291706,
+            "min": -103.08861531291706,
+            "p10": -103.08861531291706
+          },
+          "output_render_corr_reduction": {
+            "count": 1,
+            "max": 0.4900321997570628,
+            "median": 0.4900321997570628,
+            "min": 0.4900321997570628,
+            "p10": 0.4900321997570628
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 4.471021719527489,
+            "median": 4.471021719527489,
+            "min": 4.471021719527489,
+            "p10": 4.471021719527489
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.8127340823970037,
+            "median": 0.8127340823970037,
+            "min": 0.8127340823970037,
+            "p10": 0.8127340823970037
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.36153846153846153,
+            "median": 0.36153846153846153,
+            "min": 0.36153846153846153,
+            "p10": 0.36153846153846153
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.8037037037037037,
+            "median": 0.8037037037037037,
+            "min": 0.8037037037037037,
+            "p10": 0.8037037037037037
+          }
+        },
+        "passed_cases": 1
+      },
+      "aec-doubletalk-balance": {
+        "cases": 3,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 3,
+            "max": 11.750574030031183,
+            "median": 5.792532412274282,
+            "min": 2.2641649983949375,
+            "p10": 2.9698384811708065
+          },
+          "noise_only_attenuation_db": {
+            "count": 3,
+            "max": 32.668163133789136,
+            "median": 29.625565555376067,
+            "min": 28.81856409314171,
+            "p10": 28.97996438558858
+          },
+          "output_clip_fraction": {
+            "count": 3,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 3,
+            "max": -96.80546575728951,
+            "median": -102.5857102779496,
+            "min": -105.472312360111,
+            "p10": -104.89499194367872
+          },
+          "output_render_corr_reduction": {
+            "count": 3,
+            "max": 0.8669273241228627,
+            "median": 0.6903148768459964,
+            "min": 0.5534953463071944,
+            "p10": 0.5808592524149548
+          },
+          "speech_active_attenuation_db": {
+            "count": 3,
+            "max": 10.404999157156906,
+            "median": 6.0224630044453855,
+            "min": 5.884449354750762,
+            "p10": 5.912052084689687
+          },
+          "vad_f1": {
+            "count": 3,
+            "max": 0.807843137254902,
+            "median": 0.7864271457085827,
+            "min": 0.7624750499001995,
+            "p10": 0.7672654690618763
+          },
+          "vad_false_positive_rate": {
+            "count": 3,
+            "max": 0.3076923076923077,
+            "median": 0.26153846153846155,
+            "min": 0.26153846153846155,
+            "p10": 0.26153846153846155
+          },
+          "vad_recall": {
+            "count": 3,
+            "max": 0.762962962962963,
+            "median": 0.7296296296296296,
+            "min": 0.7074074074074074,
+            "p10": 0.7118518518518518
+          }
+        },
+        "passed_cases": 3
+      },
+      "aec-echo-path-change": {
+        "cases": 1,
+        "metrics": {
+          "erle_db": {
+            "count": 1,
+            "max": 15.915153559826127,
+            "median": 15.915153559826127,
+            "min": 15.915153559826127,
+            "p10": 15.915153559826127
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -109.93836930957741,
+            "median": -109.93836930957741,
+            "min": -109.93836930957741,
+            "p10": -109.93836930957741
+          },
+          "output_render_corr_reduction": {
+            "count": 1,
+            "max": 0.5914984477924071,
+            "median": 0.5914984477924071,
+            "min": 0.5914984477924071,
+            "p10": 0.5914984477924071
+          }
+        },
+        "passed_cases": 1
+      },
+      "aec-farend": {
+        "cases": 1,
+        "metrics": {
+          "erle_db": {
+            "count": 1,
+            "max": 29.453483668912916,
+            "median": 29.453483668912916,
+            "min": 29.453483668912916,
+            "p10": 29.453483668912916
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -105.75929891480855,
+            "median": -105.75929891480855,
+            "min": -105.75929891480855,
+            "p10": -105.75929891480855
+          },
+          "output_render_corr_reduction": {
+            "count": 1,
+            "max": 0.7358713095172136,
+            "median": 0.7358713095172136,
+            "min": 0.7358713095172136,
+            "p10": 0.7358713095172136
+          }
+        },
+        "passed_cases": 1
+      },
+      "aec-low-level-farend": {
+        "cases": 1,
+        "metrics": {
+          "erle_db": {
+            "count": 1,
+            "max": 46.30057245124615,
+            "median": 46.30057245124615,
+            "min": 46.30057245124615,
+            "p10": 46.30057245124615
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -156.60536430218664,
+            "median": -156.60536430218664,
+            "min": -156.60536430218664,
+            "p10": -156.60536430218664
+          },
+          "output_render_corr_reduction": {
+            "count": 1,
+            "max": 0.8197873056651047,
+            "median": 0.8197873056651047,
+            "min": 0.8197873056651047,
+            "p10": 0.8197873056651047
+          }
+        },
+        "passed_cases": 1
+      },
+      "aec-nearend-only": {
+        "cases": 1,
+        "metrics": {
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -114.73693059894195,
+            "median": -114.73693059894195,
+            "min": -114.73693059894195,
+            "p10": -114.73693059894195
+          },
+          "output_render_corr_reduction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 1.4508378907689763,
+            "median": 1.4508378907689763,
+            "min": 1.4508378907689763,
+            "p10": 1.4508378907689763
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.9328214971209213,
+            "median": 0.9328214971209213,
+            "min": 0.9328214971209213,
+            "p10": 0.9328214971209213
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.06153846153846154,
+            "median": 0.06153846153846154,
+            "min": 0.06153846153846154,
+            "p10": 0.06153846153846154
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.9,
+            "median": 0.9,
+            "min": 0.9,
+            "p10": 0.9
+          }
+        },
+        "passed_cases": 1
+      },
+      "aec-render-gap": {
+        "cases": 1,
+        "metrics": {
+          "erle_db": {
+            "count": 1,
+            "max": 24.662420789875522,
+            "median": 24.662420789875522,
+            "min": 24.662420789875522,
+            "p10": 24.662420789875522
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -102.7546798711599,
+            "median": -102.7546798711599,
+            "min": -102.7546798711599,
+            "p10": -102.7546798711599
+          },
+          "output_render_corr_reduction": {
+            "count": 1,
+            "max": 0.6987174537113479,
+            "median": 0.6987174537113479,
+            "min": 0.6987174537113479,
+            "p10": 0.6987174537113479
+          }
+        },
+        "passed_cases": 1
+      },
+      "aec-render-gap-sweep": {
+        "cases": 3,
+        "metrics": {
+          "erle_db": {
+            "count": 3,
+            "max": 28.164115572483297,
+            "median": 26.58826532798858,
+            "min": 24.203778589418867,
+            "p10": 24.68067593713281
+          },
+          "output_clip_fraction": {
+            "count": 3,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 3,
+            "max": -103.54921217803877,
+            "median": -103.67792228379786,
+            "min": -106.20118930692654,
+            "p10": -105.69653590230081
+          },
+          "output_render_corr_reduction": {
+            "count": 3,
+            "max": 0.7004108741377804,
+            "median": 0.681880181570419,
+            "min": 0.6777037475207897,
+            "p10": 0.6785390343307155
+          }
+        },
+        "passed_cases": 3
+      },
+      "bf-delay-noise-sweep": {
+        "cases": 3,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 3,
+            "max": -15.58369625924093,
+            "median": -18.960316311501636,
+            "min": -23.743867296359717,
+            "p10": -22.787157099388104
+          },
+          "noise_only_attenuation_db": {
+            "count": 3,
+            "max": 10.888472790249132,
+            "median": 6.1303410712928486,
+            "min": 5.875513779030086,
+            "p10": 5.926479237482639
+          },
+          "output_clip_fraction": {
+            "count": 3,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 3,
+            "max": -107.25272487826558,
+            "median": -111.52954027733409,
+            "min": -129.7824199247474,
+            "p10": -126.13184399526473
+          },
+          "speech_active_attenuation_db": {
+            "count": 3,
+            "max": 1.7838180592285215,
+            "median": 1.4507568280554526,
+            "min": 1.2594476010414146,
+            "p10": 1.2977094464442223
+          },
+          "vad_f1": {
+            "count": 3,
+            "max": 0.9119373776908024,
+            "median": 0.860377358490566,
+            "min": 0.8479087452471483,
+            "p10": 0.850402467895832
+          },
+          "vad_false_positive_rate": {
+            "count": 3,
+            "max": 0.25384615384615383,
+            "median": 0.24615384615384617,
+            "min": 0.06153846153846154,
+            "p10": 0.09846153846153848
+          },
+          "vad_recall": {
+            "count": 3,
+            "max": 0.8629629629629629,
+            "median": 0.8444444444444444,
+            "min": 0.825925925925926,
+            "p10": 0.8296296296296297
+          }
+        },
+        "passed_cases": 3
+      },
+      "bf-offaxis": {
+        "cases": 1,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 1,
+            "max": -11.359135963183137,
+            "median": -11.359135963183137,
+            "min": -11.359135963183137,
+            "p10": -11.359135963183137
+          },
+          "noise_only_attenuation_db": {
+            "count": 1,
+            "max": 5.904067042611163,
+            "median": 5.904067042611163,
+            "min": 5.904067042611163,
+            "p10": 5.904067042611163
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -93.5918197624597,
+            "median": -93.5918197624597,
+            "min": -93.5918197624597,
+            "p10": -93.5918197624597
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 1.3333687435831587,
+            "median": 1.3333687435831587,
+            "min": 1.3333687435831587,
+            "p10": 1.3333687435831587
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.8587570621468928,
+            "median": 0.8587570621468928,
+            "min": 0.8587570621468928,
+            "p10": 0.8587570621468928
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.25384615384615383,
+            "median": 0.25384615384615383,
+            "min": 0.25384615384615383,
+            "p10": 0.25384615384615383
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.8444444444444444,
+            "median": 0.8444444444444444,
+            "min": 0.8444444444444444,
+            "p10": 0.8444444444444444
+          }
+        },
+        "passed_cases": 1
+      },
+      "capture-clean": {
+        "cases": 1,
+        "metrics": {
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -114.73693059894195,
+            "median": -114.73693059894195,
+            "min": -114.73693059894195,
+            "p10": -114.73693059894195
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 1.4508378907689763,
+            "median": 1.4508378907689763,
+            "min": 1.4508378907689763,
+            "p10": 1.4508378907689763
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.9328214971209213,
+            "median": 0.9328214971209213,
+            "min": 0.9328214971209213,
+            "p10": 0.9328214971209213
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.06153846153846154,
+            "median": 0.06153846153846154,
+            "min": 0.06153846153846154,
+            "p10": 0.06153846153846154
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.9,
+            "median": 0.9,
+            "min": 0.9,
+            "p10": 0.9
+          }
+        },
+        "passed_cases": 1
+      },
+      "capture-silence": {
+        "cases": 1,
+        "metrics": {
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -120.0,
+            "median": -120.0,
+            "min": -120.0,
+            "p10": -120.0
+          }
+        },
+        "passed_cases": 1
+      },
+      "ns-impulsive": {
+        "cases": 1,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 1,
+            "max": -4.4101623588723085,
+            "median": -4.4101623588723085,
+            "min": -4.4101623588723085,
+            "p10": -4.4101623588723085
+          },
+          "noise_only_attenuation_db": {
+            "count": 1,
+            "max": 2.765154236893225,
+            "median": 2.765154236893225,
+            "min": 2.765154236893225,
+            "p10": 2.765154236893225
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -75.93535865977364,
+            "median": -75.93535865977364,
+            "min": -75.93535865977364,
+            "p10": -75.93535865977364
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 1.966602776236319,
+            "median": 1.966602776236319,
+            "min": 1.966602776236319,
+            "p10": 1.966602776236319
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.7910750507099392,
+            "median": 0.7910750507099392,
+            "min": 0.7910750507099392,
+            "p10": 0.7910750507099392
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.2153846153846154,
+            "median": 0.2153846153846154,
+            "min": 0.2153846153846154,
+            "p10": 0.2153846153846154
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.7222222222222222,
+            "median": 0.7222222222222222,
+            "min": 0.7222222222222222,
+            "p10": 0.7222222222222222
+          }
+        },
+        "passed_cases": 1
+      },
+      "ns-nonstationary": {
+        "cases": 1,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 1,
+            "max": -3.672852198375768,
+            "median": -3.672852198375768,
+            "min": -3.672852198375768,
+            "p10": -3.672852198375768
+          },
+          "noise_only_attenuation_db": {
+            "count": 1,
+            "max": 2.752069295884689,
+            "median": 2.752069295884689,
+            "min": 2.752069295884689,
+            "p10": 2.752069295884689
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -61.10869829493352,
+            "median": -61.10869829493352,
+            "min": -61.10869829493352,
+            "p10": -61.10869829493352
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 2.2582187889987178,
+            "median": 2.2582187889987178,
+            "min": 2.2582187889987178,
+            "p10": 2.2582187889987178
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.7706766917293233,
+            "median": 0.7706766917293233,
+            "min": 0.7706766917293233,
+            "p10": 0.7706766917293233
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.43846153846153846,
+            "median": 0.43846153846153846,
+            "min": 0.43846153846153846,
+            "p10": 0.43846153846153846
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.7592592592592593,
+            "median": 0.7592592592592593,
+            "min": 0.7592592592592593,
+            "p10": 0.7592592592592593
+          }
+        },
+        "passed_cases": 1
+      },
+      "ns-quiet-speech": {
+        "cases": 1,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 1,
+            "max": -3.5958772313204896,
+            "median": -3.5958772313204896,
+            "min": -3.5958772313204896,
+            "p10": -3.5958772313204896
+          },
+          "noise_only_attenuation_db": {
+            "count": 1,
+            "max": 2.86574217593571,
+            "median": 2.86574217593571,
+            "min": 2.86574217593571,
+            "p10": 2.86574217593571
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -94.00678708364552,
+            "median": -94.00678708364552,
+            "min": -94.00678708364552,
+            "p10": -94.00678708364552
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 2.3276131109350575,
+            "median": 2.3276131109350575,
+            "min": 2.3276131109350575,
+            "p10": 2.3276131109350575
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.8260038240917783,
+            "median": 0.8260038240917783,
+            "min": 0.8260038240917783,
+            "p10": 0.8260038240917783
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.2846153846153846,
+            "median": 0.2846153846153846,
+            "min": 0.2846153846153846,
+            "p10": 0.2846153846153846
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.8,
+            "median": 0.8,
+            "min": 0.8,
+            "p10": 0.8
+          }
+        },
+        "passed_cases": 1
+      },
+      "ns-stationary": {
+        "cases": 1,
+        "metrics": {
+          "near_si_sdr_improvement_db": {
+            "count": 1,
+            "max": -2.9797774705719053,
+            "median": -2.9797774705719053,
+            "min": -2.9797774705719053,
+            "p10": -2.9797774705719053
+          },
+          "noise_only_attenuation_db": {
+            "count": 1,
+            "max": 5.046425085297561,
+            "median": 5.046425085297561,
+            "min": 5.046425085297561,
+            "p10": 5.046425085297561
+          },
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -86.06857772894628,
+            "median": -86.06857772894628,
+            "min": -86.06857772894628,
+            "p10": -86.06857772894628
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 2.199774919320261,
+            "median": 2.199774919320261,
+            "min": 2.199774919320261,
+            "p10": 2.199774919320261
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.7635658914728682,
+            "median": 0.7635658914728682,
+            "min": 0.7635658914728682,
+            "p10": 0.7635658914728682
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.3769230769230769,
+            "median": 0.3769230769230769,
+            "min": 0.3769230769230769,
+            "p10": 0.3769230769230769
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.7296296296296296,
+            "median": 0.7296296296296296,
+            "min": 0.7296296296296296,
+            "p10": 0.7296296296296296
+          }
+        },
+        "passed_cases": 1
+      },
+      "vad-nearend": {
+        "cases": 1,
+        "metrics": {
+          "output_clip_fraction": {
+            "count": 1,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0
+          },
+          "output_dc_offset_dbfs": {
+            "count": 1,
+            "max": -114.73693059894195,
+            "median": -114.73693059894195,
+            "min": -114.73693059894195,
+            "p10": -114.73693059894195
+          },
+          "speech_active_attenuation_db": {
+            "count": 1,
+            "max": 1.4508378907689763,
+            "median": 1.4508378907689763,
+            "min": 1.4508378907689763,
+            "p10": 1.4508378907689763
+          },
+          "vad_f1": {
+            "count": 1,
+            "max": 0.9328214971209213,
+            "median": 0.9328214971209213,
+            "min": 0.9328214971209213,
+            "p10": 0.9328214971209213
+          },
+          "vad_false_positive_rate": {
+            "count": 1,
+            "max": 0.06153846153846154,
+            "median": 0.06153846153846154,
+            "min": 0.06153846153846154,
+            "p10": 0.06153846153846154
+          },
+          "vad_recall": {
+            "count": 1,
+            "max": 0.9,
+            "median": 0.9,
+            "min": 0.9,
+            "p10": 0.9
+          }
+        },
+        "passed_cases": 1
+      }
+    },
+    "scenario_pass_rate": {
+      "aec-delay-sweep": 1.0,
+      "aec-doubletalk": 1.0,
+      "aec-doubletalk-balance": 1.0,
+      "aec-echo-path-change": 1.0,
+      "aec-farend": 1.0,
+      "aec-low-level-farend": 1.0,
+      "aec-nearend-only": 1.0,
+      "aec-render-gap": 1.0,
+      "aec-render-gap-sweep": 1.0,
+      "bf-delay-noise-sweep": 1.0,
+      "bf-offaxis": 1.0,
+      "capture-clean": 1.0,
+      "capture-silence": 1.0,
+      "ns-impulsive": 1.0,
+      "ns-nonstationary": 1.0,
+      "ns-quiet-speech": 1.0,
+      "ns-stationary": 1.0,
+      "vad-nearend": 1.0
+    }
+  },
+  "tier": "regression",
+  "validation_result": "FAIL",
+  "violations": [
+    {
+      "actual": -3.634364714848129,
+      "expected_min": 0.0,
+      "gate": "min_median_near_si_sdr_improvement_db",
+      "metric": "median_near_si_sdr_improvement_db"
+    },
+    {
+      "actual": -18.622654306275564,
+      "expected_min": -6.0,
+      "gate": "min_p10_near_si_sdr_improvement_db",
+      "metric": "p10_near_si_sdr_improvement_db"
+    },
+    {
+      "actual": 0.43846153846153846,
+      "expected_max": 0.25,
+      "gate": "max_vad_false_positive_rate",
+      "metric": "max_vad_false_positive_rate"
+    }
+  ]
+}

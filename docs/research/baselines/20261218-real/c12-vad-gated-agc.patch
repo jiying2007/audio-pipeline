@@ -1,0 +1,43 @@
+diff --git a/src/core/ap_pipeline.c b/src/core/ap_pipeline.c
+index 8c100eb0..f28316e8 100644
+--- a/src/core/ap_pipeline.c
++++ b/src/core/ap_pipeline.c
+@@ -660,13 +660,11 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
+         pipeline->metrics.noise_rms_dbfs = -90.0f;
+     }
+ 
+-#if AP_BUILD_STAGE_AGC
+-    if (AP_HAS_STAGE(pipeline, AP_STAGE_AGC))
+-        ap_agc_process_controlled(&pipeline->agc,
+-                                  pipeline->processed,
+-                                  pipeline->internal_frame,
+-                                  !(far_end_active && !double_talk_active));
+-#endif
++    /* Research candidate C12 (vad-gated-agc-increase-v1): observe VAD on the
++     * NS-domain waveform before AGC and only allow AGC gain increase while VAD
++     * reports speech. Noise-only frames keep the current gain instead of being
++     * boosted toward the AGC target. Profiles without a VAD stage (including
++     * agc-isolated) keep the historical behavior. */
+ #if AP_BUILD_STAGE_VAD
+     if (AP_HAS_STAGE(pipeline, AP_STAGE_VAD)) {
+         ap_vad_result_t vad_result;
+@@ -685,6 +683,19 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
+         pipeline->metrics.vad_active = 0u;
+     }
+ 
++#if AP_BUILD_STAGE_AGC
++    if (AP_HAS_STAGE(pipeline, AP_STAGE_AGC)) {
++        const int vad_allows_increase =
++            !AP_HAS_STAGE(pipeline, AP_STAGE_VAD) ||
++            pipeline->metrics.vad_active != 0u;
++        ap_agc_process_controlled(&pipeline->agc,
++                                  pipeline->processed,
++                                  pipeline->internal_frame,
++                                  !(far_end_active && !double_talk_active) &&
++                                  vad_allows_increase);
++    }
++#endif
++
+     pipeline->metrics.input_rms_dbfs = 10.0f * log10f(mic_energy + 1.0e-18f);
+     pipeline->metrics.output_rms_dbfs =
+         ap_pipeline_rms_dbfs(pipeline->processed, pipeline->internal_frame);

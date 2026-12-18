@@ -27,6 +27,8 @@
 
 剩余违规：`min_median_near_si_sdr_improvement_db`（三 seed）、`max_vad_false_positive_rate`（三 seed）、2307 `min_vad_f1`（0.6462）。
 
+对照实验（C13，`agc-no-boost-v1`，未单独入仓）：仅把 `allow_gain_increase` 恒置 0（不移动 VAD），同样得到 3/4/3 条违规，`p10 SI-SDR` −17.65/−17.69/−17.42、`median SI-SDR` 仍为 −3.31/−3.48/−3.63。说明剩余 median SI-SDR 损伤来自 NS（而非 AGC 增益提升），C12 的 VAD 门控收益主要在纯噪抑制与真实语音 STOI。
+
 ## 3. 真实语音（20 例）
 
 | 指标 | 基线 median | C12 median | 输入 median |

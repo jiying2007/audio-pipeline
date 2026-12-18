@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# Research candidate v4: safe transparent path; stereo mic downmixed to mono output.
+import json, math, shutil, struct, subprocess, sys, tempfile
+from pathlib import Path
+
+BASELINE = '/work/aiot03/workbuddy/workspaces/audio-pipeline/build-p1/ap_process_pcm'
+FRAME = 160
+
+
+def percentile(values, q):
+    ordered = sorted(values)
+    pos = q * (len(ordered) - 1)
+    lo = int(math.floor(pos))
+    hi = int(math.ceil(pos))
+    if lo == hi:
+        return ordered[lo]
+    return ordered[lo] * (1 - (pos - lo)) + ordered[hi] * (pos - lo)
+
+
+def mic_levels(path, channels):
+    raw = Path(path).read_bytes()
+    count = len(raw) // 2
+    samples = struct.unpack_from('<%dh' % count, raw, 0)
+    if channels == 2:
+        samples = samples[::2]
+    db = []
+    for start in range(0, len(samples) - FRAME + 1, FRAME):
+        frame = samples[start:start + FRAME]
+        rms = math.sqrt(sum(float(v) * v for v in frame) / FRAME) / 32768.0
+        db.append(20.0 * math.log10(max(rms, 1.0e-9)))
+    if not db:
+        return -120.0, -120.0, -120.0
+    peak = max(abs(int(v)) for v in samples)
+    return (percentile(db, 0.20), percentile(db, 0.50),
+            20.0 * math.log10(max(peak, 1) / 32768.0))
+
+
+def write_bypass_output(mic_path, out_path, channels):
+    raw = Path(mic_path).read_bytes()
+    if channels == 1:
+        shutil.copyfile(mic_path, out_path)
+        return
+    count = len(raw) // 4
+    samples = struct.unpack_from('<%dh' % (count * 2), raw, 0)
+    mono = samples[::2]
+    Path(out_path).write_bytes(struct.pack('<%dh' % len(mono), *mono))
+
+
+VALUE_FLAGS = ('--sample-rate', '--mic-channels', '--metrics-jsonl',
+               '--capture-profile', '--echo-path-change-frame',
+               '--discontinuity-frame', '--discontinuity-flags',
+               '--discontinuity-lost-frames')
+
+
+def main():
+    args = sys.argv[1:]
+    p20_max = -38.0
+    p50_min = -30.0
+    p50_max = -15.0
+    peak_max = -6.0
+    metrics_path = None
+    capture_only = '--capture-only' in args
+    channels = 1
+    for i, arg in enumerate(args):
+        if arg == '--metrics-jsonl' and i + 1 < len(args):
+            metrics_path = args[i + 1]
+        if arg == '--mic-channels' and i + 1 < len(args):
+            channels = int(args[i + 1])
+    stripped = []
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+            continue
+        if arg in VALUE_FLAGS:
+            skip = True
+            continue
+        if not arg.startswith('--'):
+            stripped.append(arg)
+    if not stripped:
+        return 2
+    mic_path = stripped[0]
+    out_path = stripped[1] if capture_only else (stripped[2] if len(stripped) > 2 else None)
+    if out_path is None:
+        return 2
+    with tempfile.TemporaryDirectory(prefix='clean-bypass-v4-') as tmp:
+        baseline_out = Path(tmp) / 'baseline.pcm'
+        baseline_metrics = Path(tmp) / 'metrics.jsonl'
+        parsed = {}
+        i = 0
+        while i < len(args):
+            arg = args[i]
+            if arg in VALUE_FLAGS and i + 1 < len(args):
+                parsed[arg] = args[i + 1]
+                i += 2
+            else:
+                i += 1
+        command = [BASELINE,
+                   '--sample-rate', parsed.get('--sample-rate', '16000'),
+                   '--mic-channels', parsed.get('--mic-channels', '1'),
+                   '--metrics-jsonl', str(baseline_metrics)]
+        if '--capture-profile' in parsed:
+            command.extend(['--capture-profile', parsed['--capture-profile']])
+        for key in ('--echo-path-change-frame', '--discontinuity-frame',
+                    '--discontinuity-flags', '--discontinuity-lost-frames'):
+            if key in parsed:
+                command.extend([key, parsed[key]])
+        if capture_only:
+            command.extend(['--capture-only', mic_path, str(baseline_out)])
+        else:
+            command.extend([mic_path, stripped[1], str(baseline_out)])
+        subprocess.run(command, check=True)
+        trace = [json.loads(line) for line in baseline_metrics.read_text(encoding='utf-8').splitlines() if line.strip()]
+        p20, p50, peak = mic_levels(mic_path, channels)
+        active = any(int(item.get('far_end_active', 0)) or
+                     int(item.get('double_talk_active', 0)) for item in trace)
+        level_safe = (p20 <= p20_max and p50_min <= p50 <= p50_max
+                      and peak <= peak_max)
+        bypass = bool(not active and level_safe)
+        if bypass:
+            write_bypass_output(mic_path, out_path, channels)
+        else:
+            shutil.copyfile(baseline_out, out_path)
+        if trace:
+            trace[0]['clean_bypass_active'] = int(bypass)
+            if bypass:
+                trace[0]['algorithmic_latency_ms'] = 0
+            trace[0]['clean_bypass_p20_dbfs'] = round(p20, 3)
+            trace[0]['clean_bypass_p50_dbfs'] = round(p50, 3)
+            trace[0]['clean_bypass_peak_dbfs'] = round(peak, 3)
+        if metrics_path:
+            Path(metrics_path).write_text('\n'.join(json.dumps(item, sort_keys=True) for item in trace) + '\n', encoding='utf-8')
+    print(json.dumps({'bypass': bypass, 'p20_dbfs': round(p20, 3),
+                      'p50_dbfs': round(p50, 3), 'peak_dbfs': round(peak, 3),
+                      'far_or_doubletalk_active': active}, sort_keys=True))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

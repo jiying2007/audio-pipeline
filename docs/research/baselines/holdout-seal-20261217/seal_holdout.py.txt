@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Seal an unused-seed validation corpus without evaluating on it."""
+import datetime, hashlib, json, sys
+from pathlib import Path
+
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+CORPUS_DIR = Path('/work/aiot03/workbuddy/tmp/holdout-9307')
+OUT = ROOT / 'docs/research/baselines/holdout-seal-20261217/manifest.json'
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with path.open('rb') as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+files = []
+total = 0
+for path in sorted(p for p in CORPUS_DIR.rglob('*') if p.is_file()):
+    digest = sha(path)
+    size = path.stat().st_size
+    total += size
+    files.append({'path': path.relative_to(CORPUS_DIR).as_posix(), 'bytes': size, 'sha256': digest})
+
+corpus = json.loads((CORPUS_DIR / 'corpus.json').read_text())
+cases = corpus.get('cases', [])
+manifest = {
+    'schema_version': 1,
+    'seal_id': 'holdout-seed-9307-20261217',
+    'role': 'sealed-regression-holdout',
+    'note': 'Synthetic generator holdout for anti-overfit checks; not a substitute for real-device holdout. Do not evaluate or tune on this corpus before promotion review.',
+    'seed': 9307,
+    'generated_at_utc': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+    'builder': {
+        'path': 'validation/tools/build_validation_corpus.py',
+        'sha256': sha(ROOT / 'validation/tools/build_validation_corpus.py'),
+    },
+    'corpus': {
+        'case_count': len(cases),
+        'case_ids': sorted(c['case_id'] for c in cases),
+        'corpus_json_sha256': sha(CORPUS_DIR / 'corpus.json'),
+    },
+    'file_count': len(files),
+    'total_bytes': total,
+    'tree_sha256': hashlib.sha256(''.join('%s %s\n' % (f['sha256'], f['path']) for f in files).encode()).hexdigest(),
+    'files': files,
+}
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(json.dumps(manifest, indent=1, sort_keys=True) + '\n')
+print('files', len(files), 'bytes', total, 'tree', manifest['tree_sha256'])
+print('cases', len(cases), 'tiers', sorted({c.get('tier') for c in cases}))

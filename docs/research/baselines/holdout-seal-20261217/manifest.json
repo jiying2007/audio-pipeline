@@ -1,0 +1,480 @@
+{
+ "builder": {
+  "path": "validation/tools/build_validation_corpus.py",
+  "sha256": "136fddaaaa340f4d08116b93250f50c6c9d60adfdc002c054ba26983bb9d8bb9"
+ },
+ "corpus": {
+  "case_count": 27,
+  "case_ids": [
+   "aec-doubletalk",
+   "aec-farend",
+   "aec-path-change",
+   "aec-render-gap",
+   "bf-offaxis",
+   "clean-capture",
+   "ns-stationary",
+   "stress-aec-delay-10ms",
+   "stress-aec-delay-30ms",
+   "stress-aec-delay-60ms",
+   "stress-aec-delay-90ms",
+   "stress-aec-low-level",
+   "stress-bf-offset-1",
+   "stress-bf-offset-3",
+   "stress-bf-offset-5",
+   "stress-doubletalk-nominal",
+   "stress-doubletalk-quiet",
+   "stress-doubletalk-strong",
+   "stress-nearend-silent-render",
+   "stress-ns-impulsive",
+   "stress-ns-nonstationary",
+   "stress-ns-quiet-speech",
+   "stress-render-gap-1",
+   "stress-render-gap-12",
+   "stress-render-gap-4",
+   "stress-silence",
+   "vad-nearend"
+  ],
+  "corpus_json_sha256": "ef313acb85e4977d951ad58d73efffa7833b35fedda2cb7434e8a1c711db0ce6"
+ },
+ "file_count": 86,
+ "files": [
+  {
+   "bytes": 128000,
+   "path": "cases/aec-doubletalk/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-doubletalk/mic.pcm",
+   "sha256": "5cdefd89bc3cd10d7e135e4584b55fa7ef4f245e3cdf278412b132257684cf1b"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-doubletalk/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/aec-doubletalk/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-farend/echo.pcm",
+   "sha256": "920affadb5be28fe8dcf9c1515b170dd3ec8b530ecfea3e18cfd83fd7ea33e29"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-farend/mic.pcm",
+   "sha256": "920affadb5be28fe8dcf9c1515b170dd3ec8b530ecfea3e18cfd83fd7ea33e29"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-farend/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-path-change/echo.pcm",
+   "sha256": "2b19ed8970c68d244e13078fad0d998c62f5ab49e6dee885c1c456ee7ff33cd8"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-path-change/mic.pcm",
+   "sha256": "2b19ed8970c68d244e13078fad0d998c62f5ab49e6dee885c1c456ee7ff33cd8"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-path-change/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-render-gap/echo.pcm",
+   "sha256": "920affadb5be28fe8dcf9c1515b170dd3ec8b530ecfea3e18cfd83fd7ea33e29"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-render-gap/mic.pcm",
+   "sha256": "920affadb5be28fe8dcf9c1515b170dd3ec8b530ecfea3e18cfd83fd7ea33e29"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/aec-render-gap/render.pcm",
+   "sha256": "bfbcc518d2bb569c938e7e249ec9f5cc17644728e165a2dfe813eb3c689f9c10"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/bf-offaxis/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 256000,
+   "path": "cases/bf-offaxis/mic.pcm",
+   "sha256": "3acbf7a6e1bf73417ba78553aeefa1d7d92999ced06064a8fed69a086897d846"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/bf-offaxis/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/clean-capture/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/clean-capture/mic.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/clean-capture/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/ns-stationary/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/ns-stationary/mic.pcm",
+   "sha256": "465e6346ba970a475b7862e4b1b6aacd9c2e418190f8d6b12098729dc885f217"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/ns-stationary/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-10ms/echo.pcm",
+   "sha256": "559f9ebd95ac795bf1b99c5b9c6b6dc97e54d1568b20bf4bdf7e960efbcc8f82"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-10ms/mic.pcm",
+   "sha256": "559f9ebd95ac795bf1b99c5b9c6b6dc97e54d1568b20bf4bdf7e960efbcc8f82"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-10ms/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-30ms/echo.pcm",
+   "sha256": "9c8233d50bf9096dea532197d58bffaab8703ce22b1cc6befdc3f27f6e2459ae"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-30ms/mic.pcm",
+   "sha256": "9c8233d50bf9096dea532197d58bffaab8703ce22b1cc6befdc3f27f6e2459ae"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-30ms/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-60ms/echo.pcm",
+   "sha256": "d195d33c4b490eafc793709befcf42986f03bd5350380803745f19e5816ad491"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-60ms/mic.pcm",
+   "sha256": "d195d33c4b490eafc793709befcf42986f03bd5350380803745f19e5816ad491"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-60ms/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-90ms/echo.pcm",
+   "sha256": "802586135afb0305a02814877ce85053c3a00d9a00d207795049063c6aba7742"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-90ms/mic.pcm",
+   "sha256": "802586135afb0305a02814877ce85053c3a00d9a00d207795049063c6aba7742"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-delay-90ms/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-low-level/echo.pcm",
+   "sha256": "4dab302929750caee5269ba7a9d82bcc7df9eac5e1d462e1f44fa0fb082ab47b"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-low-level/mic.pcm",
+   "sha256": "4dab302929750caee5269ba7a9d82bcc7df9eac5e1d462e1f44fa0fb082ab47b"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-aec-low-level/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-bf-offset-1/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 256000,
+   "path": "cases/stress-bf-offset-1/mic.pcm",
+   "sha256": "8f13017a6add12b9b1221648800877a5a416f6c55b3ef82d19c16626c25b6679"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-bf-offset-1/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-bf-offset-3/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 256000,
+   "path": "cases/stress-bf-offset-3/mic.pcm",
+   "sha256": "74d49cea6b36a4d59d0a0fcd958e9ee811beaff834c41a6a14ad22c9ac5decc4"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-bf-offset-3/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-bf-offset-5/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 256000,
+   "path": "cases/stress-bf-offset-5/mic.pcm",
+   "sha256": "8d6141f5f2fca80ce421b4c583a94ea7d1d7e33b703cd390031f8f2292fd5f4a"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-bf-offset-5/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-nominal/clean-near.pcm",
+   "sha256": "35ea7306270aba46bb49dda38c757bb053b23741ab0bb2e6f56aa670029558c4"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-nominal/mic.pcm",
+   "sha256": "500e4d726a5aca5248ca5fec32d683396da07dd47bf98fea54ff322e18e86740"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-nominal/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-doubletalk-nominal/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-quiet/clean-near.pcm",
+   "sha256": "d7a34f3ef39e752f18cd20d46df48a64005296bfbcc6095076fedf18a7c9a796"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-quiet/mic.pcm",
+   "sha256": "0659c06809dd955cbd77e7f5ec2523e2cffcd9cb18c0f91ca10a1632911b137b"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-quiet/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-doubletalk-quiet/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-strong/clean-near.pcm",
+   "sha256": "0d045830c7fb2511010cb4dd6d23ed7e07c09149bc27c2064e467d02f079cbeb"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-strong/mic.pcm",
+   "sha256": "7af91ea5d318f19fb1fb642728e80e503a7ab2e7324901479a748298c012a59e"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-doubletalk-strong/render.pcm",
+   "sha256": "15899d1ee4be0538929d76072005e7c9341df44f6f3e30c9ae46cd9a1549ae60"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-doubletalk-strong/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-nearend-silent-render/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-nearend-silent-render/mic.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-nearend-silent-render/render.pcm",
+   "sha256": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-nearend-silent-render/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-ns-impulsive/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-ns-impulsive/mic.pcm",
+   "sha256": "55cde24803562e3597baec2dba39adabd83c8ffd202552a4b73762157e49246a"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-ns-impulsive/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-ns-nonstationary/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-ns-nonstationary/mic.pcm",
+   "sha256": "29796881de6b62b58932c246893f9bc418420cb6c4a03f9a8a38f645c51f8154"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-ns-nonstationary/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-ns-quiet-speech/clean-near.pcm",
+   "sha256": "cc9dd9711fbe5730ab5ad4d401ea42e5151d3c22ab0f07df86bcb7695c5ca702"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-ns-quiet-speech/mic.pcm",
+   "sha256": "a693f87dfb5200891a86c9f69ae12756530801e7211e726bf8a19cec8ba8b71e"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/stress-ns-quiet-speech/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-1/echo.pcm",
+   "sha256": "003309cccc910184ead78aa6f957e247c1efc08b6c1585cc83f0c9b52672d5e9"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-1/mic.pcm",
+   "sha256": "003309cccc910184ead78aa6f957e247c1efc08b6c1585cc83f0c9b52672d5e9"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-1/render.pcm",
+   "sha256": "da71d481caf44b1075cedfe0968baaf6ff4c73658867b6e50bdb470ebc0f12fc"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-12/echo.pcm",
+   "sha256": "003309cccc910184ead78aa6f957e247c1efc08b6c1585cc83f0c9b52672d5e9"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-12/mic.pcm",
+   "sha256": "003309cccc910184ead78aa6f957e247c1efc08b6c1585cc83f0c9b52672d5e9"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-12/render.pcm",
+   "sha256": "8314a708cce41718829a2eda03d90ab5b29a687d2c6687667f5be266fdf89b7b"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-4/echo.pcm",
+   "sha256": "003309cccc910184ead78aa6f957e247c1efc08b6c1585cc83f0c9b52672d5e9"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-4/mic.pcm",
+   "sha256": "003309cccc910184ead78aa6f957e247c1efc08b6c1585cc83f0c9b52672d5e9"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-render-gap-4/render.pcm",
+   "sha256": "8e2048d10ce2db83f45848435bb0bbf99182f849a6f902e2d62ac8a9457e7697"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-silence/clean-near.pcm",
+   "sha256": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/stress-silence/mic.pcm",
+   "sha256": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/vad-nearend/clean-near.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 128000,
+   "path": "cases/vad-nearend/mic.pcm",
+   "sha256": "8a86bc2260156b4a5a0d0d6bef675f89101f17704c6a64e6fe77550648d0dcd1"
+  },
+  {
+   "bytes": 800,
+   "path": "cases/vad-nearend/vad.labels",
+   "sha256": "97488f4964692caceb0319c3ea69f0a7a61a3f338e47196c9aad3287e9c5fac0"
+  },
+  {
+   "bytes": 19731,
+   "path": "corpus.json",
+   "sha256": "ef313acb85e4977d951ad58d73efffa7833b35fedda2cb7434e8a1c711db0ce6"
+  }
+ ],
+ "generated_at_utc": "2026-12-18T01:31:12Z",
+ "note": "Synthetic generator holdout for anti-overfit checks; not a substitute for real-device holdout. Do not evaluate or tune on this corpus before promotion review.",
+ "role": "sealed-regression-holdout",
+ "schema_version": 1,
+ "seal_id": "holdout-seed-9307-20261217",
+ "seed": 9307,
+ "total_bytes": 9503731,
+ "tree_sha256": "b43a784a6af08b048761644fb71213af170844a23ceb0719256defe3cf3b9646"
+}

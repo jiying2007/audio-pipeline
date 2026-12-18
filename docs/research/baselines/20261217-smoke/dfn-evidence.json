@@ -1,0 +1,313 @@
+{
+ "binary_sha256": "70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da",
+ "declared_latency_ms": 33,
+ "note": "Regression corpus clean speech is 4 pure tones; DFN suppresses it by ~20 dB on clean-capture and ~50 dB after the first second. See EXTERNAL_COMPARISON_DEEPFILTERNET_20261217.zh-CN.md.",
+ "reference": "DeepFilterNet 0.5.6 standalone deep-filter binary (x86_64-unknown-linux-musl), default bundled model, NS only (no AEC)",
+ "schema_version": 1,
+ "seeds": {
+  "1307": {
+   "perceptual": {
+    "clean_capture": {
+     "alignment_samples": 480,
+     "pesq": 2.5302813053131104,
+     "pesq_in": 4.643888473510742,
+     "stoi": 0.39342320629803174,
+     "stoi_in": 0.9999999999997202
+    },
+    "dnsmos_out": {
+     "BAK": {
+      "max": 4.022838420489193,
+      "median": 3.7328015493355995,
+      "min": 3.3551389688615005,
+      "p10": 3.3957365512705335
+     },
+     "OVR": {
+      "max": 2.037864601522044,
+      "median": 1.7187689123503143,
+      "min": 1.5207513244615396,
+      "p10": 1.5531887992543698
+     },
+     "P808": {
+      "max": 2.545175756726946,
+      "median": 2.245813171068827,
+      "min": 2.014354149500529,
+      "p10": 2.0920872710999987
+     },
+     "SIG": {
+      "max": 2.584853624610334,
+      "median": 2.2010763079084734,
+      "min": 1.8786537157741292,
+      "p10": 1.9725700965824102
+     }
+    },
+    "pesq": {
+     "max": 2.5302813053131104,
+     "median": 1.078141450881958,
+     "min": 1.0168919563293457,
+     "p10": 1.020200252532959
+    },
+    "stoi": {
+     "max": 0.6295699227996151,
+     "median": 0.39765318216454326,
+     "min": 0.0,
+     "p10": 0.35791294267910595
+    }
+   },
+   "summary": {
+    "cases": 27,
+    "max_output_clip_fraction": 0.0,
+    "max_output_dc_offset_dbfs": -99.06239778696282,
+    "max_vad_false_positive_rate": 0.0,
+    "median_erle_db": 49.779888660950306,
+    "median_near_si_sdr_improvement_db": -16.296002598491285,
+    "min_vad_f1": 1.0,
+    "p10_near_si_sdr_improvement_db": -21.961390663944748,
+    "p10_noise_only_attenuation_db": 19.02338732846065,
+    "pass_rate": 0.7777777777777778,
+    "passed_cases": 21,
+    "result": null
+   },
+   "violations": [
+    {
+     "actual": -16.825242155853832,
+     "case_id": "clean-capture",
+     "expected": -8.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -12.218753270326884,
+     "case_id": "ns-stationary",
+     "expected": -4.0,
+     "gate": "min_near_si_sdr_improvement_db"
+    },
+    {
+     "actual": -17.409916870176726,
+     "case_id": "aec-doubletalk",
+     "expected": -12.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -12.281095923957256,
+     "case_id": "stress-ns-nonstationary",
+     "expected": -6.0,
+     "gate": "min_near_si_sdr_improvement_db"
+    },
+    {
+     "actual": -18.483011243140076,
+     "case_id": "stress-doubletalk-strong",
+     "expected": -18.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -16.825242155853832,
+     "case_id": "stress-nearend-silent-render",
+     "expected": -12.0,
+     "gate": "min_near_si_sdr_db"
+    }
+   ]
+  },
+  "2307": {
+   "perceptual": {
+    "clean_capture": {
+     "alignment_samples": 480,
+     "pesq": 1.0285297632217407,
+     "pesq_in": 4.643888473510742,
+     "stoi": 0.34613385340065267,
+     "stoi_in": 0.9999999999997242
+    },
+    "dnsmos_out": {
+     "BAK": {
+      "max": 3.981156990181826,
+      "median": 3.7201933005101253,
+      "min": 3.3337178484836034,
+      "p10": 3.3805151412601955
+     },
+     "OVR": {
+      "max": 1.9552807097779974,
+      "median": 1.702272533238998,
+      "min": 1.4840310352140476,
+      "p10": 1.5270219395893465
+     },
+     "P808": {
+      "max": 2.533611536026001,
+      "median": 2.2341016360691617,
+      "min": 2.0445051987965903,
+      "p10": 2.0818259693327406
+     },
+     "SIG": {
+      "max": 2.513564701186188,
+      "median": 2.2092814032626973,
+      "min": 1.7586806339230943,
+      "p10": 1.9392861062676112
+     }
+    },
+    "pesq": {
+     "max": 1.8402714729309082,
+     "median": 1.099671721458435,
+     "min": 1.0169514417648315,
+     "p10": 1.0232064485549928
+    },
+    "stoi": {
+     "max": 0.657222687601887,
+     "median": 0.37907645150116565,
+     "min": 0.0,
+     "p10": 0.32459055607396947
+    }
+   },
+   "summary": {
+    "cases": 27,
+    "max_output_clip_fraction": 0.0,
+    "max_output_dc_offset_dbfs": -97.53983756884055,
+    "max_vad_false_positive_rate": 0.0,
+    "median_erle_db": 48.91053376481394,
+    "median_near_si_sdr_improvement_db": -16.815826735788878,
+    "min_vad_f1": 1.0,
+    "p10_near_si_sdr_improvement_db": -26.335235728624554,
+    "p10_noise_only_attenuation_db": 22.499332875858368,
+    "pass_rate": 0.7777777777777778,
+    "passed_cases": 21,
+    "result": null
+   },
+   "violations": [
+    {
+     "actual": -17.178597542827937,
+     "case_id": "clean-capture",
+     "expected": -8.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -10.399746914985347,
+     "case_id": "ns-stationary",
+     "expected": -4.0,
+     "gate": "min_near_si_sdr_improvement_db"
+    },
+    {
+     "actual": -20.79128032608076,
+     "case_id": "aec-doubletalk",
+     "expected": -12.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -12.307525516400089,
+     "case_id": "stress-ns-nonstationary",
+     "expected": -6.0,
+     "gate": "min_near_si_sdr_improvement_db"
+    },
+    {
+     "actual": -23.83309399197551,
+     "case_id": "stress-doubletalk-strong",
+     "expected": -18.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -17.178597542827937,
+     "case_id": "stress-nearend-silent-render",
+     "expected": -12.0,
+     "gate": "min_near_si_sdr_db"
+    }
+   ]
+  },
+  "3307": {
+   "perceptual": {
+    "clean_capture": {
+     "alignment_samples": 480,
+     "pesq": 3.2763140201568604,
+     "pesq_in": 4.643888473510742,
+     "stoi": 0.3626389599836301,
+     "stoi_in": 0.999999999999725
+    },
+    "dnsmos_out": {
+     "BAK": {
+      "max": 4.012244307102162,
+      "median": 3.6934312083387777,
+      "min": 3.291475251396469,
+      "p10": 3.3711809489471563
+     },
+     "OVR": {
+      "max": 1.9737985916748815,
+      "median": 1.6711803176815732,
+      "min": 1.4405827448678479,
+      "p10": 1.5115124297663534
+     },
+     "P808": {
+      "max": 2.481985569000244,
+      "median": 2.2703001499176025,
+      "min": 2.0676037867863974,
+      "p10": 2.113803990681966
+     },
+     "SIG": {
+      "max": 2.5614010604265594,
+      "median": 2.232660391747744,
+      "min": 1.777937808083076,
+      "p10": 1.867429076094862
+     }
+    },
+    "pesq": {
+     "max": 3.2763140201568604,
+     "median": 1.1571738719940186,
+     "min": 1.0176984071731567,
+     "p10": 1.0215355157852173
+    },
+    "stoi": {
+     "max": 0.6670522888557574,
+     "median": 0.3652472383003366,
+     "min": 0.0,
+     "p10": 0.32377834109415615
+    }
+   },
+   "summary": {
+    "cases": 27,
+    "max_output_clip_fraction": 0.0,
+    "max_output_dc_offset_dbfs": -89.45761149480296,
+    "max_vad_false_positive_rate": 0.0,
+    "median_erle_db": 48.99112180448789,
+    "median_near_si_sdr_improvement_db": -16.833622153456112,
+    "min_vad_f1": 1.0,
+    "p10_near_si_sdr_improvement_db": -22.530289027395362,
+    "p10_noise_only_attenuation_db": 21.554517892996873,
+    "pass_rate": 0.7777777777777778,
+    "passed_cases": 21,
+    "result": null
+   },
+   "violations": [
+    {
+     "actual": -17.554552051150726,
+     "case_id": "clean-capture",
+     "expected": -8.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -5.91056955037754,
+     "case_id": "ns-stationary",
+     "expected": -4.0,
+     "gate": "min_near_si_sdr_improvement_db"
+    },
+    {
+     "actual": -16.019782143099498,
+     "case_id": "aec-doubletalk",
+     "expected": -12.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -17.07423473284218,
+     "case_id": "stress-ns-nonstationary",
+     "expected": -6.0,
+     "gate": "min_near_si_sdr_improvement_db"
+    },
+    {
+     "actual": -20.12840334623882,
+     "case_id": "stress-doubletalk-strong",
+     "expected": -18.0,
+     "gate": "min_near_si_sdr_db"
+    },
+    {
+     "actual": -17.554552051150726,
+     "case_id": "stress-nearend-silent-render",
+     "expected": -12.0,
+     "gate": "min_near_si_sdr_db"
+    }
+   ]
+  }
+ },
+ "wrapper_sha256": "1c18d2d93cd3dedfcb1be5ed7fba62e8f639a534953c60aee6571d24a2a72550"
+}

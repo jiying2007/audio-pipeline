@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Compare baseline VAD against WebRTC VAD (mode 3) reference labels on real speech."""
+import json, subprocess, sys, tempfile
+from pathlib import Path
+import numpy as np
+import webrtcvad
+
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+sys.path.insert(0, str(ROOT / 'validation' / 'tools'))
+import run_validation_engine as engine
+
+processor = ROOT / 'build-p1' / 'ap_process_pcm'
+corpus_path = Path('/work/aiot03/workbuddy/tmp/real-speech/corpus/corpus.json')
+corpus = json.loads(corpus_path.read_text())
+
+def ref_labels(samples_i16, mode=3, frame_ms=20):
+    vad = webrtcvad.Vad(mode)
+    frame = 16000 * frame_ms // 1000
+    labels = []
+    for start in range(0, len(samples_i16) - frame + 1, frame):
+        chunk = samples_i16[start:start + frame].astype('<i2').tobytes()
+        labels.append(1 if vad.is_speech(chunk, 16000) else 0)
+    return labels
+
+def stats(labels, pred):
+    n = min(len(labels), len(pred))
+    tp = sum(1 for i in range(n) if labels[i] and pred[i])
+    fp = sum(1 for i in range(n) if not labels[i] and pred[i])
+    fn = sum(1 for i in range(n) if labels[i] and not pred[i])
+    tn = n - tp - fp - fn
+    prec = tp / (tp + fp) if tp + fp else 0.0
+    rec = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
+    fpr = fp / (fp + tn) if fp + tn else 0.0
+    return {'f1': f1, 'precision': prec, 'recall': rec, 'fpr': fpr, 'speech_frames': tp + fn, 'frames': n}
+
+rows = []
+for case in corpus['cases']:
+    samples = np.asarray(engine.read_audio_samples(engine.resolve(corpus_path, case['mic_audio']), 16000, 1), dtype=np.int16)
+    labels = ref_labels(samples)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        mic, mic_raw = engine.stage_audio(engine.resolve(corpus_path, case['mic_audio']), 16000, 1, tmp, 'mic.pcm')
+        out = tmp / 'out.pcm'; metrics = tmp / 'm.jsonl'
+        cmd = [str(processor), '--sample-rate', '16000', '--mic-channels', '1', '--metrics-jsonl', str(metrics), '--capture-profile', 'default', '--capture-only', str(mic_raw), str(out)]
+        subprocess.run(cmd, check=True)
+        trace = [json.loads(x) for x in metrics.read_text().splitlines() if x.strip()]
+        pred = [int(r.get('vad_active', 0)) for r in trace]
+        st = stats(labels, pred)
+        st['case_id'] = case['case_id']; st['scenario'] = case['scenario']
+        rows.append(st)
+        print(case['case_id'], 'f1=%.3f' % st['f1'], 'rec=%.3f' % st['recall'], 'fpr=%.3f' % st['fpr'], 'speech_frames', st['speech_frames'], flush=True)
+summary = {}
+for scen in sorted({r['scenario'] for r in rows}):
+    sel = [r for r in rows if r['scenario'] == scen]
+    summary[scen] = {
+        'f1_median': float(np.median([r['f1'] for r in sel])),
+        'f1_min': float(min(r['f1'] for r in sel)),
+        'recall_median': float(np.median([r['recall'] for r in sel])),
+        'fpr_median': float(np.median([r['fpr'] for r in sel])),
+        'fpr_max': float(max(r['fpr'] for r in sel)),
+    }
+Path('/work/aiot03/workbuddy/tmp/real-vad-vs-webrtc.json').write_text(json.dumps({'reference': 'webrtcvad 2.0.10 mode=3 frame=20ms', 'summary': summary, 'rows': rows}, indent=1) + '\n')
+print(json.dumps(summary, indent=1))

@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+import hashlib, urllib.request
+from pathlib import Path
+
+OUT = Path('/work/aiot03/workbuddy/tmp/real-speech/libri16k')
+OUT.mkdir(parents=True, exist_ok=True)
+url = 'https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy/resolve/main/clean/validation-00000-of-00001.parquet'
+dest = OUT / 'validation-00000-of-00001.parquet'
+if not dest.exists() or dest.stat().st_size < 1000000:
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = resp.read()
+    dest.write_bytes(data)
+print(dest.name, dest.stat().st_size, hashlib.sha256(dest.read_bytes()).hexdigest())
+import pyarrow.parquet as pq
+pf = pq.ParquetFile(dest)
+print(pf.metadata.num_rows, pf.schema_arrow)
+tbl = pf.read()
+print(tbl.slice(0, 2).to_pylist()[0].keys())
+row = tbl.slice(0, 1).to_pylist()[0]
+print({k: (v if not isinstance(v, (bytes, bytearray)) else f'bytes:{len(v)}') for k, v in row.items()})

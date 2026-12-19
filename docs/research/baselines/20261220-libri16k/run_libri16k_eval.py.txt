@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+import subprocess, sys
+from pathlib import Path
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+TMP = Path('/work/aiot03/workbuddy/tmp')
+TOOLS = TMP / 'p1tools'
+CORPUS = TMP / 'real-speech/libri16k/corpus/corpus.json'
+procs = [
+    ('base', ROOT / 'build-p1/ap_process_pcm'),
+    ('c11', TOOLS / 'clean_bypass_proc_v6.py'),
+    ('c14c', ROOT / 'build-c14b/ap_process_pcm'),
+    ('rnnoise_v2', TMP / 'rnnoise_proc_v2'),
+    ('speex', TMP / 'speex_proc'),
+    ('dfn', TOOLS / 'dfn_proc.py'),
+]
+which = sys.argv[1:] or [p[0] for p in procs]
+for tag, proc in procs:
+    if tag not in which:
+        continue
+    out = TMP / f'libri16k-ext-{tag}.json'
+    cmd = [sys.executable, str(TOOLS / 'p1_ext_metrics.py'), str(CORPUS), str(proc), str(out)]
+    with open(TMP / f'libri16k-{tag}.log', 'w') as log:
+        proc_rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+    print(tag, 'rc', proc_rc.returncode, 'exists', out.exists(), 'bytes', out.stat().st_size if out.exists() else 0, flush=True)

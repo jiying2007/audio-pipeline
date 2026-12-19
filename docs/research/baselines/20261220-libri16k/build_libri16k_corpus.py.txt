@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Build a 16 kHz real-speech smoke corpus from LibriSpeech dummy validation split."""
+import hashlib, io, json, math
+from pathlib import Path
+
+import numpy as np
+import pyarrow.parquet as pq
+import soundfile as sf
+from scipy.signal import butter, lfilter
+
+SRC = Path('/work/aiot03/workbuddy/tmp/real-speech/libri16k/validation-00000-of-00001.parquet')
+OUT = Path('/work/aiot03/workbuddy/tmp/real-speech/libri16k/corpus')
+RATE = 16000
+SEG_SECONDS = 4.0
+SNR_DB = 10.0
+N_CLIPS = 10
+
+def speech_shaped_noise(n, rng):
+    white = rng.standard_normal(n)
+    b, a = butter(2, [200.0 / (RATE / 2), 3400.0 / (RATE / 2)], btype='band')
+    return lfilter(b, a, white)
+
+def write_pcm16(path, samples):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    clipped = np.clip(np.round(samples * 32768.0), -32768, 32767).astype('<i2')
+    path.write_bytes(clipped.tobytes())
+
+def main():
+    tbl = pq.read_table(SRC)
+    rows = tbl.to_pylist()
+    picks = []
+    speakers = set()
+    for row in rows:
+        audio = row['audio']['bytes']
+        data, sr = sf.read(io.BytesIO(audio), dtype='float64', always_2d=False)
+        if sr != RATE or data.ndim != 1:
+            continue
+        if len(data) < int((SEG_SECONDS + 0.6) * sr):
+            continue
+        speakers.add(row["speaker_id"])
+        picks.append((row, data))
+        if len(picks) >= N_CLIPS:
+            break
+    OUT.mkdir(parents=True, exist_ok=True)
+    cases = []
+    sources = []
+    for idx, (row, data) in enumerate(picks):
+        start = int(0.3 * RATE)
+        count = int(SEG_SECONDS * RATE)
+        clean = data[start:start + count].copy()
+        peak = float(np.max(np.abs(clean)))
+        if peak > 0.89:
+            clean = clean * (0.89 / peak)
+        clean_id = f'libri16k-clean-{idx:02d}'
+        write_pcm16(OUT / 'cases' / clean_id / 'clean-near.pcm', clean)
+        write_pcm16(OUT / 'cases' / clean_id / 'mic.pcm', clean)
+        cases.append({
+            'case_id': clean_id,
+            'scenario': 'real16k-clean',
+            'sample_rate_hz': RATE,
+            'mic_channels': 1,
+            'processor_profile': 'default',
+            'mic_audio': f'cases/{clean_id}/mic.pcm',
+            'render_audio': None,
+            'clean_near_audio': f'cases/{clean_id}/clean-near.pcm',
+            'echo_audio': None,
+            'control': {},
+            'expected': {'min_output_rms_dbfs': -60.0, 'max_output_clip_fraction': 0.02},
+            'source': {'dataset_id': 'librispeech-dummy-validation', 'source_id': row['id'], 'speaker_id': row['speaker_id']},
+            'split': 'research-smoke',
+        })
+        rng = np.random.default_rng(2000 + idx)
+        noise = speech_shaped_noise(len(clean), rng)
+        speech_power = float(np.mean(clean ** 2)) + 1e-12
+        noise_power = float(np.mean(noise ** 2)) + 1e-12
+        scale = math.sqrt(speech_power / (noise_power * (10.0 ** (SNR_DB / 10.0))))
+        noisy = clean + noise * scale
+        peak_n = float(np.max(np.abs(noisy)))
+        if peak_n > 0.97:
+            noisy = noisy * (0.97 / peak_n)
+            clean_scaled = clean * (0.97 / peak_n)
+        else:
+            clean_scaled = clean
+        noisy_id = f'libri16k-noisy10-{idx:02d}'
+        write_pcm16(OUT / 'cases' / noisy_id / 'clean-near.pcm', clean_scaled)
+        write_pcm16(OUT / 'cases' / noisy_id / 'mic.pcm', noisy)
+        cases.append({
+            'case_id': noisy_id,
+            'scenario': 'real16k-noisy-10db',
+            'sample_rate_hz': RATE,
+            'mic_channels': 1,
+            'processor_profile': 'default',
+            'mic_audio': f'cases/{noisy_id}/mic.pcm',
+            'render_audio': None,
+            'clean_near_audio': f'cases/{noisy_id}/clean-near.pcm',
+            'echo_audio': None,
+            'control': {},
+            'expected': {'min_output_rms_dbfs': -60.0, 'max_output_clip_fraction': 0.02},
+            'source': {'dataset_id': 'librispeech-dummy-validation', 'source_id': row['id'], 'speaker_id': row['speaker_id']},
+            'split': 'research-smoke',
+        })
+        sources.append({
+            'id': row['id'],
+            'speaker_id': row['speaker_id'],
+            'chapter_id': row['chapter_id'],
+            'flac_sha256': hashlib.sha256(row['audio']['bytes']).hexdigest(),
+            'duration_s': round(len(data) / RATE, 3),
+            'segment_start_s': 0.3,
+            'segment_seconds': SEG_SECONDS,
+        })
+    corpus = {
+        'schema_version': 1,
+        'corpus_id': 'real-speech-libri16k-smoke-v1',
+        'sealed_data': False,
+        'tier': 'research-smoke',
+        'sources': ['LibriSpeech dev-clean dummy validation split (hf-internal-testing/librispeech_asr_dummy), 16 kHz native, first 10 eligible utterances'],
+        'generator': {'name': 'build_libri16k_corpus.py', 'version': 1},
+        'cases': cases,
+    }
+    (OUT / 'corpus.json').write_text(json.dumps(corpus, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    (OUT / 'sources.json').write_text(json.dumps(sources, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    print('cases', len(cases), 'clips', len(picks), 'speakers', len(speakers))
+
+if __name__ == '__main__':
+    main()

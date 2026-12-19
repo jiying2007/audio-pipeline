@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+d = json.loads(p.read_text())
+print('==', p.name, 'cases', len(d['cases']))
+for key in ('pesq', 'stoi', 'pesq_in', 'stoi_in'):
+    s = d['summary'].get(key)
+    if s:
+        print(' %-8s median=%.4f p10=%.4f min=%.4f max=%.4f n=%d' % (key, s['median'], s['p10'], s['min'], s['max'], s['n']))
+for key in ('dnsmos_out', 'dnsmos_ref', 'dnsmos_in'):
+    obj = d['summary'].get(key) or {}
+    parts = []
+    for sub in ('SIG', 'BAK', 'OVR', 'P808'):
+        s = obj.get(sub)
+        if s:
+            parts.append('%s=%.3f' % (sub, s['median']))
+    print(' %-11s %s' % (key, ' '.join(parts)))
+for scen in sorted({r['scenario'] for r in d['cases']}):
+    rows = [r for r in d['cases'] if r['scenario'] == scen]
+    def med(k):
+        v = sorted(r[k] for r in rows if isinstance(r.get(k), (int, float)))
+        return v[len(v)//2] if v else float('nan')
+    print(' scenario', scen, 'n', len(rows), 'pesq_out=%.3f pesq_in=%.3f stoi_out=%.3f stoi_in=%.3f' % (med('pesq'), med('pesq_in'), med('stoi'), med('stoi_in')))

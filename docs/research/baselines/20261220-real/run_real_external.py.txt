@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+import subprocess, sys
+from pathlib import Path
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+TMP = Path('/work/aiot03/workbuddy/tmp')
+TOOLS = TMP / 'p1tools'
+CORPUS = TMP / 'real-speech/corpus/corpus.json'
+procs = [
+    ('speex', TMP / 'speex_proc'),
+]
+for tag, proc in procs:
+    out = TMP / f'real-ext-{tag}.json'
+    cmd = [sys.executable, str(TOOLS / 'p1_ext_metrics.py'), str(CORPUS), str(proc), str(out)]
+    with open(TMP / f'real-{tag}.log', 'w') as log:
+        proc_rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+    print(tag, 'rc', proc_rc.returncode, 'exists', out.exists(), 'bytes', out.stat().st_size if out.exists() else 0, flush=True)

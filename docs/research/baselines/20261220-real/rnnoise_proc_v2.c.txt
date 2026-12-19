@@ -1,0 +1,92 @@
+/* RNNoise reference processor with 16k <-> 48k resampling and repo CLI shape. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <rnnoise.h>
+
+static int read_pcm(const char *path, short **out, long *count) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    fseek(f, 0, SEEK_END);
+    long bytes = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    short *buf = malloc((size_t)bytes ? (size_t)bytes : 2);
+    if (!buf) { fclose(f); return 0; }
+    size_t got = fread(buf, 1, (size_t)bytes, f);
+    fclose(f);
+    if (got != (size_t)bytes || got % 2 != 0) { free(buf); return 0; }
+    *out = buf;
+    *count = (long)(got / 2);
+    return 1;
+}
+
+int main(int argc, char **argv) {
+    const char *metrics = NULL, *mic_path = NULL, *render_path = NULL, *out_path = NULL;
+    int rate = 16000, channels = 1, capture_only = 0;
+    for (int i = 1; i < argc; ++i) {
+        if (!strcmp(argv[i], "--sample-rate") && i + 1 < argc) rate = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--mic-channels") && i + 1 < argc) channels = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--metrics-jsonl") && i + 1 < argc) metrics = argv[++i];
+        else if (!strcmp(argv[i], "--capture-profile")) { ++i; }
+        else if (!strcmp(argv[i], "--capture-only")) capture_only = 1;
+        else if (!strncmp(argv[i], "--", 2)) {
+            if (i + 1 < argc && argv[i + 1][0] != '-' && isdigit((unsigned char)argv[i + 1][0])) ++i;
+        }
+        else if (!mic_path) mic_path = argv[i];
+        else if (!render_path && !capture_only) render_path = argv[i];
+        else out_path = argv[i];
+    }
+    if (!mic_path || !out_path || rate != 16000 || channels < 1 || channels > 2) {
+        fprintf(stderr, "rnnoise_proc_v2: need 16k mono/stereo mic+out\n");
+        return 2;
+    }
+    short *mic = NULL, *out = NULL;
+    long n_mic = 0;
+    if (!read_pcm(mic_path, &mic, &n_mic)) return 3;
+    out = malloc((size_t)(n_mic + 16) * sizeof(short));
+    if (!out) return 3;
+    const int frame = rnnoise_get_frame_size();
+    if (frame <= 0) return 3;
+    long per_ch = n_mic / channels;
+    long up_len = per_ch * 3;
+    float *up_in = malloc((size_t)(up_len + frame) * sizeof(float));
+    float *up_out = malloc((size_t)(up_len + frame) * sizeof(float));
+    if (!up_in || !up_out) return 3;
+    for (int c = 0; c < channels; ++c) {
+        for (long i = 0; i < per_ch; ++i) {
+            float x0 = (float)mic[i * channels + c] / 32768.0f;
+            float x1 = (i + 1 < per_ch) ? (float)mic[(i + 1) * channels + c] / 32768.0f : x0;
+            float d = x1 - x0;
+            up_in[3 * i] = x0;
+            up_in[3 * i + 1] = x0 + d * (1.0f / 3.0f);
+            up_in[3 * i + 2] = x0 + d * (2.0f / 3.0f);
+        }
+        DenoiseState *state = rnnoise_create(NULL);
+        long pos = 0;
+        for (; pos + frame <= up_len; pos += frame)
+            (void)rnnoise_process_frame(state, up_out + pos, up_in + pos);
+        if (pos < up_len)
+            memcpy(up_out + pos, up_in + pos, (size_t)(up_len - pos) * sizeof(float));
+        rnnoise_destroy(state);
+        for (long i = 0; i < per_ch; ++i) {
+            float v = (up_out[3 * i] + up_out[3 * i + 1] + up_out[3 * i + 2]) * (1.0f / 3.0f) * 32768.0f;
+            if (v > 32767.0f) v = 32767.0f;
+            if (v < -32768.0f) v = -32768.0f;
+            out[i * channels + c] = (short)v;
+        }
+    }
+    if (metrics) {
+        FILE *m = fopen(metrics, "w");
+        if (m) {
+            fprintf(m, "{\"frame\":0,\"algorithmic_latency_ms\":20}\n");
+            fclose(m);
+        }
+    }
+    FILE *fo = fopen(out_path, "wb");
+    if (!fo) return 4;
+    fwrite(out, sizeof(short), (size_t)n_mic, fo);
+    fclose(fo);
+    free(up_in); free(up_out); free(mic); free(out);
+    return 0;
+}

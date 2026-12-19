@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+import json, sys, tempfile
+from pathlib import Path
+import numpy as np
+from pesq import pesq
+from pystoi import stoi
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+sys.path.insert(0, str(ROOT / 'validation' / 'tools'))
+import run_validation_engine as engine
+
+proc = sys.argv[1]
+case_id = sys.argv[2] if len(sys.argv) > 2 else 'real-clean-00'
+corpus_path = Path('/work/aiot03/workbuddy/tmp/real-speech/corpus/corpus.json')
+corpus = json.loads(corpus_path.read_text())
+case = next(c for c in corpus['cases'] if c['case_id'] == case_id)
+clean = np.asarray(engine.read_audio_samples(engine.resolve(corpus_path, case['clean_near_audio']), 16000, 1), dtype=np.int16)
+with tempfile.TemporaryDirectory() as tmp:
+    out, trace, inputs = engine.invoke(Path(proc), case, corpus_path, Path(tmp))
+out = np.asarray(out, dtype=np.int16)
+print('declared', trace[0].get('algorithmic_latency_ms') if trace else None, 'len', len(clean), len(out))
+best = (0, 0.0)
+for exp in range(0, 1600, 32):
+    rs, es, count, align = engine.aligned_span(clean, out, 16000, exp)
+    ref = clean[rs:rs+count].astype(np.float64)/32768.0
+    deg = out[es:es+count].astype(np.float64)/32768.0
+    try:
+        s = stoi(ref, deg, 16000, extended=False)
+    except Exception:
+        s = float('nan')
+    if s > best[1]:
+        best = (exp, s)
+print('best exp', best)
+for exp in sorted({0, 160, 320, 480, 496, 640, best[0], best[0]-32, best[0]+32}):
+    rs, es, count, align = engine.aligned_span(clean, out, 16000, exp)
+    ref = clean[rs:rs+count].astype(np.float64)/32768.0
+    deg = out[es:es+count].astype(np.float64)/32768.0
+    try:
+        p = pesq(16000, ref, deg, 'wb'); s = stoi(ref, deg, 16000, extended=False)
+    except Exception:
+        p = s = float('nan')
+    print('exp', exp, 'align', align, 'pesq %.3f stoi %.3f' % (p, s))

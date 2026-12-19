@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Per-scenario table for real-speech external comparison."""
+import json
+from pathlib import Path
+import numpy as np
+
+TMP = Path('/work/aiot03/workbuddy/tmp')
+TAGS = ['base', 'c11', 'c12', 'rnnoise_v2', 'speex', 'dfn']
+
+def med(values):
+    values = [v for v in values if isinstance(v, (int, float))]
+    return float(np.median(values)) if values else float('nan')
+
+rows_out = {}
+for tag in TAGS:
+    d = json.loads((TMP / f'real-ext-{tag}.json').read_text())
+    cases = d['cases']
+    entry = {}
+    for scen in ('real-speech-clean', 'real-speech-noisy-10db', 'all'):
+        sel = cases if scen == 'all' else [c for c in cases if c['scenario'] == scen]
+        entry[scen] = {
+            'n': len(sel),
+            'pesq': round(med([c.get('pesq') for c in sel]), 4),
+            'stoi': round(med([c.get('stoi') for c in sel]), 4),
+            'pesq_in': round(med([c.get('pesq_in') for c in sel]), 4),
+            'stoi_in': round(med([c.get('stoi_in') for c in sel]), 4),
+            'ovr': round(med([(c.get('dnsmos_out') or {}).get('OVR') for c in sel]), 3),
+            'bak': round(med([(c.get('dnsmos_out') or {}).get('BAK') for c in sel]), 3),
+            'sig': round(med([(c.get('dnsmos_out') or {}).get('SIG') for c in sel]), 3),
+            'align': sorted({c.get('alignment_samples') for c in sel}),
+        }
+    rows_out[tag] = entry
+    print(tag, json.dumps(entry, ensure_ascii=False))
+(TMP / 'real-ext-table.json').write_text(json.dumps(rows_out, indent=1, sort_keys=True) + '\n')

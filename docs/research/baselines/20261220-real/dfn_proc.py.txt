@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""DeepFilterNet 0.5.6 external reference wrapper (NS only, no AEC)."""
+import json, struct, subprocess, sys, tempfile, wave
+from pathlib import Path
+
+BIN = '/work/aiot03/workbuddy/tmp/dfn/deep-filter'
+LATENCY_MS = 30
+VALUE_FLAGS = ('--sample-rate', '--mic-channels', '--metrics-jsonl',
+               '--capture-profile', '--echo-path-change-frame',
+               '--discontinuity-frame', '--discontinuity-flags',
+               '--discontinuity-lost-frames')
+
+
+def main():
+    args = sys.argv[1:]
+    metrics_path = None
+    capture_only = '--capture-only' in args
+    channels = 1
+    rate = 16000
+    parsed = {}
+    i = 0
+    while i < len(args):
+        if args[i] in VALUE_FLAGS and i + 1 < len(args):
+            parsed[args[i]] = args[i + 1]
+            i += 2
+        else:
+            i += 1
+    if '--metrics-jsonl' in parsed:
+        metrics_path = parsed['--metrics-jsonl']
+    if '--mic-channels' in parsed:
+        channels = int(parsed['--mic-channels'])
+    if '--sample-rate' in parsed:
+        rate = int(parsed['--sample-rate'])
+    stripped = []
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+            continue
+        if arg in VALUE_FLAGS:
+            skip = True
+            continue
+        if not arg.startswith('--'):
+            stripped.append(arg)
+    if not stripped:
+        return 2
+    mic_path = stripped[0]
+    out_path = stripped[1] if capture_only else (stripped[2] if len(stripped) > 2 else None)
+    if out_path is None:
+        return 2
+    raw = Path(mic_path).read_bytes()
+    count = len(raw) // 2
+    samples = struct.unpack_from('<%dh' % count, raw, 0)
+    if channels == 2:
+        samples = samples[::2]
+    with tempfile.TemporaryDirectory(prefix='dfn-') as tmp:
+        work = Path(tmp)
+        wav_in = work / 'in.wav'
+        with wave.open(str(wav_in), 'wb') as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(rate)
+            w.writeframes(struct.pack('<%dh' % len(samples), *samples))
+        outdir = work / 'out'
+        outdir.mkdir()
+        subprocess.run([BIN, '-o', str(outdir), str(wav_in)], check=True,
+                       capture_output=True, timeout=600)
+        wav_out = outdir / 'in.wav'
+        with wave.open(str(wav_out), 'rb') as w:
+            frames = w.readframes(w.getnframes())
+        Path(out_path).write_bytes(frames)
+    if metrics_path:
+        Path(metrics_path).write_text(json.dumps({'frame': 0, 'algorithmic_latency_ms': LATENCY_MS}) + '\n', encoding='utf-8')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

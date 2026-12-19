@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+from pathlib import Path
+
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+
+# 1) header: expose clean_capture in ns result
+hdr = ROOT / 'src/enhance/ap_enhance.h'
+h = hdr.read_text(encoding='utf-8')
+old = '''typedef struct ap_ns_result {
+    float residual_echo_gain;
+    float noise_rms_dbfs;
+    float speech_probability;
+    uint8_t frequency_res_active;
+} ap_ns_result_t;'''
+new = '''typedef struct ap_ns_result {
+    float residual_echo_gain;
+    float noise_rms_dbfs;
+    float speech_probability;
+    uint8_t frequency_res_active;
+    uint8_t clean_capture;
+} ap_ns_result_t;'''
+assert old in h
+hdr.write_text(h.replace(old, new, 1), encoding='utf-8')
+
+# 2) ap_ns.c: raise floor to 0.95 and export clean_capture
+src = ROOT / 'src/enhance/ap_ns.c'
+t = src.read_text(encoding='utf-8')
+old = '    float floor_eff;\n'
+new = '    float floor_eff;\n    int clean_capture = 0;\n'
+assert old in t
+t = t.replace(old, new, 1)
+old = '''        target = (s->level_spread_db >= 18.0f &&
+                  s->level_p10_dbfs <= -42.0f &&
+                  far_end_active == 0 && double_talk_active == 0) ?
+                 0.80f : floor_gain;'''
+new = '''        clean_capture = (s->level_spread_db >= 18.0f &&
+                         s->level_p10_dbfs <= -42.0f &&
+                         far_end_active == 0 && double_talk_active == 0);
+        target = clean_capture ? 0.95f : floor_gain;'''
+assert old in t
+t = t.replace(old, new, 1)
+old = '        floor_eff = ap_clampf(s->floor_adapt, floor_gain, 0.80f);\n    }'
+new = '        floor_eff = ap_clampf(s->floor_adapt, floor_gain, 0.95f);\n    }'
+assert old in t
+t = t.replace(old, new, 1)
+old = '    memset(result, 0, sizeof(*result));\n    result->residual_echo_gain = 1.0f;'
+new = '    memset(result, 0, sizeof(*result));\n    result->clean_capture = (uint8_t)clean_capture;\n    result->residual_echo_gain = 1.0f;'
+assert old in t
+t = t.replace(old, new, 1)
+src.write_text(t, encoding='utf-8')
+
+# 3) pipeline: freeze AGC gain increase when capture is clean
+pipe = ROOT / 'src/core/ap_pipeline.c'
+p = pipe.read_text(encoding='utf-8')
+old = '''#if AP_BUILD_STAGE_NS || AP_BUILD_STAGE_VAD
+    float ns_speech_probability = 0.0f;
+#endif'''
+new = '''#if AP_BUILD_STAGE_NS || AP_BUILD_STAGE_VAD
+    float ns_speech_probability = 0.0f;
+#endif
+#if AP_BUILD_STAGE_NS
+    int ns_clean_capture = 0;
+#endif'''
+assert old in p
+p = p.replace(old, new, 1)
+old = '''        ns_speech_probability = ns_result.speech_probability;
+        if (ns_result.frequency_res_active)'''
+new = '''        ns_speech_probability = ns_result.speech_probability;
+        ns_clean_capture = (int)ns_result.clean_capture;
+        if (ns_result.frequency_res_active)'''
+assert old in p
+p = p.replace(old, new, 1)
+old = '''        const int vad_allows_increase =
+            !AP_HAS_STAGE(pipeline, AP_STAGE_VAD) ||
+            pipeline->metrics.vad_active != 0u;
+        ap_agc_process_controlled(&pipeline->agc,
+                                  pipeline->processed,
+                                  pipeline->internal_frame,
+                                  !(far_end_active && !double_talk_active) &&
+                                  vad_allows_increase);'''
+new = '''        const int vad_allows_increase =
+            !AP_HAS_STAGE(pipeline, AP_STAGE_VAD) ||
+            pipeline->metrics.vad_active != 0u;
+#if AP_BUILD_STAGE_NS
+        const int clean_allows_increase = (ns_clean_capture == 0);
+#else
+        const int clean_allows_increase = 1;
+#endif
+        ap_agc_process_controlled(&pipeline->agc,
+                                  pipeline->processed,
+                                  pipeline->internal_frame,
+                                  !(far_end_active && !double_talk_active) &&
+                                  vad_allows_increase && clean_allows_increase);'''
+assert old in p
+p = p.replace(old, new, 1)
+pipe.write_text(p, encoding='utf-8')
+print('patched c14c')

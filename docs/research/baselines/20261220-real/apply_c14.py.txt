@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+from pathlib import Path
+
+ROOT = Path('/work/aiot03/workbuddy/workspaces/audio-pipeline')
+
+hdr = ROOT / 'src/enhance/ap_enhance.h'
+h = hdr.read_text(encoding='utf-8')
+old_h = '''    float speech_probability;
+    float noise_rms_dbfs;
+#if AP_BUILD_STAGE_RES'''
+new_h = '''    float speech_probability;
+    float noise_rms_dbfs;
+    /* Research candidate C14: decayed 1 dB histogram of frame levels used to
+     * estimate p10/p90 (clean-capture detector) and the smoothed adaptive
+     * spectral floor it drives. */
+    float level_hist[96];
+    float level_p10_dbfs;
+    float level_spread_db;
+    float floor_adapt;
+#if AP_BUILD_STAGE_RES'''
+if old_h not in h:
+    raise SystemExit('header pattern not found')
+hdr.write_text(h.replace(old_h, new_h, 1), encoding='utf-8')
+
+src = ROOT / 'src/enhance/ap_ns.c'
+t = src.read_text(encoding='utf-8')
+old_init = '    s->noise_rms_dbfs = -90.0f;\n}'
+new_init = '    s->noise_rms_dbfs = -90.0f;\n    s->level_p10_dbfs = -90.0f;\n    s->level_spread_db = 0.0f;\n    s->floor_adapt = -1.0f;\n}'
+if old_init not in t:
+    raise SystemExit('init pattern not found')
+t = t.replace(old_init, new_init, 1)
+
+old_decl = '    float noise_sum = 1.0e-18f;\n'
+new_decl = '    float noise_sum = 1.0e-18f;\n    float floor_eff;\n'
+if old_decl not in t:
+    raise SystemExit('decl pattern not found')
+t = t.replace(old_decl, new_decl, 1)
+
+old_pre = '    memset(result, 0, sizeof(*result));\n'
+new_pre = '''    /* C14: clean-capture adaptive floor. A decayed 1 dB histogram of frame
+     * levels estimates p10/p90; when the spread reaches 18 dB and the p10
+     * floor is at or below -42 dBFS with no far-end/double-talk activity, the
+     * capture is clean and the floor rises toward 0.80 so the NS stops
+     * modulating the spectrum. Noisy speech keeps floor_gain, so noise-only
+     * frames retain their attenuation. */
+    {
+        float frame_energy = 0.0f;
+        float frame_db;
+        float total = 0.0f;
+        float cum = 0.0f;
+        float p10 = -90.0f;
+        float p90 = -90.0f;
+        float target;
+        int bin;
+        int b;
+        int got10 = 0;
+        int got90 = 0;
+        for (i = 0u; i < f; ++i)
+            frame_energy += in[i] * in[i];
+        frame_db = 10.0f * log10f(frame_energy / (float)f + 1.0e-12f);
+        for (b = 0; b < 96; ++b)
+            s->level_hist[b] *= 0.995f;
+        bin = (int)(frame_db + 90.0f);
+        if (bin < 0) bin = 0;
+        if (bin > 95) bin = 95;
+        s->level_hist[bin] += 1.0f;
+        for (b = 0; b < 96; ++b)
+            total += s->level_hist[b];
+        if (total > 1.0e-6f) {
+            for (b = 0; b < 96; ++b) {
+                cum += s->level_hist[b];
+                if (got10 == 0 && cum >= 0.10f * total) {
+                    p10 = -90.0f + (float)b;
+                    got10 = 1;
+                }
+                if (cum >= 0.90f * total) {
+                    p90 = -90.0f + (float)b;
+                    got90 = 1;
+                    break;
+                }
+            }
+        }
+        if (got10 != 0 && got90 != 0) {
+            s->level_p10_dbfs = p10;
+            s->level_spread_db = p90 - p10;
+        }
+        target = (s->level_spread_db >= 18.0f &&
+                  s->level_p10_dbfs <= -42.0f &&
+                  far_end_active == 0 && double_talk_active == 0) ?
+                 0.80f : floor_gain;
+        if (s->floor_adapt < 0.0f)
+            s->floor_adapt = floor_gain;
+        else if (target > s->floor_adapt)
+            s->floor_adapt = 0.92f * s->floor_adapt + 0.08f * target;
+        else
+            s->floor_adapt = 0.97f * s->floor_adapt + 0.03f * target;
+        floor_eff = ap_clampf(s->floor_adapt, floor_gain, 0.80f);
+    }
+
+    memset(result, 0, sizeof(*result));
+'''
+if old_pre not in t:
+    raise SystemExit('pre pattern not found')
+t = t.replace(old_pre, new_pre, 1)
+
+old_gain = '''        gain = ap_clampf(gain, floor_gain, 1.0f) * res_gain;
+        if (mode == AP_ENHANCE_SAFE)
+            gain = ap_clampf(gain + 0.06f, floor_gain, 1.0f);'''
+new_gain = '''        gain = ap_clampf(gain, floor_eff, 1.0f) * res_gain;
+        if (mode == AP_ENHANCE_SAFE)
+            gain = ap_clampf(gain + 0.06f, floor_eff, 1.0f);'''
+if old_gain not in t:
+    raise SystemExit('gain pattern not found')
+t = t.replace(old_gain, new_gain, 1)
+src.write_text(t, encoding='utf-8')
+print('patched c14 v4')

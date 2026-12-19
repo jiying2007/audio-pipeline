@@ -1,0 +1,190 @@
+diff --git a/src/core/ap_pipeline.c b/src/core/ap_pipeline.c
+index 8c100eb0..0be06d81 100644
+--- a/src/core/ap_pipeline.c
++++ b/src/core/ap_pipeline.c
+@@ -480,6 +480,9 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
+ #if AP_BUILD_STAGE_NS || AP_BUILD_STAGE_VAD
+     float ns_speech_probability = 0.0f;
+ #endif
++#if AP_BUILD_STAGE_NS
++    int ns_clean_capture = 0;
++#endif
+ 
+     ap_resample_input_channel(&pipeline->resampler,
+                               0u,
+@@ -648,6 +651,7 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
+         pipeline->metrics.noise_rms_dbfs = ns_result.noise_rms_dbfs;
+         pipeline->metrics.frequency_res_active = ns_result.frequency_res_active;
+         ns_speech_probability = ns_result.speech_probability;
++        ns_clean_capture = (int)ns_result.clean_capture;
+         if (ns_result.frequency_res_active)
+             pipeline->metrics.residual_echo_gain = ns_result.residual_echo_gain;
+     } else
+@@ -660,13 +664,11 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
+         pipeline->metrics.noise_rms_dbfs = -90.0f;
+     }
+ 
+-#if AP_BUILD_STAGE_AGC
+-    if (AP_HAS_STAGE(pipeline, AP_STAGE_AGC))
+-        ap_agc_process_controlled(&pipeline->agc,
+-                                  pipeline->processed,
+-                                  pipeline->internal_frame,
+-                                  !(far_end_active && !double_talk_active));
+-#endif
++    /* Research candidate C12 (vad-gated-agc-increase-v1): observe VAD on the
++     * NS-domain waveform before AGC and only allow AGC gain increase while VAD
++     * reports speech. Noise-only frames keep the current gain instead of being
++     * boosted toward the AGC target. Profiles without a VAD stage (including
++     * agc-isolated) keep the historical behavior. */
+ #if AP_BUILD_STAGE_VAD
+     if (AP_HAS_STAGE(pipeline, AP_STAGE_VAD)) {
+         ap_vad_result_t vad_result;
+@@ -685,6 +687,24 @@ ap_status_t ap_pipeline_process_capture(ap_pipeline_t *pipeline,
+         pipeline->metrics.vad_active = 0u;
+     }
+ 
++#if AP_BUILD_STAGE_AGC
++    if (AP_HAS_STAGE(pipeline, AP_STAGE_AGC)) {
++        const int vad_allows_increase =
++            !AP_HAS_STAGE(pipeline, AP_STAGE_VAD) ||
++            pipeline->metrics.vad_active != 0u;
++#if AP_BUILD_STAGE_NS
++        const int clean_allows_increase = (ns_clean_capture == 0);
++#else
++        const int clean_allows_increase = 1;
++#endif
++        ap_agc_process_controlled(&pipeline->agc,
++                                  pipeline->processed,
++                                  pipeline->internal_frame,
++                                  !(far_end_active && !double_talk_active) &&
++                                  vad_allows_increase && clean_allows_increase);
++    }
++#endif
++
+     pipeline->metrics.input_rms_dbfs = 10.0f * log10f(mic_energy + 1.0e-18f);
+     pipeline->metrics.output_rms_dbfs =
+         ap_pipeline_rms_dbfs(pipeline->processed, pipeline->internal_frame);
+diff --git a/src/enhance/ap_enhance.h b/src/enhance/ap_enhance.h
+index 9164da50..e808f794 100644
+--- a/src/enhance/ap_enhance.h
++++ b/src/enhance/ap_enhance.h
+@@ -52,6 +52,13 @@ typedef struct ap_ns_state {
+     ap_complex_t spectrum[AP_NS_FFT_MAX];
+     float speech_probability;
+     float noise_rms_dbfs;
++    /* Research candidate C14: decayed 1 dB histogram of frame levels used to
++     * estimate p10/p90 (clean-capture detector) and the smoothed adaptive
++     * spectral floor it drives. */
++    float level_hist[96];
++    float level_p10_dbfs;
++    float level_spread_db;
++    float floor_adapt;
+ #if AP_BUILD_STAGE_RES
+     float previous_echo[AP_INTERNAL_FRAME_MAX];
+     float residual_gain_bins[AP_NS_BINS_MAX];
+@@ -64,6 +71,7 @@ typedef struct ap_ns_result {
+     float noise_rms_dbfs;
+     float speech_probability;
+     uint8_t frequency_res_active;
++    uint8_t clean_capture;
+ } ap_ns_result_t;
+ 
+ void ap_ns_init(ap_ns_state_t *state, uint32_t frame_samples);
+diff --git a/src/enhance/ap_ns.c b/src/enhance/ap_ns.c
+index 6218be60..1960564a 100644
+--- a/src/enhance/ap_ns.c
++++ b/src/enhance/ap_ns.c
+@@ -28,6 +28,9 @@ void ap_ns_init(ap_ns_state_t *s, uint32_t frame_samples) {
+     }
+ #endif
+     s->noise_rms_dbfs = -90.0f;
++    s->level_p10_dbfs = -90.0f;
++    s->level_spread_db = 0.0f;
++    s->floor_adapt = -1.0f;
+ }
+ 
+ void ap_ns_process(ap_ns_state_t *s,
+@@ -62,8 +65,71 @@ void ap_ns_process(ap_ns_state_t *s,
+     float res_gain_sum = 0.0f;
+ #endif
+     float noise_sum = 1.0e-18f;
++    float floor_eff;
++    int clean_capture = 0;
++
++    /* C14: clean-capture adaptive floor. A decayed 1 dB histogram of frame
++     * levels estimates p10/p90; when the spread reaches 18 dB and the p10
++     * floor is at or below -42 dBFS with no far-end/double-talk activity, the
++     * capture is clean and the floor rises toward 0.80 so the NS stops
++     * modulating the spectrum. Noisy speech keeps floor_gain, so noise-only
++     * frames retain their attenuation. */
++    {
++        float frame_energy = 0.0f;
++        float frame_db;
++        float total = 0.0f;
++        float cum = 0.0f;
++        float p10 = -90.0f;
++        float p90 = -90.0f;
++        float target;
++        int bin;
++        int b;
++        int got10 = 0;
++        int got90 = 0;
++        for (i = 0u; i < f; ++i)
++            frame_energy += in[i] * in[i];
++        frame_db = 10.0f * log10f(frame_energy / (float)f + 1.0e-12f);
++        for (b = 0; b < 96; ++b)
++            s->level_hist[b] *= 0.995f;
++        bin = (int)(frame_db + 90.0f);
++        if (bin < 0) bin = 0;
++        if (bin > 95) bin = 95;
++        s->level_hist[bin] += 1.0f;
++        for (b = 0; b < 96; ++b)
++            total += s->level_hist[b];
++        if (total > 1.0e-6f) {
++            for (b = 0; b < 96; ++b) {
++                cum += s->level_hist[b];
++                if (got10 == 0 && cum >= 0.10f * total) {
++                    p10 = -90.0f + (float)b;
++                    got10 = 1;
++                }
++                if (cum >= 0.90f * total) {
++                    p90 = -90.0f + (float)b;
++                    got90 = 1;
++                    break;
++                }
++            }
++        }
++        if (got10 != 0 && got90 != 0) {
++            s->level_p10_dbfs = p10;
++            s->level_spread_db = p90 - p10;
++        }
++        clean_capture = (s->level_spread_db >= 18.0f &&
++                         s->level_p10_dbfs <= -42.0f &&
++                         far_end_active == 0 && double_talk_active == 0);
++        target = clean_capture ? 0.95f : floor_gain;
++        if (s->floor_adapt < 0.0f)
++            s->floor_adapt = floor_gain;
++        else if (target > s->floor_adapt)
++            s->floor_adapt = 0.92f * s->floor_adapt + 0.08f * target;
++        else
++            s->floor_adapt = 0.97f * s->floor_adapt + 0.03f * target;
++        floor_eff = ap_clampf(s->floor_adapt, floor_gain, 0.95f);
++    }
+ 
+     memset(result, 0, sizeof(*result));
++    result->clean_capture = (uint8_t)clean_capture;
+     result->residual_echo_gain = 1.0f;
+     result->noise_rms_dbfs = s->noise_rms_dbfs;
+ 
+@@ -143,9 +209,9 @@ void ap_ns_process(ap_ns_state_t *s,
+         }
+         post = power / (noise + 1.0e-12f);
+         gain = post > 1.0f ? sqrtf((post - 1.0f) / post) : 0.0f;
+-        gain = ap_clampf(gain, floor_gain, 1.0f) * res_gain;
++        gain = ap_clampf(gain, floor_eff, 1.0f) * res_gain;
+         if (mode == AP_ENHANCE_SAFE)
+-            gain = ap_clampf(gain + 0.06f, floor_gain, 1.0f);
++            gain = ap_clampf(gain + 0.06f, floor_eff, 1.0f);
+         s->spectrum[k].re *= gain;
+         s->spectrum[k].im *= gain;
+         if (k != 0u && k != nfft / 2u) {
